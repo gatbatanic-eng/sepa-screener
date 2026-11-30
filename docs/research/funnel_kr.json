@@ -1,11 +1,9 @@
 {
  "schemaVersion": 1,
  "market": "kr",
- "recordedAt": "2026-11-27T19:15:41.741975+00:00",
- "session": "2026-11-26",
- "degraded": {
-  "events": "DART 주요사항 공시 1/4 구간을 읽지 못해 증자·분할 건수를 미상으로 뒀습니다(G2·G4 해당 여부 미반영)"
- },
+ "recordedAt": "2026-11-30T22:55:44.555051+00:00",
+ "session": "2026-11-27",
+ "degraded": null,
  "note": "투자 추천이 아닌 검증·분석용 규칙 판정. 결측은 null.",
  "thresholds": {
   "minMarcap": 50000000000.0,
@@ -18,16 +16,16 @@
   "P1Cutoff": 3.0
  },
  "stats": {
-  "universe": 1771,
-  "excluded": 197,
-  "noScore": 107,
-  "belowS1Floor": 905,
+  "universe": 1795,
+  "excluded": 272,
+  "noScore": 108,
+  "belowS1Floor": 870,
   "cyclicalInTop": 2,
-  "ranked": 562,
+  "ranked": 545,
   "gateHits": {
-   "G3": 175,
-   "G2": 18,
-   "G1": 4
+   "G3": 177,
+   "G2": 112,
+   "G1": 3
   }
  },
  "sectorHeat": {
@@ -40,68 +38,68 @@
    "D": false
   },
   "A_share100": 0.0,
-  "B_fringeMinusCore": 0.07527760093833291,
-  "C_lossMinusProfit": 0.01889818606923982,
-  "D_shareGrowthMedian": 0.0017101592794962484,
-  "D_dilutionEventShare": null,
+  "B_fringeMinusCore": 0.17732522950488788,
+  "C_lossMinusProfit": 0.0661070454871574,
+  "D_shareGrowthMedian": 0.0,
+  "D_dilutionEventShare": 0.18181818181818182,
   "n": {
-   "members": 43,
-   "withPrice": 43,
+   "members": 44,
+   "withPrice": 44,
    "core": 28,
-   "fringe": 15,
+   "fringe": 16,
    "loss": 11,
-   "profit": 32
+   "profit": 33
   },
   "topMovers": [
    {
-    "symbol": "222800",
-    "tier": "fringe",
-    "ret6m": -0.09483488569009313
-   },
-   {
     "symbol": "072950",
     "tier": "fringe",
-    "ret6m": -0.10224438902743138
+    "ret6m": 0.10094339622641502
    },
    {
-    "symbol": "403870",
-    "tier": "core",
-    "ret6m": -0.15930113052415207
-   },
-   {
-    "symbol": "319660",
-    "tier": "core",
-    "ret6m": -0.1695431472081218
-   },
-   {
-    "symbol": "083450",
-    "tier": "core",
-    "ret6m": -0.20631970260223054
-   },
-   {
-    "symbol": "036930",
-    "tier": "core",
-    "ret6m": -0.21550000000000002
+    "symbol": "222800",
+    "tier": "fringe",
+    "ret6m": 0.08252427184466016
    },
    {
     "symbol": "046970",
     "tier": "fringe",
-    "ret6m": -0.2360570687418937
+    "ret6m": 0.05909090909090908
+   },
+   {
+    "symbol": "069540",
+    "tier": "fringe",
+    "ret6m": -0.11835106382978722
+   },
+   {
+    "symbol": "083450",
+    "tier": "core",
+    "ret6m": -0.12379110251450676
    },
    {
     "symbol": "277810",
     "tier": "core",
-    "ret6m": -0.2435897435897436
+    "ret6m": -0.1422155688622755
    },
    {
-    "symbol": "020150",
+    "symbol": "056360",
     "tier": "fringe",
-    "ret6m": -0.24420677361853838
+    "ret6m": -0.1456310679611651
    },
    {
-    "symbol": "140860",
+    "symbol": "403870",
     "tier": "core",
-    "ret6m": -0.2805807622504537
+    "ret6m": -0.1530815109343936
+   },
+   {
+    "symbol": "017900",
+    "tier": "fringe",
+    "ret6m": -0.17201834862385323
+   },
+   {
+    "symbol": "018260",
+    "tier": "core",
+    "ret6m": -0.18019801980198025
    }
   ],
   "thresholds": {
@@ -111,195 +109,21 @@
    "D_shareGrowth": 0.05,
    "D_eventShare": 0.2
   },
-  "missing": [
-   "056360"
-  ]
+  "missing": []
  },
  "top": [
   {
    "rank": 1,
-   "symbol": "900300",
-   "name": "오가닉티코스메틱",
-   "exchange": "KOSDAQ",
-   "marcap": 111645252888.0,
-   "marcapEstimated": false,
-   "price": 1868.0,
-   "priceDate": "2026-11-23",
-   "high52Ratio": 0.10797687861271676,
-   "ret6m": -0.5894505494505495,
-   "ret36to6m": -0.9294573643410853,
-   "metrics": {
-    "latestPeriod": "2026Q2",
-    "revYoY": [
-     0.5578684936535805,
-     0.23967446881072352,
-     0.1847775792852071
-    ],
-    "opTTM": -136187303.0,
-    "opmTTM": -0.12437213703716357,
-    "opmTTMPrev": -0.3532882363141653,
-    "debtToEquity": 0.28273155482472273
-   },
-   "shareGrowth": -0.9189592003618583,
-   "gates": {
-    "excluded": false,
-    "hits": [],
-    "flags": []
-   },
-   "scores": {
-    "S1": 100.0,
-    "S2": 100.0,
-    "S6": 100.0,
-    "S4": 100.0
-   },
-   "reasons": {
-    "S1": [
-     "매출 YoY 56%",
-     "2분기 연속 가속",
-     "영업 흑자전환"
-    ],
-    "S2": [
-     "영업이익률 +22.9%p"
-    ],
-    "S6": [
-     "주식 수 -91.9%"
-    ]
-   },
-   "composite": 100.0,
-   "T1": "OFF",
-   "inflection": true,
-   "meetsS1Floor": true,
-   "cyclical": null,
-   "manual": null,
-   "P1": null
-  },
-  {
-   "rank": 2,
-   "symbol": "040910",
-   "name": "아이씨디",
-   "exchange": "KOSDAQ",
-   "marcap": 64973033125.0,
-   "marcapEstimated": false,
-   "price": 3575.0,
-   "priceDate": "2026-11-23",
-   "high52Ratio": 0.5692675159235668,
-   "ret6m": -0.2948717948717948,
-   "ret36to6m": -0.4035294117647059,
-   "metrics": {
-    "latestPeriod": "2026Q3",
-    "revYoY": [
-     0.6926063777982494,
-     -0.6615439805996688,
-     0.28578904359780455
-    ],
-    "opTTM": 5715368258.0,
-    "opmTTM": 0.03278560645651298,
-    "opmTTMPrev": -0.046019530332344905,
-    "debtToEquity": 1.1067047818124496
-   },
-   "shareGrowth": -0.021535160860921887,
-   "gates": {
-    "excluded": false,
-    "hits": [],
-    "flags": []
-   },
-   "scores": {
-    "S1": 80.0,
-    "S2": 100.0,
-    "S6": 100.0,
-    "S4": 86.29
-   },
-   "reasons": {
-    "S1": [
-     "매출 YoY 69%",
-     "역성장 회복(가속 아님)",
-     "영업 흑자전환"
-    ],
-    "S2": [
-     "영업이익률 +7.9%p"
-    ],
-    "S6": [
-     "주식 수 -2.2%"
-    ]
-   },
-   "composite": 92.05,
-   "T1": "OFF",
-   "inflection": true,
-   "meetsS1Floor": true,
-   "cyclical": null,
-   "manual": null,
-   "P1": null
-  },
-  {
-   "rank": 3,
-   "symbol": "079810",
-   "name": "APS이노베이션",
-   "exchange": "KOSDAQ",
-   "marcap": 67167653280.0,
-   "marcapEstimated": false,
-   "price": 3120.0,
-   "priceDate": "2026-11-23",
-   "high52Ratio": 0.41935483870967744,
-   "ret6m": -0.298876404494382,
-   "ret36to6m": -0.7468714448236633,
-   "metrics": {
-    "latestPeriod": "2026Q3",
-    "revYoY": [
-     1.6786077393725973,
-     -0.3340432019605367,
-     0.22469202358570506
-    ],
-    "opTTM": 8480959711.0,
-    "opmTTM": 0.09965414088588986,
-    "opmTTMPrev": 0.048107813900320553,
-    "debtToEquity": 0.5227720624871796
-   },
-   "shareGrowth": -0.022698287014754848,
-   "gates": {
-    "excluded": false,
-    "hits": [],
-    "flags": []
-   },
-   "scores": {
-    "S1": 70.0,
-    "S2": 100.0,
-    "S6": 100.0,
-    "S4": 98.45
-   },
-   "reasons": {
-    "S1": [
-     "매출 YoY 168%",
-     "역성장 회복(가속 아님)",
-     "영업레버리지(TTM 영업이익 82%)"
-    ],
-    "S2": [
-     "영업이익률 +5.2%p",
-     "영업현금/순이익 2.89"
-    ],
-    "S6": [
-     "주식 수 -2.3%"
-    ]
-   },
-   "composite": 91.54,
-   "T1": "OFF",
-   "inflection": false,
-   "meetsS1Floor": true,
-   "cyclical": null,
-   "manual": null,
-   "P1": null
-  },
-  {
-   "rank": 4,
    "symbol": "150900",
    "name": "파수AI",
    "exchange": "KOSDAQ",
-   "marcap": 90822434720.0,
+   "marcap": 93982493660.0,
    "marcapEstimated": false,
-   "price": 7760.0,
-   "priceDate": "2026-11-23",
+   "price": 8030.0,
+   "priceDate": "2026-11-30",
    "high52Ratio": 1.0,
-   "ret6m": 0.8631452581032413,
-   "ret36to6m": -0.487910922320101,
+   "ret6m": 1.161507402422611,
+   "ret36to6m": -0.5625886945201475,
    "metrics": {
     "latestPeriod": "2026Q3",
     "revYoY": [
@@ -321,8 +145,8 @@
    "scores": {
     "S1": 80.0,
     "S2": 100.0,
-    "S6": null,
-    "S4": 90.22
+    "S6": 100.0,
+    "S4": 91.92
    },
    "reasons": {
     "S1": [
@@ -334,9 +158,11 @@
      "영업이익률 +7.6%p",
      "영업현금/순이익 9.21"
     ],
-    "S6": []
+    "S6": [
+     "증자·CB 공시 0건"
+    ]
    },
-   "composite": 90.06,
+   "composite": 93.08,
    "T1": "ON",
    "inflection": true,
    "meetsS1Floor": true,
@@ -345,74 +171,16 @@
    "P1": null
   },
   {
-   "rank": 5,
-   "symbol": "093370",
-   "name": "후성",
-   "exchange": "KOSPI",
-   "marcap": 953722354080.0,
-   "marcapEstimated": false,
-   "price": 8880.0,
-   "priceDate": "2026-11-23",
-   "high52Ratio": 0.4671225670699632,
-   "ret6m": -0.22580645161290325,
-   "ret36to6m": -0.028789161727349688,
-   "metrics": {
-    "latestPeriod": "2026Q3",
-    "revYoY": [
-     0.6846570288876856,
-     0.5153932984166225,
-     0.32048025380116063
-    ],
-    "opTTM": 73594526708.0,
-    "opmTTM": 0.11274655091966897,
-    "opmTTMPrev": 0.03868604731783526,
-    "debtToEquity": 0.9672803454602178
-   },
-   "shareGrowth": 0.0,
-   "gates": {
-    "excluded": false,
-    "hits": [],
-    "flags": []
-   },
-   "scores": {
-    "S1": 90.0,
-    "S2": 100.0,
-    "S6": 100.0,
-    "S4": 58.8
-   },
-   "reasons": {
-    "S1": [
-     "매출 YoY 68%",
-     "2분기 연속 가속",
-     "영업레버리지(TTM 영업이익 311%)"
-    ],
-    "S2": [
-     "영업이익률 +7.4%p",
-     "영업현금/순이익 1.59"
-    ],
-    "S6": [
-     "주식 수 +0.0%"
-    ]
-   },
-   "composite": 89.78,
-   "T1": "OFF",
-   "inflection": true,
-   "meetsS1Floor": true,
-   "cyclical": "기초화학",
-   "manual": null,
-   "P1": null
-  },
-  {
-   "rank": 6,
+   "rank": 2,
    "symbol": "484120",
    "name": "도우인시스",
    "exchange": "KOSDAQ",
-   "marcap": 171154931640.0,
+   "marcap": 182002779420.0,
    "marcapEstimated": false,
-   "price": 15620.0,
-   "priceDate": "2026-11-23",
-   "high52Ratio": 0.5548845470692717,
-   "ret6m": -0.09971181556195963,
+   "price": 16610.0,
+   "priceDate": "2026-11-30",
+   "high52Ratio": 0.5900532859680284,
+   "ret6m": 0.011571254567600553,
    "ret36to6m": null,
    "metrics": {
     "latestPeriod": "2026Q3",
@@ -435,7 +203,7 @@
    "scores": {
     "S1": 85.0,
     "S2": 100.0,
-    "S6": 83.33,
+    "S6": 90.0,
     "S4": null
    },
    "reasons": {
@@ -448,10 +216,11 @@
      "영업현금/순이익 2.75"
     ],
     "S6": [
-     "주식 수 +1.9%"
+     "주식 수 +1.9%",
+     "증자·CB 공시 0건"
     ]
    },
-   "composite": 89.44,
+   "composite": 91.67,
    "T1": "OFF",
    "inflection": true,
    "meetsS1Floor": true,
@@ -460,30 +229,30 @@
    "P1": null
   },
   {
-   "rank": 7,
-   "symbol": "396470",
-   "name": "워트",
+   "rank": 3,
+   "symbol": "079810",
+   "name": "APS이노베이션",
    "exchange": "KOSDAQ",
-   "marcap": 89627200000.0,
+   "marcap": 68674619860.0,
    "marcapEstimated": false,
-   "price": 5560.0,
-   "priceDate": "2026-11-23",
-   "high52Ratio": 0.5932563232975209,
-   "ret6m": -0.20432891001135556,
-   "ret36to6m": -0.2605745151405364,
+   "price": 3190.0,
+   "priceDate": "2026-11-30",
+   "high52Ratio": 0.42876344086021506,
+   "ret6m": -0.163826998689384,
+   "ret36to6m": -0.7672361195851128,
    "metrics": {
     "latestPeriod": "2026Q3",
     "revYoY": [
-     2.579201805809663,
-     2.410714186298919,
-     -0.057684416748923883
+     1.6786077393725973,
+     -0.3340432019605367,
+     0.22469202358570506
     ],
-    "opTTM": 6889324310.0,
-    "opmTTM": 0.25869853750566824,
-    "opmTTMPrev": 0.15662899330001118,
-    "debtToEquity": 0.06117080660971478
+    "opTTM": 8480959711.0,
+    "opmTTM": 0.09965414088588986,
+    "opmTTMPrev": 0.048107813900320553,
+    "debtToEquity": 0.5227720624871796
    },
-   "shareGrowth": 0.0,
+   "shareGrowth": -0.022698287014754848,
    "gates": {
     "excluded": false,
     "hits": [],
@@ -493,23 +262,24 @@
     "S1": 70.0,
     "S2": 100.0,
     "S6": 100.0,
-    "S4": 77.16
+    "S4": 98.35
    },
    "reasons": {
     "S1": [
-     "매출 YoY 258%",
+     "매출 YoY 168%",
      "역성장 회복(가속 아님)",
-     "영업레버리지(TTM 영업이익 219%)"
+     "영업레버리지(TTM 영업이익 82%)"
     ],
     "S2": [
-     "영업이익률 +10.2%p",
-     "영업현금/순이익 1.06"
+     "영업이익률 +5.2%p",
+     "영업현금/순이익 2.89"
     ],
     "S6": [
-     "주식 수 +0.0%"
+     "주식 수 -2.3%",
+     "증자·CB 공시 0건"
     ]
    },
-   "composite": 87.67,
+   "composite": 91.52,
    "T1": "OFF",
    "inflection": false,
    "meetsS1Floor": true,
@@ -518,188 +288,16 @@
    "P1": null
   },
   {
-   "rank": 8,
-   "symbol": "209640",
-   "name": "와이제이링크",
-   "exchange": "KOSDAQ",
-   "marcap": 107657307610.0,
-   "marcapEstimated": false,
-   "price": 3785.0,
-   "priceDate": "2026-11-23",
-   "high52Ratio": 0.39561025963046065,
-   "ret6m": -0.4320794851930885,
-   "ret36to6m": -0.690366982674913,
-   "metrics": {
-    "latestPeriod": "2026Q3",
-    "revYoY": [
-     0.8660630357233043,
-     0.7917796316784853,
-     0.9418289701656666
-    ],
-    "opTTM": 7789217009.0,
-    "opmTTM": 0.11058530340786792,
-    "opmTTMPrev": null,
-    "debtToEquity": 0.8174287943522691
-   },
-   "shareGrowth": 0.0,
-   "gates": {
-    "excluded": false,
-    "hits": [],
-    "flags": []
-   },
-   "scores": {
-    "S1": 85.0,
-    "S2": 70.0,
-    "S6": 100.0,
-    "S4": 97.73
-   },
-   "reasons": {
-    "S1": [
-     "매출 YoY 87%",
-     "1분기 가속",
-     "영업 흑자전환"
-    ],
-    "S2": [
-     "영업현금/순이익 0.86"
-    ],
-    "S6": [
-     "주식 수 +0.0%"
-    ]
-   },
-   "composite": 87.31,
-   "T1": "OFF",
-   "inflection": true,
-   "meetsS1Floor": true,
-   "cyclical": null,
-   "manual": null,
-   "P1": null
-  },
-  {
-   "rank": 9,
-   "symbol": "420570",
-   "name": "제이투케이바이오",
-   "exchange": "KOSDAQ",
-   "marcap": 50522253120.0,
-   "marcapEstimated": false,
-   "price": 8640.0,
-   "priceDate": "2026-11-23",
-   "high52Ratio": 0.8143261074458058,
-   "ret6m": -0.017064846416382284,
-   "ret36to6m": -0.48305621784306507,
-   "metrics": {
-    "latestPeriod": "2026Q3",
-    "revYoY": [
-     0.5888044204312413,
-     0.8295107361605232,
-     0.5308187538899509
-    ],
-    "opTTM": 7859002779.0,
-    "opmTTM": 0.16057967080448415,
-    "opmTTMPrev": 0.07359558877852364,
-    "debtToEquity": 0.17677613684047933
-   },
-   "shareGrowth": 0.0,
-   "gates": {
-    "excluded": false,
-    "hits": [],
-    "flags": []
-   },
-   "scores": {
-    "S1": 60.0,
-    "S2": 100.0,
-    "S6": 100.0,
-    "S4": 89.86
-   },
-   "reasons": {
-    "S1": [
-     "매출 YoY 59%",
-     "영업레버리지(TTM 영업이익 243%)"
-    ],
-    "S2": [
-     "영업이익률 +8.7%p",
-     "영업현금/순이익 1.06"
-    ],
-    "S6": [
-     "주식 수 +0.0%"
-    ]
-   },
-   "composite": 87.25,
-   "T1": "NEAR",
-   "inflection": false,
-   "meetsS1Floor": true,
-   "cyclical": null,
-   "manual": null,
-   "P1": null
-  },
-  {
-   "rank": 10,
-   "symbol": "228340",
-   "name": "동양파일",
-   "exchange": "KOSDAQ",
-   "marcap": 52100000000.0,
-   "marcapEstimated": false,
-   "price": 2605.0,
-   "priceDate": "2026-11-23",
-   "high52Ratio": 0.6338199513381995,
-   "ret6m": 0.36530398322851143,
-   "ret36to6m": -0.31490125673249547,
-   "metrics": {
-    "latestPeriod": "2026Q3",
-    "revYoY": [
-     0.46892302221476,
-     0.2499235118807024,
-     0.31660054013488015
-    ],
-    "opTTM": 5479395993.0,
-    "opmTTM": 0.07874556246051471,
-    "opmTTMPrev": -0.14042967700041903,
-    "debtToEquity": 0.053627524058163345
-   },
-   "shareGrowth": 0.0,
-   "gates": {
-    "excluded": false,
-    "hits": [],
-    "flags": []
-   },
-   "scores": {
-    "S1": 75.0,
-    "S2": 85.0,
-    "S6": 100.0,
-    "S4": 80.44
-   },
-   "reasons": {
-    "S1": [
-     "매출 YoY 47%",
-     "1분기 가속",
-     "영업 흑자전환"
-    ],
-    "S2": [
-     "영업이익률 +21.9%p",
-     "영업현금/순이익 0.97"
-    ],
-    "S6": [
-     "주식 수 +0.0%"
-    ]
-   },
-   "composite": 85.53,
-   "T1": "OFF",
-   "inflection": true,
-   "meetsS1Floor": true,
-   "cyclical": null,
-   "manual": null,
-   "P1": null
-  },
-  {
-   "rank": 11,
+   "rank": 4,
    "symbol": "234030",
    "name": "싸이닉솔루션",
    "exchange": "KOSDAQ",
-   "marcap": 55117675000.0,
+   "marcap": 57714225000.0,
    "marcapEstimated": false,
-   "price": 2335.0,
-   "priceDate": "2026-11-23",
-   "high52Ratio": 0.19872340425531915,
-   "ret6m": -0.5385375494071146,
+   "price": 2445.0,
+   "priceDate": "2026-11-30",
+   "high52Ratio": 0.20808510638297872,
+   "ret6m": -0.46263736263736266,
    "ret36to6m": null,
    "metrics": {
     "latestPeriod": "2026Q3",
@@ -722,7 +320,7 @@
    "scores": {
     "S1": 70.0,
     "S2": 100.0,
-    "S6": null,
+    "S6": 100.0,
     "S4": null
    },
    "reasons": {
@@ -733,9 +331,11 @@
     "S2": [
      "영업현금/순이익 36.94"
     ],
-    "S6": []
+    "S6": [
+     "증자·CB 공시 0건"
+    ]
    },
-   "composite": 85.0,
+   "composite": 90.0,
    "T1": "OFF",
    "inflection": true,
    "meetsS1Floor": true,
@@ -744,17 +344,76 @@
    "P1": null
   },
   {
-   "rank": 12,
+   "rank": 5,
+   "symbol": "093370",
+   "name": "후성",
+   "exchange": "KOSPI",
+   "marcap": 997756832140.0,
+   "marcapEstimated": false,
+   "price": 9290.0,
+   "priceDate": "2026-11-30",
+   "high52Ratio": 0.4886901630720673,
+   "ret6m": -0.20120378331900257,
+   "ret36to6m": -0.018565400843881807,
+   "metrics": {
+    "latestPeriod": "2026Q3",
+    "revYoY": [
+     0.6846570288876856,
+     0.5153932984166225,
+     0.32048025380116063
+    ],
+    "opTTM": 73594526708.0,
+    "opmTTM": 0.11274655091966897,
+    "opmTTMPrev": 0.03868604731783526,
+    "debtToEquity": 0.9672803454602178
+   },
+   "shareGrowth": 0.0,
+   "gates": {
+    "excluded": false,
+    "hits": [],
+    "flags": []
+   },
+   "scores": {
+    "S1": 90.0,
+    "S2": 100.0,
+    "S6": 100.0,
+    "S4": 53.24
+   },
+   "reasons": {
+    "S1": [
+     "매출 YoY 68%",
+     "2분기 연속 가속",
+     "영업레버리지(TTM 영업이익 311%)"
+    ],
+    "S2": [
+     "영업이익률 +7.4%p",
+     "영업현금/순이익 1.59"
+    ],
+    "S6": [
+     "주식 수 +0.0%",
+     "증자·CB 공시 0건"
+    ]
+   },
+   "composite": 88.77,
+   "T1": "OFF",
+   "inflection": true,
+   "meetsS1Floor": true,
+   "cyclical": "기초화학",
+   "manual": null,
+   "P1": null
+  },
+  {
+   "rank": 6,
    "symbol": "137080",
    "name": "나래나노텍",
    "exchange": "KOSDAQ",
-   "marcap": 73898648100.0,
+   "marcap": 74434145550.0,
    "marcapEstimated": false,
-   "price": 6900.0,
-   "priceDate": "2026-11-23",
-   "high52Ratio": 0.9623430962343096,
-   "ret6m": 0.47909967845659174,
-   "ret36to6m": -0.24146341463414633,
+   "price": 6950.0,
+   "priceDate": "2026-11-30",
+   "high52Ratio": 0.9693165969316597,
+   "ret6m": 0.5670800450958287,
+   "ret36to6m": -0.26206322795341097,
    "metrics": {
     "latestPeriod": "2026Q3",
     "revYoY": [
@@ -776,8 +435,8 @@
    "scores": {
     "S1": 75.0,
     "S2": 100.0,
-    "S6": null,
-    "S4": 75.85
+    "S6": 100.0,
+    "S4": 72.58
    },
    "reasons": {
     "S1": [
@@ -789,9 +448,11 @@
      "영업이익률 +32.3%p",
      "영업현금/순이익 1.25"
     ],
-    "S6": []
+    "S6": [
+     "증자·CB 공시 0건"
+    ]
    },
-   "composite": 84.59,
+   "composite": 88.2,
    "T1": "ON",
    "inflection": true,
    "meetsS1Floor": true,
@@ -800,17 +461,482 @@
    "P1": null
   },
   {
+   "rank": 7,
+   "symbol": "396470",
+   "name": "워트",
+   "exchange": "KOSDAQ",
+   "marcap": 93496000000.0,
+   "marcapEstimated": false,
+   "price": 5800.0,
+   "priceDate": "2026-11-30",
+   "high52Ratio": 0.61886450991468,
+   "ret6m": -0.09326976613743032,
+   "ret36to6m": -0.3251639252720824,
+   "metrics": {
+    "latestPeriod": "2026Q3",
+    "revYoY": [
+     2.579201805809663,
+     2.410714186298919,
+     -0.057684416748923883
+    ],
+    "opTTM": 6889324310.0,
+    "opmTTM": 0.25869853750566824,
+    "opmTTMPrev": 0.15662899330001118,
+    "debtToEquity": 0.06117080660971478
+   },
+   "shareGrowth": 0.0,
+   "gates": {
+    "excluded": false,
+    "hits": [],
+    "flags": []
+   },
+   "scores": {
+    "S1": 70.0,
+    "S2": 100.0,
+    "S6": 100.0,
+    "S4": 77.48
+   },
+   "reasons": {
+    "S1": [
+     "매출 YoY 258%",
+     "역성장 회복(가속 아님)",
+     "영업레버리지(TTM 영업이익 219%)"
+    ],
+    "S2": [
+     "영업이익률 +10.2%p",
+     "영업현금/순이익 1.06"
+    ],
+    "S6": [
+     "주식 수 +0.0%",
+     "증자·CB 공시 0건"
+    ]
+   },
+   "composite": 87.72,
+   "T1": "OFF",
+   "inflection": false,
+   "meetsS1Floor": true,
+   "cyclical": null,
+   "manual": null,
+   "P1": null
+  },
+  {
+   "rank": 8,
+   "symbol": "083310",
+   "name": "엘오티베큠",
+   "exchange": "KOSDAQ",
+   "marcap": 154234885780.0,
+   "marcapEstimated": false,
+   "price": 8660.0,
+   "priceDate": "2026-11-30",
+   "high52Ratio": 0.5335797905113987,
+   "ret6m": -0.18837863167760072,
+   "ret36to6m": -0.4162231915313551,
+   "metrics": {
+    "latestPeriod": "2026Q3",
+    "revYoY": [
+     0.5166972143239799,
+     0.2885243278376044,
+     0.12666564539993685
+    ],
+    "opTTM": 7962015157.0,
+    "opmTTM": 0.026502149671259762,
+    "opmTTMPrev": -0.03761845295874052,
+    "debtToEquity": 0.3600216148402638
+   },
+   "shareGrowth": null,
+   "gates": {
+    "excluded": false,
+    "hits": [],
+    "flags": []
+   },
+   "scores": {
+    "S1": 100.0,
+    "S2": 65.0,
+    "S6": 100.0,
+    "S4": 84.2
+   },
+   "reasons": {
+    "S1": [
+     "매출 YoY 52%",
+     "2분기 연속 가속",
+     "영업 흑자전환"
+    ],
+    "S2": [
+     "영업이익률 +6.4%p",
+     "영업현금/순이익 0.51"
+    ],
+    "S6": [
+     "증자·CB 공시 0건"
+    ]
+   },
+   "composite": 87.58,
+   "T1": "OFF",
+   "inflection": true,
+   "meetsS1Floor": true,
+   "cyclical": null,
+   "manual": null,
+   "P1": null
+  },
+  {
+   "rank": 9,
+   "symbol": "420570",
+   "name": "제이투케이바이오",
+   "exchange": "KOSDAQ",
+   "marcap": 50112929310.0,
+   "marcapEstimated": false,
+   "price": 8570.0,
+   "priceDate": "2026-11-30",
+   "high52Ratio": 0.8077285579641847,
+   "ret6m": 0.09731113956466064,
+   "ret36to6m": -0.5406904506660225,
+   "metrics": {
+    "latestPeriod": "2026Q3",
+    "revYoY": [
+     0.5888044204312413,
+     0.8295107361605232,
+     0.5308187538899509
+    ],
+    "opTTM": 7859002779.0,
+    "opmTTM": 0.16057967080448415,
+    "opmTTMPrev": 0.07359558877852364,
+    "debtToEquity": 0.17677613684047933
+   },
+   "shareGrowth": 0.0,
+   "gates": {
+    "excluded": false,
+    "hits": [],
+    "flags": []
+   },
+   "scores": {
+    "S1": 60.0,
+    "S2": 100.0,
+    "S6": 100.0,
+    "S4": 90.98
+   },
+   "reasons": {
+    "S1": [
+     "매출 YoY 59%",
+     "영업레버리지(TTM 영업이익 243%)"
+    ],
+    "S2": [
+     "영업이익률 +8.7%p",
+     "영업현금/순이익 1.06"
+    ],
+    "S6": [
+     "주식 수 +0.0%",
+     "증자·CB 공시 0건"
+    ]
+   },
+   "composite": 87.45,
+   "T1": "NEAR",
+   "inflection": false,
+   "meetsS1Floor": true,
+   "cyclical": null,
+   "manual": null,
+   "P1": null
+  },
+  {
+   "rank": 10,
+   "symbol": "040910",
+   "name": "아이씨디",
+   "exchange": "KOSDAQ",
+   "marcap": 65609132750.0,
+   "marcapEstimated": false,
+   "price": 3610.0,
+   "priceDate": "2026-11-30",
+   "high52Ratio": 0.5748407643312102,
+   "ret6m": -0.19777777777777783,
+   "ret36to6m": -0.47856315179606024,
+   "metrics": {
+    "latestPeriod": "2026Q3",
+    "revYoY": [
+     0.6926063777982494,
+     -0.6615439805996688,
+     0.28578904359780455
+    ],
+    "opTTM": 5715368258.0,
+    "opmTTM": 0.03278560645651298,
+    "opmTTMPrev": -0.046019530332344905,
+    "debtToEquity": 1.1067047818124496
+   },
+   "shareGrowth": -0.021535160860921887,
+   "gates": {
+    "excluded": false,
+    "hits": [],
+    "flags": []
+   },
+   "scores": {
+    "S1": 80.0,
+    "S2": 100.0,
+    "S6": 80.0,
+    "S4": 87.68
+   },
+   "reasons": {
+    "S1": [
+     "매출 YoY 69%",
+     "역성장 회복(가속 아님)",
+     "영업 흑자전환"
+    ],
+    "S2": [
+     "영업이익률 +7.9%p"
+    ],
+    "S6": [
+     "주식 수 -2.2%",
+     "증자·CB 공시 1건"
+    ]
+   },
+   "composite": 86.85,
+   "T1": "OFF",
+   "inflection": true,
+   "meetsS1Floor": true,
+   "cyclical": null,
+   "manual": null,
+   "P1": null
+  },
+  {
+   "rank": 11,
+   "symbol": "068270",
+   "name": "셀트리온",
+   "exchange": "KOSPI",
+   "marcap": 51416615363500.0,
+   "marcapEstimated": false,
+   "price": 221500.0,
+   "priceDate": "2026-11-30",
+   "high52Ratio": 0.9610537314185658,
+   "ret6m": 0.2922987164527422,
+   "ret36to6m": 0.18456510459270592,
+   "metrics": {
+    "latestPeriod": "2026Q3",
+    "revYoY": [
+     0.5311910717195201,
+     0.44956276422182007,
+     0.35998344250574177
+    ],
+    "opTTM": 1774116215105.0,
+    "opmTTM": 0.3258616990384826,
+    "opmTTMPrev": 0.22836413958590496,
+    "debtToEquity": 0.3118354004619809
+   },
+   "shareGrowth": null,
+   "gates": {
+    "excluded": false,
+    "hits": [],
+    "flags": []
+   },
+   "scores": {
+    "S1": 90.0,
+    "S2": 100.0,
+    "S6": 100.0,
+    "S4": 40.62
+   },
+   "reasons": {
+    "S1": [
+     "매출 YoY 53%",
+     "2분기 연속 가속",
+     "영업레버리지(TTM 영업이익 99%)"
+    ],
+    "S2": [
+     "영업이익률 +9.7%p"
+    ],
+    "S6": [
+     "증자·CB 공시 0건"
+    ]
+   },
+   "composite": 86.48,
+   "T1": "ON",
+   "inflection": true,
+   "meetsS1Floor": true,
+   "cyclical": null,
+   "manual": null,
+   "P1": null
+  },
+  {
+   "rank": 12,
+   "symbol": "251630",
+   "name": "브이원텍",
+   "exchange": "KOSDAQ",
+   "marcap": 52452094940.0,
+   "marcapEstimated": false,
+   "price": 3290.0,
+   "priceDate": "2026-11-30",
+   "high52Ratio": 0.41435768261964734,
+   "ret6m": -0.2375434530706837,
+   "ret36to6m": -0.5862840100870987,
+   "metrics": {
+    "latestPeriod": "2026Q3",
+    "revYoY": [
+     0.6228440907294797,
+     -0.028999355056933962,
+     2.6044026220445877
+    ],
+    "opTTM": -10484102275.0,
+    "opmTTM": -0.15251366153166332,
+    "opmTTMPrev": -0.23551688223608333,
+    "debtToEquity": 0.4670631928062284
+   },
+   "shareGrowth": null,
+   "gates": {
+    "excluded": false,
+    "hits": [],
+    "flags": []
+   },
+   "scores": {
+    "S1": 80.0,
+    "S2": 75.0,
+    "S6": 100.0,
+    "S4": 92.81
+   },
+   "reasons": {
+    "S1": [
+     "매출 YoY 62%",
+     "역성장 회복(가속 아님)",
+     "영업 흑자전환"
+    ],
+    "S2": [
+     "영업이익률 +8.3%p",
+     "순손실·영업현금 플러스"
+    ],
+    "S6": [
+     "증자·CB 공시 0건"
+    ]
+   },
+   "composite": 86.42,
+   "T1": "OFF",
+   "inflection": true,
+   "meetsS1Floor": true,
+   "cyclical": null,
+   "manual": null,
+   "P1": null
+  },
+  {
    "rank": 13,
+   "symbol": "134580",
+   "name": "엔키AX",
+   "exchange": "KOSDAQ",
+   "marcap": 97109473530.0,
+   "marcapEstimated": false,
+   "price": 1970.0,
+   "priceDate": "2026-11-30",
+   "high52Ratio": 0.5267379679144385,
+   "ret6m": 0.64578111946533,
+   "ret36to6m": -0.6803738317757009,
+   "metrics": {
+    "latestPeriod": "2026Q3",
+    "revYoY": [
+     0.1840383775511094,
+     0.04025844044395499,
+     1.1252180689740752
+    ],
+    "opTTM": 8281332155.0,
+    "opmTTM": 0.1426487498503384,
+    "opmTTMPrev": 0.05725245534661687,
+    "debtToEquity": 0.730993300061718
+   },
+   "shareGrowth": null,
+   "gates": {
+    "excluded": false,
+    "hits": [],
+    "flags": []
+   },
+   "scores": {
+    "S1": 50.0,
+    "S2": 100.0,
+    "S6": 100.0,
+    "S4": 96.29
+   },
+   "reasons": {
+    "S1": [
+     "매출 YoY 18%",
+     "1분기 가속",
+     "영업레버리지(TTM 영업이익 258%)"
+    ],
+    "S2": [
+     "영업이익률 +8.5%p",
+     "영업현금/순이익 2.23"
+    ],
+    "S6": [
+     "증자·CB 공시 0건"
+    ]
+   },
+   "composite": 85.69,
+   "T1": "OFF",
+   "inflection": false,
+   "meetsS1Floor": true,
+   "cyclical": null,
+   "manual": null,
+   "P1": null
+  },
+  {
+   "rank": 14,
+   "symbol": "461300",
+   "name": "아이스크림미디어",
+   "exchange": "KOSDAQ",
+   "marcap": 221866187800.0,
+   "marcapEstimated": false,
+   "price": 16600.0,
+   "priceDate": "2026-11-30",
+   "high52Ratio": 0.8486707566462167,
+   "ret6m": 0.038645146846474354,
+   "ret36to6m": -0.13619921099622812,
+   "metrics": {
+    "latestPeriod": "2026Q3",
+    "revYoY": [
+     0.306678351996601,
+     0.19315534136015589,
+     0.14599710952684286
+    ],
+    "opTTM": 74243448043.0,
+    "opmTTM": 0.34496352513014633,
+    "opmTTMPrev": 0.2707627970353579,
+    "debtToEquity": 0.31308179486035964
+   },
+   "shareGrowth": 0.006871589548931523,
+   "gates": {
+    "excluded": false,
+    "hits": [],
+    "flags": []
+   },
+   "scores": {
+    "S1": 80.0,
+    "S2": 100.0,
+    "S6": 90.0,
+    "S4": 62.26
+   },
+   "reasons": {
+    "S1": [
+     "매출 YoY 31%",
+     "2분기 연속 가속",
+     "영업레버리지(TTM 영업이익 61%)"
+    ],
+    "S2": [
+     "영업이익률 +7.4%p",
+     "영업현금/순이익 1.51"
+    ],
+    "S6": [
+     "주식 수 +0.7%",
+     "증자·CB 공시 0건"
+    ]
+   },
+   "composite": 84.96,
+   "T1": "OFF",
+   "inflection": true,
+   "meetsS1Floor": true,
+   "cyclical": null,
+   "manual": null,
+   "P1": null
+  },
+  {
+   "rank": 15,
    "symbol": "004380",
    "name": "삼익THK",
    "exchange": "KOSPI",
-   "marcap": 163116000000.0,
+   "marcap": 170775000000.0,
    "marcapEstimated": false,
-   "price": 7880.0,
-   "priceDate": "2026-11-23",
-   "high52Ratio": 0.5880597014925373,
-   "ret6m": -0.2907290729072908,
-   "ret36to6m": 0.060457102514314576,
+   "price": 8250.0,
+   "priceDate": "2026-11-30",
+   "high52Ratio": 0.6156716417910447,
+   "ret6m": -0.16834677419354838,
+   "ret36to6m": -0.025040183902962365,
    "metrics": {
     "latestPeriod": "2026Q3",
     "revYoY": [
@@ -833,7 +959,7 @@
     "S1": 100.0,
     "S2": 75.0,
     "S6": 100.0,
-    "S4": 52.47
+    "S4": 53.95
    },
    "reasons": {
     "S1": [
@@ -846,10 +972,11 @@
      "순손실·영업현금 플러스"
     ],
     "S6": [
-     "주식 수 -1.4%"
+     "주식 수 -1.4%",
+     "증자·CB 공시 0건"
     ]
    },
-   "composite": 84.54,
+   "composite": 84.81,
    "T1": "OFF",
    "inflection": true,
    "meetsS1Floor": true,
@@ -858,88 +985,30 @@
    "P1": null
   },
   {
-   "rank": 14,
-   "symbol": "461300",
-   "name": "아이스크림미디어",
+   "rank": 16,
+   "symbol": "323350",
+   "name": "다원넥스뷰",
    "exchange": "KOSDAQ",
-   "marcap": 219995027180.0,
+   "marcap": 124166966000.0,
    "marcapEstimated": false,
-   "price": 16460.0,
-   "priceDate": "2026-11-23",
-   "high52Ratio": 0.8415132924335378,
-   "ret6m": 0.06411130723064917,
-   "ret36to6m": -0.16398237852352737,
+   "price": 15500.0,
+   "priceDate": "2026-11-30",
+   "high52Ratio": 0.6007751937984496,
+   "ret6m": 0.09463276836158196,
+   "ret36to6m": 0.4159999999999999,
    "metrics": {
     "latestPeriod": "2026Q3",
     "revYoY": [
-     0.306678351996601,
-     0.19315534136015589,
-     0.14599710952684286
+     1.576773198658926,
+     0.34525822614992685,
+     0.1536153801527056
     ],
-    "opTTM": 74243448043.0,
-    "opmTTM": 0.34496352513014633,
-    "opmTTMPrev": 0.2707627970353579,
-    "debtToEquity": 0.31308179486035964
+    "opTTM": 8156414342.0,
+    "opmTTM": 0.2285743860565118,
+    "opmTTMPrev": 0.09857485883754863,
+    "debtToEquity": 1.0165256298242835
    },
-   "shareGrowth": 0.006871589548931523,
-   "gates": {
-    "excluded": false,
-    "hits": [],
-    "flags": []
-   },
-   "scores": {
-    "S1": 80.0,
-    "S2": 100.0,
-    "S6": 83.33,
-    "S4": 69.41
-   },
-   "reasons": {
-    "S1": [
-     "매출 YoY 31%",
-     "2분기 연속 가속",
-     "영업레버리지(TTM 영업이익 61%)"
-    ],
-    "S2": [
-     "영업이익률 +7.4%p",
-     "영업현금/순이익 1.51"
-    ],
-    "S6": [
-     "주식 수 +0.7%"
-    ]
-   },
-   "composite": 84.44,
-   "T1": "OFF",
-   "inflection": true,
-   "meetsS1Floor": true,
-   "cyclical": null,
-   "manual": null,
-   "P1": null
-  },
-  {
-   "rank": 15,
-   "symbol": "134380",
-   "name": "미원화학",
-   "exchange": "KOSPI",
-   "marcap": 260393331200.0,
-   "marcapEstimated": false,
-   "price": 11840.0,
-   "priceDate": "2026-11-23",
-   "high52Ratio": 0.8960461929218754,
-   "ret6m": 0.20093232483027545,
-   "ret36to6m": 0.6600064423020164,
-   "metrics": {
-    "latestPeriod": "2026Q3",
-    "revYoY": [
-     0.5834819455323943,
-     0.5026790252717037,
-     0.34617507164378813
-    ],
-    "opTTM": 61399376961.0,
-    "opmTTM": 0.15969071574919727,
-    "opmTTMPrev": 0.10435082687476335,
-    "debtToEquity": 0.31690951796167494
-   },
-   "shareGrowth": 0.0,
+   "shareGrowth": null,
    "gates": {
     "excluded": false,
     "hits": [],
@@ -949,81 +1018,23 @@
     "S1": 90.0,
     "S2": 100.0,
     "S6": 100.0,
-    "S4": 27.07
+    "S4": 30.84
    },
    "reasons": {
     "S1": [
-     "매출 YoY 58%",
+     "매출 YoY 158%",
      "2분기 연속 가속",
-     "영업레버리지(TTM 영업이익 117%)"
+     "영업레버리지(TTM 영업이익 312%)"
     ],
     "S2": [
-     "영업이익률 +5.5%p",
-     "영업현금/순이익 1.15"
+     "영업이익률 +13.0%p",
+     "영업현금/순이익 2.78"
     ],
     "S6": [
-     "주식 수 +0.0%"
+     "증자·CB 공시 0건"
     ]
    },
-   "composite": 84.01,
-   "T1": "NEAR",
-   "inflection": true,
-   "meetsS1Floor": true,
-   "cyclical": null,
-   "manual": null,
-   "P1": null
-  },
-  {
-   "rank": 16,
-   "symbol": "413630",
-   "name": "씨피시스템",
-   "exchange": "KOSDAQ",
-   "marcap": 106577069625.0,
-   "marcapEstimated": false,
-   "price": 2925.0,
-   "priceDate": "2026-11-23",
-   "high52Ratio": 0.6069713553981229,
-   "ret6m": 0.0,
-   "ret36to6m": 0.25571808810297036,
-   "metrics": {
-    "latestPeriod": "2026Q3",
-    "revYoY": [
-     0.3718119126832937,
-     0.31609695065287746,
-     0.050005718390109255
-    ],
-    "opTTM": 4911665799.0,
-    "opmTTM": 0.21672352983974053,
-    "opmTTMPrev": 0.12414236173633975,
-    "debtToEquity": 0.2687401967515419
-   },
-   "shareGrowth": -5.76343155422876e-07,
-   "gates": {
-    "excluded": false,
-    "hits": [],
-    "flags": []
-   },
-   "scores": {
-    "S1": 80.0,
-    "S2": 100.0,
-    "S6": 100.0,
-    "S4": 40.97
-   },
-   "reasons": {
-    "S1": [
-     "매출 YoY 37%",
-     "2분기 연속 가속",
-     "영업레버리지(TTM 영업이익 95%)"
-    ],
-    "S2": [
-     "영업이익률 +9.3%p",
-     "영업현금/순이익 1.35"
-    ],
-    "S6": [
-     "주식 수 -0.0%"
-    ]
-   },
-   "composite": 83.81,
+   "composite": 84.7,
    "T1": "OFF",
    "inflection": true,
    "meetsS1Floor": true,
@@ -1033,16 +1044,75 @@
   },
   {
    "rank": 17,
+   "symbol": "228340",
+   "name": "동양파일",
+   "exchange": "KOSDAQ",
+   "marcap": 53600000000.0,
+   "marcapEstimated": false,
+   "price": 2680.0,
+   "priceDate": "2026-11-30",
+   "high52Ratio": 0.6520681265206812,
+   "ret6m": 0.4331550802139037,
+   "ret36to6m": -0.276595744680851,
+   "metrics": {
+    "latestPeriod": "2026Q3",
+    "revYoY": [
+     0.46892302221476,
+     0.2499235118807024,
+     0.31660054013488015
+    ],
+    "opTTM": 5479395993.0,
+    "opmTTM": 0.07874556246051471,
+    "opmTTMPrev": -0.14042967700041903,
+    "debtToEquity": 0.053627524058163345
+   },
+   "shareGrowth": 0.0,
+   "gates": {
+    "excluded": false,
+    "hits": [],
+    "flags": []
+   },
+   "scores": {
+    "S1": 75.0,
+    "S2": 85.0,
+    "S6": 100.0,
+    "S4": 73.94
+   },
+   "reasons": {
+    "S1": [
+     "매출 YoY 47%",
+     "1분기 가속",
+     "영업 흑자전환"
+    ],
+    "S2": [
+     "영업이익률 +21.9%p",
+     "영업현금/순이익 0.97"
+    ],
+    "S6": [
+     "주식 수 +0.0%",
+     "증자·CB 공시 0건"
+    ]
+   },
+   "composite": 84.35,
+   "T1": "OFF",
+   "inflection": true,
+   "meetsS1Floor": true,
+   "cyclical": null,
+   "manual": null,
+   "P1": null
+  },
+  {
+   "rank": 18,
    "symbol": "389260",
    "name": "대명에너지",
    "exchange": "KOSDAQ",
-   "marcap": 216608369250.0,
+   "marcap": 217504185500.0,
    "marcapEstimated": false,
-   "price": 12090.0,
-   "priceDate": "2026-11-23",
-   "high52Ratio": 0.44285714285714284,
-   "ret6m": -0.2254964766175529,
-   "ret36to6m": -0.05679758308157101,
+   "price": 12140.0,
+   "priceDate": "2026-11-30",
+   "high52Ratio": 0.44468864468864466,
+   "ret6m": -0.12156295224312585,
+   "ret36to6m": -0.16996996996996994,
    "metrics": {
     "latestPeriod": "2026Q3",
     "revYoY": [
@@ -1065,7 +1135,7 @@
     "S1": 65.0,
     "S2": 100.0,
     "S6": 100.0,
-    "S4": 60.64
+    "S4": 64.92
    },
    "reasons": {
     "S1": [
@@ -1078,10 +1148,11 @@
      "영업현금/순이익 2.34"
     ],
     "S6": [
-     "주식 수 +0.0%"
+     "주식 수 +0.0%",
+     "증자·CB 공시 0건"
     ]
    },
-   "composite": 83.3,
+   "composite": 84.08,
    "T1": "OFF",
    "inflection": false,
    "meetsS1Floor": true,
@@ -1090,17 +1161,74 @@
    "P1": null
   },
   {
-   "rank": 18,
+   "rank": 19,
+   "symbol": "037950",
+   "name": "엘컴텍",
+   "exchange": "KOSDAQ",
+   "marcap": 51681879180.0,
+   "marcapEstimated": false,
+   "price": 3060.0,
+   "priceDate": "2026-11-30",
+   "high52Ratio": 0.7285714285714285,
+   "ret6m": 0.15689981096408312,
+   "ret36to6m": -0.6028528528528528,
+   "metrics": {
+    "latestPeriod": "2026Q3",
+    "revYoY": [
+     0.8636687099114109,
+     0.720059845151984,
+     0.8320929776904813
+    ],
+    "opTTM": 5578311321.0,
+    "opmTTM": 0.07611525689925272,
+    "opmTTMPrev": 0.0451571342244565,
+    "debtToEquity": 0.20778543852797143
+   },
+   "shareGrowth": null,
+   "gates": {
+    "excluded": false,
+    "hits": [],
+    "flags": []
+   },
+   "scores": {
+    "S1": 75.0,
+    "S2": 70.0,
+    "S6": 100.0,
+    "S4": 93.81
+   },
+   "reasons": {
+    "S1": [
+     "매출 YoY 86%",
+     "1분기 가속",
+     "영업레버리지(TTM 영업이익 171%)"
+    ],
+    "S2": [
+     "영업이익률 +3.1%p"
+    ],
+    "S6": [
+     "증자·CB 공시 0건"
+    ]
+   },
+   "composite": 83.87,
+   "T1": "OFF",
+   "inflection": false,
+   "meetsS1Floor": true,
+   "cyclical": null,
+   "manual": null,
+   "P1": null
+  },
+  {
+   "rank": 20,
    "symbol": "032580",
    "name": "피델릭스",
    "exchange": "KOSDAQ",
    "marcap": 225629355840.0,
    "marcapEstimated": false,
    "price": 6810.0,
-   "priceDate": "2026-11-23",
+   "priceDate": "2026-11-30",
    "high52Ratio": 0.8049645390070922,
-   "ret6m": 0.15619694397283523,
-   "ret36to6m": 3.192170818505338,
+   "ret6m": 0.25183823529411775,
+   "ret36to6m": 2.045912653975364,
    "metrics": {
     "latestPeriod": "2026Q3",
     "revYoY": [
@@ -1123,7 +1251,7 @@
     "S1": 100.0,
     "S2": 100.0,
     "S6": 100.0,
-    "S4": 6.68
+    "S4": 10.61
    },
    "reasons": {
     "S1": [
@@ -1135,10 +1263,11 @@
      "영업이익률 +50.0%p"
     ],
     "S6": [
-     "주식 수 +0.0%"
+     "주식 수 +0.0%",
+     "증자·CB 공시 0건"
     ]
    },
-   "composite": 83.03,
+   "composite": 83.75,
    "T1": "NEAR",
    "inflection": true,
    "meetsS1Floor": true,
@@ -1147,28 +1276,28 @@
    "P1": null
   },
   {
-   "rank": 19,
-   "symbol": "083310",
-   "name": "엘오티베큠",
+   "rank": 21,
+   "symbol": "399720",
+   "name": "가온칩스",
    "exchange": "KOSDAQ",
-   "marcap": 145329869280.0,
+   "marcap": 410908944600.0,
    "marcapEstimated": false,
-   "price": 8160.0,
-   "priceDate": "2026-11-23",
-   "high52Ratio": 0.5027726432532348,
-   "ret6m": -0.33819951338199516,
-   "ret36to6m": -0.3517665679472669,
+   "price": 34650.0,
+   "priceDate": "2026-11-30",
+   "high52Ratio": 0.4772727272727273,
+   "ret6m": -0.30700000000000005,
+   "ret36to6m": 0.050420168067226934,
    "metrics": {
     "latestPeriod": "2026Q3",
     "revYoY": [
-     0.5166972143239799,
-     0.2885243278376044,
-     0.12666564539993685
+     1.4081884946640875,
+     1.3318423967440811,
+     0.3531658675934086
     ],
-    "opTTM": 7962015157.0,
-    "opmTTM": 0.026502149671259762,
-    "opmTTMPrev": -0.03761845295874052,
-    "debtToEquity": 0.3600216148402638
+    "opTTM": 1119643030.0,
+    "opmTTM": 0.011016938381394196,
+    "opmTTMPrev": -0.2687072248521385,
+    "debtToEquity": 1.1486099553893707
    },
    "shareGrowth": null,
    "gates": {
@@ -1178,23 +1307,25 @@
    },
    "scores": {
     "S1": 100.0,
-    "S2": 65.0,
-    "S6": null,
-    "S4": 82.83
+    "S2": 75.0,
+    "S6": 100.0,
+    "S4": 48.05
    },
    "reasons": {
     "S1": [
-     "매출 YoY 52%",
+     "매출 YoY 141%",
      "2분기 연속 가속",
      "영업 흑자전환"
     ],
     "S2": [
-     "영업이익률 +6.4%p",
-     "영업현금/순이익 0.51"
+     "영업이익률 +28.0%p",
+     "순손실·영업현금 플러스"
     ],
-    "S6": []
+    "S6": [
+     "증자·CB 공시 0건"
+    ]
    },
-   "composite": 82.58,
+   "composite": 83.74,
    "T1": "OFF",
    "inflection": true,
    "meetsS1Floor": true,
@@ -1203,28 +1334,28 @@
    "P1": null
   },
   {
-   "rank": 20,
-   "symbol": "172670",
-   "name": "에이엘티",
+   "rank": 22,
+   "symbol": "216050",
+   "name": "인크로스",
    "exchange": "KOSDAQ",
-   "marcap": 60302543070.0,
+   "marcap": 69532145400.0,
    "marcapEstimated": false,
-   "price": 6730.0,
-   "priceDate": "2026-11-23",
-   "high52Ratio": 0.3442455242966752,
-   "ret6m": -0.5196288365453248,
-   "ret36to6m": -0.4060854482439823,
+   "price": 5700.0,
+   "priceDate": "2026-11-30",
+   "high52Ratio": 0.8210610717626621,
+   "ret6m": 0.03825136612021862,
+   "ret36to6m": -0.42751579210420754,
    "metrics": {
     "latestPeriod": "2026Q3",
     "revYoY": [
-     0.3076509689020419,
-     0.46367119720065353,
-     0.3702909284806586
+     0.16561033101763734,
+     0.13123017676491022,
+     0.028074986184217332
     ],
-    "opTTM": 3186158217.0,
-    "opmTTM": 0.052246319900066035,
-    "opmTTMPrev": -0.2555055448407961,
-    "debtToEquity": 1.2152367861787103
+    "opTTM": 13385112442.0,
+    "opmTTM": 0.24655349452069944,
+    "opmTTMPrev": 0.22110325641775047,
+    "debtToEquity": 1.1651547488505596
    },
    "shareGrowth": null,
    "gates": {
@@ -1233,22 +1364,256 @@
     "flags": []
    },
    "scores": {
-    "S1": 60.0,
-    "S2": 100.0,
-    "S6": null,
-    "S4": 86.46
+    "S1": 65.0,
+    "S2": 85.0,
+    "S6": 100.0,
+    "S4": 84.96
    },
    "reasons": {
     "S1": [
-     "매출 YoY 31%",
-     "영업 흑자전환"
+     "매출 YoY 17%",
+     "2분기 연속 가속",
+     "영업레버리지(TTM 영업이익 20%)"
     ],
     "S2": [
-     "영업이익률 +30.8%p"
+     "영업이익률 +2.5%p",
+     "영업현금/순이익 2.19"
     ],
-    "S6": []
+    "S6": [
+     "증자·CB 공시 0건"
+    ]
    },
-   "composite": 81.61,
+   "composite": 83.63,
+   "T1": "NEAR",
+   "inflection": true,
+   "meetsS1Floor": true,
+   "cyclical": null,
+   "manual": null,
+   "P1": null
+  },
+  {
+   "rank": 23,
+   "symbol": "134380",
+   "name": "미원화학",
+   "exchange": "KOSPI",
+   "marcap": 259293697200.0,
+   "marcapEstimated": false,
+   "price": 11790.0,
+   "priceDate": "2026-11-30",
+   "high52Ratio": 0.892262214066631,
+   "ret6m": 0.16251465665935916,
+   "ret36to6m": 0.6621818810971105,
+   "metrics": {
+    "latestPeriod": "2026Q3",
+    "revYoY": [
+     0.5834819455323943,
+     0.5026790252717037,
+     0.34617507164378813
+    ],
+    "opTTM": 61399376961.0,
+    "opmTTM": 0.15969071574919727,
+    "opmTTMPrev": 0.10435082687476335,
+    "debtToEquity": 0.31690951796167494
+   },
+   "shareGrowth": 0.0,
+   "gates": {
+    "excluded": false,
+    "hits": [],
+    "flags": []
+   },
+   "scores": {
+    "S1": 90.0,
+    "S2": 100.0,
+    "S6": 100.0,
+    "S4": 24.17
+   },
+   "reasons": {
+    "S1": [
+     "매출 YoY 58%",
+     "2분기 연속 가속",
+     "영업레버리지(TTM 영업이익 117%)"
+    ],
+    "S2": [
+     "영업이익률 +5.5%p",
+     "영업현금/순이익 1.15"
+    ],
+    "S6": [
+     "주식 수 +0.0%",
+     "증자·CB 공시 0건"
+    ]
+   },
+   "composite": 83.49,
+   "T1": "NEAR",
+   "inflection": true,
+   "meetsS1Floor": true,
+   "cyclical": null,
+   "manual": null,
+   "P1": null
+  },
+  {
+   "rank": 24,
+   "symbol": "475230",
+   "name": "엔알비",
+   "exchange": "KOSDAQ",
+   "marcap": 86426556190.0,
+   "marcapEstimated": false,
+   "price": 7930.0,
+   "priceDate": "2026-11-30",
+   "high52Ratio": 0.2857657657657658,
+   "ret6m": -0.30132158590308367,
+   "ret36to6m": null,
+   "metrics": {
+    "latestPeriod": "2026Q3",
+    "revYoY": [
+     0.6610241438119986,
+     0.6399400329115945,
+     null
+    ],
+    "opTTM": 4624383072.0,
+    "opmTTM": 0.05715126815219953,
+    "opmTTMPrev": null,
+    "debtToEquity": 1.4714913644827656
+   },
+   "shareGrowth": null,
+   "gates": {
+    "excluded": false,
+    "hits": [],
+    "flags": []
+   },
+   "scores": {
+    "S1": 50.0,
+    "S2": 100.0,
+    "S6": 100.0,
+    "S4": null
+   },
+   "reasons": {
+    "S1": [
+     "매출 YoY 66%",
+     "1분기 가속"
+    ],
+    "S2": [
+     "영업현금/순이익 4.68"
+    ],
+    "S6": [
+     "증자·CB 공시 0건"
+    ]
+   },
+   "composite": 83.33,
+   "T1": "OFF",
+   "inflection": false,
+   "meetsS1Floor": true,
+   "cyclical": null,
+   "manual": null,
+   "P1": null
+  },
+  {
+   "rank": 25,
+   "symbol": "100220",
+   "name": "비상교육",
+   "exchange": "KOSPI",
+   "marcap": 65243639820.0,
+   "marcapEstimated": false,
+   "price": 5020.0,
+   "priceDate": "2026-11-30",
+   "high52Ratio": 0.6829931972789116,
+   "ret6m": -0.007905138339920903,
+   "ret36to6m": -0.11241474890331038,
+   "metrics": {
+    "latestPeriod": "2026Q3",
+    "revYoY": [
+     0.2758856258906208,
+     0.19588058377314077,
+     0.19148912437267862
+    ],
+    "opTTM": 54910480708.0,
+    "opmTTM": 0.17945415706179846,
+    "opmTTMPrev": 0.06365060038092699,
+    "debtToEquity": 0.8020174338758027
+   },
+   "shareGrowth": null,
+   "gates": {
+    "excluded": false,
+    "hits": [],
+    "flags": []
+   },
+   "scores": {
+    "S1": 65.0,
+    "S2": 100.0,
+    "S6": 100.0,
+    "S4": 59.61
+   },
+   "reasons": {
+    "S1": [
+     "매출 YoY 28%",
+     "1분기 가속",
+     "영업레버리지(TTM 영업이익 225%)"
+    ],
+    "S2": [
+     "영업이익률 +11.6%p",
+     "영업현금/순이익 1.98"
+    ],
+    "S6": [
+     "증자·CB 공시 0건"
+    ]
+   },
+   "composite": 83.11,
+   "T1": "OFF",
+   "inflection": false,
+   "meetsS1Floor": true,
+   "cyclical": null,
+   "manual": null,
+   "P1": null
+  },
+  {
+   "rank": 26,
+   "symbol": "146320",
+   "name": "비씨엔씨",
+   "exchange": "KOSDAQ",
+   "marcap": 105070947830.0,
+   "marcapEstimated": false,
+   "price": 8210.0,
+   "priceDate": "2026-11-30",
+   "high52Ratio": 0.4576365663322185,
+   "ret6m": -0.37897125567322243,
+   "ret36to6m": -0.3292744799594115,
+   "metrics": {
+    "latestPeriod": "2026Q3",
+    "revYoY": [
+     0.3698475456191095,
+     0.21982531782191606,
+     0.1951084097064446
+    ],
+    "opTTM": 6149966932.0,
+    "opmTTM": 0.05892471274188136,
+    "opmTTMPrev": 0.010289498762132105,
+    "debtToEquity": 1.4439441136277995
+   },
+   "shareGrowth": null,
+   "gates": {
+    "excluded": false,
+    "hits": [],
+    "flags": []
+   },
+   "scores": {
+    "S1": 80.0,
+    "S2": 70.0,
+    "S6": 100.0,
+    "S4": 78.07
+   },
+   "reasons": {
+    "S1": [
+     "매출 YoY 37%",
+     "2분기 연속 가속",
+     "영업레버리지(TTM 영업이익 607%)"
+    ],
+    "S2": [
+     "영업이익률 +4.9%p"
+    ],
+    "S6": [
+     "증자·CB 공시 0건"
+    ]
+   },
+   "composite": 82.38,
    "T1": "OFF",
    "inflection": true,
    "meetsS1Floor": true,
@@ -1257,17 +1622,246 @@
    "P1": null
   },
   {
-   "rank": 21,
+   "rank": 27,
+   "symbol": "101970",
+   "name": "우양에이치씨",
+   "exchange": "KOSDAQ",
+   "marcap": 120094873080.0,
+   "marcapEstimated": false,
+   "price": 8120.0,
+   "priceDate": "2026-11-30",
+   "high52Ratio": 0.5523809523809524,
+   "ret6m": -0.08764044943820226,
+   "ret36to6m": -0.5679611650485437,
+   "metrics": {
+    "latestPeriod": "2026Q3",
+    "revYoY": [
+     0.2534364888326781,
+     -0.2653234340348146,
+     0.03727784483440555
+    ],
+    "opTTM": 3693267137.0,
+    "opmTTM": 0.03693972863940384,
+    "opmTTMPrev": 0.028437675307225515,
+    "debtToEquity": 0.3741176181451262
+   },
+   "shareGrowth": null,
+   "gates": {
+    "excluded": false,
+    "hits": [],
+    "flags": []
+   },
+   "scores": {
+    "S1": 70.0,
+    "S2": 70.0,
+    "S6": 100.0,
+    "S4": 92.16
+   },
+   "reasons": {
+    "S1": [
+     "매출 YoY 25%",
+     "역성장 회복(가속 아님)",
+     "영업 흑자전환"
+    ],
+    "S2": [
+     "영업이익률 +0.9%p",
+     "영업현금/순이익 1.28"
+    ],
+    "S6": [
+     "증자·CB 공시 0건"
+    ]
+   },
+   "composite": 82.21,
+   "T1": "OFF",
+   "inflection": true,
+   "meetsS1Floor": true,
+   "cyclical": null,
+   "manual": null,
+   "P1": null
+  },
+  {
+   "rank": 28,
+   "symbol": "420770",
+   "name": "기가비스",
+   "exchange": "KOSDAQ",
+   "marcap": 1044482459200.0,
+   "marcapEstimated": false,
+   "price": 82400.0,
+   "priceDate": "2026-11-30",
+   "high52Ratio": 0.4934131736526946,
+   "ret6m": -0.4277777777777778,
+   "ret36to6m": 1.1541296600934858,
+   "metrics": {
+    "latestPeriod": "2026Q3",
+    "revYoY": [
+     2.7272289945652317,
+     1.50814136444651,
+     0.29942543548514133
+    ],
+    "opTTM": 25715426487.0,
+    "opmTTM": 0.29580133146049414,
+    "opmTTMPrev": 0.0013265820724081383,
+    "debtToEquity": 0.3262801130989379
+   },
+   "shareGrowth": null,
+   "gates": {
+    "excluded": false,
+    "hits": [],
+    "flags": []
+   },
+   "scores": {
+    "S1": 90.0,
+    "S2": 100.0,
+    "S6": 100.0,
+    "S4": 16.75
+   },
+   "reasons": {
+    "S1": [
+     "매출 YoY 273%",
+     "2분기 연속 가속",
+     "영업레버리지(TTM 영업이익 70146%)"
+    ],
+    "S2": [
+     "영업이익률 +29.4%p"
+    ],
+    "S6": [
+     "증자·CB 공시 0건"
+    ]
+   },
+   "composite": 82.14,
+   "T1": "OFF",
+   "inflection": true,
+   "meetsS1Floor": true,
+   "cyclical": null,
+   "manual": null,
+   "P1": null
+  },
+  {
+   "rank": 29,
+   "symbol": "209640",
+   "name": "와이제이링크",
+   "exchange": "KOSDAQ",
+   "marcap": 110928269400.0,
+   "marcapEstimated": false,
+   "price": 3900.0,
+   "priceDate": "2026-11-30",
+   "high52Ratio": 0.40763012220840067,
+   "ret6m": -0.3008963305197456,
+   "ret36to6m": -0.740825682662291,
+   "metrics": {
+    "latestPeriod": "2026Q3",
+    "revYoY": [
+     0.8660630357233043,
+     0.7917796316784853,
+     0.9418289701656666
+    ],
+    "opTTM": 7789217009.0,
+    "opmTTM": 0.11058530340786792,
+    "opmTTMPrev": null,
+    "debtToEquity": 0.8174287943522691
+   },
+   "shareGrowth": 0.0,
+   "gates": {
+    "excluded": false,
+    "hits": [],
+    "flags": []
+   },
+   "scores": {
+    "S1": 85.0,
+    "S2": 70.0,
+    "S6": 80.0,
+    "S4": 97.88
+   },
+   "reasons": {
+    "S1": [
+     "매출 YoY 87%",
+     "1분기 가속",
+     "영업 흑자전환"
+    ],
+    "S2": [
+     "영업현금/순이익 0.86"
+    ],
+    "S6": [
+     "주식 수 +0.0%",
+     "증자·CB 공시 1건"
+    ]
+   },
+   "composite": 81.89,
+   "T1": "OFF",
+   "inflection": true,
+   "meetsS1Floor": true,
+   "cyclical": null,
+   "manual": null,
+   "P1": null
+  },
+  {
+   "rank": 30,
+   "symbol": "051630",
+   "name": "진양화학",
+   "exchange": "KOSPI",
+   "marcap": 95082000000.0,
+   "marcapEstimated": false,
+   "price": 4485.0,
+   "priceDate": "2026-11-30",
+   "high52Ratio": 0.906060606060606,
+   "ret6m": 1.4203993524015113,
+   "ret36to6m": -0.3904605263157894,
+   "metrics": {
+    "latestPeriod": "2026Q3",
+    "revYoY": [
+     0.6373637394412954,
+     -0.020748925261583118,
+     0.10467231206249816
+    ],
+    "opTTM": -248640204.0,
+    "opmTTM": -0.011736250196937458,
+    "opmTTMPrev": -0.10740320894224388,
+    "debtToEquity": 0.17686895577619946
+   },
+   "shareGrowth": null,
+   "gates": {
+    "excluded": false,
+    "hits": [],
+    "flags": []
+   },
+   "scores": {
+    "S1": 45.0,
+    "S2": 100.0,
+    "S6": 100.0,
+    "S4": 82.67
+   },
+   "reasons": {
+    "S1": [
+     "매출 YoY 64%",
+     "역성장 회복(가속 아님)"
+    ],
+    "S2": [
+     "영업이익률 +9.6%p"
+    ],
+    "S6": [
+     "증자·CB 공시 0건"
+    ]
+   },
+   "composite": 81.85,
+   "T1": "NEAR",
+   "inflection": false,
+   "meetsS1Floor": true,
+   "cyclical": null,
+   "manual": null,
+   "P1": null
+  },
+  {
+   "rank": 31,
    "symbol": "136150",
    "name": "원일티엔아이",
    "exchange": "KOSDAQ",
-   "marcap": 51962386000.0,
+   "marcap": 53051919900.0,
    "marcapEstimated": false,
-   "price": 6200.0,
-   "priceDate": "2026-11-23",
-   "high52Ratio": 0.30097087378640774,
-   "ret6m": -0.5178849144634525,
-   "ret36to6m": -0.6417827298050139,
+   "price": 6330.0,
+   "priceDate": "2026-11-30",
+   "high52Ratio": 0.3157107231920199,
+   "ret6m": -0.4457092819614711,
+   "ret36to6m": -0.6818941504178273,
    "metrics": {
     "latestPeriod": "2026Q3",
     "revYoY": [
@@ -1290,7 +1884,7 @@
     "S1": 85.0,
     "S2": 50.0,
     "S6": 100.0,
-    "S4": 96.24
+    "S4": 96.34
    },
    "reasons": {
     "S1": [
@@ -1302,10 +1896,11 @@
      "순손실·영업현금 플러스"
     ],
     "S6": [
-     "주식 수 +0.0%"
+     "주식 수 +0.0%",
+     "증자·CB 공시 0건"
     ]
    },
-   "composite": 81.59,
+   "composite": 81.61,
    "T1": "OFF",
    "inflection": true,
    "meetsS1Floor": true,
@@ -1314,28 +1909,28 @@
    "P1": null
   },
   {
-   "rank": 22,
-   "symbol": "251630",
-   "name": "브이원텍",
+   "rank": 32,
+   "symbol": "234920",
+   "name": "자이글",
    "exchange": "KOSDAQ",
-   "marcap": 50538948620.0,
+   "marcap": 71849132100.0,
    "marcapEstimated": false,
-   "price": 3170.0,
-   "priceDate": "2026-11-23",
-   "high52Ratio": 0.3992443324937028,
-   "ret6m": -0.36345381526104414,
-   "ret36to6m": -0.5396820582589895,
+   "price": 5310.0,
+   "priceDate": "2026-11-30",
+   "high52Ratio": 1.0,
+   "ret6m": 0.0,
+   "ret36to6m": -0.25630252100840334,
    "metrics": {
     "latestPeriod": "2026Q3",
     "revYoY": [
-     0.6228440907294797,
-     -0.028999355056933962,
-     2.6044026220445877
+     1.2205381726000728,
+     0.399529027254345,
+     0.0798870949190238
     ],
-    "opTTM": -10484102275.0,
-    "opmTTM": -0.15251366153166332,
-    "opmTTMPrev": -0.23551688223608333,
-    "debtToEquity": 0.4670631928062284
+    "opTTM": 786441631.0,
+    "opmTTM": 0.06954036413148591,
+    "opmTTMPrev": -0.5805302564758518,
+    "debtToEquity": 1.5787650622157199
    },
    "shareGrowth": null,
    "gates": {
@@ -1344,24 +1939,26 @@
     "flags": []
    },
    "scores": {
-    "S1": 80.0,
-    "S2": 75.0,
-    "S6": null,
-    "S4": 92.61
+    "S1": 100.0,
+    "S2": 50.0,
+    "S6": 100.0,
+    "S4": 71.99
    },
    "reasons": {
     "S1": [
-     "매출 YoY 62%",
-     "역성장 회복(가속 아님)",
+     "매출 YoY 122%",
+     "2분기 연속 가속",
      "영업 흑자전환"
     ],
     "S2": [
-     "영업이익률 +8.3%p",
-     "순손실·영업현금 플러스"
+     "영업이익률 +65.0%p",
+     "영업현금/순이익 -3.49"
     ],
-    "S6": []
+    "S6": [
+     "증자·CB 공시 0건"
+    ]
    },
-   "composite": 81.28,
+   "composite": 81.27,
    "T1": "OFF",
    "inflection": true,
    "meetsS1Floor": true,
@@ -1370,72 +1967,17 @@
    "P1": null
   },
   {
-   "rank": 23,
-   "symbol": "068270",
-   "name": "셀트리온",
-   "exchange": "KOSPI",
-   "marcap": 51300550769000.0,
-   "marcapEstimated": false,
-   "price": 221000.0,
-   "priceDate": "2026-11-23",
-   "high52Ratio": 0.9588843099029483,
-   "ret6m": 0.20295492814334493,
-   "ret36to6m": 0.3054796838526066,
-   "metrics": {
-    "latestPeriod": "2026Q3",
-    "revYoY": [
-     0.5311910717195201,
-     0.44956276422182007,
-     0.35998344250574177
-    ],
-    "opTTM": 1774116215105.0,
-    "opmTTM": 0.3258616990384826,
-    "opmTTMPrev": 0.22836413958590496,
-    "debtToEquity": 0.3118354004619809
-   },
-   "shareGrowth": null,
-   "gates": {
-    "excluded": false,
-    "hits": [],
-    "flags": []
-   },
-   "scores": {
-    "S1": 90.0,
-    "S2": 100.0,
-    "S6": null,
-    "S4": 38.16
-   },
-   "reasons": {
-    "S1": [
-     "매출 YoY 53%",
-     "2분기 연속 가속",
-     "영업레버리지(TTM 영업이익 99%)"
-    ],
-    "S2": [
-     "영업이익률 +9.7%p"
-    ],
-    "S6": []
-   },
-   "composite": 80.79,
-   "T1": "ON",
-   "inflection": true,
-   "meetsS1Floor": true,
-   "cyclical": null,
-   "manual": null,
-   "P1": null
-  },
-  {
-   "rank": 24,
+   "rank": 33,
    "symbol": "054450",
    "name": "텔레칩스",
    "exchange": "KOSDAQ",
-   "marcap": 112673093520.0,
+   "marcap": 117367805750.0,
    "marcapEstimated": false,
-   "price": 7440.0,
-   "priceDate": "2026-11-23",
-   "high52Ratio": 0.4232081911262799,
-   "ret6m": -0.49422161794697483,
-   "ret36to6m": -0.5162543315563389,
+   "price": 7750.0,
+   "priceDate": "2026-11-30",
+   "high52Ratio": 0.44084186575654155,
+   "ret6m": -0.38197767145135564,
+   "ret36to6m": -0.5589282730846004,
    "metrics": {
     "latestPeriod": "2026Q3",
     "revYoY": [
@@ -1458,7 +2000,7 @@
     "S1": 60.0,
     "S2": 75.0,
     "S6": 100.0,
-    "S4": 91.41
+    "S4": 91.86
    },
    "reasons": {
     "S1": [
@@ -1470,10 +2012,11 @@
      "순손실·영업현금 플러스"
     ],
     "S6": [
-     "주식 수 +0.0%"
+     "주식 수 +0.0%",
+     "증자·CB 공시 0건"
     ]
    },
-   "composite": 80.71,
+   "composite": 80.79,
    "T1": "OFF",
    "inflection": true,
    "meetsS1Floor": true,
@@ -1482,17 +2025,131 @@
    "P1": null
   },
   {
-   "rank": 25,
+   "rank": 34,
+   "symbol": "048910",
+   "name": "대원미디어",
+   "exchange": "KOSDAQ",
+   "marcap": 95977357980.0,
+   "marcapEstimated": false,
+   "price": 7630.0,
+   "priceDate": "2026-11-30",
+   "high52Ratio": 0.8477777777777777,
+   "ret6m": 0.4844357976653697,
+   "ret36to6m": -0.553984519414964,
+   "metrics": {
+    "latestPeriod": "2026Q3",
+    "revYoY": [
+     0.3802050810100035,
+     0.4254124888678126,
+     0.7468551002218509
+    ],
+    "opTTM": 21894833806.0,
+    "opmTTM": 0.04768292142015927,
+    "opmTTMPrev": 0.01879020112268074,
+    "debtToEquity": 0.9592032919085547
+   },
+   "shareGrowth": null,
+   "gates": {
+    "excluded": false,
+    "hits": [],
+    "flags": []
+   },
+   "scores": {
+    "S1": 50.0,
+    "S2": 85.0,
+    "S6": 100.0,
+    "S4": 91.63
+   },
+   "reasons": {
+    "S1": [
+     "매출 YoY 38%",
+     "영업레버리지(TTM 영업이익 286%)"
+    ],
+    "S2": [
+     "영업이익률 +2.9%p",
+     "영업현금/순이익 2.72"
+    ],
+    "S6": [
+     "증자·CB 공시 0건"
+    ]
+   },
+   "composite": 80.75,
+   "T1": "NEAR",
+   "inflection": false,
+   "meetsS1Floor": true,
+   "cyclical": null,
+   "manual": null,
+   "P1": null
+  },
+  {
+   "rank": 35,
+   "symbol": "036570",
+   "name": "NC",
+   "exchange": "KOSPI",
+   "marcap": 4054584940400.0,
+   "marcapEstimated": false,
+   "price": 188200.0,
+   "priceDate": "2026-11-30",
+   "high52Ratio": 0.6500863557858376,
+   "ret6m": -0.3314387211367673,
+   "ret36to6m": 0.2126828750815477,
+   "metrics": {
+    "latestPeriod": "2026Q3",
+    "revYoY": [
+     0.9067108270859183,
+     1.014943317548429,
+     0.5470937687000756
+    ],
+    "opTTM": 410019489382.0,
+    "opmTTM": 0.16952853631175568,
+    "opmTTMPrev": -0.0771497081065908,
+    "debtToEquity": 0.26974268493090936
+   },
+   "shareGrowth": null,
+   "gates": {
+    "excluded": false,
+    "hits": [],
+    "flags": []
+   },
+   "scores": {
+    "S1": 70.0,
+    "S2": 100.0,
+    "S6": 100.0,
+    "S4": 38.38
+   },
+   "reasons": {
+    "S1": [
+     "매출 YoY 91%",
+     "영업 흑자전환"
+    ],
+    "S2": [
+     "영업이익률 +24.7%p",
+     "영업현금/순이익 1.04"
+    ],
+    "S6": [
+     "증자·CB 공시 0건"
+    ]
+   },
+   "composite": 80.61,
+   "T1": "OFF",
+   "inflection": true,
+   "meetsS1Floor": true,
+   "cyclical": null,
+   "manual": null,
+   "P1": null
+  },
+  {
+   "rank": 36,
    "symbol": "049550",
    "name": "잉크테크",
    "exchange": "KOSDAQ",
-   "marcap": 68229843960.0,
+   "marcap": 69504251965.0,
    "marcapEstimated": false,
-   "price": 3480.0,
-   "priceDate": "2026-11-23",
-   "high52Ratio": 0.8721804511278195,
-   "ret6m": 0.0707692307692307,
-   "ret36to6m": -0.23439340400471143,
+   "price": 3545.0,
+   "priceDate": "2026-11-30",
+   "high52Ratio": 0.8884711779448622,
+   "ret6m": 0.17578772802653408,
+   "ret36to6m": -0.28299643281807374,
    "metrics": {
     "latestPeriod": "2026Q3",
     "revYoY": [
@@ -1515,7 +2172,7 @@
     "S1": 45.0,
     "S2": 100.0,
     "S6": 100.0,
-    "S4": 75.37
+    "S4": 74.35
    },
    "reasons": {
     "S1": [
@@ -1527,10 +2184,11 @@
      "영업현금/순이익 1.64"
     ],
     "S6": [
-     "주식 수 +0.0%"
+     "주식 수 +0.0%",
+     "증자·CB 공시 0건"
     ]
    },
-   "composite": 80.52,
+   "composite": 80.34,
    "T1": "NEAR",
    "inflection": true,
    "meetsS1Floor": true,
@@ -1539,187 +2197,17 @@
    "P1": null
   },
   {
-   "rank": 26,
-   "symbol": "302550",
-   "name": "리메드",
-   "exchange": "KOSDAQ",
-   "marcap": 77482554280.0,
-   "marcapEstimated": false,
-   "price": 2620.0,
-   "priceDate": "2026-11-23",
-   "high52Ratio": 0.7705882352941177,
-   "ret6m": -0.09342560553633217,
-   "ret36to6m": -0.11458333333333337,
-   "metrics": {
-    "latestPeriod": "2026Q3",
-    "revYoY": [
-     0.31942297120170826,
-     0.326758625714467,
-     0.1137091176419387
-    ],
-    "opTTM": 3303396738.0,
-    "opmTTM": 0.11426923369460315,
-    "opmTTMPrev": 0.01750022658657791,
-    "debtToEquity": 0.4487647246021648
-   },
-   "shareGrowth": -0.038752009491633266,
-   "gates": {
-    "excluded": false,
-    "hits": [],
-    "flags": []
-   },
-   "scores": {
-    "S1": 50.0,
-    "S2": 100.0,
-    "S6": 100.0,
-    "S4": 65.83
-   },
-   "reasons": {
-    "S1": [
-     "매출 YoY 32%",
-     "영업레버리지(TTM 영업이익 678%)"
-    ],
-    "S2": [
-     "영업이익률 +9.7%p",
-     "영업현금/순이익 2.09"
-    ],
-    "S6": [
-     "주식 수 -3.9%"
-    ]
-   },
-   "composite": 80.15,
-   "T1": "OFF",
-   "inflection": false,
-   "meetsS1Floor": true,
-   "cyclical": null,
-   "manual": null,
-   "P1": null
-  },
-  {
-   "rank": 27,
-   "symbol": "134580",
-   "name": "엔키AX",
-   "exchange": "KOSDAQ",
-   "marcap": 91243469799.0,
-   "marcapEstimated": false,
-   "price": 1851.0,
-   "priceDate": "2026-11-23",
-   "high52Ratio": 0.4949197860962567,
-   "ret6m": 0.399092970521542,
-   "ret36to6m": -0.5990909090909091,
-   "metrics": {
-    "latestPeriod": "2026Q3",
-    "revYoY": [
-     0.1840383775511094,
-     0.04025844044395499,
-     1.1252180689740752
-    ],
-    "opTTM": 8281332155.0,
-    "opmTTM": 0.1426487498503384,
-    "opmTTMPrev": 0.05725245534661687,
-    "debtToEquity": 0.730993300061718
-   },
-   "shareGrowth": null,
-   "gates": {
-    "excluded": false,
-    "hits": [],
-    "flags": []
-   },
-   "scores": {
-    "S1": 50.0,
-    "S2": 100.0,
-    "S6": null,
-    "S4": 94.63
-   },
-   "reasons": {
-    "S1": [
-     "매출 YoY 18%",
-     "1분기 가속",
-     "영업레버리지(TTM 영업이익 258%)"
-    ],
-    "S2": [
-     "영업이익률 +8.5%p",
-     "영업현금/순이익 2.23"
-    ],
-    "S6": []
-   },
-   "composite": 79.91,
-   "T1": "OFF",
-   "inflection": false,
-   "meetsS1Floor": true,
-   "cyclical": null,
-   "manual": null,
-   "P1": null
-  },
-  {
-   "rank": 28,
-   "symbol": "091580",
-   "name": "상신이디피",
-   "exchange": "KOSDAQ",
-   "marcap": 254568982900.0,
-   "marcapEstimated": false,
-   "price": 19100.0,
-   "priceDate": "2026-11-23",
-   "high52Ratio": 0.7126865671641791,
-   "ret6m": -0.09047619047619049,
-   "ret36to6m": 0.2590110861359367,
-   "metrics": {
-    "latestPeriod": "2026Q3",
-    "revYoY": [
-     0.524514849311164,
-     0.4040868943076683,
-     0.23827814677005854
-    ],
-    "opTTM": 24333208970.0,
-    "opmTTM": 0.07498633885831037,
-    "opmTTMPrev": -0.02931725041082287,
-    "debtToEquity": 1.5425699103111203
-   },
-   "shareGrowth": 0.0,
-   "gates": {
-    "excluded": false,
-    "hits": [],
-    "flags": []
-   },
-   "scores": {
-    "S1": 65.0,
-    "S2": 100.0,
-    "S6": 100.0,
-    "S4": 40.67
-   },
-   "reasons": {
-    "S1": [
-     "매출 YoY 52%",
-     "2분기 연속 가속"
-    ],
-    "S2": [
-     "영업이익률 +10.4%p",
-     "영업현금/순이익 29.83"
-    ],
-    "S6": [
-     "주식 수 +0.0%"
-    ]
-   },
-   "composite": 79.67,
-   "T1": "OFF",
-   "inflection": true,
-   "meetsS1Floor": true,
-   "cyclical": null,
-   "manual": null,
-   "P1": null
-  },
-  {
-   "rank": 29,
+   "rank": 37,
    "symbol": "041920",
    "name": "메디아나",
    "exchange": "KOSDAQ",
-   "marcap": 133163276680.0,
+   "marcap": 135581045670.0,
    "marcapEstimated": false,
-   "price": 7160.0,
-   "priceDate": "2026-11-23",
-   "high52Ratio": 0.249912739965096,
-   "ret6m": -0.5875576036866359,
-   "ret36to6m": 1.22478533897219,
+   "price": 7290.0,
+   "priceDate": "2026-11-30",
+   "high52Ratio": 0.2544502617801047,
+   "ret6m": -0.48589562764456984,
+   "ret36to6m": 0.9491870746776578,
    "metrics": {
     "latestPeriod": "2026Q3",
     "revYoY": [
@@ -1742,7 +2230,7 @@
     "S1": 80.0,
     "S2": 100.0,
     "S6": 100.0,
-    "S4": 18.01
+    "S4": 19.75
    },
    "reasons": {
     "S1": [
@@ -1754,10 +2242,11 @@
      "영업이익률 +5.4%p"
     ],
     "S6": [
-     "주식 수 +0.0%"
+     "주식 수 +0.0%",
+     "증자·CB 공시 0건"
     ]
    },
-   "composite": 79.64,
+   "composite": 79.95,
    "T1": "OFF",
    "inflection": true,
    "meetsS1Floor": true,
@@ -1766,17 +2255,74 @@
    "P1": null
   },
   {
-   "rank": 30,
+   "rank": 38,
+   "symbol": "007610",
+   "name": "선도전기",
+   "exchange": "KOSPI",
+   "marcap": 55890000000.0,
+   "marcapEstimated": false,
+   "price": 3105.0,
+   "priceDate": "2026-11-30",
+   "high52Ratio": 0.3108108108108108,
+   "ret6m": -0.4816360601001669,
+   "ret36to6m": 1.0134453781512605,
+   "metrics": {
+    "latestPeriod": "2026Q3",
+    "revYoY": [
+     0.9032614349357664,
+     -0.6154770249061775,
+     -0.31077273321517207
+    ],
+    "opTTM": 1088819046.0,
+    "opmTTM": 0.031274186343772756,
+    "opmTTMPrev": -0.04444049868826158,
+    "debtToEquity": 1.1328793641967212
+   },
+   "shareGrowth": null,
+   "gates": {
+    "excluded": false,
+    "hits": [],
+    "flags": []
+   },
+   "scores": {
+    "S1": 80.0,
+    "S2": 100.0,
+    "S6": 100.0,
+    "S4": 18.75
+   },
+   "reasons": {
+    "S1": [
+     "매출 YoY 90%",
+     "역성장 회복(가속 아님)",
+     "영업 흑자전환"
+    ],
+    "S2": [
+     "영업이익률 +7.6%p"
+    ],
+    "S6": [
+     "증자·CB 공시 0건"
+    ]
+   },
+   "composite": 79.77,
+   "T1": "OFF",
+   "inflection": true,
+   "meetsS1Floor": true,
+   "cyclical": null,
+   "manual": null,
+   "P1": null
+  },
+  {
+   "rank": 39,
    "symbol": "053800",
    "name": "안랩",
    "exchange": "KOSDAQ",
-   "marcap": 1941575297000.0,
+   "marcap": 1980518068000.0,
    "marcapEstimated": false,
-   "price": 174500.0,
-   "priceDate": "2026-11-23",
+   "price": 178000.0,
+   "priceDate": "2026-11-30",
    "high52Ratio": 1.0,
-   "ret6m": 1.860655737704918,
-   "ret36to6m": -0.06212254952039187,
+   "ret6m": 2.037542662116041,
+   "ret36to6m": -0.14481415316158697,
    "metrics": {
     "latestPeriod": "2026Q3",
     "revYoY": [
@@ -1799,7 +2345,7 @@
     "S1": 65.0,
     "S2": 85.0,
     "S6": 100.0,
-    "S4": 60.94
+    "S4": 63.09
    },
    "reasons": {
     "S1": [
@@ -1812,10 +2358,11 @@
      "영업현금/순이익 1.40"
     ],
     "S6": [
-     "주식 수 +0.0%"
+     "주식 수 +0.0%",
+     "증자·CB 공시 0건"
     ]
    },
-   "composite": 79.26,
+   "composite": 79.65,
    "T1": "ON",
    "inflection": true,
    "meetsS1Floor": true,
@@ -1824,17 +2371,308 @@
    "P1": null
   },
   {
-   "rank": 31,
+   "rank": 40,
+   "symbol": "137310",
+   "name": "에스디바이오센서",
+   "exchange": "KOSPI",
+   "marcap": 842828731960.0,
+   "marcapEstimated": false,
+   "price": 6980.0,
+   "priceDate": "2026-11-30",
+   "high52Ratio": 0.7497314715359829,
+   "ret6m": -0.02649930264993028,
+   "ret36to6m": -0.4350871677470449,
+   "metrics": {
+    "latestPeriod": "2026Q3",
+    "revYoY": [
+     0.14895695853459823,
+     0.1199773195168421,
+     0.04426323006350885
+    ],
+    "opTTM": -45999877203.0,
+    "opmTTM": -0.0602710132483836,
+    "opmTTMPrev": -0.0965062290311732,
+    "debtToEquity": 0.12593829383999483
+   },
+   "shareGrowth": null,
+   "gates": {
+    "excluded": false,
+    "hits": [],
+    "flags": []
+   },
+   "scores": {
+    "S1": 75.0,
+    "S2": 60.0,
+    "S6": 100.0,
+    "S4": 85.55
+   },
+   "reasons": {
+    "S1": [
+     "매출 YoY 15%",
+     "2분기 연속 가속",
+     "영업 흑자전환"
+    ],
+    "S2": [
+     "영업이익률 +3.6%p",
+     "순손실·영업현금 플러스"
+    ],
+    "S6": [
+     "증자·CB 공시 0건"
+    ]
+   },
+   "composite": 79.65,
+   "T1": "OFF",
+   "inflection": true,
+   "meetsS1Floor": true,
+   "cyclical": null,
+   "manual": null,
+   "P1": null
+  },
+  {
+   "rank": 41,
+   "symbol": "126730",
+   "name": "코칩",
+   "exchange": "KOSDAQ",
+   "marcap": 145233286560.0,
+   "marcapEstimated": false,
+   "price": 16560.0,
+   "priceDate": "2026-11-30",
+   "high52Ratio": 0.5492537313432836,
+   "ret6m": -0.2953191489361702,
+   "ret36to6m": 0.055668250636980776,
+   "metrics": {
+    "latestPeriod": "2026Q3",
+    "revYoY": [
+     1.244260538883244,
+     1.0860291408465579,
+     0.40886812161445785
+    ],
+    "opTTM": 10058066053.0,
+    "opmTTM": 0.15899845907268048,
+    "opmTTMPrev": 0.05771475436093435,
+    "debtToEquity": 0.20943368591017364
+   },
+   "shareGrowth": 0.03135970534347199,
+   "gates": {
+    "excluded": false,
+    "hits": [],
+    "flags": []
+   },
+   "scores": {
+    "S1": 90.0,
+    "S2": 100.0,
+    "S6": 70.0,
+    "S4": 47.76
+   },
+   "reasons": {
+    "S1": [
+     "매출 YoY 124%",
+     "2분기 연속 가속",
+     "영업레버리지(TTM 영업이익 378%)"
+    ],
+    "S2": [
+     "영업이익률 +10.1%p",
+     "영업현금/순이익 2.04"
+    ],
+    "S6": [
+     "주식 수 +3.1%",
+     "증자·CB 공시 0건"
+    ]
+   },
+   "composite": 79.59,
+   "T1": "OFF",
+   "inflection": true,
+   "meetsS1Floor": true,
+   "cyclical": null,
+   "manual": null,
+   "P1": null
+  },
+  {
+   "rank": 42,
+   "symbol": "006400",
+   "name": "삼성SDI",
+   "exchange": "KOSPI",
+   "marcap": 37915491865000.0,
+   "marcapEstimated": false,
+   "price": 470500.0,
+   "priceDate": "2026-11-30",
+   "high52Ratio": 0.676978417266187,
+   "ret6m": -0.17165492957746475,
+   "ret36to6m": 0.2700115381274919,
+   "metrics": {
+    "latestPeriod": "2026Q3",
+    "revYoY": [
+     0.5353411353847926,
+     0.18538118293609385,
+     0.12576593498955768
+    ],
+    "opTTM": 156807743460.0,
+    "opmTTM": 0.009868680674150147,
+    "opmTTMPrev": -0.12762385257320866,
+    "debtToEquity": 0.6652535774768468
+   },
+   "shareGrowth": null,
+   "gates": {
+    "excluded": false,
+    "hits": [],
+    "flags": []
+   },
+   "scores": {
+    "S1": 100.0,
+    "S2": 65.0,
+    "S6": 100.0,
+    "S4": 36.2
+   },
+   "reasons": {
+    "S1": [
+     "매출 YoY 54%",
+     "2분기 연속 가속",
+     "영업 흑자전환"
+    ],
+    "S2": [
+     "영업이익률 +13.7%p",
+     "영업현금/순이익 0.66"
+    ],
+    "S6": [
+     "증자·CB 공시 0건"
+    ]
+   },
+   "composite": 78.85,
+   "T1": "OFF",
+   "inflection": true,
+   "meetsS1Floor": true,
+   "cyclical": null,
+   "manual": null,
+   "P1": null
+  },
+  {
+   "rank": 43,
+   "symbol": "074600",
+   "name": "원익QnC",
+   "exchange": "KOSDAQ",
+   "marcap": 707147200000.0,
+   "marcapEstimated": false,
+   "price": 26900.0,
+   "priceDate": "2026-11-30",
+   "high52Ratio": 0.638196915776987,
+   "ret6m": -0.2168850072780204,
+   "ret36to6m": 0.2854814463215818,
+   "metrics": {
+    "latestPeriod": "2026Q3",
+    "revYoY": [
+     0.23198780811645703,
+     0.16719730304321168,
+     0.10744606038030957
+    ],
+    "opTTM": 115604062899.0,
+    "opmTTM": 0.10897163687226978,
+    "opmTTMPrev": 0.03624020136474579,
+    "debtToEquity": 1.601596141277452
+   },
+   "shareGrowth": null,
+   "gates": {
+    "excluded": false,
+    "hits": [],
+    "flags": []
+   },
+   "scores": {
+    "S1": 65.0,
+    "S2": 100.0,
+    "S6": 100.0,
+    "S4": 35.61
+   },
+   "reasons": {
+    "S1": [
+     "매출 YoY 23%",
+     "2분기 연속 가속",
+     "영업레버리지(TTM 영업이익 250%)"
+    ],
+    "S2": [
+     "영업이익률 +7.3%p",
+     "영업현금/순이익 1.71"
+    ],
+    "S6": [
+     "증자·CB 공시 0건"
+    ]
+   },
+   "composite": 78.75,
+   "T1": "OFF",
+   "inflection": true,
+   "meetsS1Floor": true,
+   "cyclical": null,
+   "manual": null,
+   "P1": null
+  },
+  {
+   "rank": 44,
+   "symbol": "078340",
+   "name": "컴투스",
+   "exchange": "KOSDAQ",
+   "marcap": 340975026600.0,
+   "marcapEstimated": false,
+   "price": 28200.0,
+   "priceDate": "2026-11-30",
+   "high52Ratio": 0.752,
+   "ret6m": 0.08253358925143961,
+   "ret36to6m": -0.4554787227788353,
+   "metrics": {
+    "latestPeriod": "2026Q3",
+    "revYoY": [
+     0.10391972938908656,
+     -0.1504145570444413,
+     -0.13852227905062442
+    ],
+    "opTTM": 45362605775.0,
+    "opmTTM": 0.06851284311106688,
+    "opmTTMPrev": -0.020443350126824016,
+    "debtToEquity": 0.488665275435031
+   },
+   "shareGrowth": null,
+   "gates": {
+    "excluded": false,
+    "hits": [],
+    "flags": []
+   },
+   "scores": {
+    "S1": 55.0,
+    "S2": 75.0,
+    "S6": 100.0,
+    "S4": 86.56
+   },
+   "reasons": {
+    "S1": [
+     "매출 YoY 10%",
+     "역성장 회복(가속 아님)",
+     "영업 흑자전환"
+    ],
+    "S2": [
+     "영업이익률 +8.9%p",
+     "순손실·영업현금 플러스"
+    ],
+    "S6": [
+     "증자·CB 공시 0건"
+    ]
+   },
+   "composite": 78.47,
+   "T1": "OFF",
+   "inflection": true,
+   "meetsS1Floor": true,
+   "cyclical": null,
+   "manual": null,
+   "P1": null
+  },
+  {
+   "rank": 45,
    "symbol": "383310",
    "name": "에코프로에이치엔",
    "exchange": "KOSDAQ",
-   "marcap": 442571065200.0,
+   "marcap": 456204771000.0,
    "marcapEstimated": false,
-   "price": 21100.0,
-   "priceDate": "2026-11-23",
-   "high52Ratio": 0.5123418364157849,
-   "ret6m": -0.3385579937304075,
-   "ret36to6m": -0.5423751817436926,
+   "price": 21750.0,
+   "priceDate": "2026-11-30",
+   "high52Ratio": 0.5281248787698257,
+   "ret6m": -0.23951048951048948,
+   "ret36to6m": -0.5717470003689658,
    "metrics": {
     "latestPeriod": "2026Q3",
     "revYoY": [
@@ -1857,7 +2695,7 @@
     "S1": 90.0,
     "S2": 35.0,
     "S6": 100.0,
-    "S4": 92.9
+    "S4": 92.33
    },
    "reasons": {
     "S1": [
@@ -1870,10 +2708,11 @@
      "영업현금/순이익 0.16"
     ],
     "S6": [
-     "주식 수 +0.0%"
+     "주식 수 +0.0%",
+     "증자·CB 공시 0건"
     ]
    },
-   "composite": 78.25,
+   "composite": 78.15,
    "T1": "OFF",
    "inflection": true,
    "meetsS1Floor": true,
@@ -1882,183 +2721,17 @@
    "P1": null
   },
   {
-   "rank": 32,
-   "symbol": "092220",
-   "name": "KEC",
-   "exchange": "KOSPI",
-   "marcap": 90744939280.0,
-   "marcapEstimated": false,
-   "price": 2260.0,
-   "priceDate": "2026-11-23",
-   "high52Ratio": 0.2415820416889364,
-   "ret6m": -0.5448136958710976,
-   "ret36to6m": -0.277319028945774,
-   "metrics": {
-    "latestPeriod": "2026Q3",
-    "revYoY": [
-     0.2378309739009279,
-     0.13452470570118757,
-     0.011072326583762448
-    ],
-    "opTTM": -14044983179.0,
-    "opmTTM": -0.055990968417516884,
-    "opmTTMPrev": -0.09587830496121544,
-    "debtToEquity": 0.42508060221947797
-   },
-   "shareGrowth": -0.8000000009961988,
-   "gates": {
-    "excluded": false,
-    "hits": [],
-    "flags": []
-   },
-   "scores": {
-    "S1": 75.0,
-    "S2": 60.0,
-    "S6": 100.0,
-    "S4": 77.82
-   },
-   "reasons": {
-    "S1": [
-     "매출 YoY 24%",
-     "2분기 연속 가속",
-     "영업 흑자전환"
-    ],
-    "S2": [
-     "영업이익률 +4.0%p",
-     "순손실·영업현금 플러스"
-    ],
-    "S6": [
-     "주식 수 -80.0%"
-    ]
-   },
-   "composite": 78.24,
-   "T1": "OFF",
-   "inflection": true,
-   "meetsS1Floor": true,
-   "cyclical": null,
-   "manual": null,
-   "P1": null
-  },
-  {
-   "rank": 33,
-   "symbol": "323350",
-   "name": "다원넥스뷰",
-   "exchange": "KOSDAQ",
-   "marcap": 116396517160.0,
-   "marcapEstimated": false,
-   "price": 14530.0,
-   "priceDate": "2026-11-23",
-   "high52Ratio": 0.5631782945736434,
-   "ret6m": -0.11185819070904646,
-   "ret36to6m": 0.6359999999999999,
-   "metrics": {
-    "latestPeriod": "2026Q3",
-    "revYoY": [
-     1.576773198658926,
-     0.34525822614992685,
-     0.1536153801527056
-    ],
-    "opTTM": 8156414342.0,
-    "opmTTM": 0.2285743860565118,
-    "opmTTMPrev": 0.09857485883754863,
-    "debtToEquity": 1.0165256298242835
-   },
-   "shareGrowth": null,
-   "gates": {
-    "excluded": false,
-    "hits": [],
-    "flags": []
-   },
-   "scores": {
-    "S1": 90.0,
-    "S2": 100.0,
-    "S6": null,
-    "S4": 27.49
-   },
-   "reasons": {
-    "S1": [
-     "매출 YoY 158%",
-     "2분기 연속 가속",
-     "영업레버리지(TTM 영업이익 312%)"
-    ],
-    "S2": [
-     "영업이익률 +13.0%p",
-     "영업현금/순이익 2.78"
-    ],
-    "S6": []
-   },
-   "composite": 78.12,
-   "T1": "OFF",
-   "inflection": true,
-   "meetsS1Floor": true,
-   "cyclical": null,
-   "manual": null,
-   "P1": null
-  },
-  {
-   "rank": 34,
-   "symbol": "950220",
-   "name": "네오이뮨텍",
-   "exchange": "KOSDAQ",
-   "marcap": 51351971840.0,
-   "marcapEstimated": false,
-   "price": 1501.0,
-   "priceDate": "2026-11-23",
-   "high52Ratio": 0.3515222482435597,
-   "ret6m": -0.4007984031936128,
-   "ret36to6m": -0.6708278580814717,
-   "metrics": {
-    "latestPeriod": "2026Q3",
-    "revYoY": [
-     256.2226418002466,
-     43.83759030661585,
-     38.47667654483591
-    ],
-    "opTTM": -14090216.0,
-    "opmTTM": -3.1224163453441474,
-    "opmTTMPrev": null,
-    "debtToEquity": 0.47872702913925336
-   },
-   "shareGrowth": null,
-   "gates": {
-    "excluded": false,
-    "hits": [],
-    "flags": []
-   },
-   "scores": {
-    "S1": 65.0,
-    "S2": null,
-    "S6": null,
-    "S4": 97.2
-   },
-   "reasons": {
-    "S1": [
-     "매출 YoY 25622%",
-     "2분기 연속 가속"
-    ],
-    "S2": [],
-    "S6": []
-   },
-   "composite": 77.88,
-   "T1": "OFF",
-   "inflection": true,
-   "meetsS1Floor": true,
-   "cyclical": null,
-   "manual": null,
-   "P1": null
-  },
-  {
-   "rank": 35,
+   "rank": 46,
    "symbol": "108860",
    "name": "셀바스AI",
    "exchange": "KOSDAQ",
-   "marcap": 199438593900.0,
+   "marcap": 205628995600.0,
    "marcapEstimated": false,
-   "price": 7410.0,
-   "priceDate": "2026-11-23",
-   "high52Ratio": 0.44238805970149253,
-   "ret6m": -0.3318304779080252,
-   "ret36to6m": -0.4756501182033097,
+   "price": 7640.0,
+   "priceDate": "2026-11-30",
+   "high52Ratio": 0.45611940298507464,
+   "ret6m": -0.1983210912906611,
+   "ret36to6m": -0.5258706467661691,
    "metrics": {
     "latestPeriod": "2026Q3",
     "revYoY": [
@@ -2081,7 +2754,7 @@
     "S1": 80.0,
     "S2": 45.0,
     "S6": 100.0,
-    "S4": 89.62
+    "S4": 90.04
    },
    "reasons": {
     "S1": [
@@ -2094,10 +2767,11 @@
      "순손실·영업현금 플러스"
     ],
     "S6": [
-     "주식 수 +0.0%"
+     "주식 수 +0.0%",
+     "증자·CB 공시 0건"
     ]
    },
-   "composite": 77.66,
+   "composite": 77.73,
    "T1": "OFF",
    "inflection": true,
    "meetsS1Floor": true,
@@ -2106,54 +2780,57 @@
    "P1": null
   },
   {
-   "rank": 36,
-   "symbol": "216050",
-   "name": "인크로스",
-   "exchange": "KOSDAQ",
-   "marcap": 67214407220.0,
+   "rank": 47,
+   "symbol": "092220",
+   "name": "KEC",
+   "exchange": "KOSPI",
+   "marcap": 93555623240.0,
    "marcapEstimated": false,
-   "price": 5510.0,
-   "priceDate": "2026-11-23",
-   "high52Ratio": 0.7936923693705733,
-   "ret6m": -0.04835924006908465,
-   "ret36to6m": -0.39051503831279777,
+   "price": 2330.0,
+   "priceDate": "2026-11-30",
+   "high52Ratio": 0.24906467129877072,
+   "ret6m": -0.5644859813084112,
+   "ret36to6m": -0.2778295762692985,
    "metrics": {
     "latestPeriod": "2026Q3",
     "revYoY": [
-     0.16561033101763734,
-     0.13123017676491022,
-     0.028074986184217332
+     0.2378309739009279,
+     0.13452470570118757,
+     0.011072326583762448
     ],
-    "opTTM": 13385112442.0,
-    "opmTTM": 0.24655349452069944,
-    "opmTTMPrev": 0.22110325641775047,
-    "debtToEquity": 1.1651547488505596
+    "opTTM": -14044983179.0,
+    "opmTTM": -0.055990968417516884,
+    "opmTTMPrev": -0.09587830496121544,
+    "debtToEquity": 0.42508060221947797
    },
-   "shareGrowth": null,
+   "shareGrowth": -0.8000000009961988,
    "gates": {
     "excluded": false,
     "hits": [],
     "flags": []
    },
    "scores": {
-    "S1": 65.0,
-    "S2": 85.0,
-    "S6": null,
-    "S4": 85.39
+    "S1": 75.0,
+    "S2": 60.0,
+    "S6": 100.0,
+    "S4": 74.12
    },
    "reasons": {
     "S1": [
-     "매출 YoY 17%",
+     "매출 YoY 24%",
      "2분기 연속 가속",
-     "영업레버리지(TTM 영업이익 20%)"
+     "영업 흑자전환"
     ],
     "S2": [
-     "영업이익률 +2.5%p",
-     "영업현금/순이익 2.19"
+     "영업이익률 +4.0%p",
+     "순손실·영업현금 플러스"
     ],
-    "S6": []
+    "S6": [
+     "주식 수 -80.0%",
+     "증자·CB 공시 0건"
+    ]
    },
-   "composite": 77.6,
+   "composite": 77.57,
    "T1": "OFF",
    "inflection": true,
    "meetsS1Floor": true,
@@ -2162,17 +2839,75 @@
    "P1": null
   },
   {
-   "rank": 37,
+   "rank": 48,
+   "symbol": "009160",
+   "name": "SIMPAC",
+   "exchange": "KOSPI",
+   "marcap": 360847743360.0,
+   "marcapEstimated": false,
+   "price": 5520.0,
+   "priceDate": "2026-11-30",
+   "high52Ratio": 0.8414634146341463,
+   "ret6m": 0.16578669482576558,
+   "ret36to6m": -0.2736307019504516,
+   "metrics": {
+    "latestPeriod": "2026Q3",
+    "revYoY": [
+     0.33906167624512573,
+     0.5295118892290156,
+     0.3696177345738356
+    ],
+    "opTTM": 89107329150.0,
+    "opmTTM": 0.058380054335569365,
+    "opmTTMPrev": 0.02813752806050892,
+    "debtToEquity": 0.9822900587935041
+   },
+   "shareGrowth": -0.0008948255096369317,
+   "gates": {
+    "excluded": false,
+    "hits": [],
+    "flags": []
+   },
+   "scores": {
+    "S1": 50.0,
+    "S2": 85.0,
+    "S6": 100.0,
+    "S4": 73.64
+   },
+   "reasons": {
+    "S1": [
+     "매출 YoY 34%",
+     "영업레버리지(TTM 영업이익 193%)"
+    ],
+    "S2": [
+     "영업이익률 +3.0%p",
+     "영업현금/순이익 2.29"
+    ],
+    "S6": [
+     "주식 수 -0.1%",
+     "증자·CB 공시 0건"
+    ]
+   },
+   "composite": 77.48,
+   "T1": "NEAR",
+   "inflection": false,
+   "meetsS1Floor": true,
+   "cyclical": "1차 금속",
+   "manual": null,
+   "P1": null
+  },
+  {
+   "rank": 49,
    "symbol": "108230",
    "name": "톱텍",
    "exchange": "KOSDAQ",
-   "marcap": 92776717800.0,
+   "marcap": 99050553225.0,
    "marcapEstimated": false,
-   "price": 2440.0,
-   "priceDate": "2026-11-23",
-   "high52Ratio": 0.5030927835051546,
-   "ret6m": -0.378343949044586,
-   "ret36to6m": -0.43030309301394853,
+   "price": 2605.0,
+   "priceDate": "2026-11-30",
+   "high52Ratio": 0.5371134020618556,
+   "ret6m": -0.2682584269662921,
+   "ret36to6m": -0.47914751955193524,
    "metrics": {
     "latestPeriod": "2026Q3",
     "revYoY": [
@@ -2195,7 +2930,7 @@
     "S1": 25.0,
     "S2": 100.0,
     "S6": 100.0,
-    "S4": 87.9
+    "S4": 87.79
    },
    "reasons": {
     "S1": [
@@ -2206,10 +2941,11 @@
      "영업현금/순이익 7.73"
     ],
     "S6": [
-     "주식 수 +0.0%"
+     "주식 수 +0.0%",
+     "증자·CB 공시 0건"
     ]
    },
-   "composite": 77.35,
+   "composite": 77.33,
    "T1": "OFF",
    "inflection": false,
    "meetsS1Floor": true,
@@ -2218,17 +2954,17 @@
    "P1": null
   },
   {
-   "rank": 38,
+   "rank": 50,
    "symbol": "049950",
    "name": "미래컴퍼니",
    "exchange": "KOSDAQ",
-   "marcap": 100964771800.0,
+   "marcap": 106343681040.0,
    "marcapEstimated": false,
-   "price": 11450.0,
-   "priceDate": "2026-11-23",
-   "high52Ratio": 0.5948051948051948,
-   "ret6m": -0.14296407185628746,
-   "ret36to6m": -0.6018275956890424,
+   "price": 12060.0,
+   "priceDate": "2026-11-30",
+   "high52Ratio": 0.6401273885350318,
+   "ret6m": 0.014297729184188368,
+   "ret36to6m": -0.6313983048153549,
    "metrics": {
     "latestPeriod": "2026Q3",
     "revYoY": [
@@ -2251,7 +2987,7 @@
     "S1": 70.0,
     "S2": 50.0,
     "S6": 100.0,
-    "S4": 94.81
+    "S4": 95.05
    },
    "reasons": {
     "S1": [
@@ -2263,689 +2999,11 @@
      "영업현금/순이익 0.39"
     ],
     "S6": [
-     "주식 수 +0.0%"
+     "주식 수 +0.0%",
+     "증자·CB 공시 0건"
     ]
    },
-   "composite": 77.24,
-   "T1": "OFF",
-   "inflection": true,
-   "meetsS1Floor": true,
-   "cyclical": null,
-   "manual": null,
-   "P1": null
-  },
-  {
-   "rank": 39,
-   "symbol": "086390",
-   "name": "유니테스트",
-   "exchange": "KOSDAQ",
-   "marcap": 200774197000.0,
-   "marcapEstimated": false,
-   "price": 9500.0,
-   "priceDate": "2026-11-23",
-   "high52Ratio": 0.4470588235294118,
-   "ret6m": -0.38110749185667747,
-   "ret36to6m": 0.24914261709778263,
-   "metrics": {
-    "latestPeriod": "2026Q3",
-    "revYoY": [
-     0.5788223553679983,
-     0.7305039480162676,
-     7.51941948606838e-05
-    ],
-    "opTTM": 8194353145.0,
-    "opmTTM": 0.054766397248720566,
-    "opmTTMPrev": -0.14271010284642124,
-    "debtToEquity": 0.8558196144981163
-   },
-   "shareGrowth": 0.0,
-   "gates": {
-    "excluded": false,
-    "hits": [],
-    "flags": []
-   },
-   "scores": {
-    "S1": 70.0,
-    "S2": 85.0,
-    "S6": 100.0,
-    "S4": 41.38
-   },
-   "reasons": {
-    "S1": [
-     "매출 YoY 58%",
-     "영업 흑자전환"
-    ],
-    "S2": [
-     "영업이익률 +19.7%p",
-     "영업현금/순이익 0.84"
-    ],
-    "S6": [
-     "주식 수 +0.0%"
-    ]
-   },
-   "composite": 77.07,
-   "T1": "OFF",
-   "inflection": true,
-   "meetsS1Floor": true,
-   "cyclical": null,
-   "manual": null,
-   "P1": null
-  },
-  {
-   "rank": 40,
-   "symbol": "036570",
-   "name": "NC",
-   "exchange": "KOSPI",
-   "marcap": 4071820158000.0,
-   "marcapEstimated": false,
-   "price": 189000.0,
-   "priceDate": "2026-11-23",
-   "high52Ratio": 0.6528497409326425,
-   "ret6m": -0.3471502590673575,
-   "ret36to6m": 0.058521112091604044,
-   "metrics": {
-    "latestPeriod": "2026Q3",
-    "revYoY": [
-     0.9067108270859183,
-     1.014943317548429,
-     0.5470937687000756
-    ],
-    "opTTM": 410019489382.0,
-    "opmTTM": 0.16952853631175568,
-    "opmTTMPrev": -0.0771497081065908,
-    "debtToEquity": 0.26974268493090936
-   },
-   "shareGrowth": null,
-   "gates": {
-    "excluded": false,
-    "hits": [],
-    "flags": []
-   },
-   "scores": {
-    "S1": 70.0,
-    "S2": 100.0,
-    "S6": null,
-    "S4": 52.77
-   },
-   "reasons": {
-    "S1": [
-     "매출 YoY 91%",
-     "영업 흑자전환"
-    ],
-    "S2": [
-     "영업이익률 +24.7%p",
-     "영업현금/순이익 1.04"
-    ],
-    "S6": []
-   },
-   "composite": 76.94,
-   "T1": "OFF",
-   "inflection": true,
-   "meetsS1Floor": true,
-   "cyclical": null,
-   "manual": null,
-   "P1": null
-  },
-  {
-   "rank": 41,
-   "symbol": "234920",
-   "name": "자이글",
-   "exchange": "KOSDAQ",
-   "marcap": 71849132100.0,
-   "marcapEstimated": false,
-   "price": 5310.0,
-   "priceDate": "2026-11-23",
-   "high52Ratio": 1.0,
-   "ret6m": 0.0,
-   "ret36to6m": -0.34444444444444444,
-   "metrics": {
-    "latestPeriod": "2026Q3",
-    "revYoY": [
-     1.2205381726000728,
-     0.399529027254345,
-     0.0798870949190238
-    ],
-    "opTTM": 786441631.0,
-    "opmTTM": 0.06954036413148591,
-    "opmTTMPrev": -0.5805302564758518,
-    "debtToEquity": 1.5787650622157199
-   },
-   "shareGrowth": null,
-   "gates": {
-    "excluded": false,
-    "hits": [],
-    "flags": []
-   },
-   "scores": {
-    "S1": 100.0,
-    "S2": 50.0,
-    "S6": null,
-    "S4": 82.29
-   },
-   "reasons": {
-    "S1": [
-     "매출 YoY 122%",
-     "2분기 연속 가속",
-     "영업 흑자전환"
-    ],
-    "S2": [
-     "영업이익률 +65.0%p",
-     "영업현금/순이익 -3.49"
-    ],
-    "S6": []
-   },
-   "composite": 76.82,
-   "T1": "OFF",
-   "inflection": true,
-   "meetsS1Floor": true,
-   "cyclical": null,
-   "manual": null,
-   "P1": null
-  },
-  {
-   "rank": 42,
-   "symbol": "144960",
-   "name": "뉴파워프라즈마",
-   "exchange": "KOSDAQ",
-   "marcap": 419449190400.0,
-   "marcapEstimated": false,
-   "price": 9600.0,
-   "priceDate": "2026-11-23",
-   "high52Ratio": 0.6751054852320675,
-   "ret6m": 0.1428571428571428,
-   "ret36to6m": 0.7288524052757575,
-   "metrics": {
-    "latestPeriod": "2026Q3",
-    "revYoY": [
-     0.44027720884212074,
-     0.27798532613366556,
-     0.3730789691921872
-    ],
-    "opTTM": 84497908502.0,
-    "opmTTM": 0.11568777014264878,
-    "opmTTMPrev": 0.04422309760173718,
-    "debtToEquity": 1.1438348736266508
-   },
-   "shareGrowth": 0.0,
-   "gates": {
-    "excluded": false,
-    "hits": [],
-    "flags": []
-   },
-   "scores": {
-    "S1": 65.0,
-    "S2": 100.0,
-    "S6": 100.0,
-    "S4": 24.81
-   },
-   "reasons": {
-    "S1": [
-     "매출 YoY 44%",
-     "1분기 가속",
-     "영업레버리지(TTM 영업이익 237%)"
-    ],
-    "S2": [
-     "영업이익률 +7.1%p",
-     "영업현금/순이익 1.30"
-    ],
-    "S6": [
-     "주식 수 +0.0%"
-    ]
-   },
-   "composite": 76.78,
-   "T1": "OFF",
-   "inflection": false,
-   "meetsS1Floor": true,
-   "cyclical": null,
-   "manual": null,
-   "P1": null
-  },
-  {
-   "rank": 43,
-   "symbol": "399720",
-   "name": "가온칩스",
-   "exchange": "KOSDAQ",
-   "marcap": 384819487800.0,
-   "marcapEstimated": false,
-   "price": 32450.0,
-   "priceDate": "2026-11-23",
-   "high52Ratio": 0.44696969696969696,
-   "ret6m": -0.44529914529914527,
-   "ret36to6m": 0.18781725888324874,
-   "metrics": {
-    "latestPeriod": "2026Q3",
-    "revYoY": [
-     1.4081884946640875,
-     1.3318423967440811,
-     0.3531658675934086
-    ],
-    "opTTM": 1119643030.0,
-    "opmTTM": 0.011016938381394196,
-    "opmTTMPrev": -0.2687072248521385,
-    "debtToEquity": 1.1486099553893707
-   },
-   "shareGrowth": null,
-   "gates": {
-    "excluded": false,
-    "hits": [],
-    "flags": []
-   },
-   "scores": {
-    "S1": 100.0,
-    "S2": 75.0,
-    "S6": null,
-    "S4": 44.54
-   },
-   "reasons": {
-    "S1": [
-     "매출 YoY 141%",
-     "2분기 연속 가속",
-     "영업 흑자전환"
-    ],
-    "S2": [
-     "영업이익률 +28.0%p",
-     "순손실·영업현금 플러스"
-    ],
-    "S6": []
-   },
-   "composite": 76.76,
-   "T1": "OFF",
-   "inflection": true,
-   "meetsS1Floor": true,
-   "cyclical": null,
-   "manual": null,
-   "P1": null
-  },
-  {
-   "rank": 44,
-   "symbol": "420770",
-   "name": "기가비스",
-   "exchange": "KOSDAQ",
-   "marcap": 957019729000.0,
-   "marcapEstimated": false,
-   "price": 75500.0,
-   "priceDate": "2026-11-23",
-   "high52Ratio": 0.45209580838323354,
-   "ret6m": -0.4660537482319661,
-   "ret36to6m": 0.9468857486827285,
-   "metrics": {
-    "latestPeriod": "2026Q3",
-    "revYoY": [
-     2.7272289945652317,
-     1.50814136444651,
-     0.29942543548514133
-    ],
-    "opTTM": 25715426487.0,
-    "opmTTM": 0.29580133146049414,
-    "opmTTMPrev": 0.0013265820724081383,
-    "debtToEquity": 0.3262801130989379
-   },
-   "shareGrowth": null,
-   "gates": {
-    "excluded": false,
-    "hits": [],
-    "flags": []
-   },
-   "scores": {
-    "S1": 90.0,
-    "S2": 100.0,
-    "S6": null,
-    "S4": 20.99
-   },
-   "reasons": {
-    "S1": [
-     "매출 YoY 273%",
-     "2분기 연속 가속",
-     "영업레버리지(TTM 영업이익 70146%)"
-    ],
-    "S2": [
-     "영업이익률 +29.4%p"
-    ],
-    "S6": []
-   },
-   "composite": 76.5,
-   "T1": "OFF",
-   "inflection": true,
-   "meetsS1Floor": true,
-   "cyclical": null,
-   "manual": null,
-   "P1": null
-  },
-  {
-   "rank": 45,
-   "symbol": "109860",
-   "name": "동일금속",
-   "exchange": "KOSDAQ",
-   "marcap": 56637000000.0,
-   "marcapEstimated": false,
-   "price": 6510.0,
-   "priceDate": "2026-11-23",
-   "high52Ratio": 0.8168130489335006,
-   "ret6m": -0.11186903137789905,
-   "ret36to6m": -0.05629144485004478,
-   "metrics": {
-    "latestPeriod": "2026Q3",
-    "revYoY": [
-     0.34164144760142623,
-     0.25521716667804073,
-     0.30940185826918176
-    ],
-    "opTTM": 6541940236.0,
-    "opmTTM": 0.058235514552441046,
-    "opmTTMPrev": 0.0025679025172891954,
-    "debtToEquity": 0.19357821127342684
-   },
-   "shareGrowth": -0.04395604395604391,
-   "gates": {
-    "excluded": false,
-    "hits": [],
-    "flags": []
-   },
-   "scores": {
-    "S1": 75.0,
-    "S2": 65.0,
-    "S6": 100.0,
-    "S4": 60.58
-   },
-   "reasons": {
-    "S1": [
-     "매출 YoY 34%",
-     "1분기 가속",
-     "영업 흑자전환"
-    ],
-    "S2": [
-     "영업이익률 +5.6%p",
-     "영업현금/순이익 0.54"
-    ],
-    "S6": [
-     "주식 수 -4.4%"
-    ]
-   },
-   "composite": 76.47,
-   "T1": "OFF",
-   "inflection": true,
-   "meetsS1Floor": true,
-   "cyclical": "1차 금속",
-   "manual": null,
-   "P1": null
-  },
-  {
-   "rank": 46,
-   "symbol": "131290",
-   "name": "티에스이",
-   "exchange": "KOSDAQ",
-   "marcap": 1805225212800.0,
-   "marcapEstimated": false,
-   "price": 163200.0,
-   "priceDate": "2026-11-23",
-   "high52Ratio": 0.52475884244373,
-   "ret6m": -0.18359179589794894,
-   "ret36to6m": 3.102683824036373,
-   "metrics": {
-    "latestPeriod": "2026Q3",
-    "revYoY": [
-     1.0824792523113458,
-     0.6050546007666151,
-     0.814628902713763
-    ],
-    "opTTM": 167005246129.0,
-    "opmTTM": 0.24533849695462032,
-    "opmTTMPrev": 0.10552931229432977,
-    "debtToEquity": 0.4757838171406838
-   },
-   "shareGrowth": 0.0,
-   "gates": {
-    "excluded": false,
-    "hits": [],
-    "flags": []
-   },
-   "scores": {
-    "S1": 75.0,
-    "S2": 100.0,
-    "S6": 100.0,
-    "S4": 7.04
-   },
-   "reasons": {
-    "S1": [
-     "매출 YoY 108%",
-     "1분기 가속",
-     "영업레버리지(TTM 영업이익 288%)"
-    ],
-    "S2": [
-     "영업이익률 +14.0%p"
-    ],
-    "S6": [
-     "주식 수 +0.0%"
-    ]
-   },
-   "composite": 76.28,
-   "T1": "OFF",
-   "inflection": false,
-   "meetsS1Floor": true,
-   "cyclical": null,
-   "manual": null,
-   "P1": null
-  },
-  {
-   "rank": 47,
-   "symbol": "100220",
-   "name": "비상교육",
-   "exchange": "KOSPI",
-   "marcap": 64918721295.0,
-   "marcapEstimated": false,
-   "price": 4995.0,
-   "priceDate": "2026-11-23",
-   "high52Ratio": 0.6795918367346939,
-   "ret6m": -0.06109022556390975,
-   "ret36to6m": -0.010451359138068494,
-   "metrics": {
-    "latestPeriod": "2026Q3",
-    "revYoY": [
-     0.2758856258906208,
-     0.19588058377314077,
-     0.19148912437267862
-    ],
-    "opTTM": 54910480708.0,
-    "opmTTM": 0.17945415706179846,
-    "opmTTMPrev": 0.06365060038092699,
-    "debtToEquity": 0.8020174338758027
-   },
-   "shareGrowth": null,
-   "gates": {
-    "excluded": false,
-    "hits": [],
-    "flags": []
-   },
-   "scores": {
-    "S1": 65.0,
-    "S2": 100.0,
-    "S6": null,
-    "S4": 57.48
-   },
-   "reasons": {
-    "S1": [
-     "매출 YoY 28%",
-     "1분기 가속",
-     "영업레버리지(TTM 영업이익 225%)"
-    ],
-    "S2": [
-     "영업이익률 +11.6%p",
-     "영업현금/순이익 1.98"
-    ],
-    "S6": []
-   },
-   "composite": 76.25,
-   "T1": "OFF",
-   "inflection": false,
-   "meetsS1Floor": true,
-   "cyclical": null,
-   "manual": null,
-   "P1": null
-  },
-  {
-   "rank": 48,
-   "symbol": "146320",
-   "name": "비씨엔씨",
-   "exchange": "KOSDAQ",
-   "marcap": 105582864750.0,
-   "marcapEstimated": false,
-   "price": 8250.0,
-   "priceDate": "2026-11-23",
-   "high52Ratio": 0.459866220735786,
-   "ret6m": -0.4325997248968363,
-   "ret36to6m": -0.2711779448621554,
-   "metrics": {
-    "latestPeriod": "2026Q3",
-    "revYoY": [
-     0.3698475456191095,
-     0.21982531782191606,
-     0.1951084097064446
-    ],
-    "opTTM": 6149966932.0,
-    "opmTTM": 0.05892471274188136,
-    "opmTTMPrev": 0.010289498762132105,
-    "debtToEquity": 1.4439441136277995
-   },
-   "shareGrowth": null,
-   "gates": {
-    "excluded": false,
-    "hits": [],
-    "flags": []
-   },
-   "scores": {
-    "S1": 80.0,
-    "S2": 70.0,
-    "S6": null,
-    "S4": 77.58
-   },
-   "reasons": {
-    "S1": [
-     "매출 YoY 37%",
-     "2분기 연속 가속",
-     "영업레버리지(TTM 영업이익 607%)"
-    ],
-    "S2": [
-     "영업이익률 +4.9%p"
-    ],
-    "S6": []
-   },
-   "composite": 75.64,
-   "T1": "OFF",
-   "inflection": true,
-   "meetsS1Floor": true,
-   "cyclical": null,
-   "manual": null,
-   "P1": null
-  },
-  {
-   "rank": 49,
-   "symbol": "089890",
-   "name": "코세스",
-   "exchange": "KOSDAQ",
-   "marcap": 593741639600.0,
-   "marcapEstimated": false,
-   "price": 35800.0,
-   "priceDate": "2026-11-23",
-   "high52Ratio": 0.7552742616033755,
-   "ret6m": -0.08556832694763727,
-   "ret36to6m": 2.3779119930974977,
-   "metrics": {
-    "latestPeriod": "2026Q3",
-    "revYoY": [
-     1.8009436150982516,
-     0.08675489422118732,
-     -0.3289477383820887
-    ],
-    "opTTM": 34482474146.0,
-    "opmTTM": 0.29314067067905664,
-    "opmTTMPrev": 0.14867206029283186,
-    "debtToEquity": 1.2970988665788945
-   },
-   "shareGrowth": 0.0,
-   "gates": {
-    "excluded": false,
-    "hits": [],
-    "flags": []
-   },
-   "scores": {
-    "S1": 70.0,
-    "S2": 100.0,
-    "S6": 100.0,
-    "S4": 9.6
-   },
-   "reasons": {
-    "S1": [
-     "매출 YoY 180%",
-     "역성장 회복(가속 아님)",
-     "영업레버리지(TTM 영업이익 196%)"
-    ],
-    "S2": [
-     "영업이익률 +14.4%p",
-     "영업현금/순이익 1.49"
-    ],
-    "S6": [
-     "주식 수 +0.0%"
-    ]
-   },
-   "composite": 75.38,
-   "T1": "NEAR",
-   "inflection": false,
-   "meetsS1Floor": true,
-   "cyclical": null,
-   "manual": null,
-   "P1": null
-  },
-  {
-   "rank": 50,
-   "symbol": "124560",
-   "name": "태웅로직스",
-   "exchange": "KOSDAQ",
-   "marcap": 73995469821.0,
-   "marcapEstimated": false,
-   "price": 1911.0,
-   "priceDate": "2026-11-23",
-   "high52Ratio": 0.6744970520155403,
-   "ret6m": -0.04066265060240959,
-   "ret36to6m": -0.3475617703658652,
-   "metrics": {
-    "latestPeriod": "2026Q3",
-    "revYoY": [
-     0.5863234924248251,
-     0.2440616373230713,
-     0.014586273352279244
-    ],
-    "opTTM": 18980890756.0,
-    "opmTTM": 0.014073713003762147,
-    "opmTTMPrev": 0.01317195757254535,
-    "debtToEquity": 1.7851599315435636
-   },
-   "shareGrowth": -0.05965645685925569,
-   "gates": {
-    "excluded": false,
-    "hits": [],
-    "flags": []
-   },
-   "scores": {
-    "S1": 100.0,
-    "S2": 20.0,
-    "S6": 100.0,
-    "S4": 82.47
-   },
-   "reasons": {
-    "S1": [
-     "매출 YoY 59%",
-     "2분기 연속 가속",
-     "영업 흑자전환"
-    ],
-    "S2": [
-     "영업이익률 +0.1%p",
-     "영업현금/순이익 -3.14"
-    ],
-    "S6": [
-     "주식 수 -6.0%"
-    ]
-   },
-   "composite": 74.99,
+   "composite": 77.28,
    "T1": "OFF",
    "inflection": true,
    "meetsS1Floor": true,
@@ -2956,17 +3014,17 @@
  ],
  "manualTracked": [
   {
-   "rank": 233,
+   "rank": 390,
    "symbol": "010120",
    "name": "LS ELECTRIC",
    "exchange": "KOSPI",
-   "marcap": 18255000000000.0,
+   "marcap": 19740000000000.0,
    "marcapEstimated": false,
-   "price": 121700.0,
-   "priceDate": "2026-11-23",
-   "high52Ratio": 0.3888178913738019,
-   "ret6m": -0.49606625258799175,
-   "ret36to6m": 16.10729442482727,
+   "price": 131600.0,
+   "priceDate": "2026-11-30",
+   "high52Ratio": 0.4204472843450479,
+   "ret6m": -0.42026431718061674,
+   "ret36to6m": 16.12934851173457,
    "metrics": {
     "latestPeriod": "2026Q3",
     "revYoY": [
@@ -2989,7 +3047,7 @@
     "S1": 75.0,
     "S2": 20.0,
     "S6": 100.0,
-    "S4": 0.42
+    "S4": 0.29
    },
    "reasons": {
     "S1": [
@@ -3002,10 +3060,11 @@
      "영업현금/순이익 0.27"
     ],
     "S6": [
-     "주식 수 +0.0%"
+     "주식 수 +0.0%",
+     "증자·CB 공시 0건"
     ]
    },
-   "composite": 53.26,
+   "composite": 53.23,
    "T1": "OFF",
    "inflection": false,
    "meetsS1Floor": true,
@@ -3023,22 +3082,22 @@
    },
    "P1": {
     "value5y": 24937500000000.0,
-    "multipleX": 1.37,
+    "multipleX": 1.26,
     "verdict": "제외(3배 미만)"
    }
   },
   {
-   "rank": 330,
+   "rank": 304,
    "symbol": "000150",
    "name": "두산",
    "exchange": "KOSPI",
-   "marcap": 8072612037000.0,
+   "marcap": 9012281163000.0,
    "marcapEstimated": false,
-   "price": 567000.0,
-   "priceDate": "2026-11-23",
-   "high52Ratio": 0.2883007846662626,
-   "ret6m": -0.7116992153337374,
-   "ret36to6m": 21.616895862966654,
+   "price": 633000.0,
+   "priceDate": "2026-11-30",
+   "high52Ratio": 0.32185958570493445,
+   "ret6m": -0.6352258059590014,
+   "ret36to6m": 18.75696829888643,
    "metrics": {
     "latestPeriod": "2026Q3",
     "revYoY": [
@@ -3060,8 +3119,8 @@
    "scores": {
     "S1": 50.0,
     "S2": 70.0,
-    "S6": null,
-    "S4": 0.18
+    "S6": 100.0,
+    "S4": 0.12
    },
    "reasons": {
     "S1": [
@@ -3072,9 +3131,11 @@
     "S2": [
      "영업이익률 +2.0%p"
     ],
-    "S6": []
+    "S6": [
+     "증자·CB 공시 0건"
+    ]
    },
-   "composite": 45.05,
+   "composite": 60.02,
    "T1": "OFF",
    "inflection": false,
    "meetsS1Floor": true,
@@ -3092,22 +3153,22 @@
    },
    "P1": {
     "value5y": 10999800000000.0,
-    "multipleX": 1.36,
+    "multipleX": 1.22,
     "verdict": "제외(3배 미만)"
    }
   },
   {
-   "rank": 424,
+   "rank": 407,
    "symbol": "007660",
    "name": "이수페타시스",
    "exchange": "KOSPI",
-   "marcap": 5021190579600.0,
+   "marcap": 5542396034500.0,
    "marcapEstimated": false,
-   "price": 68400.0,
-   "priceDate": "2026-11-23",
-   "high52Ratio": 0.44589308996088656,
-   "ret6m": -0.47058823529411764,
-   "ret36to6m": 3.503848128572206,
+   "price": 75500.0,
+   "priceDate": "2026-11-30",
+   "high52Ratio": 0.4921773142112125,
+   "ret6m": -0.37551695616211744,
+   "ret36to6m": 3.2072481316559385,
    "metrics": {
     "latestPeriod": "2026Q3",
     "revYoY": [
@@ -3129,8 +3190,8 @@
    "scores": {
     "S1": 50.0,
     "S2": 35.0,
-    "S6": null,
-    "S4": 5.84
+    "S6": 100.0,
+    "S4": 6.13
    },
    "reasons": {
     "S1": [
@@ -3141,9 +3202,11 @@
      "영업이익률 +3.9%p",
      "영업현금/순이익 -0.03"
     ],
-    "S6": []
+    "S6": [
+     "증자·CB 공시 0건"
+    ]
    },
-   "composite": 33.34,
+   "composite": 51.57,
    "T1": "OFF",
    "inflection": false,
    "meetsS1Floor": true,
@@ -3161,22 +3224,22 @@
    },
    "P1": {
     "value5y": 4392000000000.0,
-    "multipleX": 0.87,
+    "multipleX": 0.79,
     "verdict": "제외(3배 미만)"
    }
   },
   {
-   "rank": 349,
+   "rank": 489,
    "symbol": "214450",
    "name": "파마리서치",
    "exchange": "KOSDAQ",
-   "marcap": 2893516968000.0,
+   "marcap": 2883127320000.0,
    "marcapEstimated": false,
-   "price": 278500.0,
-   "priceDate": "2026-11-23",
-   "high52Ratio": 0.5724563206577595,
-   "ret6m": -0.055932203389830515,
-   "ret36to6m": 1.8392604147696283,
+   "price": 277500.0,
+   "priceDate": "2026-11-30",
+   "high52Ratio": 0.5704008221993834,
+   "ret6m": -0.03141361256544506,
+   "ret36to6m": 1.8049478202606082,
    "metrics": {
     "latestPeriod": "2026Q3",
     "revYoY": [
@@ -3199,7 +3262,7 @@
     "S1": 35.0,
     "S2": 15.0,
     "S6": 100.0,
-    "S4": 12.82
+    "S4": 12.09
    },
    "reasons": {
     "S1": [
@@ -3210,10 +3273,11 @@
      "영업현금/순이익 0.68"
     ],
     "S6": [
-     "주식 수 +0.0%"
+     "주식 수 +0.0%",
+     "증자·CB 공시 0건"
     ]
    },
-   "composite": 43.24,
+   "composite": 43.11,
    "T1": "OFF",
    "inflection": false,
    "meetsS1Floor": true,
@@ -3236,17 +3300,17 @@
    }
   },
   {
-   "rank": 152,
+   "rank": 312,
    "symbol": "020150",
    "name": "롯데에너지머티리얼즈",
    "exchange": "KOSPI",
-   "marcap": 2220295631200.0,
+   "marcap": 2311935191450.0,
    "marcapEstimated": false,
-   "price": 42400.0,
-   "priceDate": "2026-11-23",
-   "high52Ratio": 0.5938375350140056,
-   "ret6m": -0.24420677361853838,
-   "ret36to6m": 0.255643866329744,
+   "price": 44150.0,
+   "priceDate": "2026-11-30",
+   "high52Ratio": 0.6183473389355743,
+   "ret6m": -0.20162748643761297,
+   "ret36to6m": 0.2969531476957983,
    "metrics": {
     "latestPeriod": "2026Q3",
     "revYoY": [
@@ -3269,7 +3333,7 @@
     "S1": 45.0,
     "S2": 50.0,
     "S6": 100.0,
-    "S4": 41.03
+    "S4": 35.14
    },
    "reasons": {
     "S1": [
@@ -3281,10 +3345,11 @@
      "영업현금/순이익 -3.37"
     ],
     "S6": [
-     "주식 수 +0.0%"
+     "주식 수 +0.0%",
+     "증자·CB 공시 0건"
     ]
    },
-   "composite": 60.64,
+   "composite": 59.57,
    "T1": "OFF",
    "inflection": false,
    "meetsS1Floor": true,
@@ -3302,7 +3367,7 @@
    },
    "P1": {
     "value5y": 2895000000000.0,
-    "multipleX": 1.3,
+    "multipleX": 1.25,
     "verdict": "제외(3배 미만)"
    }
   },
@@ -3311,13 +3376,13 @@
    "symbol": "010170",
    "name": "대한광통신",
    "exchange": "KOSDAQ",
-   "marcap": 2189238092800.0,
+   "marcap": 2246767787000.0,
    "marcapEstimated": false,
-   "price": 14080.0,
-   "priceDate": "2026-11-23",
-   "high52Ratio": 0.5794238683127572,
-   "ret6m": -0.3797356828193833,
-   "ret36to6m": 15.965620328849027,
+   "price": 14450.0,
+   "priceDate": "2026-11-30",
+   "high52Ratio": 0.5946502057613169,
+   "ret6m": -0.20077433628318586,
+   "ret36to6m": 12.62471740768651,
    "metrics": {
     "latestPeriod": "2026Q3",
     "revYoY": [
@@ -3344,8 +3409,8 @@
    "scores": {
     "S1": 75.0,
     "S2": 50.0,
-    "S6": 0.0,
-    "S4": 0.48
+    "S6": 20.0,
+    "S4": 0.47
    },
    "reasons": {
     "S1": [
@@ -3358,10 +3423,11 @@
      "순손실·영업현금 마이너스"
     ],
     "S6": [
-     "주식 수 +17.8%"
+     "주식 수 +17.8%",
+     "증자·CB 공시 1건"
     ]
    },
-   "composite": 34.18,
+   "composite": 39.63,
    "T1": "OFF",
    "inflection": true,
    "meetsS1Floor": true,
@@ -3388,13 +3454,13 @@
    "symbol": "257720",
    "name": "실리콘투",
    "exchange": "KOSDAQ",
-   "marcap": 1983681623000.0,
+   "marcap": 2036142624600.0,
    "marcapEstimated": false,
-   "price": 30250.0,
-   "priceDate": "2026-11-23",
-   "high52Ratio": 0.5675422138836773,
-   "ret6m": -0.16320885200553248,
-   "ret36to6m": 3.4653635049996137,
+   "price": 31050.0,
+   "priceDate": "2026-11-30",
+   "high52Ratio": 0.5825515947467167,
+   "ret6m": -0.0894428152492669,
+   "ret36to6m": 3.1561147259248816,
    "metrics": {
     "latestPeriod": "2026Q3",
     "revYoY": [
@@ -3421,8 +3487,8 @@
    "scores": {
     "S1": 35.0,
     "S2": 35.0,
-    "S6": 0.0,
-    "S4": 6.02
+    "S6": 20.0,
+    "S4": 6.19
    },
    "reasons": {
     "S1": [
@@ -3433,10 +3499,11 @@
      "영업현금/순이익 0.81"
     ],
     "S6": [
-     "주식 수 +10.2%"
+     "주식 수 +10.2%",
+     "증자·CB 공시 1건"
     ]
    },
-   "composite": 20.19,
+   "composite": 25.67,
    "T1": "OFF",
    "inflection": false,
    "meetsS1Floor": true,
@@ -3454,7 +3521,7 @@
    },
    "P1": {
     "value5y": 7875000000000.0,
-    "multipleX": 3.97,
+    "multipleX": 3.87,
     "verdict": "보류(3~10배)"
    }
   },
@@ -3463,13 +3530,13 @@
    "symbol": "214150",
    "name": "클래시스",
    "exchange": "KOSDAQ",
-   "marcap": 1480849459300.0,
+   "marcap": 1542823335350.0,
    "marcapEstimated": false,
-   "price": 22700.0,
-   "priceDate": "2026-11-23",
-   "high52Ratio": 0.30551816958277256,
-   "ret6m": -0.49273743016759775,
-   "ret36to6m": 0.10822371453642998,
+   "price": 23650.0,
+   "priceDate": "2026-11-30",
+   "high52Ratio": 0.3183041722745626,
+   "ret6m": -0.44807467911318555,
+   "ret36to6m": 0.17876360060184693,
    "metrics": {
     "latestPeriod": "2026Q3",
     "revYoY": [
@@ -3491,8 +3558,8 @@
    "scores": {
     "S1": 10.0,
     "S2": 0.0,
-    "S6": null,
-    "S4": 49.49
+    "S6": 100.0,
+    "S4": 41.04
    },
    "reasons": {
     "S1": [
@@ -3502,9 +3569,11 @@
      "영업이익률 -5.7%p",
      "영업현금/순이익 0.37"
     ],
-    "S6": []
+    "S6": [
+     "증자·CB 공시 0건"
+    ]
    },
-   "composite": 16.12,
+   "composite": 37.46,
    "T1": "OFF",
    "inflection": false,
    "meetsS1Floor": false,
@@ -3522,22 +3591,22 @@
    },
    "P1": {
     "value5y": 4200000000000.0,
-    "multipleX": 2.84,
+    "multipleX": 2.72,
     "verdict": "제외(3배 미만)"
    }
   },
   {
-   "rank": 337,
+   "rank": 474,
    "symbol": "241710",
    "name": "코스메카코리아",
    "exchange": "KOSDAQ",
-   "marcap": 1290144000000.0,
+   "marcap": 1325388000000.0,
    "marcapEstimated": false,
-   "price": 120800.0,
-   "priceDate": "2026-11-23",
-   "high52Ratio": 0.7849252761533463,
-   "ret6m": 0.6918767507002801,
-   "ret36to6m": 1.0438559532403544,
+   "price": 124100.0,
+   "priceDate": "2026-11-30",
+   "high52Ratio": 0.806367771280052,
+   "ret6m": 0.7678062678062678,
+   "ret36to6m": 0.8938313380231597,
    "metrics": {
     "latestPeriod": "2026Q3",
     "revYoY": [
@@ -3560,7 +3629,7 @@
     "S1": 35.0,
     "S2": 15.0,
     "S6": 100.0,
-    "S4": 19.62
+    "S4": 20.17
    },
    "reasons": {
     "S1": [
@@ -3571,10 +3640,11 @@
      "영업현금/순이익 0.54"
     ],
     "S6": [
-     "주식 수 +0.0%"
+     "주식 수 +0.0%",
+     "증자·CB 공시 0건"
     ]
    },
-   "composite": 44.48,
+   "composite": 44.58,
    "T1": "NEAR",
    "inflection": false,
    "meetsS1Floor": true,
@@ -3592,22 +3662,22 @@
    },
    "P1": {
     "value5y": 3628800000000.0,
-    "multipleX": 2.81,
+    "multipleX": 2.74,
     "verdict": "제외(3배 미만)"
    }
   },
   {
-   "rank": 134,
+   "rank": 276,
    "symbol": "251970",
    "name": "펌텍코리아",
    "exchange": "KOSDAQ",
-   "marcap": 972160000000.0,
+   "marcap": 1001920000000.0,
    "marcapEstimated": false,
-   "price": 78400.0,
-   "priceDate": "2026-11-23",
+   "price": 80800.0,
+   "priceDate": "2026-11-30",
    "high52Ratio": 1.0,
-   "ret6m": 1.162758620689655,
-   "ret36to6m": 0.4860656523948317,
+   "ret6m": 1.3488372093023258,
+   "ret36to6m": 0.38823337277464764,
    "metrics": {
     "latestPeriod": "2026Q3",
     "revYoY": [
@@ -3630,7 +3700,7 @@
     "S1": 65.0,
     "S2": 40.0,
     "S6": 100.0,
-    "S4": 31.72
+    "S4": 31.78
    },
    "reasons": {
     "S1": [
@@ -3641,10 +3711,11 @@
      "영업이익률 +0.7%p"
     ],
     "S6": [
-     "주식 수 +0.0%"
+     "주식 수 +0.0%",
+     "증자·CB 공시 0건"
     ]
    },
-   "composite": 61.68,
+   "composite": 61.69,
    "T1": "ON",
    "inflection": true,
    "meetsS1Floor": true,
@@ -3662,7 +3733,7 @@
    },
    "P1": {
     "value5y": 1755000000000.0,
-    "multipleX": 1.81,
+    "multipleX": 1.75,
     "verdict": "제외(3배 미만)"
    }
   },
@@ -3671,13 +3742,13 @@
    "symbol": "069540",
    "name": "빛과전자",
    "exchange": "KOSDAQ",
-   "marcap": 350471799670.0,
+   "marcap": 373573638555.0,
    "marcapEstimated": false,
-   "price": 3110.0,
-   "priceDate": "2026-11-23",
-   "high52Ratio": 0.47049924357034795,
-   "ret6m": -0.3547717842323651,
-   "ret36to6m": 0.5253164556962024,
+   "price": 3315.0,
+   "priceDate": "2026-11-30",
+   "high52Ratio": 0.5015128593040847,
+   "ret6m": -0.11835106382978722,
+   "ret36to6m": 0.39517625231910936,
    "metrics": {
     "latestPeriod": "2026Q3",
     "revYoY": [
@@ -3705,7 +3776,7 @@
     "S1": 0.0,
     "S2": 0.0,
     "S6": 0.0,
-    "S4": 30.89
+    "S4": 31.54
    },
    "reasons": {
     "S1": [
@@ -3716,10 +3787,11 @@
      "순손실·영업현금 마이너스"
     ],
     "S6": [
-     "주식 수 +89.7%"
+     "주식 수 +89.7%",
+     "증자·CB 공시 6건"
     ]
    },
-   "composite": 5.62,
+   "composite": 5.73,
    "T1": "OFF",
    "inflection": false,
    "meetsS1Floor": false,
@@ -3737,7 +3809,7 @@
    },
    "P1": {
     "value5y": 108600000000.0,
-    "multipleX": 0.31,
+    "multipleX": 0.29,
     "verdict": "제외(3배 미만)"
    }
   },
@@ -3746,13 +3818,13 @@
    "symbol": "138080",
    "name": "오이솔루션",
    "exchange": "KOSDAQ",
-   "marcap": 299541743600.0,
+   "marcap": 319965044300.0,
    "marcapEstimated": false,
-   "price": 24200.0,
-   "priceDate": "2026-11-23",
-   "high52Ratio": 0.4540337711069418,
-   "ret6m": -0.3035971223021583,
-   "ret36to6m": 1.8734481248296153,
+   "price": 25850.0,
+   "priceDate": "2026-11-30",
+   "high52Ratio": 0.4849906191369606,
+   "ret6m": -0.2507246376811594,
+   "ret36to6m": 1.8295637187265648,
    "metrics": {
     "latestPeriod": "2026Q3",
     "revYoY": [
@@ -3779,8 +3851,8 @@
    "scores": {
     "S1": 85.0,
     "S2": 50.0,
-    "S6": 0.0,
-    "S4": 12.4
+    "S6": 40.0,
+    "S4": 11.79
    },
    "reasons": {
     "S1": [
@@ -3793,10 +3865,11 @@
      "순손실·영업현금 마이너스"
     ],
     "S6": [
-     "주식 수 +16.5%"
+     "주식 수 +16.5%",
+     "증자·CB 공시 0건"
     ]
    },
-   "composite": 39.07,
+   "composite": 49.87,
    "T1": "OFF",
    "inflection": true,
    "meetsS1Floor": true,
@@ -3814,22 +3887,22 @@
    },
    "P1": {
     "value5y": 543000000000.0,
-    "multipleX": 1.81,
+    "multipleX": 1.7,
     "verdict": "제외(3배 미만)"
    }
   },
   {
-   "rank": 164,
+   "rank": 339,
    "symbol": "052900",
    "name": "KX하이텍",
    "exchange": "KOSDAQ",
-   "marcap": 76821426180.0,
+   "marcap": 80041485960.0,
    "marcapEstimated": false,
-   "price": 1002.0,
-   "priceDate": "2026-11-23",
-   "high52Ratio": 0.4899755501222494,
-   "ret6m": -0.42347525891829685,
-   "ret36to6m": 0.5462633451957295,
+   "price": 1044.0,
+   "priceDate": "2026-11-30",
+   "high52Ratio": 0.5105134474327628,
+   "ret6m": -0.36380255941499084,
+   "ret36to6m": 0.495897903372835,
    "metrics": {
     "latestPeriod": "2026Q3",
     "revYoY": [
@@ -3851,8 +3924,8 @@
    "scores": {
     "S1": 75.0,
     "S2": 65.0,
-    "S6": null,
-    "S4": 30.17
+    "S6": 50.0,
+    "S4": 28.12
    },
    "reasons": {
     "S1": [
@@ -3864,9 +3937,11 @@
      "영업이익률 +12.0%p",
      "영업현금/순이익 0.65"
     ],
-    "S6": []
+    "S6": [
+     "증자·CB 공시 1건"
+    ]
    },
-   "composite": 60.04,
+   "composite": 56.93,
    "T1": "OFF",
    "inflection": false,
    "meetsS1Floor": true,
@@ -3884,7 +3959,7 @@
    },
    "P1": {
     "value5y": 755000000000.0,
-    "multipleX": 9.83,
+    "multipleX": 9.43,
     "verdict": "보류(3~10배)"
    }
   }
@@ -3901,6 +3976,16 @@
    ]
   },
   {
+   "symbol": "298040",
+   "name": "효성중공업",
+   "hits": [
+    {
+     "code": "G3",
+     "reason": "부채비율 209%"
+    }
+   ]
+  },
+  {
    "symbol": "015760",
    "name": "한국전력",
    "hits": [
@@ -3911,12 +3996,12 @@
    ]
   },
   {
-   "symbol": "298040",
-   "name": "효성중공업",
+   "symbol": "196170",
+   "name": "알테오젠",
    "hits": [
     {
-     "code": "G3",
-     "reason": "부채비율 209%"
+     "code": "G2",
+     "reason": "12개월 내 증자·CB·BW 결정 4건"
     }
    ]
   },
@@ -3937,6 +4022,10 @@
     {
      "code": "G1",
      "reason": "영업적자인데 6개월 11528% 급등"
+    },
+    {
+     "code": "G2",
+     "reason": "12개월 내 증자·CB·BW 결정 2건"
     }
    ]
   },
@@ -3991,6 +4080,26 @@
    ]
   },
   {
+   "symbol": "222800",
+   "name": "심텍",
+   "hits": [
+    {
+     "code": "G2",
+     "reason": "12개월 내 증자·CB·BW 결정 2건"
+    }
+   ]
+  },
+  {
+   "symbol": "028300",
+   "name": "HLB",
+   "hits": [
+    {
+     "code": "G2",
+     "reason": "12개월 내 증자·CB·BW 결정 2건"
+    }
+   ]
+  },
+  {
    "symbol": "000880",
    "name": "한화",
    "hits": [
@@ -4021,6 +4130,16 @@
    ]
   },
   {
+   "symbol": "182400",
+   "name": "엔케이젠바이오텍코리아",
+   "hits": [
+    {
+     "code": "G2",
+     "reason": "12개월 내 증자·CB·BW 결정 2건"
+    }
+   ]
+  },
+  {
    "symbol": "036460",
    "name": "한국가스공사",
    "hits": [
@@ -4035,8 +4154,32 @@
    "name": "엘앤에프",
    "hits": [
     {
+     "code": "G2",
+     "reason": "12개월 내 증자·CB·BW 결정 4건"
+    },
+    {
      "code": "G3",
      "reason": "부채비율 372%"
+    }
+   ]
+  },
+  {
+   "symbol": "226950",
+   "name": "올릭스",
+   "hits": [
+    {
+     "code": "G2",
+     "reason": "12개월 내 증자·CB·BW 결정 2건"
+    }
+   ]
+  },
+  {
+   "symbol": "141080",
+   "name": "리가켐바이오",
+   "hits": [
+    {
+     "code": "G2",
+     "reason": "12개월 내 증자·CB·BW 결정 2건"
     }
    ]
   },
@@ -4051,22 +4194,26 @@
    ]
   },
   {
+   "symbol": "178320",
+   "name": "서진시스템",
+   "hits": [
+    {
+     "code": "G2",
+     "reason": "12개월 내 증자·CB·BW 결정 7건"
+    },
+    {
+     "code": "G3",
+     "reason": "부채비율 245%"
+    }
+   ]
+  },
+  {
    "symbol": "010170",
    "name": "대한광통신",
    "hits": [
     {
      "code": "G2",
      "reason": "주식 수 전년 대비 +17.8%"
-    }
-   ]
-  },
-  {
-   "symbol": "178320",
-   "name": "서진시스템",
-   "hits": [
-    {
-     "code": "G3",
-     "reason": "부채비율 245%"
     }
    ]
   },
@@ -4101,12 +4248,22 @@
    ]
   },
   {
-   "symbol": "020560",
-   "name": "아시아나항공",
+   "symbol": "043260",
+   "name": "성호전자",
    "hits": [
     {
-     "code": "G3",
-     "reason": "부채비율 2427%"
+     "code": "G2",
+     "reason": "12개월 내 증자·CB·BW 결정 4건"
+    }
+   ]
+  },
+  {
+   "symbol": "080220",
+   "name": "제주반도체",
+   "hits": [
+    {
+     "code": "G2",
+     "reason": "12개월 내 증자·CB·BW 결정 3건"
     }
    ]
   },
@@ -4115,8 +4272,22 @@
    "name": "두산퓨얼셀",
    "hits": [
     {
+     "code": "G2",
+     "reason": "12개월 내 증자·CB·BW 결정 2건"
+    },
+    {
      "code": "G3",
      "reason": "부채비율 393%"
+    }
+   ]
+  },
+  {
+   "symbol": "020560",
+   "name": "아시아나항공",
+   "hits": [
+    {
+     "code": "G3",
+     "reason": "부채비율 2427%"
     }
    ]
   },
@@ -4135,8 +4306,22 @@
    "name": "스피어",
    "hits": [
     {
+     "code": "G2",
+     "reason": "12개월 내 증자·CB·BW 결정 2건"
+    },
+    {
      "code": "G3",
      "reason": "부채비율 279%"
+    }
+   ]
+  },
+  {
+   "symbol": "005070",
+   "name": "코스모신소재",
+   "hits": [
+    {
+     "code": "G2",
+     "reason": "12개월 내 증자·CB·BW 결정 2건"
     }
    ]
   },
@@ -4171,16 +4356,6 @@
    ]
   },
   {
-   "symbol": "032350",
-   "name": "롯데관광개발",
-   "hits": [
-    {
-     "code": "G3",
-     "reason": "부채비율 479%"
-    }
-   ]
-  },
-  {
    "symbol": "204270",
    "name": "제이앤티씨",
    "hits": [
@@ -4191,12 +4366,42 @@
    ]
   },
   {
+   "symbol": "030610",
+   "name": "교보증권",
+   "hits": [
+    {
+     "code": "G2",
+     "reason": "12개월 내 증자·CB·BW 결정 2건"
+    }
+   ]
+  },
+  {
+   "symbol": "032350",
+   "name": "롯데관광개발",
+   "hits": [
+    {
+     "code": "G3",
+     "reason": "부채비율 479%"
+    }
+   ]
+  },
+  {
    "symbol": "079160",
    "name": "CJ CGV",
    "hits": [
     {
      "code": "G3",
      "reason": "부채비율 411%"
+    }
+   ]
+  },
+  {
+   "symbol": "090710",
+   "name": "휴림로봇",
+   "hits": [
+    {
+     "code": "G2",
+     "reason": "12개월 내 증자·CB·BW 결정 2건"
     }
    ]
   },
@@ -4217,6 +4422,36 @@
     {
      "code": "G3",
      "reason": "부채비율 211%"
+    }
+   ]
+  },
+  {
+   "symbol": "456160",
+   "name": "지투지바이오",
+   "hits": [
+    {
+     "code": "G2",
+     "reason": "12개월 내 증자·CB·BW 결정 3건"
+    }
+   ]
+  },
+  {
+   "symbol": "085660",
+   "name": "차바이오텍",
+   "hits": [
+    {
+     "code": "G2",
+     "reason": "12개월 내 증자·CB·BW 결정 2건"
+    }
+   ]
+  },
+  {
+   "symbol": "468530",
+   "name": "프로티나",
+   "hits": [
+    {
+     "code": "G2",
+     "reason": "12개월 내 증자·CB·BW 결정 2건"
     }
    ]
   },
@@ -4245,8 +4480,22 @@
    "name": "비나텍",
    "hits": [
     {
+     "code": "G2",
+     "reason": "12개월 내 증자·CB·BW 결정 3건"
+    },
+    {
      "code": "G3",
      "reason": "부채비율 230%"
+    }
+   ]
+  },
+  {
+   "symbol": "127120",
+   "name": "제이에스링크",
+   "hits": [
+    {
+     "code": "G2",
+     "reason": "12개월 내 증자·CB·BW 결정 3건"
     }
    ]
   },
@@ -4271,12 +4520,32 @@
    ]
   },
   {
-   "symbol": "059090",
-   "name": "미코",
+   "symbol": "080720",
+   "name": "한국유니온제약",
    "hits": [
     {
-     "code": "G3",
-     "reason": "부채비율 394%"
+     "code": "G2",
+     "reason": "12개월 내 증자·CB·BW 결정 3건"
+    }
+   ]
+  },
+  {
+   "symbol": "033790",
+   "name": "피노",
+   "hits": [
+    {
+     "code": "G2",
+     "reason": "12개월 내 증자·CB·BW 결정 4건"
+    }
+   ]
+  },
+  {
+   "symbol": "024850",
+   "name": "HLB이노베이션",
+   "hits": [
+    {
+     "code": "G2",
+     "reason": "12개월 내 증자·CB·BW 결정 2건"
     }
    ]
   },
@@ -4291,6 +4560,16 @@
    ]
   },
   {
+   "symbol": "059090",
+   "name": "미코",
+   "hits": [
+    {
+     "code": "G3",
+     "reason": "부채비율 394%"
+    }
+   ]
+  },
+  {
    "symbol": "001680",
    "name": "대상",
    "hits": [
@@ -4301,12 +4580,22 @@
    ]
   },
   {
-   "symbol": "327260",
-   "name": "RF머트리얼즈",
+   "symbol": "245620",
+   "name": "EDGC",
    "hits": [
     {
      "code": "G2",
-     "reason": "주식 수 전년 대비 +113.3%"
+     "reason": "12개월 내 증자·CB·BW 결정 2건"
+    }
+   ]
+  },
+  {
+   "symbol": "064290",
+   "name": "인텍플러스",
+   "hits": [
+    {
+     "code": "G3",
+     "reason": "부채비율 212%"
     }
    ]
   },
@@ -4331,12 +4620,12 @@
    ]
   },
   {
-   "symbol": "064290",
-   "name": "인텍플러스",
+   "symbol": "082270",
+   "name": "젬백스",
    "hits": [
     {
-     "code": "G3",
-     "reason": "부채비율 212%"
+     "code": "G2",
+     "reason": "12개월 내 증자·CB·BW 결정 5건"
     }
    ]
   },
@@ -4345,8 +4634,22 @@
    "name": "태영건설",
    "hits": [
     {
+     "code": "G2",
+     "reason": "12개월 내 증자·CB·BW 결정 4건"
+    },
+    {
      "code": "G3",
      "reason": "부채비율 472%"
+    }
+   ]
+  },
+  {
+   "symbol": "187660",
+   "name": "페니트리움바이오",
+   "hits": [
+    {
+     "code": "G2",
+     "reason": "12개월 내 증자·CB·BW 결정 2건"
     }
    ]
   },
@@ -4361,6 +4664,16 @@
    ]
   },
   {
+   "symbol": "397030",
+   "name": "에이프릴바이오",
+   "hits": [
+    {
+     "code": "G2",
+     "reason": "12개월 내 증자·CB·BW 결정 3건"
+    }
+   ]
+  },
+  {
    "symbol": "272450",
    "name": "진에어",
    "hits": [
@@ -4371,22 +4684,22 @@
    ]
   },
   {
-   "symbol": "403550",
-   "name": "쏘카",
+   "symbol": "372320",
+   "name": "큐로셀",
    "hits": [
     {
-     "code": "G3",
-     "reason": "부채비율 238%"
+     "code": "G2",
+     "reason": "12개월 내 증자·CB·BW 결정 2건"
     }
    ]
   },
   {
-   "symbol": "019210",
-   "name": "와이지-원",
+   "symbol": "003620",
+   "name": "KG모빌리티",
    "hits": [
     {
-     "code": "G3",
-     "reason": "부채비율 209%"
+     "code": "G2",
+     "reason": "12개월 내 증자·CB·BW 결정 2건"
     }
    ]
   },
@@ -4401,22 +4714,22 @@
    ]
   },
   {
-   "symbol": "036710",
-   "name": "심텍홀딩스",
+   "symbol": "019210",
+   "name": "와이지-원",
    "hits": [
     {
      "code": "G3",
-     "reason": "부채비율 317%"
+     "reason": "부채비율 209%"
     }
    ]
   },
   {
-   "symbol": "002990",
-   "name": "금호건설",
+   "symbol": "475830",
+   "name": "오름테라퓨틱",
    "hits": [
     {
-     "code": "G3",
-     "reason": "부채비율 337%"
+     "code": "G2",
+     "reason": "12개월 내 증자·CB·BW 결정 2건"
     }
    ]
   },
@@ -4431,22 +4744,66 @@
    ]
   },
   {
+   "symbol": "001470",
+   "name": "삼부토건",
+   "hits": [
+    {
+     "code": "G2",
+     "reason": "12개월 내 증자·CB·BW 결정 2건"
+    }
+   ]
+  },
+  {
+   "symbol": "036710",
+   "name": "심텍홀딩스",
+   "hits": [
+    {
+     "code": "G3",
+     "reason": "부채비율 317%"
+    }
+   ]
+  },
+  {
+   "symbol": "403550",
+   "name": "쏘카",
+   "hits": [
+    {
+     "code": "G3",
+     "reason": "부채비율 238%"
+    }
+   ]
+  },
+  {
+   "symbol": "002990",
+   "name": "금호건설",
+   "hits": [
+    {
+     "code": "G2",
+     "reason": "12개월 내 증자·CB·BW 결정 2건"
+    },
+    {
+     "code": "G3",
+     "reason": "부채비율 337%"
+    }
+   ]
+  },
+  {
+   "symbol": "078160",
+   "name": "메디포스트",
+   "hits": [
+    {
+     "code": "G2",
+     "reason": "12개월 내 증자·CB·BW 결정 4건"
+    }
+   ]
+  },
+  {
    "symbol": "036800",
    "name": "나이스정보통신",
    "hits": [
     {
      "code": "G3",
      "reason": "부채비율 212%"
-    }
-   ]
-  },
-  {
-   "symbol": "194370",
-   "name": "제이에스코퍼레이션",
-   "hits": [
-    {
-     "code": "G3",
-     "reason": "부채비율 204%"
     }
    ]
   },
@@ -4461,22 +4818,26 @@
    ]
   },
   {
-   "symbol": "298690",
-   "name": "에어부산",
+   "symbol": "389470",
+   "name": "인벤티지랩",
    "hits": [
     {
-     "code": "G3",
-     "reason": "부채비율 790%"
+     "code": "G2",
+     "reason": "12개월 내 증자·CB·BW 결정 3건"
     }
    ]
   },
   {
-   "symbol": "089010",
-   "name": "켐트로닉스",
+   "symbol": "194370",
+   "name": "제이에스코퍼레이션",
    "hits": [
     {
+     "code": "G2",
+     "reason": "12개월 내 증자·CB·BW 결정 2건"
+    },
+    {
      "code": "G3",
-     "reason": "부채비율 221%"
+     "reason": "부채비율 204%"
     }
    ]
   },
@@ -4491,6 +4852,36 @@
    ]
   },
   {
+   "symbol": "089010",
+   "name": "켐트로닉스",
+   "hits": [
+    {
+     "code": "G3",
+     "reason": "부채비율 221%"
+    }
+   ]
+  },
+  {
+   "symbol": "298690",
+   "name": "에어부산",
+   "hits": [
+    {
+     "code": "G3",
+     "reason": "부채비율 790%"
+    }
+   ]
+  },
+  {
+   "symbol": "004710",
+   "name": "한솔테크닉스",
+   "hits": [
+    {
+     "code": "G2",
+     "reason": "12개월 내 증자·CB·BW 결정 2건"
+    }
+   ]
+  },
+  {
    "symbol": "365340",
    "name": "성일하이텍",
    "hits": [
@@ -4501,19 +4892,13 @@
    ]
   },
   {
-   "symbol": "122900",
-   "name": "아이마켓코리아",
-   "hits": [
-    {
-     "code": "G3",
-     "reason": "부채비율 245%"
-    }
-   ]
-  },
-  {
    "symbol": "092190",
    "name": "서울바이오시스",
    "hits": [
+    {
+     "code": "G2",
+     "reason": "12개월 내 증자·CB·BW 결정 2건"
+    },
     {
      "code": "G3",
      "reason": "부채비율 250%"
@@ -4531,6 +4916,20 @@
    ]
   },
   {
+   "symbol": "200470",
+   "name": "에이팩트",
+   "hits": [
+    {
+     "code": "G2",
+     "reason": "12개월 내 증자·CB·BW 결정 2건"
+    },
+    {
+     "code": "G3",
+     "reason": "부채비율 215%"
+    }
+   ]
+  },
+  {
    "symbol": "017810",
    "name": "풀무원",
    "hits": [
@@ -4541,72 +4940,22 @@
    ]
   },
   {
-   "symbol": "000650",
-   "name": "천일고속",
+   "symbol": "357120",
+   "name": "코람코라이프인프라리츠",
    "hits": [
     {
-     "code": "G3",
-     "reason": "부채비율 1011%"
+     "code": "G2",
+     "reason": "12개월 내 증자·CB·BW 결정 4건"
     }
    ]
   },
   {
-   "symbol": "200470",
-   "name": "에이팩트",
+   "symbol": "122900",
+   "name": "아이마켓코리아",
    "hits": [
     {
      "code": "G3",
-     "reason": "부채비율 215%"
-    }
-   ]
-  },
-  {
-   "symbol": "309710",
-   "name": "아이티켐",
-   "hits": [
-    {
-     "code": "G3",
-     "reason": "부채비율 239%"
-    }
-   ]
-  },
-  {
-   "symbol": "035600",
-   "name": "KG이니시스",
-   "hits": [
-    {
-     "code": "G3",
-     "reason": "부채비율 250%"
-    }
-   ]
-  },
-  {
-   "symbol": "051500",
-   "name": "CJ프레시웨이",
-   "hits": [
-    {
-     "code": "G3",
-     "reason": "부채비율 301%"
-    }
-   ]
-  },
-  {
-   "symbol": "091810",
-   "name": "트리니티항공",
-   "hits": [
-    {
-     "code": "G3",
-     "reason": "부채비율 2358%"
-    }
-   ]
-  },
-  {
-   "symbol": "013580",
-   "name": "계룡건설",
-   "hits": [
-    {
-     "code": "G3",
-     "reason": "부채비율 234%"
+     "reason": "부채비율 245%"
     }
    ]
   },
@@ -4621,272 +4970,42 @@
    ]
   },
   {
-   "symbol": "044450",
-   "name": "KSS해운",
+   "symbol": "000650",
+   "name": "천일고속",
    "hits": [
     {
      "code": "G3",
-     "reason": "부채비율 234%"
+     "reason": "부채비율 1011%"
     }
    ]
   },
   {
-   "symbol": "011930",
-   "name": "신성이엔지",
+   "symbol": "309710",
+   "name": "아이티켐",
    "hits": [
     {
      "code": "G3",
-     "reason": "부채비율 203%"
+     "reason": "부채비율 239%"
     }
    ]
   },
   {
-   "symbol": "099440",
-   "name": "스맥",
-   "hits": [
-    {
-     "code": "G3",
-     "reason": "부채비율 274%"
-    }
-   ]
-  },
-  {
-   "symbol": "010690",
-   "name": "화신",
-   "hits": [
-    {
-     "code": "G3",
-     "reason": "부채비율 210%"
-    }
-   ]
-  },
-  {
-   "symbol": "380540",
-   "name": "옵티코어",
-   "hits": [
-    {
-     "code": "G3",
-     "reason": "부채비율 232%"
-    }
-   ]
-  },
-  {
-   "symbol": "003070",
-   "name": "코오롱글로벌",
-   "hits": [
-    {
-     "code": "G3",
-     "reason": "부채비율 345%"
-    }
-   ]
-  },
-  {
-   "symbol": "351320",
-   "name": "넥사다이내믹스",
-   "hits": [
-    {
-     "code": "G1",
-     "reason": "영업적자인데 6개월 231% 급등"
-    }
-   ]
-  },
-  {
-   "symbol": "010820",
-   "name": "퍼스텍",
-   "hits": [
-    {
-     "code": "G3",
-     "reason": "부채비율 349%"
-    }
-   ]
-  },
-  {
-   "symbol": "003960",
-   "name": "사조대림",
-   "hits": [
-    {
-     "code": "G3",
-     "reason": "부채비율 216%"
-    }
-   ]
-  },
-  {
-   "symbol": "000680",
-   "name": "LS네트웍스",
-   "hits": [
-    {
-     "code": "G3",
-     "reason": "부채비율 873%"
-    }
-   ]
-  },
-  {
-   "symbol": "095570",
-   "name": "AJ네트웍스",
-   "hits": [
-    {
-     "code": "G3",
-     "reason": "부채비율 286%"
-    }
-   ]
-  },
-  {
-   "symbol": "064820",
-   "name": "케이프",
-   "hits": [
-    {
-     "code": "G3",
-     "reason": "부채비율 1355%"
-    }
-   ]
-  },
-  {
-   "symbol": "119650",
-   "name": "KC코트렐",
-   "hits": [
-    {
-     "code": "G3",
-     "reason": "부채비율 267%"
-    }
-   ]
-  },
-  {
-   "symbol": "317330",
-   "name": "덕산테코피아",
-   "hits": [
-    {
-     "code": "G3",
-     "reason": "부채비율 1439%"
-    }
-   ]
-  },
-  {
-   "symbol": "094480",
-   "name": "갤럭시아머니트리",
-   "hits": [
-    {
-     "code": "G3",
-     "reason": "부채비율 235%"
-    }
-   ]
-  },
-  {
-   "symbol": "092200",
-   "name": "디아이씨",
-   "hits": [
-    {
-     "code": "G3",
-     "reason": "부채비율 309%"
-    }
-   ]
-  },
-  {
-   "symbol": "039830",
-   "name": "오로라",
-   "hits": [
-    {
-     "code": "G3",
-     "reason": "부채비율 216%"
-    }
-   ]
-  },
-  {
-   "symbol": "012860",
-   "name": "모베이스전자",
-   "hits": [
-    {
-     "code": "G3",
-     "reason": "부채비율 235%"
-    }
-   ]
-  },
-  {
-   "symbol": "000490",
-   "name": "대동",
-   "hits": [
-    {
-     "code": "G3",
-     "reason": "부채비율 244%"
-    }
-   ]
-  },
-  {
-   "symbol": "016450",
-   "name": "한세예스24홀딩스",
-   "hits": [
-    {
-     "code": "G3",
-     "reason": "부채비율 259%"
-    }
-   ]
-  },
-  {
-   "symbol": "307180",
-   "name": "아이엘",
-   "hits": [
-    {
-     "code": "G3",
-     "reason": "부채비율 409%"
-    }
-   ]
-  },
-  {
-   "symbol": "459510",
-   "name": "나우로보틱스",
-   "hits": [
-    {
-     "code": "G3",
-     "reason": "부채비율 232%"
-    }
-   ]
-  },
-  {
-   "symbol": "394280",
-   "name": "오픈엣지테크놀로지",
-   "hits": [
-    {
-     "code": "G3",
-     "reason": "부채비율 236%"
-    }
-   ]
-  },
-  {
-   "symbol": "038390",
-   "name": "레드캡투어",
-   "hits": [
-    {
-     "code": "G3",
-     "reason": "부채비율 263%"
-    }
-   ]
-  },
-  {
-   "symbol": "000520",
-   "name": "삼일제약",
-   "hits": [
-    {
-     "code": "G3",
-     "reason": "부채비율 224%"
-    }
-   ]
-  },
-  {
-   "symbol": "082800",
-   "name": "비보존 제약",
+   "symbol": "900290",
+   "name": "GRT",
    "hits": [
     {
      "code": "G2",
-     "reason": "주식 수 전년 대비 +21.2%"
+     "reason": "12개월 내 증자·CB·BW 결정 2건"
     }
    ]
   },
   {
-   "symbol": "112290",
-   "name": "와이씨켐",
+   "symbol": "394800",
+   "name": "쓰리빌리언",
    "hits": [
     {
-     "code": "G3",
-     "reason": "부채비율 238%"
+     "code": "G2",
+     "reason": "12개월 내 증자·CB·BW 결정 2건"
     }
    ]
   }
@@ -4914,23 +5033,23 @@
       "measuredAt": "2026-10-29"
      }
     },
-    "ageDays": 58,
+    "ageDays": 59,
     "current": {
      "top": {
-      "avgReturnPct": -13.03,
+      "avgReturnPct": -10.87,
       "n": 48
      },
      "passed": {
-      "avgReturnPct": -9.43,
-      "n": 1433
+      "avgReturnPct": -7.29,
+      "n": 1442
      },
      "excluded": {
-      "avgReturnPct": 27.18,
-      "n": 280
+      "avgReturnPct": 28.71,
+      "n": 284
      },
      "benchmarkReturnPct": -28.46
     },
-    "measuredAt": "2026-11-26"
+    "measuredAt": "2026-11-27"
    },
    "2026-09-30": {
     "frozen": {
@@ -4952,23 +5071,23 @@
       "measuredAt": "2026-10-30"
      }
     },
-    "ageDays": 57,
+    "ageDays": 58,
     "current": {
      "top": {
-      "avgReturnPct": -10.61,
+      "avgReturnPct": -8.01,
       "n": 49
      },
      "passed": {
-      "avgReturnPct": -9.56,
-      "n": 1463
+      "avgReturnPct": -7.45,
+      "n": 1472
      },
      "excluded": {
-      "avgReturnPct": 31.79,
-      "n": 247
+      "avgReturnPct": 33.21,
+      "n": 251
      },
      "benchmarkReturnPct": -28.11
     },
-    "measuredAt": "2026-11-26"
+    "measuredAt": "2026-11-27"
    },
    "2026-10-02": {
     "frozen": {
@@ -4990,23 +5109,23 @@
       "measuredAt": "2026-11-02"
      }
     },
-    "ageDays": 55,
+    "ageDays": 56,
     "current": {
      "top": {
-      "avgReturnPct": -13.34,
+      "avgReturnPct": -10.84,
       "n": 49
      },
      "passed": {
-      "avgReturnPct": -11.56,
-      "n": 1464
+      "avgReturnPct": -9.51,
+      "n": 1474
      },
      "excluded": {
-      "avgReturnPct": 29.8,
-      "n": 248
+      "avgReturnPct": 31.17,
+      "n": 252
      },
      "benchmarkReturnPct": -29.49
     },
-    "measuredAt": "2026-11-26"
+    "measuredAt": "2026-11-27"
    },
    "2026-10-03": {
     "frozen": {
@@ -5028,23 +5147,23 @@
       "measuredAt": "2026-11-02"
      }
     },
-    "ageDays": 54,
+    "ageDays": 55,
     "current": {
      "top": {
-      "avgReturnPct": -13.67,
+      "avgReturnPct": -11.21,
       "n": 49
      },
      "passed": {
-      "avgReturnPct": -12.09,
-      "n": 1464
+      "avgReturnPct": -10.08,
+      "n": 1474
      },
      "excluded": {
-      "avgReturnPct": 29.6,
-      "n": 248
+      "avgReturnPct": 30.96,
+      "n": 252
      },
      "benchmarkReturnPct": -29.81
     },
-    "measuredAt": "2026-11-26"
+    "measuredAt": "2026-11-27"
    },
    "2026-10-12": {
     "frozen": {
@@ -5066,23 +5185,23 @@
       "measuredAt": "2026-11-11"
      }
     },
-    "ageDays": 45,
+    "ageDays": 46,
     "current": {
      "top": {
-      "avgReturnPct": -10.45,
+      "avgReturnPct": -7.9,
       "n": 49
      },
      "passed": {
-      "avgReturnPct": -8.8,
-      "n": 1463
+      "avgReturnPct": -6.61,
+      "n": 1471
      },
      "excluded": {
-      "avgReturnPct": 34.06,
-      "n": 252
+      "avgReturnPct": 35.62,
+      "n": 256
      },
      "benchmarkReturnPct": -18.55
     },
-    "measuredAt": "2026-11-26"
+    "measuredAt": "2026-11-27"
    },
    "2026-10-13": {
     "frozen": {
@@ -5104,23 +5223,23 @@
       "measuredAt": "2026-11-12"
      }
     },
-    "ageDays": 44,
+    "ageDays": 45,
     "current": {
      "top": {
-      "avgReturnPct": -10.67,
+      "avgReturnPct": -8.05,
       "n": 48
      },
      "passed": {
-      "avgReturnPct": -8.87,
-      "n": 1460
+      "avgReturnPct": -6.66,
+      "n": 1468
      },
      "excluded": {
-      "avgReturnPct": 34.06,
-      "n": 252
+      "avgReturnPct": 35.62,
+      "n": 256
      },
      "benchmarkReturnPct": -18.55
     },
-    "measuredAt": "2026-11-26"
+    "measuredAt": "2026-11-27"
    },
    "2026-10-14": {
     "frozen": {
@@ -5142,23 +5261,23 @@
       "measuredAt": "2026-11-13"
      }
     },
-    "ageDays": 43,
+    "ageDays": 44,
     "current": {
      "top": {
-      "avgReturnPct": -8.99,
+      "avgReturnPct": -6.39,
       "n": 49
      },
      "passed": {
-      "avgReturnPct": -8.62,
-      "n": 1465
+      "avgReturnPct": -6.39,
+      "n": 1473
      },
      "excluded": {
-      "avgReturnPct": -12.29,
-      "n": 252
+      "avgReturnPct": -9.97,
+      "n": 256
      },
      "benchmarkReturnPct": -18.19
     },
-    "measuredAt": "2026-11-26"
+    "measuredAt": "2026-11-27"
    },
    "2026-10-15": {
     "frozen": {
@@ -5180,23 +5299,23 @@
       "measuredAt": "2026-11-16"
      }
     },
-    "ageDays": 42,
+    "ageDays": 43,
     "current": {
      "top": {
-      "avgReturnPct": -3.96,
+      "avgReturnPct": -1.03,
       "n": 49
      },
      "passed": {
-      "avgReturnPct": -4.5,
-      "n": 1462
+      "avgReturnPct": -2.1,
+      "n": 1469
      },
      "excluded": {
-      "avgReturnPct": -7.73,
-      "n": 251
+      "avgReturnPct": -5.21,
+      "n": 255
      },
      "benchmarkReturnPct": -11.5
     },
-    "measuredAt": "2026-11-26"
+    "measuredAt": "2026-11-27"
    },
    "2026-10-16": {
     "frozen": {
@@ -5218,23 +5337,23 @@
       "measuredAt": "2026-11-16"
      }
     },
-    "ageDays": 41,
+    "ageDays": 42,
     "current": {
      "top": {
-      "avgReturnPct": -7.13,
+      "avgReturnPct": -4.32,
       "n": 49
      },
      "passed": {
-      "avgReturnPct": -7.21,
-      "n": 1464
+      "avgReturnPct": -4.9,
+      "n": 1472
      },
      "excluded": {
-      "avgReturnPct": -9.89,
-      "n": 252
+      "avgReturnPct": -7.46,
+      "n": 256
      },
      "benchmarkReturnPct": -13.27
     },
-    "measuredAt": "2026-11-26"
+    "measuredAt": "2026-11-27"
    },
    "2026-10-19": {
     "frozen": {
@@ -5256,23 +5375,23 @@
       "measuredAt": "2026-11-18"
      }
     },
-    "ageDays": 38,
+    "ageDays": 39,
     "current": {
      "top": {
-      "avgReturnPct": -8.09,
+      "avgReturnPct": -5.47,
       "n": 48
      },
      "passed": {
-      "avgReturnPct": -6.8,
-      "n": 1468
+      "avgReturnPct": -4.46,
+      "n": 1477
      },
      "excluded": {
-      "avgReturnPct": -8.81,
-      "n": 248
+      "avgReturnPct": -6.37,
+      "n": 252
      },
      "benchmarkReturnPct": -11.47
     },
-    "measuredAt": "2026-11-26"
+    "measuredAt": "2026-11-27"
    },
    "2026-10-20": {
     "frozen": {
@@ -5294,23 +5413,23 @@
       "measuredAt": "2026-11-19"
      }
     },
-    "ageDays": 37,
+    "ageDays": 38,
     "current": {
      "top": {
-      "avgReturnPct": -8.09,
+      "avgReturnPct": -5.47,
       "n": 48
      },
      "passed": {
-      "avgReturnPct": -6.8,
-      "n": 1468
+      "avgReturnPct": -4.46,
+      "n": 1477
      },
      "excluded": {
-      "avgReturnPct": -8.81,
-      "n": 248
+      "avgReturnPct": -6.37,
+      "n": 252
      },
      "benchmarkReturnPct": -11.47
     },
-    "measuredAt": "2026-11-26"
+    "measuredAt": "2026-11-27"
    },
    "2026-10-21": {
     "frozen": {
@@ -5332,23 +5451,23 @@
       "measuredAt": "2026-11-20"
      }
     },
-    "ageDays": 36,
+    "ageDays": 37,
     "current": {
      "top": {
-      "avgReturnPct": -8.87,
+      "avgReturnPct": -6.29,
       "n": 48
      },
      "passed": {
-      "avgReturnPct": -6.97,
-      "n": 1467
+      "avgReturnPct": -4.64,
+      "n": 1476
      },
      "excluded": {
-      "avgReturnPct": -9.88,
-      "n": 247
+      "avgReturnPct": -7.47,
+      "n": 251
      },
      "benchmarkReturnPct": -14.3
     },
-    "measuredAt": "2026-11-26"
+    "measuredAt": "2026-11-27"
    },
    "2026-10-22": {
     "frozen": {
@@ -5370,23 +5489,23 @@
       "measuredAt": "2026-11-23"
      }
     },
-    "ageDays": 35,
+    "ageDays": 36,
     "current": {
      "top": {
-      "avgReturnPct": -7.13,
+      "avgReturnPct": -4.4,
       "n": 48
      },
      "passed": {
-      "avgReturnPct": -5.17,
-      "n": 1462
+      "avgReturnPct": -2.79,
+      "n": 1470
      },
      "excluded": {
-      "avgReturnPct": -7.68,
-      "n": 249
+      "avgReturnPct": -5.21,
+      "n": 252
      },
      "benchmarkReturnPct": -11.17
     },
-    "measuredAt": "2026-11-26"
+    "measuredAt": "2026-11-27"
    },
    "2026-10-23": {
     "frozen": {
@@ -5408,23 +5527,23 @@
       "measuredAt": "2026-11-23"
      }
     },
-    "ageDays": 34,
+    "ageDays": 35,
     "current": {
      "top": {
-      "avgReturnPct": -5.98,
+      "avgReturnPct": -3.2,
       "n": 48
      },
      "passed": {
-      "avgReturnPct": -3.86,
-      "n": 1464
+      "avgReturnPct": -1.45,
+      "n": 1472
      },
      "excluded": {
-      "avgReturnPct": -6.57,
-      "n": 248
+      "avgReturnPct": -4.06,
+      "n": 251
      },
      "benchmarkReturnPct": -11.43
     },
-    "measuredAt": "2026-11-26"
+    "measuredAt": "2026-11-27"
    },
    "2026-10-26": {
     "frozen": {
@@ -5446,23 +5565,23 @@
       "measuredAt": "2026-11-25"
      }
     },
-    "ageDays": 31,
+    "ageDays": 32,
     "current": {
      "top": {
-      "avgReturnPct": -2.93,
+      "avgReturnPct": -0.11,
       "n": 47
      },
      "passed": {
-      "avgReturnPct": -3.45,
-      "n": 1461
+      "avgReturnPct": -1.05,
+      "n": 1470
      },
      "excluded": {
-      "avgReturnPct": -5.16,
-      "n": 250
+      "avgReturnPct": -2.61,
+      "n": 253
      },
      "benchmarkReturnPct": -12.82
     },
-    "measuredAt": "2026-11-26"
+    "measuredAt": "2026-11-27"
    },
    "2026-10-27": {
     "frozen": {
@@ -5484,443 +5603,481 @@
       "measuredAt": "2026-11-26"
      }
     },
-    "ageDays": 30,
+    "ageDays": 31,
     "current": {
      "top": {
-      "avgReturnPct": -3.08,
+      "avgReturnPct": -0.24,
       "n": 47
      },
      "passed": {
-      "avgReturnPct": -5.16,
-      "n": 1465
+      "avgReturnPct": -2.83,
+      "n": 1474
      },
      "excluded": {
-      "avgReturnPct": -7.11,
-      "n": 247
+      "avgReturnPct": -4.63,
+      "n": 249
      },
      "benchmarkReturnPct": -18.24
     },
-    "measuredAt": "2026-11-26"
+    "measuredAt": "2026-11-27"
    },
    "2026-10-28": {
+    "frozen": {
+     "1m": {
+      "top": {
+       "avgReturnPct": 0.02,
+       "n": 48
+      },
+      "passed": {
+       "avgReturnPct": -1.26,
+       "n": 1472
+      },
+      "excluded": {
+       "avgReturnPct": -2.68,
+       "n": 250
+      },
+      "benchmarkReturnPct": -17.21,
+      "ageDays": 30,
+      "measuredAt": "2026-11-27"
+     }
+    },
+    "ageDays": 30,
+    "current": {
+     "top": {
+      "avgReturnPct": 0.02,
+      "n": 48
+     },
+     "passed": {
+      "avgReturnPct": -1.26,
+      "n": 1472
+     },
+     "excluded": {
+      "avgReturnPct": -2.68,
+      "n": 250
+     },
+     "benchmarkReturnPct": -17.21
+    },
+    "measuredAt": "2026-11-27"
+   },
+   "2026-10-29": {
     "frozen": {},
     "ageDays": 29,
     "current": {
      "top": {
-      "avgReturnPct": -2.65,
-      "n": 48
+      "avgReturnPct": 1.08,
+      "n": 50
      },
      "passed": {
-      "avgReturnPct": -3.63,
-      "n": 1464
+      "avgReturnPct": 0.9,
+      "n": 1541
      },
      "excluded": {
-      "avgReturnPct": -5.19,
-      "n": 247
+      "avgReturnPct": -0.0,
+      "n": 181
      },
-     "benchmarkReturnPct": -17.21
+     "benchmarkReturnPct": -14.22
     },
-    "measuredAt": "2026-11-26"
+    "measuredAt": "2026-11-27"
    },
-   "2026-10-29": {
+   "2026-10-30": {
     "frozen": {},
     "ageDays": 28,
     "current": {
      "top": {
-      "avgReturnPct": -1.87,
-      "n": 50
-     },
-     "passed": {
-      "avgReturnPct": -1.56,
-      "n": 1532
-     },
-     "excluded": {
-      "avgReturnPct": -2.63,
-      "n": 180
-     },
-     "benchmarkReturnPct": -14.22
-    },
-    "measuredAt": "2026-11-26"
-   },
-   "2026-10-30": {
-    "frozen": {},
-    "ageDays": 27,
-    "current": {
-     "top": {
-      "avgReturnPct": -1.87,
-      "n": 50
-     },
-     "passed": {
-      "avgReturnPct": -1.8,
-      "n": 1531
-     },
-     "excluded": {
-      "avgReturnPct": -2.63,
-      "n": 180
-     },
-     "benchmarkReturnPct": -14.22
-    },
-    "measuredAt": "2026-11-26"
-   },
-   "2026-11-02": {
-    "frozen": {},
-    "ageDays": 24,
-    "current": {
-     "top": {
-      "avgReturnPct": -1.62,
-      "n": 50
-     },
-     "passed": {
-      "avgReturnPct": -1.09,
-      "n": 1535
-     },
-     "excluded": {
-      "avgReturnPct": -2.24,
-      "n": 179
-     },
-     "benchmarkReturnPct": -12.98
-    },
-    "measuredAt": "2026-11-26"
-   },
-   "2026-11-03": {
-    "frozen": {},
-    "ageDays": 23,
-    "current": {
-     "top": {
-      "avgReturnPct": -2.41,
-      "n": 50
-     },
-     "passed": {
-      "avgReturnPct": -2.29,
-      "n": 1535
-     },
-     "excluded": {
-      "avgReturnPct": -3.4,
-      "n": 180
-     },
-     "benchmarkReturnPct": -13.51
-    },
-    "measuredAt": "2026-11-26"
-   },
-   "2026-11-04": {
-    "frozen": {},
-    "ageDays": 22,
-    "current": {
-     "top": {
-      "avgReturnPct": -0.09,
-      "n": 50
-     },
-     "passed": {
-      "avgReturnPct": 0.12,
-      "n": 1533
-     },
-     "excluded": {
-      "avgReturnPct": -0.42,
-      "n": 180
-     },
-     "benchmarkReturnPct": -8.69
-    },
-    "measuredAt": "2026-11-26"
-   },
-   "2026-11-05": {
-    "frozen": {},
-    "ageDays": 21,
-    "current": {
-     "top": {
-      "avgReturnPct": 1.62,
-      "n": 50
-     },
-     "passed": {
-      "avgReturnPct": 3.73,
-      "n": 1532
-     },
-     "excluded": {
-      "avgReturnPct": 3.02,
-      "n": 179
-     },
-     "benchmarkReturnPct": -2.85
-    },
-    "measuredAt": "2026-11-26"
-   },
-   "2026-11-06": {
-    "frozen": {},
-    "ageDays": 20,
-    "current": {
-     "top": {
-      "avgReturnPct": 1.62,
-      "n": 50
-     },
-     "passed": {
-      "avgReturnPct": 3.73,
-      "n": 1531
-     },
-     "excluded": {
-      "avgReturnPct": 2.57,
-      "n": 177
-     },
-     "benchmarkReturnPct": -2.85
-    },
-    "measuredAt": "2026-11-26"
-   },
-   "2026-11-09": {
-    "frozen": {},
-    "ageDays": 17,
-    "current": {
-     "top": {
-      "avgReturnPct": 0.84,
+      "avgReturnPct": 1.08,
       "n": 50
      },
      "passed": {
       "avgReturnPct": 0.66,
+      "n": 1540
+     },
+     "excluded": {
+      "avgReturnPct": -0.0,
+      "n": 181
+     },
+     "benchmarkReturnPct": -14.22
+    },
+    "measuredAt": "2026-11-27"
+   },
+   "2026-11-02": {
+    "frozen": {},
+    "ageDays": 25,
+    "current": {
+     "top": {
+      "avgReturnPct": 1.34,
+      "n": 50
+     },
+     "passed": {
+      "avgReturnPct": 1.42,
+      "n": 1545
+     },
+     "excluded": {
+      "avgReturnPct": 0.3,
+      "n": 181
+     },
+     "benchmarkReturnPct": -12.98
+    },
+    "measuredAt": "2026-11-27"
+   },
+   "2026-11-03": {
+    "frozen": {},
+    "ageDays": 24,
+    "current": {
+     "top": {
+      "avgReturnPct": 0.51,
+      "n": 50
+     },
+     "passed": {
+      "avgReturnPct": 0.18,
+      "n": 1545
+     },
+     "excluded": {
+      "avgReturnPct": -0.83,
+      "n": 183
+     },
+     "benchmarkReturnPct": -13.51
+    },
+    "measuredAt": "2026-11-27"
+   },
+   "2026-11-04": {
+    "frozen": {},
+    "ageDays": 23,
+    "current": {
+     "top": {
+      "avgReturnPct": 3.01,
+      "n": 50
+     },
+     "passed": {
+      "avgReturnPct": 2.72,
+      "n": 1543
+     },
+     "excluded": {
+      "avgReturnPct": 2.29,
+      "n": 181
+     },
+     "benchmarkReturnPct": -8.69
+    },
+    "measuredAt": "2026-11-27"
+   },
+   "2026-11-05": {
+    "frozen": {},
+    "ageDays": 22,
+    "current": {
+     "top": {
+      "avgReturnPct": 4.82,
+      "n": 50
+     },
+     "passed": {
+      "avgReturnPct": 6.48,
+      "n": 1541
+     },
+     "excluded": {
+      "avgReturnPct": 5.97,
+      "n": 179
+     },
+     "benchmarkReturnPct": -2.85
+    },
+    "measuredAt": "2026-11-27"
+   },
+   "2026-11-06": {
+    "frozen": {},
+    "ageDays": 21,
+    "current": {
+     "top": {
+      "avgReturnPct": 4.82,
+      "n": 50
+     },
+     "passed": {
+      "avgReturnPct": 6.49,
       "n": 1539
      },
      "excluded": {
-      "avgReturnPct": -0.44,
+      "avgReturnPct": 5.52,
+      "n": 177
+     },
+     "benchmarkReturnPct": -2.85
+    },
+    "measuredAt": "2026-11-27"
+   },
+   "2026-11-09": {
+    "frozen": {},
+    "ageDays": 18,
+    "current": {
+     "top": {
+      "avgReturnPct": 3.7,
+      "n": 50
+     },
+     "passed": {
+      "avgReturnPct": 3.26,
+      "n": 1550
+     },
+     "excluded": {
+      "avgReturnPct": 2.34,
       "n": 177
      },
      "benchmarkReturnPct": -6.17
     },
-    "measuredAt": "2026-11-26"
+    "measuredAt": "2026-11-27"
    },
    "2026-11-10": {
+    "frozen": {},
+    "ageDays": 17,
+    "current": {
+     "top": {
+      "avgReturnPct": 1.68,
+      "n": 50
+     },
+     "passed": {
+      "avgReturnPct": 0.94,
+      "n": 1552
+     },
+     "excluded": {
+      "avgReturnPct": 0.04,
+      "n": 181
+     },
+     "benchmarkReturnPct": -8.55
+    },
+    "measuredAt": "2026-11-27"
+   },
+   "2026-11-11": {
     "frozen": {},
     "ageDays": 16,
     "current": {
      "top": {
-      "avgReturnPct": -1.06,
+      "avgReturnPct": 1.43,
       "n": 50
      },
      "passed": {
-      "avgReturnPct": -1.56,
-      "n": 1540
+      "avgReturnPct": 1.94,
+      "n": 1550
      },
      "excluded": {
-      "avgReturnPct": -2.59,
+      "avgReturnPct": 0.89,
       "n": 180
      },
-     "benchmarkReturnPct": -8.55
+     "benchmarkReturnPct": -7.99
     },
-    "measuredAt": "2026-11-26"
+    "measuredAt": "2026-11-27"
    },
-   "2026-11-11": {
+   "2026-11-12": {
     "frozen": {},
     "ageDays": 15,
     "current": {
      "top": {
-      "avgReturnPct": -1.41,
+      "avgReturnPct": 2.94,
       "n": 50
      },
      "passed": {
-      "avgReturnPct": -0.6,
-      "n": 1539
+      "avgReturnPct": 1.57,
+      "n": 1546
      },
      "excluded": {
-      "avgReturnPct": -1.71,
-      "n": 179
+      "avgReturnPct": 0.82,
+      "n": 188
      },
-     "benchmarkReturnPct": -7.99
+     "benchmarkReturnPct": -7.09
     },
-    "measuredAt": "2026-11-26"
+    "measuredAt": "2026-11-27"
    },
-   "2026-11-12": {
+   "2026-11-13": {
     "frozen": {},
     "ageDays": 14,
     "current": {
      "top": {
-      "avgReturnPct": 0.19,
+      "avgReturnPct": 1.43,
       "n": 50
      },
      "passed": {
-      "avgReturnPct": -0.91,
-      "n": 1533
+      "avgReturnPct": 1.51,
+      "n": 1536
      },
      "excluded": {
-      "avgReturnPct": -1.86,
-      "n": 187
+      "avgReturnPct": 1.56,
+      "n": 193
      },
      "benchmarkReturnPct": -7.09
     },
-    "measuredAt": "2026-11-26"
-   },
-   "2026-11-13": {
-    "frozen": {},
-    "ageDays": 13,
-    "current": {
-     "top": {
-      "avgReturnPct": -1.42,
-      "n": 49
-     },
-     "passed": {
-      "avgReturnPct": -0.97,
-      "n": 1524
-     },
-     "excluded": {
-      "avgReturnPct": -1.18,
-      "n": 192
-     },
-     "benchmarkReturnPct": -7.09
-    },
-    "measuredAt": "2026-11-26"
+    "measuredAt": "2026-11-27"
    },
    "2026-11-16": {
+    "frozen": {},
+    "ageDays": 11,
+    "current": {
+     "top": {
+      "avgReturnPct": 8.13,
+      "n": 50
+     },
+     "passed": {
+      "avgReturnPct": 6.7,
+      "n": 1519
+     },
+     "excluded": {
+      "avgReturnPct": 6.37,
+      "n": 195
+     },
+     "benchmarkReturnPct": -1.06
+    },
+    "measuredAt": "2026-11-27"
+   },
+   "2026-11-17": {
     "frozen": {},
     "ageDays": 10,
     "current": {
      "top": {
-      "avgReturnPct": 4.94,
-      "n": 49
+      "avgReturnPct": 6.01,
+      "n": 50
      },
      "passed": {
-      "avgReturnPct": 3.97,
-      "n": 1515
+      "avgReturnPct": 5.58,
+      "n": 1524
      },
      "excluded": {
-      "avgReturnPct": 3.47,
-      "n": 194
-     },
-     "benchmarkReturnPct": -1.06
-    },
-    "measuredAt": "2026-11-26"
-   },
-   "2026-11-17": {
-    "frozen": {},
-    "ageDays": 9,
-    "current": {
-     "top": {
-      "avgReturnPct": 2.94,
-      "n": 49
-     },
-     "passed": {
-      "avgReturnPct": 2.91,
-      "n": 1519
-     },
-     "excluded": {
-      "avgReturnPct": 2.6,
+      "avgReturnPct": 5.51,
       "n": 195
      },
      "benchmarkReturnPct": -2.99
     },
-    "measuredAt": "2026-11-26"
+    "measuredAt": "2026-11-27"
    },
    "2026-11-18": {
     "frozen": {},
-    "ageDays": 8,
+    "ageDays": 9,
     "current": {
      "top": {
-      "avgReturnPct": 0.88,
-      "n": 48
+      "avgReturnPct": 3.66,
+      "n": 50
      },
      "passed": {
-      "avgReturnPct": 1.11,
-      "n": 1524
+      "avgReturnPct": 3.72,
+      "n": 1531
      },
      "excluded": {
-      "avgReturnPct": 1.19,
+      "avgReturnPct": 4.11,
       "n": 193
      },
      "benchmarkReturnPct": -4.32
     },
-    "measuredAt": "2026-11-26"
+    "measuredAt": "2026-11-27"
    },
    "2026-11-19": {
+    "frozen": {},
+    "ageDays": 8,
+    "current": {
+     "top": {
+      "avgReturnPct": 8.08,
+      "n": 50
+     },
+     "passed": {
+      "avgReturnPct": 7.96,
+      "n": 1517
+     },
+     "excluded": {
+      "avgReturnPct": 8.75,
+      "n": 190
+     },
+     "benchmarkReturnPct": 0.94
+    },
+    "measuredAt": "2026-11-27"
+   },
+   "2026-11-20": {
     "frozen": {},
     "ageDays": 7,
     "current": {
      "top": {
-      "avgReturnPct": 5.11,
-      "n": 49
+      "avgReturnPct": 8.26,
+      "n": 50
      },
      "passed": {
-      "avgReturnPct": 5.17,
-      "n": 1514
+      "avgReturnPct": 8.0,
+      "n": 1503
      },
      "excluded": {
-      "avgReturnPct": 5.67,
-      "n": 190
-     },
-     "benchmarkReturnPct": 0.94
-    },
-    "measuredAt": "2026-11-26"
-   },
-   "2026-11-20": {
-    "frozen": {},
-    "ageDays": 6,
-    "current": {
-     "top": {
-      "avgReturnPct": 5.22,
-      "n": 49
-     },
-     "passed": {
-      "avgReturnPct": 5.21,
-      "n": 1502
-     },
-     "excluded": {
-      "avgReturnPct": 5.63,
+      "avgReturnPct": 8.71,
       "n": 187
      },
      "benchmarkReturnPct": 0.94
     },
-    "measuredAt": "2026-11-26"
+    "measuredAt": "2026-11-27"
    },
    "2026-11-23": {
     "frozen": {},
-    "ageDays": 3,
+    "ageDays": 4,
     "current": {
      "top": {
-      "avgReturnPct": 3.21,
+      "avgReturnPct": 6.74,
       "n": 50
      },
      "passed": {
-      "avgReturnPct": 4.02,
-      "n": 1509
+      "avgReturnPct": 6.74,
+      "n": 1510
      },
      "excluded": {
-      "avgReturnPct": 3.92,
+      "avgReturnPct": 6.81,
       "n": 194
      },
      "benchmarkReturnPct": -1.8
     },
-    "measuredAt": "2026-11-26"
+    "measuredAt": "2026-11-27"
    },
    "2026-11-24": {
     "frozen": {},
-    "ageDays": 2,
+    "ageDays": 3,
     "current": {
      "top": {
-      "avgReturnPct": 5.07,
+      "avgReturnPct": 8.74,
       "n": 50
      },
      "passed": {
-      "avgReturnPct": 5.52,
+      "avgReturnPct": 8.36,
       "n": 1504
      },
      "excluded": {
-      "avgReturnPct": 6.04,
+      "avgReturnPct": 8.93,
       "n": 192
      },
      "benchmarkReturnPct": 4.64
     },
-    "measuredAt": "2026-11-26"
+    "measuredAt": "2026-11-27"
    },
    "2026-11-25": {
     "frozen": {},
-    "ageDays": 1,
+    "ageDays": 2,
     "current": {
      "top": {
-      "avgReturnPct": 4.65,
+      "avgReturnPct": 8.11,
       "n": 50
      },
      "passed": {
-      "avgReturnPct": 5.16,
-      "n": 1507
+      "avgReturnPct": 7.97,
+      "n": 1506
      },
      "excluded": {
-      "avgReturnPct": 5.27,
+      "avgReturnPct": 8.16,
       "n": 190
      },
      "benchmarkReturnPct": 4.34
     },
-    "measuredAt": "2026-11-26"
+    "measuredAt": "2026-11-27"
+   },
+   "2026-11-26": {
+    "frozen": {},
+    "ageDays": 1,
+    "current": {
+     "top": {
+      "avgReturnPct": 3.36,
+      "n": 50
+     },
+     "passed": {
+      "avgReturnPct": 2.62,
+      "n": 1531
+     },
+     "excluded": {
+      "avgReturnPct": 2.74,
+      "n": 196
+     },
+     "benchmarkReturnPct": 0.0
+    },
+    "measuredAt": "2026-11-27"
    }
   }
  }
