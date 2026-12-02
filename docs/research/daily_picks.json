@@ -1,40 +1,14 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-01T17:24:57.997606+00:00",
+ "generatedAt": "2026-12-02T05:00:39.638998+00:00",
  "latest": {
   "kr": {
    "market": "kr",
    "regime": "RED",
-   "gate": "비우호적",
-   "candidates": 76,
-   "suitable": 3,
+   "gate": "중립",
+   "candidates": 73,
+   "suitable": 2,
    "picks": [
-    {
-     "code": "093320",
-     "name": "케이아이엔엑스",
-     "market": "KOSDAQ",
-     "price": 171600.0,
-     "score": 3,
-     "strategies": {
-      "sepa": [
-       "TREND"
-      ],
-      "multifactor": [
-       "WATCH",
-       "CONTROL"
-      ]
-     },
-     "funnelRank": null,
-     "entry": {
-      "riskPct": 2.0,
-      "riskSource": "SEPA",
-      "verdict": "WATCH",
-      "chase": [],
-      "liquidityOk": true,
-      "zone": "WATCH"
-     },
-     "reject": null
-    },
     {
      "code": "461300",
      "name": "아이스크림미디어",
@@ -77,10 +51,10 @@
     }
    ],
    "rejectSummary": {
-    "손절폭 8% 초과": 72,
+    "손절폭 8% 초과": 70,
     "손절폭 0 이하(계산 불가)": 1
    },
-   "shortfall": null,
+   "shortfall": "진입 적합 종목이 2개뿐입니다(후보 73개 중). 억지로 채우지 않았습니다.",
    "session": "2026-11-27",
    "poolPrices": {
     "053800": 178000.0,
@@ -88,14 +62,12 @@
     "134580": 1970.0,
     "209640": 3900.0,
     "136150": 6330.0,
-    "093320": 171600.0,
-    "000400": 2600.0,
-    "003490": 31100.0,
+    "000400": 2705.0,
+    "028050": 60900.0,
     "089860": 58700.0,
-    "028050": 61400.0,
-    "192820": 322500.0,
-    "008930": 60300.0,
-    "092870": 62000.0,
+    "192820": 327000.0,
+    "008930": 61600.0,
+    "092870": 62700.0,
     "484120": 16610.0,
     "079810": 3190.0,
     "234030": 2445.0,
@@ -141,24 +113,23 @@
     "009160": 5520.0,
     "108230": 2605.0,
     "049950": 12060.0,
-    "251970": 80900.0,
-    "012030": 2485.0,
-    "036540": 9420.0,
-    "077500": 11490.0,
+    "251970": 79200.0,
+    "005430": 109100.0,
+    "029460": 50800.0,
+    "012030": 2515.0,
+    "036540": 9500.0,
+    "077500": 11290.0,
     "104700": 11590.0,
-    "003350": 14130.0,
-    "051160": 17160.0,
-    "005430": 107100.0,
-    "204620": 6570.0,
-    "290550": 35800.0,
-    "141000": 12120.0,
-    "180640": 274500.0,
-    "052460": 7380.0,
-    "263860": 48400.0,
-    "029460": 50400.0,
+    "089890": 40100.0,
+    "051160": 17450.0,
+    "141000": 11880.0,
+    "290550": 35350.0,
+    "180640": 269500.0,
+    "263860": 47450.0,
+    "052460": 8070.0,
     "489460": 17240.0,
-    "042510": 21550.0,
-    "036710": 6930.0
+    "042510": 21450.0,
+    "036710": 7000.0
    },
    "directComputed": [
     "032580",
@@ -207,7 +178,7 @@
       },
       {
        "kind": "sector",
-       "text": "업종 IT 서비스 강세: 50일선 위 60%, 평균 RS 56, 17개 업종 중 5위 (점수 +1)"
+       "text": "업종 IT 서비스 강세: 50일선 위 71%, 평균 RS 57, 17개 업종 중 3위 (점수 +1)"
       },
       {
        "kind": "market",
@@ -254,68 +225,11 @@
       },
       {
        "kind": "sector",
-       "text": "업종 오락·문화 강세: 50일선 위 88%, 평균 RS 64, 17개 업종 중 2위 (점수 +1)"
+       "text": "업종 오락·문화 강세: 50일선 위 75%, 평균 RS 55, 17개 업종 중 2위 (점수 +1)"
       },
       {
        "kind": "market",
        "text": "시장 KOSPI RED (점수 -1)"
-      },
-      {
-       "kind": "macro",
-       "text": "매크로 리스크오프 (VIX 21.4, 달러지수 104.2, 원/달러 1,326, 미 10년 4.94%) — 참고, 점수 아님"
-      }
-     ]
-    },
-    {
-     "code": "093320",
-     "name": "케이아이엔엑스",
-     "market": "KOSDAQ",
-     "price": 171600.0,
-     "score": 3,
-     "strategies": {
-      "sepa": [
-       "TREND"
-      ],
-      "multifactor": [
-       "WATCH",
-       "CONTROL"
-      ]
-     },
-     "funnelRank": null,
-     "entry": {
-      "riskPct": 2.0,
-      "riskSource": "SEPA",
-      "verdict": "WATCH",
-      "chase": [],
-      "liquidityOk": true,
-      "zone": "WATCH"
-     },
-     "v2": {
-      "score": 2,
-      "sector": null,
-      "sectorAdj": 0,
-      "marketAdj": -1
-     },
-     "why": [
-      {
-       "kind": "strategy",
-       "text": "SEPA, 멀티팩터 선정 (v1 점수 3)"
-      },
-      {
-       "kind": "entry",
-       "text": "손절폭 2.00%(SEPA), 추격·NO-GO·유동성 조건 통과"
-      },
-      {
-       "kind": "sector",
-       "text": "업종을 알 수 없어 섹터 점수 0"
-      },
-      {
-       "kind": "market",
-       "text": "시장 KOSDAQ RED (점수 -1)"
-      },
-      {
-       "kind": "consensus",
-       "text": "컨센서스(네이버, 12/01): 2026년 EPS 추정 5,266원 (참고, 점수 아님)"
       },
       {
        "kind": "macro",
@@ -343,7 +257,7 @@
      },
      "funnelRank": 39,
      "entry": {
-      "riskPct": 48.42,
+      "riskPct": 50.72,
       "riskSource": "SEPA",
       "verdict": "NO-GO",
       "chase": [
@@ -366,7 +280,7 @@
       },
       {
        "kind": "entry",
-       "text": "손절폭 48.42%(SEPA) → 권고 비중 17% (8% 초과분은 8%÷손절폭으로 축소)"
+       "text": "손절폭 50.72%(SEPA) → 권고 비중 16% (8% 초과분은 8%÷손절폭으로 축소)"
       },
       {
        "kind": "entry",
@@ -374,7 +288,7 @@
       },
       {
        "kind": "sector",
-       "text": "업종 IT 서비스 강세: 50일선 위 60%, 평균 RS 56, 17개 업종 중 5위 (점수 +1)"
+       "text": "업종 IT 서비스 강세: 50일선 위 71%, 평균 RS 57, 17개 업종 중 3위 (점수 +1)"
       },
       {
        "kind": "market",
@@ -385,7 +299,7 @@
        "text": "매크로 리스크오프 (VIX 21.4, 달러지수 104.2, 원/달러 1,326, 미 10년 4.94%) — 참고, 점수 아님"
       }
      ],
-     "weight": 0.17
+     "weight": 0.16
     },
     {
      "code": "150900",
@@ -401,7 +315,7 @@
      },
      "funnelRank": 1,
      "entry": {
-      "riskPct": 36.36,
+      "riskPct": 37.38,
       "riskSource": "SEPA",
       "verdict": "NO-GO",
       "chase": [
@@ -423,7 +337,7 @@
       },
       {
        "kind": "entry",
-       "text": "손절폭 36.36%(SEPA) → 권고 비중 22% (8% 초과분은 8%÷손절폭으로 축소)"
+       "text": "손절폭 37.38%(SEPA) → 권고 비중 21% (8% 초과분은 8%÷손절폭으로 축소)"
       },
       {
        "kind": "entry",
@@ -431,7 +345,7 @@
       },
       {
        "kind": "sector",
-       "text": "업종 IT 서비스 강세: 50일선 위 60%, 평균 RS 56, 17개 업종 중 5위 (점수 +1)"
+       "text": "업종 IT 서비스 강세: 50일선 위 71%, 평균 RS 57, 17개 업종 중 3위 (점수 +1)"
       },
       {
        "kind": "market",
@@ -442,35 +356,36 @@
        "text": "매크로 리스크오프 (VIX 21.4, 달러지수 104.2, 원/달러 1,326, 미 10년 4.94%) — 참고, 점수 아님"
       }
      ],
-     "weight": 0.22
+     "weight": 0.21
     },
     {
-     "code": "089860",
-     "name": "롯데렌탈",
-     "market": "KOSPI",
-     "price": 58700.0,
+     "code": "092870",
+     "name": "엑시콘",
+     "market": "KOSDAQ",
+     "price": 62700.0,
      "score": 3,
      "strategies": {
       "sepa": [
        "TREND"
       ],
       "multifactor": [
-       "WATCH"
+       "WATCH",
+       "CONTROL"
       ]
      },
      "funnelRank": null,
      "entry": {
-      "riskPct": 16.52,
+      "riskPct": 30.15,
       "riskSource": "SEPA",
       "verdict": "NO-GO",
       "chase": [],
       "liquidityOk": true,
-      "zone": "BREAKOUT_ZONE"
+      "zone": "SETUP"
      },
      "v2": {
-      "score": 3,
-      "sector": "일반서비스",
-      "sectorAdj": 1,
+      "score": 2,
+      "sector": "기계·장비",
+      "sectorAdj": 0,
       "marketAdj": -1
      },
      "why": [
@@ -480,7 +395,7 @@
       },
       {
        "kind": "entry",
-       "text": "손절폭 16.52%(SEPA) → 권고 비중 48% (8% 초과분은 8%÷손절폭으로 축소)"
+       "text": "손절폭 30.15%(SEPA) → 권고 비중 27% (8% 초과분은 8%÷손절폭으로 축소)"
       },
       {
        "kind": "entry",
@@ -488,28 +403,28 @@
       },
       {
        "kind": "sector",
-       "text": "업종 일반서비스 강세: 50일선 위 69%, 평균 RS 52, 17개 업종 중 4위 (점수 +1)"
+       "text": "업종 기계·장비 중간: 50일선 위 47%, 평균 RS 58, 17개 업종 중 7위 (점수 +0)"
       },
       {
        "kind": "market",
-       "text": "시장 KOSPI RED (점수 -1)"
+       "text": "시장 KOSDAQ RED (점수 -1)"
       },
       {
        "kind": "consensus",
-       "text": "컨센서스(네이버, 12/01): 2026년 EPS 추정 3,517원 · 평균 목표가 58,250원 (현재가 대비 -1%) · 투자의견 평균 4.0/5 (참고, 점수 아님)"
+       "text": "컨센서스(네이버, 12/02): 2026년 EPS 추정 2,406원 · 평균 목표가 68,000원 (현재가 대비 +8%) · 투자의견 평균 4.0/5 (참고, 점수 아님)"
       },
       {
        "kind": "macro",
        "text": "매크로 리스크오프 (VIX 21.4, 달러지수 104.2, 원/달러 1,326, 미 10년 4.94%) — 참고, 점수 아님"
       }
      ],
-     "weight": 0.48
+     "weight": 0.27
     }
    ],
    "v3": {
-    "candidates": 26,
+    "candidates": 21,
     "skipped": {
-     "유동성 부족": 2,
+     "유동성 부족": 4,
      "손절폭 미확인": 0
     }
    },
@@ -521,8 +436,8 @@
    },
    "context": {
     "regimes": {
-     "KOSDAQ": "RED",
-     "KOSPI": "RED"
+     "KOSPI": "RED",
+     "KOSDAQ": "RED"
     },
     "macro": {
      "label": "리스크오프",
@@ -537,20 +452,20 @@
      ]
     },
     "consensus": {
-     "known": 31,
-     "candidates": 76
+     "known": 29,
+     "candidates": 73
     },
     "sectorCoverage": {
-     "known": 69,
-     "candidates": 76
+     "known": 71,
+     "candidates": 73
     },
     "sectors": [
      {
       "sector": "운송·창고",
       "n": 12,
       "above50Pct": 83.3,
-      "avgRs": 70.3,
-      "strength": 76.8,
+      "avgRs": 66.7,
+      "strength": 75.0,
       "rank": 1,
       "of": 17,
       "adj": 1
@@ -558,49 +473,49 @@
      {
       "sector": "오락·문화",
       "n": 8,
-      "above50Pct": 87.5,
-      "avgRs": 64.0,
-      "strength": 75.7,
+      "above50Pct": 75.0,
+      "avgRs": 54.8,
+      "strength": 64.9,
       "rank": 2,
       "of": 17,
       "adj": 1
      },
      {
-      "sector": "음식료·담배",
-      "n": 7,
-      "above50Pct": 71.4,
-      "avgRs": 51.1,
-      "strength": 61.2,
+      "sector": "IT 서비스",
+      "n": 51,
+      "above50Pct": 70.6,
+      "avgRs": 56.8,
+      "strength": 63.7,
       "rank": 3,
       "of": 17,
       "adj": 1
      },
      {
-      "sector": "일반서비스",
-      "n": 35,
-      "above50Pct": 68.6,
-      "avgRs": 52.3,
-      "strength": 60.5,
+      "sector": "음식료·담배",
+      "n": 9,
+      "above50Pct": 66.7,
+      "avgRs": 47.4,
+      "strength": 57.0,
       "rank": 4,
-      "of": 17,
-      "adj": 1
-     },
-     {
-      "sector": "IT 서비스",
-      "n": 53,
-      "above50Pct": 60.4,
-      "avgRs": 55.6,
-      "strength": 58.0,
-      "rank": 5,
       "of": 17,
       "adj": 1
      },
      {
       "sector": "증권",
       "n": 8,
-      "above50Pct": 62.5,
-      "avgRs": 40.4,
-      "strength": 51.4,
+      "above50Pct": 75.0,
+      "avgRs": 37.3,
+      "strength": 56.1,
+      "rank": 5,
+      "of": 17,
+      "adj": 1
+     },
+     {
+      "sector": "일반서비스",
+      "n": 36,
+      "above50Pct": 63.9,
+      "avgRs": 47.8,
+      "strength": 55.8,
       "rank": 6,
       "of": 17,
       "adj": 0
@@ -608,109 +523,109 @@
      {
       "sector": "기계·장비",
       "n": 79,
-      "above50Pct": 41.8,
-      "avgRs": 56.2,
-      "strength": 49.0,
+      "above50Pct": 46.8,
+      "avgRs": 58.5,
+      "strength": 52.6,
       "rank": 7,
-      "of": 17,
-      "adj": 0
-     },
-     {
-      "sector": "제약",
-      "n": 37,
-      "above50Pct": 54.1,
-      "avgRs": 43.6,
-      "strength": 48.8,
-      "rank": 8,
       "of": 17,
       "adj": 0
      },
      {
       "sector": "의료·정밀기기",
       "n": 15,
-      "above50Pct": 40.0,
-      "avgRs": 57.4,
-      "strength": 48.7,
+      "above50Pct": 46.7,
+      "avgRs": 53.1,
+      "strength": 49.9,
+      "rank": 8,
+      "of": 17,
+      "adj": 0
+     },
+     {
+      "sector": "제약",
+      "n": 41,
+      "above50Pct": 53.7,
+      "avgRs": 40.5,
+      "strength": 47.1,
       "rank": 9,
       "of": 17,
       "adj": 0
      },
      {
-      "sector": "금융",
-      "n": 38,
-      "above50Pct": 42.1,
-      "avgRs": 49.2,
-      "strength": 45.7,
+      "sector": "보험",
+      "n": 9,
+      "above50Pct": 33.3,
+      "avgRs": 56.0,
+      "strength": 44.7,
       "rank": 10,
       "of": 17,
       "adj": 0
      },
      {
-      "sector": "보험",
-      "n": 7,
-      "above50Pct": 28.6,
-      "avgRs": 57.4,
-      "strength": 43.0,
+      "sector": "금융",
+      "n": 40,
+      "above50Pct": 40.0,
+      "avgRs": 46.5,
+      "strength": 43.2,
       "rank": 11,
       "of": 17,
       "adj": 0
      },
      {
       "sector": "화학",
-      "n": 52,
-      "above50Pct": 38.5,
-      "avgRs": 47.6,
-      "strength": 43.0,
+      "n": 55,
+      "above50Pct": 40.0,
+      "avgRs": 45.5,
+      "strength": 42.7,
       "rank": 12,
       "of": 17,
       "adj": 0
      },
      {
       "sector": "전기·전자",
-      "n": 119,
-      "above50Pct": 26.9,
-      "avgRs": 55.2,
-      "strength": 41.1,
+      "n": 122,
+      "above50Pct": 28.7,
+      "avgRs": 54.6,
+      "strength": 41.7,
       "rank": 13,
-      "of": 17,
-      "adj": -1
-     },
-     {
-      "sector": "유통",
-      "n": 25,
-      "above50Pct": 32.0,
-      "avgRs": 46.9,
-      "strength": 39.4,
-      "rank": 14,
       "of": 17,
       "adj": -1
      },
      {
       "sector": "운송장비·부품",
       "n": 27,
-      "above50Pct": 37.0,
-      "avgRs": 39.2,
-      "strength": 38.1,
-      "rank": 15,
+      "above50Pct": 40.7,
+      "avgRs": 38.4,
+      "strength": 39.6,
+      "rank": 14,
       "of": 17,
       "adj": -1
      },
      {
       "sector": "건설",
-      "n": 11,
-      "above50Pct": 18.2,
-      "avgRs": 51.8,
-      "strength": 35.0,
+      "n": 13,
+      "above50Pct": 23.1,
+      "avgRs": 54.1,
+      "strength": 38.6,
+      "rank": 15,
+      "of": 17,
+      "adj": -1
+     },
+     {
+      "sector": "유통",
+      "n": 25,
+      "above50Pct": 24.0,
+      "avgRs": 43.5,
+      "strength": 33.8,
       "rank": 16,
       "of": 17,
       "adj": -1
      },
      {
       "sector": "금속",
-      "n": 21,
-      "above50Pct": 19.0,
-      "avgRs": 41.6,
-      "strength": 30.3,
+      "n": 22,
+      "above50Pct": 18.2,
+      "avgRs": 43.4,
+      "strength": 30.8,
       "rank": 17,
       "of": 17,
       "adj": -1
@@ -720,49 +635,23 @@
   },
   "us": {
    "market": "us",
-   "regime": "RED",
+   "regime": "RECOVERY",
    "gate": "중립",
-   "candidates": 92,
-   "suitable": 11,
+   "candidates": 91,
+   "suitable": 10,
    "picks": [
-    {
-     "code": "PTC",
-     "name": "PTC Inc.",
-     "market": "US",
-     "price": 196.5200042724609,
-     "score": 3,
-     "strategies": {
-      "sepa": [
-       "READY",
-       "TREND"
-      ],
-      "technical": [
-       "관찰"
-      ]
-     },
-     "funnelRank": null,
-     "entry": {
-      "riskPct": 1.89,
-      "riskSource": "SEPA",
-      "verdict": "WATCH",
-      "chase": [],
-      "liquidityOk": true,
-      "zone": "READY"
-     },
-     "reject": null
-    },
     {
      "code": "TRC",
      "name": "TEJON RANCH CO",
      "market": "NYSE",
-     "price": 16.65999984741211,
+     "price": 16.899999618530273,
      "score": 2,
      "strategies": {
-      "funnel": 5
+      "funnel": 4
      },
-     "funnelRank": 5,
+     "funnelRank": 4,
      "entry": {
-      "riskPct": 7.1,
+      "riskPct": 7.96,
       "riskSource": "직접 계산",
       "verdict": null,
       "chase": [],
@@ -775,14 +664,14 @@
      "code": "WK",
      "name": "WORKIVA INC",
      "market": "NYSE",
-     "price": 68.16000366210938,
+     "price": 67.20999908447266,
      "score": 2,
      "strategies": {
-      "funnel": 13
+      "funnel": 12
      },
-     "funnelRank": 13,
+     "funnelRank": 12,
      "entry": {
-      "riskPct": 7.78,
+      "riskPct": 7.82,
       "riskSource": "직접 계산",
       "verdict": null,
       "chase": [],
@@ -790,108 +679,127 @@
       "zone": null
      },
      "reject": null
+    },
+    {
+     "code": "DOC",
+     "name": "HEALTHPEAK PROPERTIES, INC.",
+     "market": "NYSE",
+     "price": 20.309999465942383,
+     "score": 2,
+     "strategies": {
+      "funnel": 15
+     },
+     "funnelRank": 15,
+     "entry": {
+      "riskPct": 7.59,
+      "riskSource": "SEPA",
+      "verdict": null,
+      "chase": [],
+      "liquidityOk": true,
+      "zone": "WATCH"
+     },
+     "reject": null
     }
    ],
    "rejectSummary": {
-    "손절폭 8% 초과": 56,
-    "SEPA 진입 NO-GO": 24,
-    "손절폭 0 이하(계산 불가)": 1
+    "손절폭 8% 초과": 53,
+    "SEPA 진입 NO-GO": 26,
+    "손절폭 0 이하(계산 불가)": 2
    },
    "shortfall": null,
-   "session": "2026-11-30",
+   "session": "2026-12-01",
    "poolPrices": {
-    "PTC": 196.5200042724609,
-    "BDX": 216.7899932861328,
-    "AIZ": 324.0299987792969,
-    "ABBV": 291.1000061035156,
-    "CTAS": 225.8000030517578,
-    "CAH": 280.8099975585937,
-    "ALLE": 191.1300048828125,
-    "ADP": 315.1600036621094,
-    "AJG": 290.2200012207031,
-    "A": 181.25,
-    "BIIB": 260.8900146484375,
-    "AMGN": 466.5199890136719,
-    "BBY": 102.75,
-    "BAX": 26.649999618530277,
-    "CBOE": 358.6499938964844,
-    "NMAX": 7.179999828338623,
-    "CRON": 3.2300000190734863,
-    "AIN": 66.66000366210938,
-    "MDB": 327.8900146484375,
-    "TRC": 16.65999984741211,
-    "CELH": 32.15999984741211,
-    "CSGP": 33.34000015258789,
-    "SBC": 5.96999979019165,
-    "PATH": 12.09000015258789,
-    "FRSH": 12.609999656677246,
-    "BILL": 62.04999923706055,
-    "MCHP": 61.939998626708984,
-    "WK": 68.16000366210938,
-    "JAN": 33.83000183105469,
-    "RPC": 9.800000190734863,
-    "DOC": 20.56999969482422,
-    "UDR": 36.22999954223633,
-    "ANIP": 69.41999816894531,
-    "CHRD": 136.16000366210938,
-    "RDN": 36.220001220703125,
-    "CNR": 83.80999755859375,
-    "VCEL": 61.04999923706055,
-    "LFST": 13.989999771118164,
-    "ADI": 350.8699951171875,
-    "FLYW": 23.3799991607666,
-    "PANL": 8.619999885559082,
-    "GNK": 23.649999618530273,
-    "REPX": 41.02000045776367,
-    "LEGH": 29.40999984741211,
-    "FIVE": 216.05999755859375,
-    "VEEV": 264.8500061035156,
-    "FICO": 707.1900024414062,
-    "PARR": 61.849998474121094,
-    "DIOD": 83.27999877929688,
-    "GSHD": 43.439998626708984,
-    "TALO": 15.520000457763672,
-    "ESNT": 64.44000244140625,
-    "TXN": 284.44000244140625,
-    "FLOC": 21.649999618530273,
-    "NUE": 258.8699951171875,
-    "DINO": 89.29000091552734,
-    "KEYS": 287.29998779296875,
-    "FIX": 1153.02001953125,
-    "SLDE": 24.270000457763672,
-    "AKTS": 17.790000915527344,
-    "PLTR": 168.38999938964844,
-    "ELF": 115.72000122070312,
-    "HUBS": 198.99000549316406,
-    "ENTG": 146.3300018310547,
-    "TWFG": 24.989999771118164,
-    "HAS": 112.05999755859376,
-    "LH": 370.4400024414063,
-    "VLTO": 119.08999633789062,
-    "MTD": 1703.4200439453125,
-    "EW": 104.94000244140624,
-    "DGX": 262.989990234375,
-    "EG": 430.7999877929688,
-    "MAR": 420.9500122070313,
-    "LLY": 1394.3199462890625,
-    "TRV": 403.6400146484375,
-    "MAS": 86.37999725341797,
-    "CPAY": 453.1000061035156,
-    "MRSH": 214.75,
-    "MA": 663.77001953125,
-    "ROP": 482.1400146484375,
-    "GILD": 175.05999755859375,
-    "V": 428.75,
-    "DRI": 244.25999450683597,
-    "VTRS": 20.239999771118164,
-    "DLTR": 147.30999755859375,
-    "TGT": 170.99000549316406,
-    "DIS": 128.58999633789062,
-    "CRL": 346.6400146484375,
-    "SWK": 110.12999725341795,
-    "MRNA": 243.8000030517578,
-    "OKTA": 216.1999969482422,
-    "PANW": 403.9599914550781
+    "PTC": 196.3500061035156,
+    "ALLE": 189.9499969482422,
+    "ADP": 312.4200134277344,
+    "CAH": 265.2699890136719,
+    "BDX": 213.42999267578125,
+    "AIZ": 319.42999267578125,
+    "EG": 424.75,
+    "LH": 371.8399963378906,
+    "DGX": 263.8500061035156,
+    "MAS": 86.12000274658203,
+    "HLT": 372.75,
+    "BIIB": 255.58999633789065,
+    "MAR": 427.6400146484375,
+    "GILD": 174.36000061035156,
+    "A": 179.80999755859375,
+    "DRI": 243.25999450683597,
+    "NDAQ": 111.29000091552734,
+    "BBY": 103.58999633789062,
+    "CDW": 172.85000610351562,
+    "EMR": 170.1999969482422,
+    "CBOE": 363.9200134277344,
+    "NMAX": 7.440000057220459,
+    "CRON": 3.3399999141693115,
+    "AIN": 67.41000366210938,
+    "TRC": 16.899999618530273,
+    "CELH": 32.61000061035156,
+    "CSGP": 32.11000061035156,
+    "SBC": 5.949999809265137,
+    "PATH": 12.270000457763672,
+    "FRSH": 12.460000038146973,
+    "BILL": 62.099998474121094,
+    "MCHP": 64.41999816894531,
+    "WK": 67.20999908447266,
+    "JAN": 33.650001525878906,
+    "RPC": 9.8100004196167,
+    "DOC": 20.309999465942383,
+    "UDR": 36.2400016784668,
+    "ANIP": 68.62999725341797,
+    "CHRD": 134.27999877929688,
+    "MDB": 336.0,
+    "RDN": 36.22999954223633,
+    "CNR": 74.55000305175781,
+    "VCEL": 60.5099983215332,
+    "LFST": 13.869999885559082,
+    "ADI": 369.19000244140625,
+    "FLYW": 23.59000015258789,
+    "PANL": 8.819999694824219,
+    "GNK": 23.530000686645508,
+    "REPX": 41.59000015258789,
+    "LEGH": 29.1200008392334,
+    "FIVE": 213.24000549316406,
+    "VEEV": 265.7099914550781,
+    "FICO": 695.3099975585938,
+    "PARR": 63.869998931884766,
+    "DIOD": 90.3499984741211,
+    "GSHD": 41.540000915527344,
+    "TALO": 15.5600004196167,
+    "ESNT": 64.02999877929688,
+    "TXN": 295.0,
+    "FLOC": 21.559999465942383,
+    "NUE": 268.8299865722656,
+    "DINO": 92.16999816894531,
+    "KEYS": 300.2900085449219,
+    "FIX": 1222.06005859375,
+    "SLDE": 24.299999237060547,
+    "AKTS": 17.75,
+    "PLTR": 180.5500030517578,
+    "ELF": 119.87999725341797,
+    "HUBS": 200.07000732421875,
+    "ENTG": 155.19000244140625,
+    "TWFG": 24.09000015258789,
+    "HAS": 110.6999969482422,
+    "VTRS": 19.43000030517578,
+    "VLTO": 117.27999877929688,
+    "EW": 104.11000061035156,
+    "LLY": 1376.93994140625,
+    "MTD": 1686.3900146484375,
+    "TRV": 400.05999755859375,
+    "MRSH": 211.05999755859372,
+    "CPAY": 449.0400085449219,
+    "MA": 661.4199829101562,
+    "V": 424.9700012207031,
+    "ROP": 482.8200073242188,
+    "SWK": 111.54000091552734,
+    "TGT": 171.27999877929688,
+    "CRL": 344.79998779296875,
+    "DIS": 130.97999572753906,
+    "RCL": 331.20001220703125,
+    "OKTA": 206.27999877929688,
+    "PANW": 397.5700073242188,
+    "MRNA": 238.52999877929688
    },
    "directComputed": [
     "AIN",
@@ -942,17 +850,17 @@
    },
    "picksV2": [
     {
-     "code": "ANIP",
-     "name": "ANI PHARMACEUTICALS INC",
-     "market": "Nasdaq",
-     "price": 69.41999816894531,
+     "code": "TRC",
+     "name": "TEJON RANCH CO",
+     "market": "NYSE",
+     "price": 16.899999618530273,
      "score": 2,
      "strategies": {
-      "funnel": 18
+      "funnel": 4
      },
-     "funnelRank": 18,
+     "funnelRank": 4,
      "entry": {
-      "riskPct": 5.07,
+      "riskPct": 7.96,
       "riskSource": "직접 계산",
       "verdict": null,
       "chase": [],
@@ -960,31 +868,31 @@
       "zone": null
      },
      "v2": {
-      "score": 2,
-      "sector": "Healthcare",
+      "score": 3,
+      "sector": "Industrials",
       "sectorAdj": 1,
-      "marketAdj": -1
+      "marketAdj": 0
      },
      "why": [
       {
        "kind": "strategy",
-       "text": "실적 턴어라운드 18위 선정 (v1 점수 2)"
+       "text": "실적 턴어라운드 4위 선정 (v1 점수 2)"
       },
       {
        "kind": "entry",
-       "text": "손절폭 5.07%(직접 계산), 추격·NO-GO·유동성 조건 통과"
+       "text": "손절폭 7.96%(직접 계산), 추격·NO-GO·유동성 조건 통과"
       },
       {
        "kind": "sector",
-       "text": "업종 Healthcare 강세: 50일선 위 70%, 평균 RS 70, 11개 업종 중 2위 (점수 +1)"
+       "text": "업종 Industrials 강세: 50일선 위 75%, 평균 RS 52, 11개 업종 중 3위 (점수 +1)"
       },
       {
        "kind": "market",
-       "text": "시장 미국 RED (점수 -1)"
+       "text": "시장 미국 RECOVERY"
       },
       {
        "kind": "consensus",
-       "text": "컨센서스(야후, 12/01): 애널리스트 8명 · 평균 목표가 $103 (현재가 대비 +49%) · 다음 실적 발표 02/26 (D-87) (참고, 점수 아님)"
+       "text": "컨센서스(야후, 12/02): 애널리스트 1명 · 평균 목표가 $26 (현재가 대비 +55%) · 투자의견 적극 매수 · 다음 실적 발표 03/18 (D-106) (참고, 점수 아님)"
       },
       {
        "kind": "macro",
@@ -993,100 +901,100 @@
      ]
     },
     {
-     "code": "VEEV",
-     "name": "VEEVA SYSTEMS INC",
+     "code": "GNK",
+     "name": "GENCO SHIPPING & TRADING LTD",
      "market": "NYSE",
-     "price": 264.8500061035156,
+     "price": 23.530000686645508,
      "score": 2,
      "strategies": {
-      "funnel": 31
+      "funnel": 27
      },
-     "funnelRank": 31,
+     "funnelRank": 27,
      "entry": {
-      "riskPct": 3.96,
+      "riskPct": 7.13,
+      "riskSource": "직접 계산",
+      "verdict": null,
+      "chase": [],
+      "liquidityOk": null,
+      "zone": null
+     },
+     "v2": {
+      "score": 3,
+      "sector": "Industrials",
+      "sectorAdj": 1,
+      "marketAdj": 0
+     },
+     "why": [
+      {
+       "kind": "strategy",
+       "text": "실적 턴어라운드 27위 선정 (v1 점수 2)"
+      },
+      {
+       "kind": "entry",
+       "text": "손절폭 7.13%(직접 계산), 추격·NO-GO·유동성 조건 통과"
+      },
+      {
+       "kind": "sector",
+       "text": "업종 Industrials 강세: 50일선 위 75%, 평균 RS 52, 11개 업종 중 3위 (점수 +1)"
+      },
+      {
+       "kind": "market",
+       "text": "시장 미국 RECOVERY"
+      },
+      {
+       "kind": "consensus",
+       "text": "컨센서스(야후, 12/02): 애널리스트 5명 · 평균 목표가 $30 (현재가 대비 +26%) · 다음 실적 발표 02/16 (D-76) (참고, 점수 아님)"
+      },
+      {
+       "kind": "macro",
+       "text": "매크로 리스크오프 (VIX 21.4, 달러지수 104.2, 미 10년 4.94%) — 참고, 점수 아님"
+      }
+     ]
+    },
+    {
+     "code": "DOC",
+     "name": "HEALTHPEAK PROPERTIES, INC.",
+     "market": "NYSE",
+     "price": 20.309999465942383,
+     "score": 2,
+     "strategies": {
+      "funnel": 15
+     },
+     "funnelRank": 15,
+     "entry": {
+      "riskPct": 7.59,
       "riskSource": "SEPA",
       "verdict": null,
       "chase": [],
       "liquidityOk": true,
-      "zone": "SETUP"
+      "zone": "WATCH"
      },
      "v2": {
       "score": 2,
-      "sector": "Healthcare",
-      "sectorAdj": 1,
-      "marketAdj": -1
-     },
-     "why": [
-      {
-       "kind": "strategy",
-       "text": "실적 턴어라운드 31위 선정 (v1 점수 2)"
-      },
-      {
-       "kind": "entry",
-       "text": "손절폭 3.96%(SEPA), 추격·NO-GO·유동성 조건 통과"
-      },
-      {
-       "kind": "sector",
-       "text": "업종 Healthcare 강세: 50일선 위 70%, 평균 RS 70, 11개 업종 중 2위 (점수 +1)"
-      },
-      {
-       "kind": "market",
-       "text": "시장 미국 RED (점수 -1)"
-      },
-      {
-       "kind": "consensus",
-       "text": "컨센서스(야후, 12/01): 애널리스트 28명 · 평균 목표가 $326 (현재가 대비 +23%) · 투자의견 매수 · 다음 실적 발표 12/03 (D-2, 변동성 주의) (참고, 점수 아님)"
-      },
-      {
-       "kind": "macro",
-       "text": "매크로 리스크오프 (VIX 21.4, 달러지수 104.2, 미 10년 4.94%) — 참고, 점수 아님"
-      }
-     ]
-    },
-    {
-     "code": "TRC",
-     "name": "TEJON RANCH CO",
-     "market": "NYSE",
-     "price": 16.65999984741211,
-     "score": 2,
-     "strategies": {
-      "funnel": 5
-     },
-     "funnelRank": 5,
-     "entry": {
-      "riskPct": 7.1,
-      "riskSource": "직접 계산",
-      "verdict": null,
-      "chase": [],
-      "liquidityOk": null,
-      "zone": null
-     },
-     "v2": {
-      "score": 1,
-      "sector": "Industrials",
+      "sector": "Real Estate",
       "sectorAdj": 0,
-      "marketAdj": -1
+      "marketAdj": 0
      },
      "why": [
       {
        "kind": "strategy",
-       "text": "실적 턴어라운드 5위 선정 (v1 점수 2)"
+       "text": "실적 턴어라운드 15위 선정 (v1 점수 2)"
       },
       {
        "kind": "entry",
-       "text": "손절폭 7.10%(직접 계산), 추격·NO-GO·유동성 조건 통과"
+       "text": "손절폭 7.59%(SEPA), 추격·NO-GO·유동성 조건 통과"
       },
       {
        "kind": "sector",
-       "text": "업종 Industrials 중간: 50일선 위 64%, 평균 RS 50, 11개 업종 중 7위 (점수 +0)"
+       "text": "업종 Real Estate 중간: 50일선 위 70%, 평균 RS 38, 11개 업종 중 8위 (점수 +0)"
       },
       {
        "kind": "market",
-       "text": "시장 미국 RED (점수 -1)"
+       "text": "시장 미국 RECOVERY"
       },
       {
        "kind": "consensus",
-       "text": "컨센서스(야후, 12/01): 애널리스트 1명 · 평균 목표가 $26 (현재가 대비 +58%) · 투자의견 적극 매수 · 다음 실적 발표 03/18 (D-107) (참고, 점수 아님)"
+       "text": "컨센서스(야후, 12/02): 애널리스트 19명 · 평균 목표가 $22 (현재가 대비 +11%) · 투자의견 매수 · 다음 실적 발표 02/01 (D-61) (참고, 점수 아님)"
       },
       {
        "kind": "macro",
@@ -1097,11 +1005,11 @@
    ],
    "picksV3": [
     {
-     "code": "BDX",
-     "name": "Becton Dickinson",
+     "code": "ALLE",
+     "name": "Allegion",
      "market": "US",
-     "price": 216.7899932861328,
-     "score": 3,
+     "price": 189.9499969482422,
+     "score": 4,
      "strategies": {
       "sepa": [
        "TREND"
@@ -1109,11 +1017,14 @@
       "multifactor": [
        "WATCH",
        "CONTROL"
+      ],
+      "aggressive": [
+       "AGGR_WATCH"
       ]
      },
      "funnelRank": null,
      "entry": {
-      "riskPct": 3.56,
+      "riskPct": 4.64,
       "riskSource": "SEPA",
       "verdict": "NO-GO",
       "chase": [],
@@ -1121,19 +1032,19 @@
       "zone": "READY"
      },
      "v2": {
-      "score": 3,
-      "sector": "Healthcare",
+      "score": 5,
+      "sector": "Industrials",
       "sectorAdj": 1,
-      "marketAdj": -1
+      "marketAdj": 0
      },
      "why": [
       {
        "kind": "strategy",
-       "text": "SEPA, 멀티팩터 선정 (v1 점수 3)"
+       "text": "SEPA, 멀티팩터, 계좌복구 선정 (v1 점수 4)"
       },
       {
        "kind": "entry",
-       "text": "손절폭 3.56%(SEPA) → 권고 비중 100%"
+       "text": "손절폭 4.64%(SEPA) → 권고 비중 100%"
       },
       {
        "kind": "entry",
@@ -1141,15 +1052,15 @@
       },
       {
        "kind": "sector",
-       "text": "업종 Healthcare 강세: 50일선 위 70%, 평균 RS 70, 11개 업종 중 2위 (점수 +1)"
+       "text": "업종 Industrials 강세: 50일선 위 75%, 평균 RS 52, 11개 업종 중 3위 (점수 +1)"
       },
       {
        "kind": "market",
-       "text": "시장 미국 RED (점수 -1)"
+       "text": "시장 미국 RECOVERY"
       },
       {
        "kind": "consensus",
-       "text": "컨센서스(야후, 12/01): 애널리스트 14명 · 평균 목표가 $226 (현재가 대비 +4%) · 투자의견 매수 · 다음 실적 발표 02/09 (D-70) (참고, 점수 아님)"
+       "text": "컨센서스(야후, 12/02): 애널리스트 11명 · 평균 목표가 $194 (현재가 대비 +2%) · 다음 실적 발표 02/16 (D-76) (참고, 점수 아님)"
       },
       {
        "kind": "macro",
@@ -1159,85 +1070,22 @@
      "weight": 1.0
     },
     {
-     "code": "BIIB",
-     "name": "Biogen",
+     "code": "MAS",
+     "name": "Masco",
      "market": "US",
-     "price": 260.8900146484375,
+     "price": 86.12000274658203,
      "score": 3,
      "strategies": {
       "sepa": [
        "TREND"
       ],
-      "multifactor": [
-       "WATCH",
-       "CONTROL"
+      "aggressive": [
+       "AGGR_WATCH"
       ]
      },
      "funnelRank": null,
      "entry": {
-      "riskPct": 8.17,
-      "riskSource": "SEPA",
-      "verdict": "NO-GO",
-      "chase": [],
-      "liquidityOk": true,
-      "zone": "BREAKOUT_ZONE"
-     },
-     "v2": {
-      "score": 3,
-      "sector": "Healthcare",
-      "sectorAdj": 1,
-      "marketAdj": -1
-     },
-     "why": [
-      {
-       "kind": "strategy",
-       "text": "SEPA, 멀티팩터 선정 (v1 점수 3)"
-      },
-      {
-       "kind": "entry",
-       "text": "손절폭 8.17%(SEPA) → 권고 비중 98% (8% 초과분은 8%÷손절폭으로 축소)"
-      },
-      {
-       "kind": "entry",
-       "text": "참고: SEPA NO-GO — 백테스트에서 이 필터는 성과를 개선하지 않았음(v3는 거르지 않고 비중으로 조절)"
-      },
-      {
-       "kind": "sector",
-       "text": "업종 Healthcare 강세: 50일선 위 70%, 평균 RS 70, 11개 업종 중 2위 (점수 +1)"
-      },
-      {
-       "kind": "market",
-       "text": "시장 미국 RED (점수 -1)"
-      },
-      {
-       "kind": "consensus",
-       "text": "컨센서스(야후, 12/01): 애널리스트 32명 · 평균 목표가 $269 (현재가 대비 +3%) · 투자의견 매수 · 다음 실적 발표 02/05 (D-66) (참고, 점수 아님)"
-      },
-      {
-       "kind": "macro",
-       "text": "매크로 리스크오프 (VIX 21.4, 달러지수 104.2, 미 10년 4.94%) — 참고, 점수 아님"
-      }
-     ],
-     "weight": 0.98
-    },
-    {
-     "code": "CAH",
-     "name": "Cardinal Health",
-     "market": "US",
-     "price": 280.8099975585937,
-     "score": 3,
-     "strategies": {
-      "sepa": [
-       "TREND"
-      ],
-      "multifactor": [
-       "WATCH",
-       "CONTROL"
-      ]
-     },
-     "funnelRank": null,
-     "entry": {
-      "riskPct": 5.18,
+      "riskPct": 6.01,
       "riskSource": "SEPA",
       "verdict": "NO-GO",
       "chase": [],
@@ -1245,19 +1093,19 @@
       "zone": "READY"
      },
      "v2": {
-      "score": 3,
-      "sector": "Healthcare",
+      "score": 4,
+      "sector": "Industrials",
       "sectorAdj": 1,
-      "marketAdj": -1
+      "marketAdj": 0
      },
      "why": [
       {
        "kind": "strategy",
-       "text": "SEPA, 멀티팩터 선정 (v1 점수 3)"
+       "text": "SEPA, 계좌복구 선정 (v1 점수 3)"
       },
       {
        "kind": "entry",
-       "text": "손절폭 5.18%(SEPA) → 권고 비중 100%"
+       "text": "손절폭 6.01%(SEPA) → 권고 비중 100%"
       },
       {
        "kind": "entry",
@@ -1265,15 +1113,15 @@
       },
       {
        "kind": "sector",
-       "text": "업종 Healthcare 강세: 50일선 위 70%, 평균 RS 70, 11개 업종 중 2위 (점수 +1)"
+       "text": "업종 Industrials 강세: 50일선 위 75%, 평균 RS 52, 11개 업종 중 3위 (점수 +1)"
       },
       {
        "kind": "market",
-       "text": "시장 미국 RED (점수 -1)"
+       "text": "시장 미국 RECOVERY"
       },
       {
        "kind": "consensus",
-       "text": "컨센서스(야후, 12/01): 애널리스트 15명 · 평균 목표가 $301 (현재가 대비 +7%) · 투자의견 매수 · 다음 실적 발표 02/04 (D-65) (참고, 점수 아님)"
+       "text": "컨센서스(야후, 12/02): 애널리스트 19명 · 평균 목표가 $83 (현재가 대비 -4%) · 투자의견 매수 · 다음 실적 발표 02/09 (D-69) (참고, 점수 아님)"
       },
       {
        "kind": "macro",
@@ -1281,94 +1129,94 @@
       }
      ],
      "weight": 1.0
+    },
+    {
+     "code": "EMR",
+     "name": "Emerson Electric",
+     "market": "US",
+     "price": 170.1999969482422,
+     "score": 3,
+     "strategies": {
+      "sepa": [
+       "TREND"
+      ],
+      "aggressive": [
+       "AGGR_WATCH"
+      ]
+     },
+     "funnelRank": null,
+     "entry": {
+      "riskPct": 13.45,
+      "riskSource": "SEPA",
+      "verdict": "NO-GO",
+      "chase": [],
+      "liquidityOk": true,
+      "zone": "READY"
+     },
+     "v2": {
+      "score": 4,
+      "sector": "Industrials",
+      "sectorAdj": 1,
+      "marketAdj": 0
+     },
+     "why": [
+      {
+       "kind": "strategy",
+       "text": "SEPA, 계좌복구 선정 (v1 점수 3)"
+      },
+      {
+       "kind": "entry",
+       "text": "손절폭 13.45%(SEPA) → 권고 비중 59% (8% 초과분은 8%÷손절폭으로 축소)"
+      },
+      {
+       "kind": "entry",
+       "text": "참고: SEPA NO-GO — 백테스트에서 이 필터는 성과를 개선하지 않았음(v3는 거르지 않고 비중으로 조절)"
+      },
+      {
+       "kind": "sector",
+       "text": "업종 Industrials 강세: 50일선 위 75%, 평균 RS 52, 11개 업종 중 3위 (점수 +1)"
+      },
+      {
+       "kind": "market",
+       "text": "시장 미국 RECOVERY"
+      },
+      {
+       "kind": "consensus",
+       "text": "컨센서스(야후, 12/02): 애널리스트 28명 · 평균 목표가 $183 (현재가 대비 +8%) · 투자의견 매수 · 다음 실적 발표 02/02 (D-62) (참고, 점수 아님)"
+      },
+      {
+       "kind": "macro",
+       "text": "매크로 리스크오프 (VIX 21.4, 달러지수 104.2, 미 10년 4.94%) — 참고, 점수 아님"
+      }
+     ],
+     "weight": 0.59
     }
    ],
    "v3": {
-    "candidates": 41,
+    "candidates": 39,
     "skipped": {
      "유동성 부족": 0,
-     "손절폭 미확인": 1
+     "손절폭 미확인": 2
     }
    },
    "picksV4": [
     {
-     "code": "BIIB",
-     "name": "Biogen",
+     "code": "EMR",
+     "name": "Emerson Electric",
      "market": "US",
-     "price": 260.8900146484375,
+     "price": 170.1999969482422,
      "score": 3,
      "strategies": {
       "sepa": [
        "TREND"
       ],
-      "multifactor": [
-       "WATCH",
-       "CONTROL"
+      "aggressive": [
+       "AGGR_WATCH"
       ]
      },
      "funnelRank": null,
      "entry": {
-      "riskPct": 8.17,
-      "riskSource": "SEPA",
-      "verdict": "NO-GO",
-      "chase": [],
-      "liquidityOk": true,
-      "zone": "BREAKOUT_ZONE"
-     },
-     "v2": {
-      "score": 3,
-      "sector": "Healthcare",
-      "sectorAdj": 1,
-      "marketAdj": -1
-     },
-     "why": [
-      {
-       "kind": "strategy",
-       "text": "SEPA, 멀티팩터 선정 (v1 점수 3)"
-      },
-      {
-       "kind": "entry",
-       "text": "추세 통과(RS 96) · 변동성 ATR 3.2% ≥ 3% (v4 조건), 손절폭 8.17% → 권고 비중 98%"
-      },
-      {
-       "kind": "sector",
-       "text": "업종 Healthcare 강세: 50일선 위 70%, 평균 RS 70, 11개 업종 중 2위 (점수 +1)"
-      },
-      {
-       "kind": "market",
-       "text": "시장 미국 RED (점수 -1)"
-      },
-      {
-       "kind": "consensus",
-       "text": "컨센서스(야후, 12/01): 애널리스트 32명 · 평균 목표가 $269 (현재가 대비 +3%) · 투자의견 매수 · 다음 실적 발표 02/05 (D-66) (참고, 점수 아님)"
-      },
-      {
-       "kind": "macro",
-       "text": "매크로 리스크오프 (VIX 21.4, 달러지수 104.2, 미 10년 4.94%) — 참고, 점수 아님"
-      }
-     ],
-     "weight": 0.98,
-     "atrPct": 3.18,
-     "rs": 96.5
-    },
-    {
-     "code": "BAX",
-     "name": "Baxter International",
-     "market": "US",
-     "price": 26.649999618530277,
-     "score": 3,
-     "strategies": {
-      "sepa": [
-       "TREND"
-      ],
-      "multifactor": [
-       "WATCH",
-       "CONTROL"
-      ]
-     },
-     "funnelRank": null,
-     "entry": {
-      "riskPct": 8.53,
+      "riskPct": 13.45,
       "riskSource": "SEPA",
       "verdict": "NO-GO",
       "chase": [],
@@ -1376,91 +1224,143 @@
       "zone": "READY"
      },
      "v2": {
-      "score": 3,
-      "sector": "Healthcare",
+      "score": 4,
+      "sector": "Industrials",
       "sectorAdj": 1,
-      "marketAdj": -1
+      "marketAdj": 0
      },
      "why": [
       {
        "kind": "strategy",
-       "text": "SEPA, 멀티팩터 선정 (v1 점수 3)"
+       "text": "SEPA, 계좌복구 선정 (v1 점수 3)"
       },
       {
        "kind": "entry",
-       "text": "추세 통과(RS 95) · 변동성 ATR 3.6% ≥ 3% (v4 조건), 손절폭 8.53% → 권고 비중 94%"
+       "text": "추세 통과(RS 85) · 변동성 ATR 3.4% ≥ 3% (v4 조건), 손절폭 13.45% → 권고 비중 59%"
       },
       {
        "kind": "sector",
-       "text": "업종 Healthcare 강세: 50일선 위 70%, 평균 RS 70, 11개 업종 중 2위 (점수 +1)"
+       "text": "업종 Industrials 강세: 50일선 위 75%, 평균 RS 52, 11개 업종 중 3위 (점수 +1)"
       },
       {
        "kind": "market",
-       "text": "시장 미국 RED (점수 -1)"
+       "text": "시장 미국 RECOVERY"
       },
       {
        "kind": "consensus",
-       "text": "컨센서스(야후, 12/01): 애널리스트 12명 · 평균 목표가 $27 (현재가 대비 +2%) · 투자의견 중립 · 다음 실적 발표 02/11 (D-72) (참고, 점수 아님)"
+       "text": "컨센서스(야후, 12/02): 애널리스트 28명 · 평균 목표가 $183 (현재가 대비 +8%) · 투자의견 매수 · 다음 실적 발표 02/02 (D-62) (참고, 점수 아님)"
       },
       {
        "kind": "macro",
        "text": "매크로 리스크오프 (VIX 21.4, 달러지수 104.2, 미 10년 4.94%) — 참고, 점수 아님"
       }
      ],
-     "weight": 0.94,
-     "atrPct": 3.61,
-     "rs": 94.7
+     "weight": 0.59,
+     "atrPct": 3.36,
+     "rs": 84.8
     },
     {
-     "code": "A",
-     "name": "Agilent Technologies",
+     "code": "TGT",
+     "name": "Target Corporation",
      "market": "US",
-     "price": 181.25,
-     "score": 3,
+     "price": 171.27999877929688,
+     "score": 2,
      "strategies": {
       "sepa": [
        "TREND"
-      ],
-      "multifactor": [
-       "WATCH",
-       "CONTROL"
       ]
      },
      "funnelRank": null,
      "entry": {
-      "riskPct": 8.03,
+      "riskPct": 10.34,
       "riskSource": "SEPA",
       "verdict": "NO-GO",
       "chase": [],
       "liquidityOk": true,
-      "zone": "READY"
+      "zone": "WATCH"
      },
      "v2": {
       "score": 3,
-      "sector": "Healthcare",
+      "sector": "Consumer Defensive",
       "sectorAdj": 1,
-      "marketAdj": -1
+      "marketAdj": 0
      },
      "why": [
       {
        "kind": "strategy",
-       "text": "SEPA, 멀티팩터 선정 (v1 점수 3)"
+       "text": "SEPA 선정 (v1 점수 2)"
       },
       {
        "kind": "entry",
-       "text": "추세 통과(RS 89) · 변동성 ATR 3.1% ≥ 3% (v4 조건), 손절폭 8.03% → 권고 비중 100%"
+       "text": "추세 통과(RS 98) · 변동성 ATR 3.1% ≥ 3% (v4 조건), 손절폭 10.34% → 권고 비중 77%"
       },
       {
        "kind": "sector",
-       "text": "업종 Healthcare 강세: 50일선 위 70%, 평균 RS 70, 11개 업종 중 2위 (점수 +1)"
+       "text": "업종 Consumer Defensive 강세: 50일선 위 84%, 평균 RS 55, 11개 업종 중 1위 (점수 +1)"
       },
       {
        "kind": "market",
-       "text": "시장 미국 RED (점수 -1)"
+       "text": "시장 미국 RECOVERY"
       },
       {
        "kind": "consensus",
-       "text": "컨센서스(야후, 12/01): 애널리스트 20명 · 평균 목표가 $199 (현재가 대비 +10%) · 투자의견 매수 · 다음 실적 발표 02/24 (D-85) (참고, 점수 아님)"
+       "text": "컨센서스(야후, 12/02): 애널리스트 35명 · 평균 목표가 $173 (현재가 대비 +1%) · 투자의견 매수 · 다음 실적 발표 03/03 (D-91) (참고, 점수 아님)"
+      },
+      {
+       "kind": "macro",
+       "text": "매크로 리스크오프 (VIX 21.4, 달러지수 104.2, 미 10년 4.94%) — 참고, 점수 아님"
+      }
+     ],
+     "weight": 0.77,
+     "atrPct": 3.08,
+     "rs": 98.4
+    },
+    {
+     "code": "SWK",
+     "name": "Stanley Black & Decker",
+     "market": "US",
+     "price": 111.54000091552734,
+     "score": 2,
+     "strategies": {
+      "sepa": [
+       "TREND"
+      ]
+     },
+     "funnelRank": null,
+     "entry": {
+      "riskPct": 7.82,
+      "riskSource": "SEPA",
+      "verdict": "NO-GO",
+      "chase": [],
+      "liquidityOk": true,
+      "zone": "SETUP"
+     },
+     "v2": {
+      "score": 3,
+      "sector": "Industrials",
+      "sectorAdj": 1,
+      "marketAdj": 0
+     },
+     "why": [
+      {
+       "kind": "strategy",
+       "text": "SEPA 선정 (v1 점수 2)"
+      },
+      {
+       "kind": "entry",
+       "text": "추세 통과(RS 97) · 변동성 ATR 3.5% ≥ 3% (v4 조건), 손절폭 7.82% → 권고 비중 100%"
+      },
+      {
+       "kind": "sector",
+       "text": "업종 Industrials 강세: 50일선 위 75%, 평균 RS 52, 11개 업종 중 3위 (점수 +1)"
+      },
+      {
+       "kind": "market",
+       "text": "시장 미국 RECOVERY"
+      },
+      {
+       "kind": "consensus",
+       "text": "컨센서스(야후, 12/02): 애널리스트 11명 · 평균 목표가 $115 (현재가 대비 +3%) · 투자의견 중립 · 다음 실적 발표 02/03 (D-63) (참고, 점수 아님)"
       },
       {
        "kind": "macro",
@@ -1468,8 +1368,8 @@
       }
      ],
      "weight": 1.0,
-     "atrPct": 3.06,
-     "rs": 89.0
+     "atrPct": 3.54,
+     "rs": 97.4
     }
    ],
    "v4": {
@@ -1478,7 +1378,7 @@
    },
    "context": {
     "regimes": {
-     "US": "RED"
+     "US": "RECOVERY"
     },
     "macro": {
      "label": "리스크오프",
@@ -1493,81 +1393,61 @@
      ]
     },
     "consensus": {
-     "known": 92,
-     "candidates": 92
+     "known": 91,
+     "candidates": 91
     },
     "sectorCoverage": {
-     "known": 92,
-     "candidates": 92
+     "known": 91,
+     "candidates": 91
     },
     "sectors": [
      {
       "sector": "Consumer Defensive",
       "n": 31,
       "above50Pct": 83.9,
-      "avgRs": 58.4,
-      "strength": 71.2,
+      "avgRs": 55.4,
+      "strength": 69.6,
       "rank": 1,
-      "of": 11,
-      "adj": 1
-     },
-     {
-      "sector": "Healthcare",
-      "n": 60,
-      "above50Pct": 70.0,
-      "avgRs": 69.8,
-      "strength": 69.9,
-      "rank": 2,
       "of": 11,
       "adj": 1
      },
      {
       "sector": "Utilities",
       "n": 31,
-      "above50Pct": 87.1,
-      "avgRs": 43.5,
-      "strength": 65.3,
+      "above50Pct": 90.3,
+      "avgRs": 42.1,
+      "strength": 66.2,
+      "rank": 2,
+      "of": 11,
+      "adj": 1
+     },
+     {
+      "sector": "Industrials",
+      "n": 76,
+      "above50Pct": 75.0,
+      "avgRs": 52.3,
+      "strength": 63.7,
       "rank": 3,
       "of": 11,
       "adj": 1
      },
      {
-      "sector": "Consumer Cyclical",
-      "n": 55,
-      "above50Pct": 74.5,
-      "avgRs": 45.0,
-      "strength": 59.8,
+      "sector": "Healthcare",
+      "n": 60,
+      "above50Pct": 53.3,
+      "avgRs": 67.3,
+      "strength": 60.3,
       "rank": 4,
       "of": 11,
       "adj": 0
      },
      {
-      "sector": "Financial Services",
-      "n": 70,
-      "above50Pct": 64.3,
-      "avgRs": 53.4,
-      "strength": 58.9,
+      "sector": "Consumer Cyclical",
+      "n": 55,
+      "above50Pct": 69.1,
+      "avgRs": 44.7,
+      "strength": 56.9,
       "rank": 5,
-      "of": 11,
-      "adj": 0
-     },
-     {
-      "sector": "Real Estate",
-      "n": 30,
-      "above50Pct": 76.7,
-      "avgRs": 39.4,
-      "strength": 58.0,
-      "rank": 6,
-      "of": 11,
-      "adj": 0
-     },
-     {
-      "sector": "Industrials",
-      "n": 76,
-      "above50Pct": 64.5,
-      "avgRs": 49.6,
-      "strength": 57.0,
-      "rank": 7,
       "of": 11,
       "adj": 0
      },
@@ -1575,28 +1455,48 @@
       "sector": "Basic Materials",
       "n": 19,
       "above50Pct": 63.2,
-      "avgRs": 49.3,
-      "strength": 56.2,
+      "avgRs": 48.3,
+      "strength": 55.7,
+      "rank": 6,
+      "of": 11,
+      "adj": 0
+     },
+     {
+      "sector": "Financial Services",
+      "n": 70,
+      "above50Pct": 60.0,
+      "avgRs": 51.1,
+      "strength": 55.5,
+      "rank": 7,
+      "of": 11,
+      "adj": 0
+     },
+     {
+      "sector": "Real Estate",
+      "n": 30,
+      "above50Pct": 70.0,
+      "avgRs": 37.6,
+      "strength": 53.8,
       "rank": 8,
       "of": 11,
       "adj": 0
      },
      {
-      "sector": "Communication Services",
-      "n": 22,
-      "above50Pct": 59.1,
-      "avgRs": 32.5,
-      "strength": 45.8,
+      "sector": "Energy",
+      "n": 21,
+      "above50Pct": 42.9,
+      "avgRs": 57.4,
+      "strength": 50.1,
       "rank": 9,
       "of": 11,
       "adj": -1
      },
      {
-      "sector": "Energy",
-      "n": 21,
-      "above50Pct": 19.0,
-      "avgRs": 57.7,
-      "strength": 38.4,
+      "sector": "Communication Services",
+      "n": 22,
+      "above50Pct": 59.1,
+      "avgRs": 34.5,
+      "strength": 46.8,
       "rank": 10,
       "of": 11,
       "adj": -1
@@ -1604,9 +1504,9 @@
      {
       "sector": "Technology",
       "n": 92,
-      "above50Pct": 30.4,
-      "avgRs": 43.8,
-      "strength": 37.1,
+      "above50Pct": 38.0,
+      "avgRs": 47.1,
+      "strength": 42.6,
       "rank": 11,
       "of": 11,
       "adj": -1
@@ -1616,6 +1516,33 @@
   }
  },
  "history": [
+  {
+   "market": "us",
+   "session": "2026-12-01",
+   "recordedAt": "2026-12-02T05:00:39.638998+00:00",
+   "picks": [
+    {
+     "code": "TRC",
+     "name": "TEJON RANCH CO",
+     "score": 3,
+     "riskPct": 7.96
+    },
+    {
+     "code": "GNK",
+     "name": "GENCO SHIPPING & TRADING LTD",
+     "score": 3,
+     "riskPct": 7.13
+    },
+    {
+     "code": "DOC",
+     "name": "HEALTHPEAK PROPERTIES, INC.",
+     "score": 2,
+     "riskPct": 7.59
+    }
+   ],
+   "suitable": 10,
+   "candidates": 91
+  },
   {
    "market": "us",
    "session": "2026-11-30",
@@ -3202,33 +3129,6 @@
    ],
    "suitable": 11,
    "candidates": 85
-  },
-  {
-   "market": "us",
-   "session": "2026-10-12",
-   "recordedAt": "2026-10-13T15:17:28.621159+00:00",
-   "picks": [
-    {
-     "code": "AAPL",
-     "name": "Apple Inc.",
-     "score": 5,
-     "riskPct": 5.45
-    },
-    {
-     "code": "ZBRA",
-     "name": "Zebra Technologies",
-     "score": 4,
-     "riskPct": 5.79
-    },
-    {
-     "code": "SD",
-     "name": "SANDRIDGE ENERGY INC",
-     "score": 3,
-     "riskPct": 7.94
-    }
-   ],
-   "suitable": 13,
-   "candidates": 87
   }
  ],
  "rules": {
