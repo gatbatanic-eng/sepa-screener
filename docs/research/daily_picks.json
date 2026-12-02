@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-02T18:14:40.315837+00:00",
+ "generatedAt": "2026-12-02T18:34:37.800186+00:00",
  "latest": {
   "kr": {
    "market": "kr",
@@ -571,7 +571,7 @@
    "regime": "RECOVERY",
    "gate": "중립",
    "candidates": 91,
-   "suitable": 8,
+   "suitable": 7,
    "picks": [
     {
      "code": "DOC",
@@ -624,7 +624,7 @@
      },
      "funnelRank": 17,
      "entry": {
-      "riskPct": 7.28,
+      "riskPct": 7.64,
       "riskSource": "직접 계산",
       "verdict": null,
       "chase": [],
@@ -635,7 +635,7 @@
     }
    ],
    "rejectSummary": {
-    "손절폭 8% 초과": 55,
+    "손절폭 8% 초과": 56,
     "SEPA 진입 NO-GO": 26,
     "손절폭 0 이하(계산 불가)": 2
    },
@@ -783,57 +783,6 @@
    },
    "picksV2": [
     {
-     "code": "GNK",
-     "name": "GENCO SHIPPING & TRADING LTD",
-     "market": "NYSE",
-     "price": 23.530000686645508,
-     "score": 2,
-     "strategies": {
-      "funnel": 27
-     },
-     "funnelRank": 27,
-     "entry": {
-      "riskPct": 7.84,
-      "riskSource": "직접 계산",
-      "verdict": null,
-      "chase": [],
-      "liquidityOk": null,
-      "zone": null
-     },
-     "v2": {
-      "score": 3,
-      "sector": "Industrials",
-      "sectorAdj": 1,
-      "marketAdj": 0
-     },
-     "why": [
-      {
-       "kind": "strategy",
-       "text": "실적 턴어라운드 27위 선정 (v1 점수 2)"
-      },
-      {
-       "kind": "entry",
-       "text": "손절폭 7.84%(직접 계산), 추격·NO-GO·유동성 조건 통과"
-      },
-      {
-       "kind": "sector",
-       "text": "업종 Industrials 강세: 50일선 위 75%, 평균 RS 52, 11개 업종 중 3위 (점수 +1)"
-      },
-      {
-       "kind": "market",
-       "text": "시장 미국 RECOVERY"
-      },
-      {
-       "kind": "consensus",
-       "text": "컨센서스(야후, 12/02): 애널리스트 5명 · 평균 목표가 $30 (현재가 대비 +26%) · 다음 실적 발표 02/16 (D-76) (참고, 점수 아님)"
-      },
-      {
-       "kind": "macro",
-       "text": "매크로 리스크오프 (VIX 18.8, 달러지수 104.9, 미 10년 4.93%) — 참고, 점수 아님"
-      }
-     ]
-    },
-    {
      "code": "DOC",
      "name": "HEALTHPEAK PROPERTIES, INC.",
      "market": "NYSE",
@@ -928,6 +877,57 @@
       {
        "kind": "consensus",
        "text": "컨센서스(야후, 12/02): 애널리스트 21명 · 평균 목표가 $40 (현재가 대비 +10%) · 투자의견 매수 · 다음 실적 발표 02/10 (D-70) (참고, 점수 아님)"
+      },
+      {
+       "kind": "macro",
+       "text": "매크로 리스크오프 (VIX 18.8, 달러지수 104.9, 미 10년 4.93%) — 참고, 점수 아님"
+      }
+     ]
+    },
+    {
+     "code": "ANIP",
+     "name": "ANI PHARMACEUTICALS INC",
+     "market": "Nasdaq",
+     "price": 68.62999725341797,
+     "score": 2,
+     "strategies": {
+      "funnel": 17
+     },
+     "funnelRank": 17,
+     "entry": {
+      "riskPct": 7.64,
+      "riskSource": "직접 계산",
+      "verdict": null,
+      "chase": [],
+      "liquidityOk": null,
+      "zone": null
+     },
+     "v2": {
+      "score": 2,
+      "sector": "Healthcare",
+      "sectorAdj": 0,
+      "marketAdj": 0
+     },
+     "why": [
+      {
+       "kind": "strategy",
+       "text": "실적 턴어라운드 17위 선정 (v1 점수 2)"
+      },
+      {
+       "kind": "entry",
+       "text": "손절폭 7.64%(직접 계산), 추격·NO-GO·유동성 조건 통과"
+      },
+      {
+       "kind": "sector",
+       "text": "업종 Healthcare 중간: 50일선 위 53%, 평균 RS 67, 11개 업종 중 4위 (점수 +0)"
+      },
+      {
+       "kind": "market",
+       "text": "시장 미국 RECOVERY"
+      },
+      {
+       "kind": "consensus",
+       "text": "컨센서스(야후, 12/02): 애널리스트 8명 · 평균 목표가 $103 (현재가 대비 +51%) · 다음 실적 발표 02/26 (D-86) (참고, 점수 아님)"
       },
       {
        "kind": "macro",
