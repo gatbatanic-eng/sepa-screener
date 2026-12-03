@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-03T22:08:18.695416+00:00",
+ "generatedAt": "2026-12-03T22:20:29.346333+00:00",
  "latest": {
   "kr": {
    "market": "kr",
@@ -32,7 +32,8 @@
    ],
    "rejectSummary": {
     "손절폭 8% 초과": 74,
-    "손절폭 미확인": 2
+    "손절폭 0 이하(계산 불가)": 1,
+    "손절폭 미확인": 1
    },
    "shortfall": "진입 적합 종목이 1개뿐입니다(후보 77개 중). 억지로 채우지 않았습니다.",
    "session": "2026-12-03",
@@ -115,9 +116,10 @@
     "036710": 8030.0
    },
    "directComputed": [
-    "032580"
+    "032580",
+    "234920"
    ],
-   "entryUnknown": 2,
+   "entryUnknown": 1,
    "rules": {
     "maxRiskPct": 8.0,
     "stopLossPct": 8.0,
