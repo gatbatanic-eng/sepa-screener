@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-04T11:42:01.534171+00:00",
+ "generatedAt": "2026-12-04T16:26:13.396157+00:00",
  "latest": {
   "kr": {
    "market": "kr",
@@ -32,8 +32,7 @@
    ],
    "rejectSummary": {
     "손절폭 8% 초과": 74,
-    "손절폭 0 이하(계산 불가)": 1,
-    "손절폭 미확인": 1
+    "손절폭 미확인": 2
    },
    "shortfall": "진입 적합 종목이 1개뿐입니다(후보 77개 중). 억지로 채우지 않았습니다.",
    "session": "2026-12-03",
@@ -116,10 +115,9 @@
     "036710": 8030.0
    },
    "directComputed": [
-    "032580",
-    "234920"
+    "032580"
    ],
-   "entryUnknown": 1,
+   "entryUnknown": 2,
    "rules": {
     "maxRiskPct": 8.0,
     "stopLossPct": 8.0,
@@ -575,40 +573,20 @@
    "regime": "RECOVERY",
    "gate": "중립",
    "candidates": 95,
-   "suitable": 10,
+   "suitable": 9,
    "picks": [
     {
-     "code": "CRON",
-     "name": "Cronos Group Inc.",
-     "market": "Nasdaq",
-     "price": 3.190000057220459,
-     "score": 2,
-     "strategies": {
-      "funnel": 2
-     },
-     "funnelRank": 2,
-     "entry": {
-      "riskPct": 7.24,
-      "riskSource": "직접 계산",
-      "verdict": null,
-      "chase": [],
-      "liquidityOk": null,
-      "zone": null
-     },
-     "reject": null
-    },
-    {
-     "code": "WK",
-     "name": "WORKIVA INC",
+     "code": "TRC",
+     "name": "TEJON RANCH CO",
      "market": "NYSE",
-     "price": 67.72000122070312,
+     "price": 16.940000534057617,
      "score": 2,
      "strategies": {
-      "funnel": 13
+      "funnel": 4
      },
-     "funnelRank": 13,
+     "funnelRank": 4,
      "entry": {
-      "riskPct": 7.6,
+      "riskPct": 6.53,
       "riskSource": "직접 계산",
       "verdict": null,
       "chase": [],
@@ -636,10 +614,30 @@
       "zone": "BREAKOUT_ZONE"
      },
      "reject": null
+    },
+    {
+     "code": "CHRD",
+     "name": "Chord Energy Corp",
+     "market": "Nasdaq",
+     "price": 128.80999755859375,
+     "score": 2,
+     "strategies": {
+      "funnel": 19
+     },
+     "funnelRank": 19,
+     "entry": {
+      "riskPct": 7.03,
+      "riskSource": "직접 계산",
+      "verdict": null,
+      "chase": [],
+      "liquidityOk": null,
+      "zone": null
+     },
+     "reject": null
     }
    ],
    "rejectSummary": {
-    "손절폭 8% 초과": 62,
+    "손절폭 8% 초과": 63,
     "SEPA 진입 NO-GO": 23
    },
    "shortfall": null,
@@ -790,6 +788,57 @@
    },
    "picksV2": [
     {
+     "code": "TRC",
+     "name": "TEJON RANCH CO",
+     "market": "NYSE",
+     "price": 16.940000534057617,
+     "score": 2,
+     "strategies": {
+      "funnel": 4
+     },
+     "funnelRank": 4,
+     "entry": {
+      "riskPct": 6.53,
+      "riskSource": "직접 계산",
+      "verdict": null,
+      "chase": [],
+      "liquidityOk": null,
+      "zone": null
+     },
+     "v2": {
+      "score": 3,
+      "sector": "Industrials",
+      "sectorAdj": 1,
+      "marketAdj": 0
+     },
+     "why": [
+      {
+       "kind": "strategy",
+       "text": "실적 턴어라운드 4위 선정 (v1 점수 2)"
+      },
+      {
+       "kind": "entry",
+       "text": "손절폭 6.53%(직접 계산), 추격·NO-GO·유동성 조건 통과"
+      },
+      {
+       "kind": "sector",
+       "text": "업종 Industrials 강세: 50일선 위 82%, 평균 RS 53, 11개 업종 중 3위 (점수 +1)"
+      },
+      {
+       "kind": "market",
+       "text": "시장 미국 RECOVERY"
+      },
+      {
+       "kind": "consensus",
+       "text": "컨센서스(야후, 12/04): 애널리스트 1명 · 평균 목표가 $26 (현재가 대비 +55%) · 투자의견 적극 매수 · 다음 실적 발표 03/18 (D-104) (참고, 점수 아님)"
+      },
+      {
+       "kind": "macro",
+       "text": "매크로 리스크오프 (VIX 20.5, 달러지수 105.3, 미 10년 5.07%) — 참고, 점수 아님"
+      }
+     ]
+    },
+    {
      "code": "GNK",
      "name": "GENCO SHIPPING & TRADING LTD",
      "market": "NYSE",
@@ -800,7 +849,7 @@
      },
      "funnelRank": 28,
      "entry": {
-      "riskPct": 6.54,
+      "riskPct": 7.84,
       "riskSource": "직접 계산",
       "verdict": null,
       "chase": [],
@@ -820,7 +869,7 @@
       },
       {
        "kind": "entry",
-       "text": "손절폭 6.54%(직접 계산), 추격·NO-GO·유동성 조건 통과"
+       "text": "손절폭 7.84%(직접 계산), 추격·NO-GO·유동성 조건 통과"
       },
       {
        "kind": "sector",
@@ -833,57 +882,6 @@
       {
        "kind": "consensus",
        "text": "컨센서스(야후, 12/04): 애널리스트 5명 · 평균 목표가 $30 (현재가 대비 +27%) · 다음 실적 발표 02/16 (D-74) (참고, 점수 아님)"
-      },
-      {
-       "kind": "macro",
-       "text": "매크로 리스크오프 (VIX 20.5, 달러지수 105.3, 미 10년 5.07%) — 참고, 점수 아님"
-      }
-     ]
-    },
-    {
-     "code": "CRON",
-     "name": "Cronos Group Inc.",
-     "market": "Nasdaq",
-     "price": 3.190000057220459,
-     "score": 2,
-     "strategies": {
-      "funnel": 2
-     },
-     "funnelRank": 2,
-     "entry": {
-      "riskPct": 7.24,
-      "riskSource": "직접 계산",
-      "verdict": null,
-      "chase": [],
-      "liquidityOk": null,
-      "zone": null
-     },
-     "v2": {
-      "score": 2,
-      "sector": "Healthcare",
-      "sectorAdj": 0,
-      "marketAdj": 0
-     },
-     "why": [
-      {
-       "kind": "strategy",
-       "text": "실적 턴어라운드 2위 선정 (v1 점수 2)"
-      },
-      {
-       "kind": "entry",
-       "text": "손절폭 7.24%(직접 계산), 추격·NO-GO·유동성 조건 통과"
-      },
-      {
-       "kind": "sector",
-       "text": "업종 Healthcare 중간: 50일선 위 58%, 평균 RS 66, 11개 업종 중 4위 (점수 +0)"
-      },
-      {
-       "kind": "market",
-       "text": "시장 미국 RECOVERY"
-      },
-      {
-       "kind": "consensus",
-       "text": "컨센서스(야후, 12/04): 애널리스트 1명 · 평균 목표가 $3 (현재가 대비 -8%) · 다음 실적 발표 02/25 (D-83) (참고, 점수 아님)"
       },
       {
        "kind": "macro",
