@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-08T11:52:48.144553+00:00",
+ "generatedAt": "2026-12-08T19:48:02.448748+00:00",
  "latest": {
   "kr": {
    "market": "kr",
@@ -11,9 +11,8 @@
    "picks": [],
    "rejectSummary": {
     "손절폭 8% 초과": 67,
-    "손절폭 0 이하(계산 불가)": 1,
-    "SEPA 진입 NO-GO": 1,
-    "손절폭 미확인": 1
+    "손절폭 미확인": 2,
+    "SEPA 진입 NO-GO": 1
    },
    "shortfall": "진입 적합 종목이 0개뿐입니다(후보 70개 중). 억지로 채우지 않았습니다.",
    "session": "2026-12-04",
@@ -23,8 +22,8 @@
     "209640": 3850.0,
     "136150": 6490.0,
     "007610": 3730.0,
-    "192820": 329500.0,
-    "028050": 67700.0,
+    "192820": 319000.0,
+    "028050": 68500.0,
     "484120": 16100.0,
     "079810": 3140.0,
     "234030": 2580.0,
@@ -70,29 +69,28 @@
     "074600": 26500.0,
     "009150": 959000.0,
     "121600": 70500.0,
-    "251970": 76500.0,
-    "005430": 107100.0,
-    "290550": 29150.0,
-    "051160": 16250.0,
-    "236200": 62600.0,
+    "251970": 74700.0,
+    "290550": 29300.0,
+    "489460": 18700.0,
     "104700": 11390.0,
-    "092870": 57400.0,
-    "012030": 2675.0,
-    "029460": 55500.0,
+    "092870": 58600.0,
+    "051160": 17120.0,
+    "236200": 65800.0,
+    "012030": 2685.0,
+    "029460": 55300.0,
+    "159010": 30050.0,
+    "042510": 24950.0,
     "093320": 174700.0,
     "052460": 7700.0,
-    "489460": 18460.0,
-    "042510": 24950.0,
-    "263860": 70700.0,
-    "036710": 7100.0,
-    "456010": 39500.0,
-    "356680": 34000.0
+    "263860": 67500.0,
+    "036710": 7010.0,
+    "456010": 36650.0,
+    "356680": 32600.0
    },
    "directComputed": [
-    "032580",
-    "234920"
+    "032580"
    ],
-   "entryUnknown": 1,
+   "entryUnknown": 2,
    "rules": {
     "maxRiskPct": 8.0,
     "stopLossPct": 8.0,
@@ -119,7 +117,7 @@
      },
      "funnelRank": 39,
      "entry": {
-      "riskPct": 53.41,
+      "riskPct": 54.97,
       "riskSource": "SEPA",
       "verdict": "NO-GO",
       "chase": [
@@ -141,7 +139,7 @@
       },
       {
        "kind": "entry",
-       "text": "손절폭 53.41%(SEPA) → 권고 비중 15% (8% 초과분은 8%÷손절폭으로 축소)"
+       "text": "손절폭 54.97%(SEPA) → 권고 비중 15% (8% 초과분은 8%÷손절폭으로 축소)"
       },
       {
        "kind": "entry",
@@ -149,7 +147,7 @@
       },
       {
        "kind": "sector",
-       "text": "업종 IT 서비스 강세: 50일선 위 82%, 평균 RS 65, 18개 업종 중 2위 (점수 +1)"
+       "text": "업종 IT 서비스 강세: 50일선 위 86%, 평균 RS 66, 18개 업종 중 2위 (점수 +1)"
       },
       {
        "kind": "market",
@@ -176,7 +174,7 @@
      },
      "funnelRank": 1,
      "entry": {
-      "riskPct": 37.42,
+      "riskPct": 32.01,
       "riskSource": "SEPA",
       "verdict": "NO-GO",
       "chase": [
@@ -198,7 +196,7 @@
       },
       {
        "kind": "entry",
-       "text": "손절폭 37.42%(SEPA) → 권고 비중 21% (8% 초과분은 8%÷손절폭으로 축소)"
+       "text": "손절폭 32.01%(SEPA) → 권고 비중 25% (8% 초과분은 8%÷손절폭으로 축소)"
       },
       {
        "kind": "entry",
@@ -206,7 +204,7 @@
       },
       {
        "kind": "sector",
-       "text": "업종 IT 서비스 강세: 50일선 위 82%, 평균 RS 65, 18개 업종 중 2위 (점수 +1)"
+       "text": "업종 IT 서비스 강세: 50일선 위 86%, 평균 RS 66, 18개 업종 중 2위 (점수 +1)"
       },
       {
        "kind": "market",
@@ -217,74 +215,75 @@
        "text": "매크로 리스크오프 (VIX 23.3, 달러지수 104.7, 원/달러 1,321, 미 10년 5.01%) — 참고, 점수 아님"
       }
      ],
-     "weight": 0.21
+     "weight": 0.25
     },
     {
-     "code": "263860",
-     "name": "지니언스",
-     "market": "KOSDAQ",
-     "price": 70700.0,
-     "score": 2,
+     "code": "028050",
+     "name": "삼성E&A",
+     "market": "KOSPI",
+     "price": 68500.0,
+     "score": 3,
      "strategies": {
       "sepa": [
        "TREND"
+      ],
+      "multifactor": [
+       "WATCH",
+       "CONTROL"
       ]
      },
      "funnelRank": null,
      "entry": {
-      "riskPct": 57.18,
+      "riskPct": 25.33,
       "riskSource": "SEPA",
       "verdict": "NO-GO",
-      "chase": [
-       "계좌복구 과열",
-       "SEPA 과열 구간"
-      ],
+      "chase": [],
       "liquidityOk": true,
-      "zone": "EXTENDED"
+      "zone": "WATCH"
      },
      "v2": {
-      "score": 2,
-      "sector": "IT 서비스",
+      "score": 3,
+      "sector": "일반서비스",
       "sectorAdj": 1,
       "marketAdj": -1
      },
      "why": [
       {
        "kind": "strategy",
-       "text": "SEPA 선정 (v1 점수 2)"
+       "text": "SEPA, 멀티팩터 선정 (v1 점수 3)"
       },
       {
        "kind": "entry",
-       "text": "손절폭 57.18%(SEPA) → 권고 비중 14% (8% 초과분은 8%÷손절폭으로 축소)"
+       "text": "손절폭 25.33%(SEPA) → 권고 비중 32% (8% 초과분은 8%÷손절폭으로 축소)"
       },
       {
        "kind": "entry",
-       "text": "참고: SEPA NO-GO, 계좌복구 과열, SEPA 과열 구간 — 백테스트에서 이 필터는 성과를 개선하지 않았음(v3는 거르지 않고 비중으로 조절)"
+       "text": "참고: SEPA NO-GO — 백테스트에서 이 필터는 성과를 개선하지 않았음(v3는 거르지 않고 비중으로 조절)"
       },
       {
        "kind": "sector",
-       "text": "업종 IT 서비스 강세: 50일선 위 82%, 평균 RS 65, 18개 업종 중 2위 (점수 +1)"
+       "text": "업종 일반서비스 강세: 50일선 위 66%, 평균 RS 49, 18개 업종 중 6위 (점수 +1)"
       },
       {
        "kind": "market",
-       "text": "시장 KOSDAQ RED (점수 -1)"
+       "text": "시장 KOSPI RED (점수 -1)"
       },
       {
        "kind": "consensus",
-       "text": "컨센서스(네이버, 12/08): 2026년 EPS 추정 1,294원 (참고, 점수 아님)"
+       "text": "컨센서스(네이버, 12/08): 2026년 EPS 추정 4,449원 · 평균 목표가 82,455원 (현재가 대비 +20%) · 투자의견 평균 4.0/5 (참고, 점수 아님)"
       },
       {
        "kind": "macro",
        "text": "매크로 리스크오프 (VIX 23.3, 달러지수 104.7, 원/달러 1,321, 미 10년 5.01%) — 참고, 점수 아님"
       }
      ],
-     "weight": 0.14
+     "weight": 0.32
     }
    ],
    "v3": {
-    "candidates": 19,
+    "candidates": 20,
     "skipped": {
-     "유동성 부족": 2,
+     "유동성 부족": 1,
      "손절폭 미확인": 1
     }
    },
@@ -316,7 +315,7 @@
      "candidates": 70
     },
     "sectorCoverage": {
-     "known": 67,
+     "known": 68,
      "candidates": 70
     },
     "sectors": [
@@ -324,18 +323,18 @@
       "sector": "운송·창고",
       "n": 10,
       "above50Pct": 90.0,
-      "avgRs": 69.3,
-      "strength": 79.7,
+      "avgRs": 68.2,
+      "strength": 79.1,
       "rank": 1,
       "of": 18,
       "adj": 1
      },
      {
       "sector": "IT 서비스",
-      "n": 62,
-      "above50Pct": 82.3,
-      "avgRs": 65.3,
-      "strength": 73.8,
+      "n": 55,
+      "above50Pct": 85.5,
+      "avgRs": 65.7,
+      "strength": 75.6,
       "rank": 2,
       "of": 18,
       "adj": 1
@@ -344,119 +343,139 @@
       "sector": "오락·문화",
       "n": 10,
       "above50Pct": 80.0,
-      "avgRs": 55.4,
-      "strength": 67.7,
+      "avgRs": 51.6,
+      "strength": 65.8,
       "rank": 3,
       "of": 18,
       "adj": 1
      },
      {
       "sector": "음식료·담배",
-      "n": 7,
-      "above50Pct": 71.4,
-      "avgRs": 52.7,
-      "strength": 62.1,
+      "n": 8,
+      "above50Pct": 75.0,
+      "avgRs": 51.6,
+      "strength": 63.3,
       "rank": 4,
       "of": 18,
       "adj": 1
      },
      {
       "sector": "금융",
-      "n": 42,
-      "above50Pct": 61.9,
-      "avgRs": 48.9,
-      "strength": 55.4,
+      "n": 43,
+      "above50Pct": 72.1,
+      "avgRs": 50.0,
+      "strength": 61.0,
       "rank": 5,
       "of": 18,
       "adj": 1
      },
      {
-      "sector": "의료·정밀기기",
-      "n": 13,
-      "above50Pct": 53.8,
-      "avgRs": 53.9,
-      "strength": 53.9,
+      "sector": "일반서비스",
+      "n": 32,
+      "above50Pct": 65.6,
+      "avgRs": 49.2,
+      "strength": 57.4,
       "rank": 6,
       "of": 18,
       "adj": 1
      },
      {
       "sector": "증권",
-      "n": 7,
-      "above50Pct": 71.4,
-      "avgRs": 33.9,
-      "strength": 52.6,
+      "n": 8,
+      "above50Pct": 75.0,
+      "avgRs": 32.5,
+      "strength": 53.7,
       "rank": 7,
       "of": 18,
       "adj": 0
      },
      {
-      "sector": "일반서비스",
-      "n": 34,
-      "above50Pct": 55.9,
-      "avgRs": 48.5,
-      "strength": 52.2,
+      "sector": "의료·정밀기기",
+      "n": 13,
+      "above50Pct": 53.8,
+      "avgRs": 52.7,
+      "strength": 53.3,
       "rank": 8,
       "of": 18,
       "adj": 0
      },
      {
-      "sector": "보험",
-      "n": 8,
-      "above50Pct": 37.5,
-      "avgRs": 61.4,
-      "strength": 49.5,
+      "sector": "화학",
+      "n": 53,
+      "above50Pct": 49.1,
+      "avgRs": 48.6,
+      "strength": 48.8,
       "rank": 9,
       "of": 18,
       "adj": 0
      },
      {
-      "sector": "건설",
-      "n": 10,
-      "above50Pct": 30.0,
-      "avgRs": 60.2,
-      "strength": 45.1,
+      "sector": "금속",
+      "n": 23,
+      "above50Pct": 52.2,
+      "avgRs": 44.0,
+      "strength": 48.1,
       "rank": 10,
       "of": 18,
       "adj": 0
      },
      {
-      "sector": "화학",
-      "n": 48,
-      "above50Pct": 43.8,
-      "avgRs": 46.4,
-      "strength": 45.1,
+      "sector": "제약",
+      "n": 32,
+      "above50Pct": 56.2,
+      "avgRs": 37.0,
+      "strength": 46.6,
       "rank": 11,
       "of": 18,
       "adj": 0
      },
      {
       "sector": "전기·전자",
-      "n": 125,
-      "above50Pct": 35.2,
-      "avgRs": 54.2,
-      "strength": 44.7,
+      "n": 123,
+      "above50Pct": 39.0,
+      "avgRs": 53.8,
+      "strength": 46.4,
       "rank": 12,
       "of": 18,
       "adj": 0
      },
      {
-      "sector": "기계·장비",
-      "n": 69,
-      "above50Pct": 34.8,
-      "avgRs": 52.7,
-      "strength": 43.8,
+      "sector": "건설",
+      "n": 13,
+      "above50Pct": 38.5,
+      "avgRs": 53.5,
+      "strength": 46.0,
       "rank": 13,
       "of": 18,
       "adj": -1
      },
      {
-      "sector": "금속",
-      "n": 22,
-      "above50Pct": 40.9,
-      "avgRs": 43.3,
-      "strength": 42.1,
+      "sector": "보험",
+      "n": 9,
+      "above50Pct": 33.3,
+      "avgRs": 58.5,
+      "strength": 45.9,
       "rank": 14,
+      "of": 18,
+      "adj": -1
+     },
+     {
+      "sector": "기계·장비",
+      "n": 66,
+      "above50Pct": 37.9,
+      "avgRs": 51.0,
+      "strength": 44.4,
+      "rank": 15,
+      "of": 18,
+      "adj": -1
+     },
+     {
+      "sector": "유통",
+      "n": 23,
+      "above50Pct": 43.5,
+      "avgRs": 41.3,
+      "strength": 42.4,
+      "rank": 16,
       "of": 18,
       "adj": -1
      },
@@ -464,38 +483,18 @@
       "sector": "비금속",
       "n": 5,
       "above50Pct": 20.0,
-      "avgRs": 64.2,
-      "strength": 42.1,
-      "rank": 15,
-      "of": 18,
-      "adj": -1
-     },
-     {
-      "sector": "유통",
-      "n": 21,
-      "above50Pct": 38.1,
-      "avgRs": 43.1,
-      "strength": 40.6,
-      "rank": 16,
-      "of": 18,
-      "adj": -1
-     },
-     {
-      "sector": "제약",
-      "n": 34,
-      "above50Pct": 38.2,
-      "avgRs": 39.3,
-      "strength": 38.8,
+      "avgRs": 57.8,
+      "strength": 38.9,
       "rank": 17,
       "of": 18,
       "adj": -1
      },
      {
       "sector": "운송장비·부품",
-      "n": 23,
-      "above50Pct": 30.4,
-      "avgRs": 33.6,
-      "strength": 32.0,
+      "n": 19,
+      "above50Pct": 42.1,
+      "avgRs": 30.7,
+      "strength": 36.4,
       "rank": 18,
       "of": 18,
       "adj": -1
@@ -508,7 +507,7 @@
    "regime": "RED",
    "gate": "중립",
    "candidates": 103,
-   "suitable": 12,
+   "suitable": 14,
    "picks": [
     {
      "code": "PTC",
@@ -547,7 +546,7 @@
      },
      "funnelRank": 2,
      "entry": {
-      "riskPct": 6.98,
+      "riskPct": 6.8,
       "riskSource": "직접 계산",
       "verdict": null,
       "chase": [],
@@ -567,7 +566,7 @@
      },
      "funnelRank": 4,
      "entry": {
-      "riskPct": 6.76,
+      "riskPct": 5.83,
       "riskSource": "직접 계산",
       "verdict": null,
       "chase": [],
@@ -578,7 +577,7 @@
     }
    ],
    "rejectSummary": {
-    "손절폭 8% 초과": 65,
+    "손절폭 8% 초과": 63,
     "SEPA 진입 NO-GO": 26
    },
    "shortfall": null,
@@ -748,7 +747,7 @@
      },
      "funnelRank": 2,
      "entry": {
-      "riskPct": 6.98,
+      "riskPct": 6.8,
       "riskSource": "직접 계산",
       "verdict": null,
       "chase": [],
@@ -768,7 +767,7 @@
       },
       {
        "kind": "entry",
-       "text": "손절폭 6.98%(직접 계산), 추격·NO-GO·유동성 조건 통과"
+       "text": "손절폭 6.80%(직접 계산), 추격·NO-GO·유동성 조건 통과"
       },
       {
        "kind": "sector",
@@ -799,7 +798,7 @@
      },
      "funnelRank": 14,
      "entry": {
-      "riskPct": 7.62,
+      "riskPct": 7.68,
       "riskSource": "직접 계산",
       "verdict": null,
       "chase": [],
@@ -819,7 +818,7 @@
       },
       {
        "kind": "entry",
-       "text": "손절폭 7.62%(직접 계산), 추격·NO-GO·유동성 조건 통과"
+       "text": "손절폭 7.68%(직접 계산), 추격·NO-GO·유동성 조건 통과"
       },
       {
        "kind": "sector",
@@ -850,7 +849,7 @@
      },
      "funnelRank": 4,
      "entry": {
-      "riskPct": 6.76,
+      "riskPct": 5.83,
       "riskSource": "직접 계산",
       "verdict": null,
       "chase": [],
@@ -870,7 +869,7 @@
       },
       {
        "kind": "entry",
-       "text": "손절폭 6.76%(직접 계산), 추격·NO-GO·유동성 조건 통과"
+       "text": "손절폭 5.83%(직접 계산), 추격·NO-GO·유동성 조건 통과"
       },
       {
        "kind": "sector",
