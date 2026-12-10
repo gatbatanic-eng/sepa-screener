@@ -1,41 +1,20 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-10T11:36:23.418011+00:00",
+ "generatedAt": "2026-12-10T15:24:08.299928+00:00",
  "latest": {
   "kr": {
    "market": "kr",
    "regime": "RED",
    "gate": "비우호적",
    "candidates": 70,
-   "suitable": 1,
-   "picks": [
-    {
-     "code": "032580",
-     "name": "피델릭스",
-     "market": "KOSDAQ",
-     "price": 6810.0,
-     "score": 2,
-     "strategies": {
-      "funnel": 20
-     },
-     "funnelRank": 20,
-     "entry": {
-      "riskPct": 7.01,
-      "riskSource": "직접 계산",
-      "verdict": null,
-      "chase": [],
-      "liquidityOk": null,
-      "zone": null
-     },
-     "reject": null
-    }
-   ],
+   "suitable": 0,
+   "picks": [],
    "rejectSummary": {
-    "손절폭 8% 초과": 67,
-    "손절폭 미확인": 1,
+    "손절폭 8% 초과": 68,
+    "손절폭 0 이하(계산 불가)": 1,
     "SEPA 진입 NO-GO": 1
    },
-   "shortfall": "진입 적합 종목이 1개뿐입니다(후보 70개 중). 억지로 채우지 않았습니다.",
+   "shortfall": "진입 적합 종목이 0개뿐입니다(후보 70개 중). 억지로 채우지 않았습니다.",
    "session": "2026-12-07",
    "poolPrices": {
     "053800": 199000.0,
@@ -110,68 +89,17 @@
     "356680": 28450.0
    },
    "directComputed": [
-    "032580"
+    "032580",
+    "234920"
    ],
-   "entryUnknown": 1,
+   "entryUnknown": 0,
    "rules": {
     "maxRiskPct": 8.0,
     "stopLossPct": 8.0,
     "holdDays": 40,
     "maxPicks": 3
    },
-   "picksV2": [
-    {
-     "code": "032580",
-     "name": "피델릭스",
-     "market": "KOSDAQ",
-     "price": 6810.0,
-     "score": 2,
-     "strategies": {
-      "funnel": 20
-     },
-     "funnelRank": 20,
-     "entry": {
-      "riskPct": 7.01,
-      "riskSource": "직접 계산",
-      "verdict": null,
-      "chase": [],
-      "liquidityOk": null,
-      "zone": null
-     },
-     "v2": {
-      "score": 0,
-      "sector": "전기·전자",
-      "sectorAdj": -1,
-      "marketAdj": -1
-     },
-     "why": [
-      {
-       "kind": "strategy",
-       "text": "실적 턴어라운드 20위 선정 (v1 점수 2)"
-      },
-      {
-       "kind": "entry",
-       "text": "손절폭 7.01%(직접 계산), 추격·NO-GO·유동성 조건 통과"
-      },
-      {
-       "kind": "sector",
-       "text": "업종 전기·전자 약세: 50일선 위 37%, 평균 RS 53, 18개 업종 중 14위 (점수 -1)"
-      },
-      {
-       "kind": "market",
-       "text": "시장 KOSDAQ RED (점수 -1)"
-      },
-      {
-       "kind": "consensus",
-       "text": "컨센서스(네이버, 12/10): 2026년 EPS 추정 1,775원 (참고, 점수 아님)"
-      },
-      {
-       "kind": "macro",
-       "text": "매크로 리스크오프 (VIX 21.4, 달러지수 104.8, 원/달러 1,321, 미 10년 5.01%) — 참고, 점수 아님"
-      }
-     ]
-    }
-   ],
+   "picksV2": [],
    "picksV3": [
     {
      "code": "053800",
@@ -579,7 +507,7 @@
    "regime": null,
    "gate": null,
    "candidates": 102,
-   "suitable": 10,
+   "suitable": 12,
    "picks": [
     {
      "code": "PTC",
@@ -618,7 +546,7 @@
      },
      "funnelRank": 2,
      "entry": {
-      "riskPct": 6.76,
+      "riskPct": 6.63,
       "riskSource": "직접 계산",
       "verdict": null,
       "chase": [],
@@ -638,7 +566,7 @@
      },
      "funnelRank": 4,
      "entry": {
-      "riskPct": 6.92,
+      "riskPct": 6.06,
       "riskSource": "직접 계산",
       "verdict": null,
       "chase": [],
@@ -649,7 +577,7 @@
     }
    ],
    "rejectSummary": {
-    "손절폭 8% 초과": 92
+    "손절폭 8% 초과": 90
    },
    "shortfall": null,
    "session": "2026-12-09",
@@ -870,7 +798,7 @@
      },
      "funnelRank": 2,
      "entry": {
-      "riskPct": 6.76,
+      "riskPct": 6.63,
       "riskSource": "직접 계산",
       "verdict": null,
       "chase": [],
@@ -890,7 +818,7 @@
       },
       {
        "kind": "entry",
-       "text": "손절폭 6.76%(직접 계산), 추격·NO-GO·유동성 조건 통과"
+       "text": "손절폭 6.63%(직접 계산), 추격·NO-GO·유동성 조건 통과"
       },
       {
        "kind": "sector",
@@ -917,7 +845,7 @@
      },
      "funnelRank": 4,
      "entry": {
-      "riskPct": 6.92,
+      "riskPct": 6.06,
       "riskSource": "직접 계산",
       "verdict": null,
       "chase": [],
@@ -937,7 +865,7 @@
       },
       {
        "kind": "entry",
-       "text": "손절폭 6.92%(직접 계산), 추격·NO-GO·유동성 조건 통과"
+       "text": "손절폭 6.06%(직접 계산), 추격·NO-GO·유동성 조건 통과"
       },
       {
        "kind": "sector",
