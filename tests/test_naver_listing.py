@@ -129,6 +129,19 @@ class FallbackWiringTest(unittest.TestCase):
             with self.assertRaises(RuntimeError):
                 screening.fetch_stock_listing("S&P500")
 
+    def test_listing_attempts_can_be_raised(self):
+        import screening
+        calls = []
+        def boom(market):
+            calls.append(market)
+            raise ValueError("KRX 404")
+        with mock.patch.object(screening.fdr, "StockListing", side_effect=boom), \
+                mock.patch.object(screening.time, "sleep"), \
+                mock.patch("naver_listing.naver_kr_listing", side_effect=RuntimeError("naver down")):
+            with self.assertRaises(RuntimeError):
+                screening.fetch_stock_listing("KRX", attempts=6)
+        self.assertEqual(len(calls), 6)
+
     def test_funnel_refuses_fallback_listing(self):
         import screening
         from funnel import data_kr

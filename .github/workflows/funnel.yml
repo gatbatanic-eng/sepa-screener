@@ -18,6 +18,9 @@ on:
     # "마감 확정 전"으로 건너뛴다. 장 마감 직후 시각을 더 두어, 제때 돌든 10시간쯤 밀리든 장 밖에서 한 번은 돌게 한다.
     - cron: "17 22 * * 1-5"
     - cron: "47 1 * * 2-6"
+    # 한국 예비: 예약이 반나절 넘게 늦으면 위 한국 실행이 한국 장중(00:00~06:30 UTC)에 걸려 "마감 확정 전"으로 건너뛴다
+    # (2026-12 관측: 평일 09:23·11:47 UTC 예약이 다음 날 02~06시 UTC에 도착). 한국 장 밖(마감 뒤~다음 날 개장 전) 시각을 더 둔다.
+    - cron: "47 20 * * 1-5"
   push:
     branches: [master]
     paths:
@@ -53,8 +56,9 @@ jobs:
           run=false; flag=""
           if [ "$EVENT" = "schedule" ]; then
             case "$CRON" in
-              "23 9 * * 1-5"|"47 11 * * 1-5") [ "$MARKET" = "kr" ] && run=true ;;
-              "47 5 * * 2-6"|"17 8 * * 2-6"|"17 22 * * 1-5"|"47 1 * * 2-6") [ "$MARKET" = "us" ] && run=true ;;
+              "23 9 * * 1-5"|"47 11 * * 1-5"|"47 20 * * 1-5") [ "$MARKET" = "kr" ] && run=true ;;
+              "47 5 * * 2-6"|"17 8 * * 2-6"|"47 1 * * 2-6") [ "$MARKET" = "us" ] && run=true ;;
+              "17 22 * * 1-5") run=true ;;   # 한국 마감 뒤·미국 마감 뒤 모두 가능한 시각: 두 시장 모두 시도(이미 기록됐으면 건너뜀)
             esac
           elif [ "$EVENT" = "workflow_dispatch" ]; then
             if [ -z "$INPUT_MARKET" ] || [ "$INPUT_MARKET" = "all" ] || [ "$INPUT_MARKET" = "$MARKET" ]; then run=true; fi

@@ -121,6 +121,13 @@ class CacheTest(unittest.TestCase):
             with self.assertRaises(RuntimeError):
                 pf.collect_stock(FakeDart(), {}, {"code": "9", "name": "y"}, self.now, Path(d))
 
+    def test_unmapped_stock_is_its_own_error_type(self):
+        # 기업 목록에 없는 종목은 수집 실패(워크플로 실패)가 아니라 해당 없음으로 분류한다.
+        with tempfile.TemporaryDirectory() as d:
+            with self.assertRaises(pf.UnmappedStock):
+                pf.collect_stock(FakeDart(), {}, {"code": "418670", "name": "y"}, self.now, Path(d))
+        self.assertTrue(issubclass(pf.UnmappedStock, RuntimeError))
+
 
 if __name__ == "__main__":
     unittest.main()

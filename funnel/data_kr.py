@@ -34,6 +34,7 @@ SPLIT = ("회사분할결정", "물적분할")
 MIN_MARCAP = 500e8  # 500억 원
 MIN_UNIVERSE = 1000  # 이보다 적으면 시총 데이터 이상으로 보고 중단
 DART_WORKERS = 4
+KRX_LISTING_ATTEMPTS = 6  # KRX 목록이 간헐적으로 막힌다(2026-12 관측). 네이버 대체 목록만 남으면 이번 실행을 건너뛰므로 더 기다린다.
 
 
 def load_universe(min_marcap: float = MIN_MARCAP):
@@ -41,7 +42,7 @@ def load_universe(min_marcap: float = MIN_MARCAP):
     import screening
     from sepa.universe import is_preferred_kr, is_spac_kr
 
-    listing = screening.fetch_stock_listing("KRX")
+    listing = screening.fetch_stock_listing("KRX", attempts=KRX_LISTING_ATTEMPTS)
     if listing.attrs.get("source") == "naver-fallback":
         # 대체 목록에는 상장주식 수가 없어 시총을 정확히 못 구하고, 점수·검증 기록이 달라진다. 이전 결과를 유지한다.
         raise RuntimeError("KRX 목록이 막혀 네이버 대체 목록만 있다 — 깔때기는 정밀 기록을 위해 이번 실행을 건너뛴다")

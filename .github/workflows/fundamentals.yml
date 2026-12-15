@@ -56,8 +56,11 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email 'github-actions[bot]@users.noreply.github.com'
           git diff --cached --quiet || git commit -m 'Refresh trend fundamentals from DART and SEC'
-          git pull --rebase origin master
-          git push
+          for i in 1 2 3; do
+            git pull --rebase origin master && git push && exit 0
+            echo "push 경합 또는 일시 오류 — 재시도 $i/3"; sleep $((i * 5))
+          done
+          exit 1
       - name: Report collection failure
         if: steps.collect.outcome == 'failure' || steps.sec.outcome == 'failure' || steps.earnings.outcome == 'failure'
         run: exit 1

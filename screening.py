@@ -844,10 +844,12 @@ def enrich_kr_listing_market_data(listing: pd.DataFrame) -> pd.DataFrame:
         return listing
 
 
-def fetch_stock_listing(market: str) -> pd.DataFrame:
-    """fdr.StockListing을 재시도와 함께 호출한다 (유니버스 조회는 실패 시 전체가 죽으므로 특히 중요)."""
+def fetch_stock_listing(market: str, attempts: Optional[int] = None) -> pd.DataFrame:
+    """fdr.StockListing을 재시도와 함께 호출한다 (유니버스 조회는 실패 시 전체가 죽으므로 특히 중요).
+    attempts로 재시도 횟수를 늘릴 수 있다(기본 MAX_RETRIES)."""
     last_exc: Optional[Exception] = None
-    for attempt in range(1, MAX_RETRIES + 1):
+    total = attempts or MAX_RETRIES
+    for attempt in range(1, total + 1):
         try:
             listing = fdr.StockListing(market)
             if listing is None or listing.empty:
@@ -858,7 +860,7 @@ def fetch_stock_listing(market: str) -> pd.DataFrame:
             wait = (RETRY_BACKOFF_BASE ** attempt) + random.uniform(0, 1.0)
             logger.warning(
                 "종목 목록(%s) 조회 실패 (attempt %d/%d): %s -> %.1fs 후 재시도",
-                market, attempt, MAX_RETRIES, exc, wait,
+                market, attempt, total, exc, wait,
             )
             time.sleep(wait)
     if market == "KRX":
