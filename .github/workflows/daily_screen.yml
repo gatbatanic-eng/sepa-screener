@@ -5,6 +5,8 @@ on:
     branches: [master]
     paths: ["screening.py", "collection_health.py", "tests/test_collection_health.py", "ai_tracker.py", "tests/test_ai_tracker.py", "range_screen.py", "tests/test_range_screen.py", "aggressive_screen.py", "tests/test_aggressive_screen.py", "rebound_screen.py", "tests/test_rebound_screen.py", "research_tracker.py", "tests/test_research_tracker.py", ".gitignore", "personas/**", "tests/test_personas.py", "tests/test_personas_data.py", ".github/workflows/daily_screen.yml"]
   schedule:
+    # KRX 마감 15:40 검증 시각 이후 15:41 및 16:41 KST 보완
+    - cron: "41 6,7 * * 1-5"
     # 한국: 평일(월~금) 20:07 KST = UTC 11:07. 정각·30분 같은 붐비는 분은 예약이 3~6시간 밀려 피했다(2026-10-28)
     - cron: "7 11 * * 1-5"
     # 지연/휴장 이후 보완. 이미 완결 거래일이 반영됐으면 무거운 수집을 건너뜀.
@@ -66,7 +68,7 @@ jobs:
         id: market
         env:
           COLLECTION_EVENT: ${{ github.event_name }}
-          COLLECTION_SCHEDULE: ${{ github.event.schedule }}
+          COLLECTION_SCHEDULE: ${{ github.event.schedule == '41 6,7 * * 1-5' && '7 11 * * 1-5' || github.event.schedule }}
           COLLECTION_MARKET: ${{ github.event.inputs.market || 'ALL' }}
           COLLECTION_PUSH_MESSAGE: ${{ github.event.head_commit.message }}
         run: python collection_health.py plan
