@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-16T08:55:34.741735+00:00",
+ "generatedAt": "2026-12-16T10:12:59.922556+00:00",
  "latest": {
   "kr": {
    "market": "kr",
@@ -48,6 +48,7 @@
     "089860": 58300.0,
     "028050": 65700.0,
     "281820": 112200.0,
+    "092870": 57300.0,
     "484120": 17120.0,
     "079810": 3235.0,
     "234030": 2630.0,
@@ -99,7 +100,6 @@
     "356680": 29800.0,
     "104700": 11170.0,
     "418670": 21805.0,
-    "092870": 57300.0,
     "236200": 67000.0,
     "089590": 10470.0,
     "042510": 27900.0,
@@ -170,7 +170,7 @@
       },
       {
        "kind": "macro",
-       "text": "매크로 리스크오프 (VIX 25.1, 달러지수 105.9, 원/달러 1,340, 미 10년 4.88%) — 참고, 점수 아님"
+       "text": "매크로 리스크오프 (VIX 24.2, 달러지수 106.2, 원/달러 1,357, 미 10년 4.86%) — 참고, 점수 아님"
       }
      ]
     }
@@ -188,8 +188,7 @@
       ],
       "funnel": 39,
       "multifactor": [
-       "WATCH",
-       "CONTROL"
+       "WATCH"
       ]
      },
      "funnelRank": 39,
@@ -233,7 +232,7 @@
       },
       {
        "kind": "macro",
-       "text": "매크로 리스크오프 (VIX 25.1, 달러지수 105.9, 원/달러 1,340, 미 10년 4.88%) — 참고, 점수 아님"
+       "text": "매크로 리스크오프 (VIX 24.2, 달러지수 106.2, 원/달러 1,357, 미 10년 4.86%) — 참고, 점수 아님"
       }
      ],
      "weight": 0.17
@@ -288,7 +287,7 @@
       },
       {
        "kind": "macro",
-       "text": "매크로 리스크오프 (VIX 25.1, 달러지수 105.9, 원/달러 1,340, 미 10년 4.88%) — 참고, 점수 아님"
+       "text": "매크로 리스크오프 (VIX 24.2, 달러지수 106.2, 원/달러 1,357, 미 10년 4.86%) — 참고, 점수 아님"
       }
      ],
      "weight": 0.2
@@ -304,8 +303,7 @@
        "TREND"
       ],
       "multifactor": [
-       "WATCH",
-       "CONTROL"
+       "WATCH"
       ]
      },
      "funnelRank": null,
@@ -350,7 +348,7 @@
       },
       {
        "kind": "macro",
-       "text": "매크로 리스크오프 (VIX 25.1, 달러지수 105.9, 원/달러 1,340, 미 10년 4.88%) — 참고, 점수 아님"
+       "text": "매크로 리스크오프 (VIX 24.2, 달러지수 106.2, 원/달러 1,357, 미 10년 4.86%) — 참고, 점수 아님"
       }
      ],
      "weight": 0.52
@@ -376,14 +374,14 @@
     },
     "macro": {
      "label": "리스크오프",
-     "generatedAt": "2026-12-16 00:44 KST",
-     "vix": 25.06,
-     "usdkrw": 1340.5,
-     "dxy": 105.911,
-     "us10y": 4.88,
+     "generatedAt": "2026-12-16 18:38 KST",
+     "vix": 24.23,
+     "usdkrw": 1356.83,
+     "dxy": 106.24,
+     "us10y": 4.86,
      "signals": [
-      "달러 강세(DXY 1개월 +2.4%, 1년 백분위 99) — 외국인 코스피 순매도 압력",
-      "원/달러 1,340원(1주 +2.2%, 1년 고점 근접) — 원화 약세 심화, 외국인 이탈 경계"
+      "달러 강세(DXY 1개월 +2.7%, 1년 백분위 100) — 외국인 코스피 순매도 압력",
+      "원/달러 1,357원(1주 +3.0%, 1년 고점 근접) — 원화 약세 심화, 외국인 이탈 경계"
      ]
     },
     "consensus": {
@@ -573,7 +571,7 @@
    "regime": null,
    "gate": null,
    "candidates": 86,
-   "suitable": 16,
+   "suitable": 13,
    "picks": [
     {
      "code": "PTC",
@@ -592,33 +590,7 @@
      },
      "funnelRank": null,
      "entry": {
-      "riskPct": 2.11,
-      "riskSource": "기술적",
-      "verdict": null,
-      "chase": [],
-      "liquidityOk": null,
-      "zone": null
-     },
-     "reject": null
-    },
-    {
-     "code": "BDX",
-     "name": "Becton Dickinson",
-     "market": "US",
-     "price": 208.3800048828125,
-     "score": 3,
-     "strategies": {
-      "sepa": [
-       "TREND"
-      ],
-      "multifactor": [
-       "WATCH",
-       "CONTROL"
-      ]
-     },
-     "funnelRank": null,
-     "entry": {
-      "riskPct": 7.87,
+      "riskPct": 2.09,
       "riskSource": "기술적",
       "verdict": null,
       "chase": [],
@@ -646,18 +618,38 @@
       "zone": null
      },
      "reject": null
+    },
+    {
+     "code": "AIN",
+     "name": "ALBANY INTERNATIONAL CORP /DE/",
+     "market": "NYSE",
+     "price": 59.79999923706055,
+     "score": 2,
+     "strategies": {
+      "funnel": 3
+     },
+     "funnelRank": 3,
+     "entry": {
+      "riskPct": 6.96,
+      "riskSource": "직접 계산",
+      "verdict": null,
+      "chase": [],
+      "liquidityOk": null,
+      "zone": null
+     },
+     "reject": null
     }
    ],
    "rejectSummary": {
-    "손절폭 8% 초과": 70
+    "손절폭 8% 초과": 73
    },
    "shortfall": null,
-   "session": "2026-12-15",
+   "session": "2026-12-14",
    "poolPrices": {
     "PTC": 196.4499969482422,
-    "BDX": 208.3800048828125,
-    "ADP": 308.3999938964844,
     "CAH": 265.0199890136719,
+    "ADP": 308.3999938964844,
+    "BDX": 208.3800048828125,
     "AMGN": 474.8299865722656,
     "ALLE": 182.50999450683597,
     "CBOE": 367.3599853515625,
@@ -713,32 +705,32 @@
     "HUBS": 162.9199981689453,
     "EOG": 135.6300048828125,
     "CHD": 110.06999969482422,
+    "WAT": 460.010009765625,
     "MA": 656.6500244140625,
     "V": 428.6900024414063,
-    "LLY": 1363.3499755859375,
-    "WAT": 460.010009765625,
-    "MRSH": 208.0800018310547,
     "VTRS": 19.61000061035156,
+    "LLY": 1363.3499755859375,
     "MCK": 1054.81005859375,
+    "MRSH": 208.0800018310547,
     "TGT": 162.8699951171875,
-    "ABNB": 185.77999877929688,
     "VRSN": 328.19000244140625,
-    "VLTO": 116.5199966430664,
+    "ABNB": 185.77999877929688,
     "LYV": 193.6199951171875,
-    "AWK": 158.2100067138672,
+    "VLTO": 116.5199966430664,
     "WELL": 253.8300018310547,
-    "NDAQ": 109.37000274658205,
-    "HAS": 117.7300033569336,
-    "ROP": 456.8800048828125,
     "DGX": 262.489990234375,
+    "NDAQ": 109.37000274658205,
+    "AWK": 158.2100067138672,
     "LH": 375.3200073242188,
     "DLTR": 145.92999267578125,
+    "ROP": 456.8800048828125,
     "MSI": 554.5900268554688,
+    "HAS": 117.7300033569336,
     "DIS": 132.2100067138672,
     "EW": 105.5,
+    "SN": 239.25999450683597,
     "MRNA": 227.1750030517578,
     "REGN": 1034.469970703125,
-    "SN": 239.25999450683597,
     "PANW": 430.1300048828125
    },
    "directComputed": [
@@ -807,7 +799,7 @@
      },
      "funnelRank": null,
      "entry": {
-      "riskPct": 2.11,
+      "riskPct": 2.09,
       "riskSource": "기술적",
       "verdict": null,
       "chase": [],
@@ -827,7 +819,7 @@
       },
       {
        "kind": "entry",
-       "text": "손절폭 2.11%(기술적), 추격·NO-GO·유동성 조건 통과"
+       "text": "손절폭 2.09%(기술적), 추격·NO-GO·유동성 조건 통과"
       },
       {
        "kind": "sector",
@@ -839,60 +831,7 @@
       },
       {
        "kind": "macro",
-       "text": "매크로 리스크오프 (VIX 25.1, 달러지수 105.9, 미 10년 4.88%) — 참고, 점수 아님"
-      }
-     ]
-    },
-    {
-     "code": "BDX",
-     "name": "Becton Dickinson",
-     "market": "US",
-     "price": 208.3800048828125,
-     "score": 3,
-     "strategies": {
-      "sepa": [
-       "TREND"
-      ],
-      "multifactor": [
-       "WATCH",
-       "CONTROL"
-      ]
-     },
-     "funnelRank": null,
-     "entry": {
-      "riskPct": 7.87,
-      "riskSource": "기술적",
-      "verdict": null,
-      "chase": [],
-      "liquidityOk": null,
-      "zone": null
-     },
-     "v2": {
-      "score": 3,
-      "sector": "Healthcare",
-      "sectorAdj": 0,
-      "marketAdj": 0
-     },
-     "why": [
-      {
-       "kind": "strategy",
-       "text": "SEPA, 멀티팩터 선정 (v1 점수 3)"
-      },
-      {
-       "kind": "entry",
-       "text": "손절폭 7.87%(기술적), 추격·NO-GO·유동성 조건 통과"
-      },
-      {
-       "kind": "sector",
-       "text": "업종 Healthcare: 세파 유니버스 종목이 5개 미만이라 강도를 계산하지 않음 (점수 0)"
-      },
-      {
-       "kind": "consensus",
-       "text": "컨센서스(야후, 12/16): 애널리스트 16명 · 평균 목표가 $228 (현재가 대비 +9%) · 투자의견 매수 · 다음 실적 발표 02/09 (D-55) (참고, 점수 아님)"
-      },
-      {
-       "kind": "macro",
-       "text": "매크로 리스크오프 (VIX 25.1, 달러지수 105.9, 미 10년 4.88%) — 참고, 점수 아님"
+       "text": "매크로 리스크오프 (VIX 24.2, 달러지수 106.2, 미 10년 4.86%) — 참고, 점수 아님"
       }
      ]
     },
@@ -939,7 +878,54 @@
       },
       {
        "kind": "macro",
-       "text": "매크로 리스크오프 (VIX 25.1, 달러지수 105.9, 미 10년 4.88%) — 참고, 점수 아님"
+       "text": "매크로 리스크오프 (VIX 24.2, 달러지수 106.2, 미 10년 4.86%) — 참고, 점수 아님"
+      }
+     ]
+    },
+    {
+     "code": "AIN",
+     "name": "ALBANY INTERNATIONAL CORP /DE/",
+     "market": "NYSE",
+     "price": 59.79999923706055,
+     "score": 2,
+     "strategies": {
+      "funnel": 3
+     },
+     "funnelRank": 3,
+     "entry": {
+      "riskPct": 6.96,
+      "riskSource": "직접 계산",
+      "verdict": null,
+      "chase": [],
+      "liquidityOk": null,
+      "zone": null
+     },
+     "v2": {
+      "score": 2,
+      "sector": "Consumer Cyclical",
+      "sectorAdj": 0,
+      "marketAdj": 0
+     },
+     "why": [
+      {
+       "kind": "strategy",
+       "text": "실적 턴어라운드 3위 선정 (v1 점수 2)"
+      },
+      {
+       "kind": "entry",
+       "text": "손절폭 6.96%(직접 계산), 추격·NO-GO·유동성 조건 통과"
+      },
+      {
+       "kind": "sector",
+       "text": "업종 Consumer Cyclical: 세파 유니버스 종목이 5개 미만이라 강도를 계산하지 않음 (점수 0)"
+      },
+      {
+       "kind": "consensus",
+       "text": "컨센서스(야후, 12/16): 애널리스트 3명 · 평균 목표가 $72 (현재가 대비 +21%) · 투자의견 중립 · 다음 실적 발표 02/23 (D-69) (참고, 점수 아님)"
+      },
+      {
+       "kind": "macro",
+       "text": "매크로 리스크오프 (VIX 24.2, 달러지수 106.2, 미 10년 4.86%) — 참고, 점수 아님"
       }
      ]
     }
@@ -962,7 +948,7 @@
      },
      "funnelRank": null,
      "entry": {
-      "riskPct": 2.11,
+      "riskPct": 2.09,
       "riskSource": "기술적",
       "verdict": null,
       "chase": [],
@@ -982,7 +968,7 @@
       },
       {
        "kind": "entry",
-       "text": "손절폭 2.11%(기술적) → 권고 비중 100%"
+       "text": "손절폭 2.09%(기술적) → 권고 비중 100%"
       },
       {
        "kind": "sector",
@@ -994,16 +980,16 @@
       },
       {
        "kind": "macro",
-       "text": "매크로 리스크오프 (VIX 25.1, 달러지수 105.9, 미 10년 4.88%) — 참고, 점수 아님"
+       "text": "매크로 리스크오프 (VIX 24.2, 달러지수 106.2, 미 10년 4.86%) — 참고, 점수 아님"
       }
      ],
      "weight": 1.0
     },
     {
-     "code": "BDX",
-     "name": "Becton Dickinson",
+     "code": "CAH",
+     "name": "Cardinal Health",
      "market": "US",
-     "price": 208.3800048828125,
+     "price": 265.0199890136719,
      "score": 3,
      "strategies": {
       "sepa": [
@@ -1016,7 +1002,7 @@
      },
      "funnelRank": null,
      "entry": {
-      "riskPct": 7.87,
+      "riskPct": 9.22,
       "riskSource": "기술적",
       "verdict": null,
       "chase": [],
@@ -1036,7 +1022,7 @@
       },
       {
        "kind": "entry",
-       "text": "손절폭 7.87%(기술적) → 권고 비중 100%"
+       "text": "손절폭 9.22%(기술적) → 권고 비중 87% (8% 초과분은 8%÷손절폭으로 축소)"
       },
       {
        "kind": "sector",
@@ -1044,14 +1030,14 @@
       },
       {
        "kind": "consensus",
-       "text": "컨센서스(야후, 12/16): 애널리스트 16명 · 평균 목표가 $228 (현재가 대비 +9%) · 투자의견 매수 · 다음 실적 발표 02/09 (D-55) (참고, 점수 아님)"
+       "text": "컨센서스(야후, 12/16): 애널리스트 15명 · 평균 목표가 $301 (현재가 대비 +14%) · 투자의견 매수 · 다음 실적 발표 02/04 (D-50) (참고, 점수 아님)"
       },
       {
        "kind": "macro",
-       "text": "매크로 리스크오프 (VIX 25.1, 달러지수 105.9, 미 10년 4.88%) — 참고, 점수 아님"
+       "text": "매크로 리스크오프 (VIX 24.2, 달러지수 106.2, 미 10년 4.86%) — 참고, 점수 아님"
       }
      ],
-     "weight": 1.0
+     "weight": 0.87
     },
     {
      "code": "ADP",
@@ -1070,7 +1056,7 @@
      },
      "funnelRank": null,
      "entry": {
-      "riskPct": 8.12,
+      "riskPct": 9.33,
       "riskSource": "기술적",
       "verdict": null,
       "chase": [],
@@ -1090,7 +1076,7 @@
       },
       {
        "kind": "entry",
-       "text": "손절폭 8.12%(기술적) → 권고 비중 99% (8% 초과분은 8%÷손절폭으로 축소)"
+       "text": "손절폭 9.33%(기술적) → 권고 비중 86% (8% 초과분은 8%÷손절폭으로 축소)"
       },
       {
        "kind": "sector",
@@ -1102,10 +1088,10 @@
       },
       {
        "kind": "macro",
-       "text": "매크로 리스크오프 (VIX 25.1, 달러지수 105.9, 미 10년 4.88%) — 참고, 점수 아님"
+       "text": "매크로 리스크오프 (VIX 24.2, 달러지수 106.2, 미 10년 4.86%) — 참고, 점수 아님"
       }
      ],
-     "weight": 0.99
+     "weight": 0.86
     }
    ],
    "v3": {
@@ -1124,14 +1110,14 @@
     "regimes": {},
     "macro": {
      "label": "리스크오프",
-     "generatedAt": "2026-12-16 00:44 KST",
-     "vix": 25.06,
-     "usdkrw": 1340.5,
-     "dxy": 105.911,
-     "us10y": 4.88,
+     "generatedAt": "2026-12-16 18:38 KST",
+     "vix": 24.23,
+     "usdkrw": 1356.83,
+     "dxy": 106.24,
+     "us10y": 4.86,
      "signals": [
-      "달러 강세(DXY 1개월 +2.4%, 1년 백분위 99) — 외국인 코스피 순매도 압력",
-      "원/달러 1,340원(1주 +2.2%, 1년 고점 근접) — 원화 약세 심화, 외국인 이탈 경계"
+      "달러 강세(DXY 1개월 +2.7%, 1년 백분위 100) — 외국인 코스피 순매도 압력",
+      "원/달러 1,357원(1주 +3.0%, 1년 고점 근접) — 원화 약세 심화, 외국인 이탈 경계"
      ]
     },
     "consensus": {
@@ -1172,6 +1158,33 @@
     }
    ],
    "suitable": 16,
+   "candidates": 86
+  },
+  {
+   "market": "us",
+   "session": "2026-12-14",
+   "recordedAt": "2026-12-16T10:12:59.922556+00:00",
+   "picks": [
+    {
+     "code": "PTC",
+     "name": "PTC Inc.",
+     "score": 3,
+     "riskPct": 2.09
+    },
+    {
+     "code": "CRON",
+     "name": "Cronos Group Inc.",
+     "score": 2,
+     "riskPct": 6.58
+    },
+    {
+     "code": "AIN",
+     "name": "ALBANY INTERNATIONAL CORP /DE/",
+     "score": 2,
+     "riskPct": 6.96
+    }
+   ],
+   "suitable": 13,
    "candidates": 86
   },
   {
@@ -2608,33 +2621,6 @@
    ],
    "suitable": 9,
    "candidates": 77
-  },
-  {
-   "market": "us",
-   "session": "2026-10-26",
-   "recordedAt": "2026-10-27T13:36:26.386500+00:00",
-   "picks": [
-    {
-     "code": "DAR",
-     "name": "DARLING INGREDIENTS INC.",
-     "score": 3,
-     "riskPct": 6.56
-    },
-    {
-     "code": "KWR",
-     "name": "QUAKER CHEMICAL CORP",
-     "score": 2,
-     "riskPct": 4.22
-    },
-    {
-     "code": "XRN",
-     "name": "Chiron Real Estate Inc.",
-     "score": 1,
-     "riskPct": 5.26
-    }
-   ],
-   "suitable": 8,
-   "candidates": 89
   },
   {
    "market": "kr",
