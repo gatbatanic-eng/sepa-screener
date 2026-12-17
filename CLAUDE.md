@@ -2,3 +2,4 @@
 
 - **TQQQ 변동성조절 운용 / 라오어 백테스트 작업**을 이어받는 세션은 `laoer_backtest/CLAUDE.md`부터 읽는다. 현재 규칙, 계좌 상태, 매일 아침 보고 절차, 체결 반영 방법, 연구 기록이 정리되어 있다.
 - **주도주(미니버스식 추세추종) 백테스트**를 이어받으면 `research/leader_backtest/RESEARCH.md`를 먼저 읽는다. 고정 규칙, 실행 이력, 결과, 한계, 다음 후보가 있다.
+- **Index Compass(지수별 비중 조절 연구, v2.2 지시서)**를 이어받으면 `index_compass/README.md`와 `index_compass/reports/stage1/REVIEW.md`를 먼저 읽는다. 원자료(`index_compass/data/`)는 커밋하지 않고, 2023년 이후 봉인 자료는 7단계 전까지 열지 않는다.
