@@ -10,7 +10,9 @@ from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parent
 SCHEDULES = {'7 11 * * 1-5': 'KR', '43 11 * * 1-5': 'KR', '39 12 * * 1-5': 'KR', '7 5 * * 2-6': 'US', '43 5 * * 2-6': 'US'}
-PLAN_LABELS = {'KR': '평일 20:07 목표 · 보완 확인 20:43/21:39 KST', 'US': '화~토 14:07 목표 · 보완 확인 14:43 KST'}
+SCHEDULES.update({'41 6,7 * * 1-5':'KR','53 6 * * 1-5':'KR',
+                  '23 2,6 * * 2-6':'US','37 3 * * 2-6':'US','13 7 * * 2-6':'US'})
+PLAN_LABELS = {'KR': '평일 15:41 목표 · 보완 15:53/16:41/20:07/20:43/21:39 KST', 'US': '화~토 11:23 목표 · 보완 12:37/14:07/14:43/15:23/16:13 KST'}
 
 def latest_closed_session(payload, market, now):
     zone = ZoneInfo('Asia/Seoul' if market == 'KR' else 'America/New_York')
@@ -82,9 +84,28 @@ def route(event, schedule, requested, message, expected, saved):
         markets = ['KR', 'US'] if primary == 'ALL' else [primary]
     return {'market': 'ALL' if len(markets) == 2 else markets[0] if markets else 'NONE', 'needed': bool(markets), 'markets': markets}
 
+def verify(plan, health, root=ROOT):
+    if not plan or not isinstance(plan.get('markets'), list) or not health.get('markets'):
+        raise ValueError('Missing plan or health report')
+    failed = []
+    for market in plan['markets']:
+        state = health['markets'][market]
+        rows = read(root / 'docs' / 'data' / ('latest_' + market.lower() + '.json'))
+        valid = [x for x in rows if x.get('status') == 'OK' and (x.get('close') or 0) > 0] if isinstance(rows, list) else []
+        session = state.get('priceAsOf')
+        expected = plan['expected'].get(market)
+        print('CHECK', market, session, expected, len(valid), '/', len(rows))
+        if (not valid or len(valid) < .8 * len(rows) or
+                len(set(x['code'] for x in rows)) != len(rows) or
+                not expected or session != expected or state['status'] != 'current' or
+                state.get('collectionStartedAt') != plan.get('startedAt')):
+            failed.append(market)
+    if failed:
+        raise SystemExit('::error::Check market calendar, session or coverage: ' + ','.join(failed))
+
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('mode', choices=['plan', 'status'])
+    parser.add_argument('mode', choices=['plan', 'status', 'verify'])
     args = parser.parse_args()
     now = datetime.now(timezone.utc)
     at = now.isoformat()
@@ -110,6 +131,8 @@ def main():
     plan = read(plan_path)
     path = ROOT / 'docs' / 'research' / 'collection_status.json'
     health = read(path)
+    if args.mode == 'verify':
+        return verify(plan, health)
     health.update(schemaVersion=1, updatedAt=at, scheduleNotes='목표 시각이며 GitHub Actions 지연 가능. 한국/미국 실제 완결 지수일로 밀린 시장도 보완.', runId=os.getenv('GITHUB_RUN_ID'), markets=health.get('markets', {}))
     for m in ('KR', 'US'):
         previous = health['markets'].get(m, {})

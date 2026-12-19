@@ -7,6 +7,7 @@ on:
   schedule:
     # KRX 마감 15:40 검증 시각 이후 15:41 및 16:41 KST 보완
     - cron: "41 6,7 * * 1-5"
+    - cron: "53 6 * * 1-5"
     # 한국: 평일(월~금) 20:07 KST = UTC 11:07. 정각·30분 같은 붐비는 분은 예약이 3~6시간 밀려 피했다(2026-10-28)
     - cron: "7 11 * * 1-5"
     # 지연/휴장 이후 보완. 이미 완결 거래일이 반영됐으면 무거운 수집을 건너뜀.
@@ -17,6 +18,10 @@ on:
     #   전 종목이 '시세 기준일 불일치'로 걸러졌다(2026-10-02, 10-03).
     - cron: "7 5 * * 2-6"
     - cron: "43 5 * * 2-6"
+    # KST 11:23/12:37 after extended hours, 15:23/16:13 recovery.
+    - cron: "23 2,6 * * 2-6"
+    - cron: "37 3 * * 2-6"
+    - cron: "13 7 * * 2-6"
   workflow_dispatch:
     inputs:
       market:
@@ -68,7 +73,7 @@ jobs:
         id: market
         env:
           COLLECTION_EVENT: ${{ github.event_name }}
-          COLLECTION_SCHEDULE: ${{ github.event.schedule == '41 6,7 * * 1-5' && '7 11 * * 1-5' || github.event.schedule }}
+          COLLECTION_SCHEDULE: ${{ github.event.schedule }}
           COLLECTION_MARKET: ${{ github.event.inputs.market || 'ALL' }}
           COLLECTION_PUSH_MESSAGE: ${{ github.event.head_commit.message }}
         run: python collection_health.py plan
@@ -164,6 +169,9 @@ jobs:
           git add docs/index.html
           git diff --cached --quiet || git commit -m "대시보드 재렌더 (병합 후, $(date -u +%Y-%m-%dT%H:%M:%SZ))"
           git push
+
+      - name: Verify requested sessions after publishing collection health
+        run: python collection_health.py verify
 
 
       - name: 연구 기록 실패 표시

@@ -47,3 +47,23 @@ class CollectionHealthTests(unittest.TestCase):
         self.assertEqual(weekday_floor('US', datetime(2026,11,2,20,53,tzinfo=timezone.utc)), '2026-10-30')
 
 if __name__ == '__main__':unittest.main()
+
+class VerifySessions(unittest.TestCase):
+    def test_added_schedules(self):
+        for spec, m in [('41 6,7 * * 1-5','KR'),('53 6 * * 1-5','KR'),('23 2,6 * * 2-6','US'),('37 3 * * 2-6','US'),('13 7 * * 2-6','US')]:
+            self.assertEqual(route('schedule', spec, '', '', {m:None}, {})['markets'],[m])
+
+    def test_stale_duplicate_and_missing_rejected(self):
+        import collection_health as h
+        plan=dict(markets=['US'],startedAt='t',expected={'US':'2026-12-18'})
+        state=dict(priceAsOf='2026-12-18',status='current',collectionStartedAt='t')
+        health=dict(markets=dict(US=state))
+        row=dict(code='A',close=5,status='OK')
+        with patch.object(h,'read',return_value=[row]):
+            h.verify(plan,health)
+            state['priceAsOf']='2026-12-17'
+            with self.assertRaises(SystemExit): h.verify(plan,health)
+        state['priceAsOf']='2026-12-18'
+        for rows in ([], [row,row]):
+            with patch.object(h,'read',return_value=rows), self.assertRaises(SystemExit):
+                h.verify(plan,health)
