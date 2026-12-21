@@ -44,7 +44,7 @@ publish_rules:
   nyse_close: {type: market_close, calendar: XNYS}
   fred_h15: {type: lagged, calendar: XNYS, lag_bdays: 1, time: "16:30", tz: "America/New_York"}
   fred_h10: {type: lagged, calendar: XNYS, lag_bdays: 6, time: "16:30", tz: "America/New_York"}
-  fred_vix: {type: lagged, calendar: XNYS, lag_bdays: 1, time: "09:00", tz: "America/New_York"}
+  fred_vix: {type: lagged, calendar: XNYS, lag_bdays: 0, time: "16:30", tz: "America/New_York"}  # VIX 종가는 장 마감(16:15) 직후 공개. 2단계에서 수정(성과 확인 전)
   ice_dxy:  {type: lagged, calendar: XNYS, lag_bdays: 0, time: "18:00", tz: "America/New_York"}
   ecos_daily: {type: lagged, calendar: XKRX, lag_bdays: 1, time: "09:00", tz: "Asia/Seoul"}
 
@@ -155,3 +155,26 @@ derived:
   TREND_200: {name: 200일선 대비 위치, needs_obs: 200}
   MOM_12M:   {name: 12개월 모멘텀, needs_obs: 252}
   DRAWDOWN:  {name: 과거 고점 대비 낙폭, needs_obs: 1}
+
+# ---- 2단계: 목표변수와 시간 정렬 (결과를 보기 전에 고정) ------------------
+stage2:
+  execution: "판단일 t 종가로 신호 → 다음 현지 거래일 e 종가 체결. t→e 수익은 기존 비중"
+  horizons: [20, 60]          # A = 20일, B = 60일 (현금 초과 여부)
+  c_window: 60                # C: e ~ e+60 종가 경로
+  c_drawdown: 0.10            # 경로 중 직전 최고 종가 대비 10% 이상 하락
+  # 가격 필드: 지수는 가격지수 종가, XLV 는 수정종가로 만든 총수익 지수(과거 값이 미래 배당에 영향받지 않게 앞에서부터 누적)
+  price_field: {KOSPI: Close, KOSDAQ: Close, SP500: Close, NASDAQ: Close, SOX: Close, XLV: TR_from_AdjClose}
+  cash_for: {KOSPI: KRCD91, KOSDAQ: KRCD91, SP500: US3M, NASDAQ: US3M, SOX: US3M, XLV: US3M}
+  cash_max_stale_days: 10
+  percentile_window: 756      # 3년(거래일) 백분위, 최소 관측도 756
+  change_lag: 20              # 변화량 기준(해당 계열의 관측 20개 전)
+  rs_lag: 60                  # 상대강도 변화 기준
+  max_stale_days:             # 판단일 대비 관측일이 이보다 오래되면 결측(채우지 않음)
+    default: 10
+    fred_h10: 16
+  # 후보 신호 풀. 모델당 실제 사용은 10개 이하이며, 선택은 3~4단계에서 학습 구간 안에서만 한다.
+  rate_signals: [US10Y, US2Y, T10Y2Y, TIPS10, BAA10Y]   # 수준, 20관측 변화(bp)
+  pct_signals: [VIX, BAA10Y, T10Y2Y]                    # 3년 백분위
+  pricechg_signals: [DXY, USDKRW, VIX]                  # 20관측 변화율
+  level_signals: [VIX]
+  rel_strength: {RS_SOX_SPX: [SOX, SP500], RS_XLV_SPX: [XLV, SP500], RS_KQ_KS: [KOSDAQ, KOSPI]}

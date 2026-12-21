@@ -12,8 +12,8 @@
 | 단계 | 상태 |
 |---|---|
 | 1 데이터 감사 | **완료 — 보고서 `reports/stage1/stage1_audit.md`, 검토 메모 `reports/stage1/REVIEW.md`** |
-| 2 라벨·시간 정렬 | 대기 (사용자 확인 후 진행) |
-| 3~5, 7 | 대기 |
+| 2 라벨·시간 정렬 | **완료 — 보고서 `reports/stage2/stage2_report.md`, 검토 메모 `reports/stage2/REVIEW.md`** |
+| 3~5, 7 | 대기 (3단계는 사용자 확인 후 진행) |
 
 검증을 통과하기 전에는 예측 확률이나 권장 비중을 출력하지 않는다.
 
@@ -35,7 +35,9 @@ python -m index_compass.collect
 python -m index_compass.collect KRCD91
 # 7) 데이터 감사 표 만들기
 python -m index_compass.audit
-# 8) 자동 검사(회귀 테스트) 돌리기 — 인터넷 없이 합성 자료로 검사
+# 8) 2단계: 라벨·신호 패널 만들기 (data\derived 에 저장, 요약은 reports\stage2)
+python -m index_compass.stage2
+# 9) 자동 검사(회귀 테스트) 돌리기 — 인터넷 없이 합성 자료로 검사
 python -m pytest index_compass\tests -q
 ```
 
@@ -49,4 +51,8 @@ python -m pytest index_compass\tests -q
 | `calendars.py` | 한국·미국 거래일, 실제 마감 시각(조기 폐장·서머타임), 판단 시각, as-of 정렬 |
 | `cash.py` | T-bill 할인율 → 투자수익률 변환, 휴일 포함 경과일 이자 |
 | `audit.py` | 1단계 감사표와 보고서 |
+| `labels.py` | 2단계 라벨(A·B·C 등), 정답 확정 시각, 라벨 성숙 필터 |
+| `features.py` | 2단계 신호 가공과 판단 시각 기준 시차 정렬 |
+| `execution.py` | 체결·수익 귀속·거래비용 회계 규칙(전략 없음) |
+| `stage2.py` | 2단계 실행과 보고서 |
 | `tests/` | 회귀 테스트 |
