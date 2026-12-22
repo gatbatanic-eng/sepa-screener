@@ -88,6 +88,8 @@ def main() -> None:
     (OUT / "review.json").write_text(json.dumps({m: run(m, tm) for m in ("kr", "us")}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     ex = load_map_all()                                    # 한국 추가 종목까지 넣은 점검
     (OUT / "review_extra.json").write_text(json.dumps({"kr": run("kr", ex[ex["market"] == "kr"])}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    from .expect import main as expect_main
+    expect_main(load_map())                                # 기대값 표
 
 
 if __name__ == "__main__":
