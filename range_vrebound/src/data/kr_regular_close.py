@@ -138,6 +138,9 @@ def merge_regular(frame: pd.DataFrame, yahoo: pd.DataFrame, code: str, now: date
         last_basis = basis
     if drop is not None:
         out = out.drop(out.index[drop])
+    if "Change" in out.columns:                                    # 등락률 열도 바뀐 종가로 다시 계산한다
+        fresh = (pd.DatetimeIndex(pd.to_datetime(out.index)).tz_localize(None) >= AFTER_MARKET_START)
+        out["Change"] = out["Change"].where(~fresh, out["Close"].pct_change(fill_method=None))
     out.attrs["krCloseBasis"], out.attrs["krAfterMarketBars"] = last_basis, kept
     return out
 

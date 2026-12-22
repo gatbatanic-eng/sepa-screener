@@ -38,6 +38,12 @@ class RegularCloseTest(unittest.TestCase):
         self.assertEqual(out.Volume.tolist(), [1, 649515, 2311283])
         self.assertEqual(naver().Close.iloc[-1], 320000)
 
+    def test_change_column_follows_new_close(self):
+        f = naver().assign(Change=[0.01, 0.02, 0.1657])
+        out = rc.merge_regular(f, yahoo(), "005380", LATE, lambda day: {})
+        self.assertEqual(out.Change.iloc[0], 0.01)
+        self.assertAlmostEqual(out.Change.iloc[-1], 314000 / 272500 - 1)       # 정규장 +15.2%
+
     def test_split_scale_follows_naver(self):
         out = self.run_merge(yahoo() * 5)
         self.assertEqual([round(x) for x in out.Close], [251000, 272500, 314000])
