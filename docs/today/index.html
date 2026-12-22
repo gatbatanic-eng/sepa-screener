@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>오늘 시장과 종목</title>
+<meta name="claude:search" content="한국과 미국 증시의 오늘 상태, 강한 섹터, 조건을 통과한 종목을 한 화면에서 보는 주식 스크리너 첫 화면. 종목마다 20거래일 뒤 보통 움직이는 범위를 막대로 보여준다. 시장 전환 버튼과 종목 구분 버튼이 있다.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f5f6f8,#0f1115);--card:light-dark(#fff,#171a21);--line:light-dark(#dfe2e8,#2d323d);--ink:light-dark(#16191f,#eceef3);--dim:light-dark(#5c6472,#a2aab9);--acc:light-dark(#1f57d6,#7fa8ff);--up:light-dark(#cf2222,#ff7a76);--down:light-dark(#1a56db,#7fb0ff);--soft:light-dark(#e9ecf2,#232833);--warn:light-dark(#a34a00,#ffbd70);--warnbg:light-dark(#fff1de,#38260f);--good:light-dark(#0f6b3e,#74d79a);--goodbg:light-dark(#e2f5ea,#12331f);--bad:light-dark(#ab1f16,#ffa29b);--badbg:light-dark(#fdeceb,#3b1816)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+.wrap{max-width:1100px;margin:0 auto;padding:18px 16px 56px}
+h1,h2,h3,p{margin:0}h2{font-size:21px;line-height:1.3;margin:34px 0 4px}.dim{color:var(--dim);font-size:14px}
+button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.n{font-variant-numeric:tabular-nums}.up{color:var(--up)}.down{color:var(--down)}
+.chip{display:inline-block;font-size:13px;font-weight:700;border-radius:6px;padding:1px 8px;white-space:nowrap}
+.c1{background:var(--goodbg);color:var(--good)}.c2{background:var(--warnbg);color:var(--warn)}.c3{background:var(--badbg);color:var(--bad)}.c0{background:var(--soft);color:var(--dim)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav id="gc-nav" data-page="now"></nav>
+<style>
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.seg{display:flex;background:var(--soft);border-radius:10px;padding:3px}.seg button{border:0;background:none;border-radius:8px;min-height:44px;padding:0 22px;font-weight:700;color:var(--dim)}.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px #0003}
+.hero{margin-top:14px;border-radius:16px;padding:22px 20px;color:#fff;background:#8f2219}.hero.on{background:#0e6239}
+.hero h1{font-size:clamp(27px,6.4vw,40px);line-height:1.2;letter-spacing:-.02em}.hero p{margin-top:8px;font-size:16px;max-width:60ch}
+.pos{margin:20px 0 6px}.pos .bar{position:relative;height:10px;border-radius:5px;background:#ffffff3d}.pos .mid{position:absolute;left:50%;top:-5px;width:2px;height:20px;background:#fff}.pos .dot{position:absolute;top:-5px;width:20px;height:20px;border-radius:50%;background:#fff;border:4px solid #16191f;transform:translateX(-50%)}
+.pos .lab{display:flex;justify-content:space-between;font-size:13px;margin-top:8px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px 18px;margin-top:18px;border-top:1px solid #ffffff4d;padding-top:14px}.facts b{display:block;font-size:24px;line-height:1.2}.facts span{font-size:13px}
+</style>
+<div class="top"><div><div class="dim" id="when">불러오는 중</div></div><div class="seg" role="group" aria-label="시장 고르기"><button id="b-kr" data-m="kr">한국</button><button id="b-us" data-m="us">미국</button></div></div>
+<section class="hero" id="hero"></section>
+<style>
+.th{display:grid;gap:2px;margin-top:10px}.row{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) 74px;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.row b{font-size:16px}.row small{display:block;color:var(--dim);font-size:13px}.trk{height:14px;background:var(--soft);border-radius:4px;overflow:hidden}.trk i{display:block;height:100%;background:var(--acc)}.row.weak .trk i{background:var(--dim)}.row .r{text-align:right;font-weight:700}
+.cols{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:8px 36px}.cols h3{font-size:16px;margin-top:12px}@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+<h2 id="h-theme">지금 강한 섹터</h2>
+<p class="dim">막대는 섹터 안 종목들의 상대강도(100이 가장 강함), 오른쪽은 최근 5거래일 평균 등락이에요.</p>
+<div class="cols"><div><h3>강한 순서</h3><div class="th" id="strong"></div></div><div><h3>약한 섹터</h3><div class="th" id="weak"></div></div></div>
+<style>
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.tabs button{min-height:44px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:0 16px;font-weight:700}.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}.hd{display:flex;justify-content:space-between;gap:10px}.hd h3{font-size:19px;line-height:1.25}.hd .p{text-align:right;font-weight:700;white-space:nowrap}
+.why{font-size:14px;margin-top:8px}.rg{margin-top:14px}.rg .big{font-size:20px;font-weight:800}.rg .g{position:relative;height:26px;margin:10px 0 4px}.g .a,.g .b{position:absolute;border-radius:4px}.g .a{top:8px;height:10px;background:var(--soft)}.g .b{top:4px;height:18px;background:var(--acc)}.g .z{position:absolute;top:0;width:2px;height:26px;background:var(--ink)}
+.sc{position:relative;height:18px;font-size:13px;color:var(--dim)}.sc span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:14px;border-top:1px solid var(--line);margin-top:12px;padding-top:10px}.kv dt{color:var(--dim)}.kv dd{margin:0;text-align:right}
+.note{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:10px}.note ul{margin:8px 0 0;padding-left:20px}.note li{margin:7px 0;max-width:72ch}
+</style>
+<h2>조건을 통과한 종목</h2>
+<p class="dim" id="stocknote"></p>
+<div class="tabs" id="tabs" role="group" aria-label="종목 구분"></div>
+<div class="cards" id="cards"></div>
+<h2>기대값, 얼마나 믿을 수 있나</h2>
+<div class="note" id="trust"></div>
+<p class="dim" style="margin-top:22px">과거 자료로 계산한 참고 화면이며 매수 추천이 아니에요. 수수료와 세금은 빼지 않았어요.</p>
+</div>
+<!--DATA-->
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const sg=(v,d=1)=>v==null?"자료 없음":(v>0?"+":v<0?"−":"")+Math.abs(v).toFixed(d)+"%",cl=v=>v>0?"up":v<0?"down":"";
+let D,M="kr",T="관심";
+const W={kr:"한국",us:"미국"},CH={"관심":"c1","과열":"c2","조심":"c3"},DESC={"관심":"추세가 살아 있고 이탈 경고도 과열 표시도 없어요.","과열":"추세는 강하지만 단기간에 많이 올랐어요. 50일선보다 25% 넘게 위에 있거나 급등 경고가 떴어요.","조심":"조건은 통과했지만 추세가 꺾일 수 있다는 경고가 떴어요."};
+const stageChip=t=>t.stage.includes("LEAD")?(t.stage.includes("FADE")?'<span class="chip c2">주도, 식는 중</span>':'<span class="chip c1">주도 '+t.days.LEAD+'일째</span>'):t.stage.includes("SPROUT")?'<span class="chip c1">새로 뜨는 중</span>':"";
+function hero(v){const i=v.index&&v.index["코스피"],on=v.up200,h=$("hero");h.className="hero"+(on?" on":"");
+ const nm=M=="kr"?"코스피":"S&P500";
+ let pos="";if(i){const x=Math.max(4,Math.min(96,50+i.vs200*1.5));pos=`<div class="pos"><div class="bar"><div class="mid"></div><div class="dot" style="left:${x}%"></div></div><div class="lab n"><span>아래</span><span>200일 평균선</span><span>위</span></div></div>`}
+ h.innerHTML=`<h1>${W[M]}은 지금 ${on?"상승장":"하락장"} 구간이에요</h1><p>${nm}가 최근 200일 평균선보다 ${i?`<b class="n">${Math.abs(i.vs200)}%</b> `:""}${on?"위":"아래"}에 있어요. ${on?"과거에는 이런 때 새 신호의 성적이 더 나았어요.":"과거에는 이런 때 새로 뜨는 섹터를 따라 산 성적이 특히 나빴어요."}</p>${pos}<div class="facts n">`+
+ (v.index?Object.entries(v.index).map(([k,x])=>`<div><b>${sg(x.d1,2)}</b><span>${k} ${x.close.toLocaleString()}</span></div>`).join(""):"")+
+ `<div><b>${v.advance}%</b><span>오른 종목 비율 (${v.count}종목 중)</span></div><div><b>${v.above50}%</b><span>50일 평균선 위에 있는 종목</span></div><div><b>${v.stocks.length}개</b><span>8개 조건을 통과한 종목</span></div></div>`}
+const row=(t,w)=>`<div class="row${w?" weak":""}"><div><b>${esc(t.theme)}</b> ${w?"":stageChip(t)}<small>${esc(t.top.slice(0,2).map(x=>x[0]).join(", "))}</small></div><div class="trk"><i style="width:${t.rs}%"></i></div><div class="r n ${cl(t.d5)}">${sg(t.d5)}</div></div>`;
+function card(s){const r=s.range,cur=v=>M=="kr"?Math.round(v).toLocaleString()+"원":"$"+v.toLocaleString(undefined,{maximumFractionDigits:2});
+ let g='<p class="dim" style="margin-top:14px">기록이 짧아 범위를 계산하지 못했어요.</p>';
+ if(r){const lo=Math.min(-20,r[10]*1.08),hi=Math.max(20,r[90]*1.08),x=v=>(v-lo)/(hi-lo)*100;
+  g=`<div class="rg"><div class="dim">20거래일 뒤 보통 이 정도</div><div class="big n">${sg(r[25],0)} ~ ${sg(r[75],0)}</div><div class="g" role="img" aria-label="절반은 ${sg(r[25],0)}에서 ${sg(r[75],0)}, 열에 여덟은 ${sg(r[10],0)}에서 ${sg(r[90],0)}"><div class="a" style="left:${x(r[10])}%;width:${x(r[90])-x(r[10])}%"></div><div class="b" style="left:${x(r[25])}%;width:${x(r[75])-x(r[25])}%"></div><div class="z" style="left:${x(0)}%"></div></div><div class="sc n"><span style="left:${Math.max(7,x(r[10]))}%">${sg(r[10],0)}</span><span style="left:${x(0)}%">지금</span><span style="left:${Math.min(93,x(r[90]))}%">${sg(r[90],0)}</span></div></div>`}
+ const p=s.past;
+ return `<article class="card"><div class="hd"><div><h3>${esc(s.name)}</h3><div class="dim">${esc(s.theme||"분류 전")}${s.stage?` <span class="chip c1">${s.stage=="주도"?"주도 섹터":"뜨는 섹터"}</span>`:""}</div></div><div class="p n">${cur(s.close)}<div class="${cl(s.d1)}" style="font-size:14px">${sg(s.d1)}</div></div></div>
+ <p class="why">상대강도 상위 <b class="n">${Math.max(1,100-s.rs)}%</b>, 1년 고점까지 <b class="n">${Math.abs(s.high).toFixed(0)}%</b></p>${g}
+ <dl class="kv n"><dt>비슷한 과거</dt><dd>시장 평균보다 <b>${sg(p.excess).replace("%","%p")}</b>, 평균을 이긴 비율 ${p.win}% <span class="chip c0">참고</span></dd><dt>추세 기준선</dt><dd>${cur(s.line50)} (지금보다 ${Math.abs(100-10000/(100+s.vs50)).toFixed(0)}% ${s.vs50>0?"아래":"위"})</dd></dl></article>`}
+function draw(){const v=D.markets[M],c=D.checks[M];for(const b of document.querySelectorAll(".seg button"))b.setAttribute("aria-pressed",b.dataset.m==M);
+ $("when").textContent=`${v.session.slice(5).replace("-","월 ").replace(/^0/,"").replace(/ 0/," ")}일 마감 기준`;hero(v);
+ $("strong").innerHTML=v.themes.slice(0,7).map(t=>row(t)).join("");$("weak").innerHTML=v.themes.slice(-4).reverse().map(t=>row(t,1)).join("");
+ const k=["관심","과열","조심"],n=x=>v.stocks.filter(s=>s.label==x);if(!n(T).length)T=k.find(x=>n(x).length)||"관심";
+ $("tabs").innerHTML=k.map(x=>`<button id="t-${k.indexOf(x)}" data-t="${x}" aria-pressed="${x==T}">${x} ${n(x).length}</button>`).join("");$("stocknote").textContent=DESC[T];
+ $("cards").innerHTML=n(T).map(card).join("")||'<p class="dim">해당하는 종목이 없어요.</p>';
+ $("trust").innerHTML=`<ul><li><b>움직임 범위는 믿을 만해요.</b> 2022~2024년 자료로 만든 범위를 2025년 이후에 맞혀 보니, 진한 막대 안에 ${c.range[0]}%(목표 50%), 옅은 막대 안에 ${c.range[1]}%(목표 80%)가 들어왔어요.</li><li><b>'평균 몇 % 더 오른다'는 아직 예측이 아니에요.</b> 같은 방법으로 시험했더니 ${W[M]}에서 시장 평균을 이긴다는 근거가 나오지 않았어요. 그래서 '참고'로 표시했어요.</li><li>8개 조건을 통과한 종목 전체로 보면 20거래일 뒤 시장 평균과의 차이는 <span class="n">${sg(c.passAll.excess).replace("%","%p")}</span>, 시장 평균을 이긴 비율은 ${c.passAll.win}%였어요. 평균은 크게 오른 몇 종목이 끌어올려요.</li><li>시장 평균은 스크리너 대상 종목 전체의 평균이에요. 5년치(2022년 이후) 기록이에요.</li></ul>`}
+addEventListener("click",e=>{const b=e.target.closest("button[data-m],button[data-t]");if(!b)return;if(b.dataset.m){M=b.dataset.m;T="관심"}else T=b.dataset.t;const id=b.id;draw();$(id)?.focus({preventScroll:true})});
+const raw=$("data"),go=j=>{D=j;draw()};
+if(raw)go(JSON.parse(raw.textContent));else fetch("data.json",{cache:"no-store"}).then(r=>r.ok?r.json():Promise.reject(r.status)).then(go).catch(()=>{$("when").textContent="자료를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요."});
+}
+</script>
+<!--NAV-->
+</body>
+</html>
