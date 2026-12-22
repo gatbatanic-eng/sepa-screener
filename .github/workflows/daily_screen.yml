@@ -137,6 +137,12 @@ jobs:
         continue-on-error: true
         run: python publish_stock_charts.py --market ${{ steps.market.outputs.market }}
 
+      - name: 오늘 시장과 종목 화면 자료(docs/today/data.json)
+        if: steps.market.outputs.needed == 'true'
+        # 위에서 쌓은 스냅샷만 읽는다. 실패하면 이전 화면이 남고, 화면에 적힌 기준일로 알 수 있다. SEPA 결과 커밋은 막지 않는다.
+        continue-on-error: true
+        run: python -m theme_lab.today
+
       - name: 실제 수집 시각과 가격 기준일 기록
         if: always() && steps.market.outcome == 'success'
         run: python collection_health.py status

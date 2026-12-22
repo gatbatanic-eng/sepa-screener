@@ -21,7 +21,7 @@ button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:3p
 </head>
 <body>
 <div class="wrap">
-<nav id="gc-nav" data-page="now"></nav>
+<nav id="gc-nav" data-page="now"></nav><script src="../nav.js"></script>
 <style>
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .seg{display:flex;background:var(--soft);border-radius:10px;padding:3px}.seg button{border:0;background:none;border-radius:8px;min-height:44px;padding:0 22px;font-weight:700;color:var(--dim)}.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px #0003}
@@ -58,7 +58,6 @@ button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:3p
 <div class="note" id="trust"></div>
 <p class="dim" style="margin-top:22px">과거 자료로 계산한 참고 화면이며 매수 추천이 아니에요. 수수료와 세금은 빼지 않았어요.</p>
 </div>
-<!--DATA-->
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
@@ -66,7 +65,7 @@ const sg=(v,d=1)=>v==null?"자료 없음":(v>0?"+":v<0?"−":"")+Math.abs(v).toF
 let D,M="kr",T="관심";
 const W={kr:"한국",us:"미국"},CH={"관심":"c1","과열":"c2","조심":"c3"},DESC={"관심":"추세가 살아 있고 이탈 경고도 과열 표시도 없어요.","과열":"추세는 강하지만 단기간에 많이 올랐어요. 50일선보다 25% 넘게 위에 있거나 급등 경고가 떴어요.","조심":"조건은 통과했지만 추세가 꺾일 수 있다는 경고가 떴어요."};
 const stageChip=t=>t.stage.includes("LEAD")?(t.stage.includes("FADE")?'<span class="chip c2">주도, 식는 중</span>':'<span class="chip c1">주도 '+t.days.LEAD+'일째</span>'):t.stage.includes("SPROUT")?'<span class="chip c1">새로 뜨는 중</span>':"";
-function hero(v){const i=v.index&&v.index["코스피"],on=v.up200,h=$("hero");h.className="hero"+(on?" on":"");
+function hero(v){const i=v.index&&Object.values(v.index)[0],on=v.up200,h=$("hero");h.className="hero"+(on?" on":"");
  const nm=M=="kr"?"코스피":"S&P500";
  let pos="";if(i){const x=Math.max(4,Math.min(96,50+i.vs200*1.5));pos=`<div class="pos"><div class="bar"><div class="mid"></div><div class="dot" style="left:${x}%"></div></div><div class="lab n"><span>아래</span><span>200일 평균선</span><span>위</span></div></div>`}
  h.innerHTML=`<h1>${W[M]}은 지금 ${on?"상승장":"하락장"} 구간이에요</h1><p>${nm}가 최근 200일 평균선보다 ${i?`<b class="n">${Math.abs(i.vs200)}%</b> `:""}${on?"위":"아래"}에 있어요. ${on?"과거에는 이런 때 새 신호의 성적이 더 나았어요.":"과거에는 이런 때 새로 뜨는 섹터를 따라 산 성적이 특히 나빴어요."}</p>${pos}<div class="facts n">`+
@@ -82,7 +81,7 @@ function card(s){const r=s.range,cur=v=>M=="kr"?Math.round(v).toLocaleString()+"
  <p class="why">상대강도 상위 <b class="n">${Math.max(1,100-s.rs)}%</b>, 1년 고점까지 <b class="n">${Math.abs(s.high).toFixed(0)}%</b></p>${g}
  <dl class="kv n"><dt>비슷한 과거</dt><dd>시장 평균보다 <b>${sg(p.excess).replace("%","%p")}</b>, 평균을 이긴 비율 ${p.win}% <span class="chip c0">참고</span></dd><dt>추세 기준선</dt><dd>${cur(s.line50)} (지금보다 ${Math.abs(100-10000/(100+s.vs50)).toFixed(0)}% ${s.vs50>0?"아래":"위"})</dd></dl></article>`}
 function draw(){const v=D.markets[M],c=D.checks[M];for(const b of document.querySelectorAll(".seg button"))b.setAttribute("aria-pressed",b.dataset.m==M);
- $("when").textContent=`${v.session.slice(5).replace("-","월 ").replace(/^0/,"").replace(/ 0/," ")}일 마감 기준`;hero(v);
+ $("when").textContent=`${v.session.slice(5).replace("-","월 ").replace(/^0/,"").replace(/ 0/," ")}일 마감 기준${(Date.now()-Date.parse(v.session))/864e5>6?' · 갱신이 늦어지고 있어요':''}`;hero(v);
  $("strong").innerHTML=v.themes.slice(0,7).map(t=>row(t)).join("");$("weak").innerHTML=v.themes.slice(-4).reverse().map(t=>row(t,1)).join("");
  const k=["관심","과열","조심"],n=x=>v.stocks.filter(s=>s.label==x);if(!n(T).length)T=k.find(x=>n(x).length)||"관심";
  $("tabs").innerHTML=k.map(x=>`<button id="t-${k.indexOf(x)}" data-t="${x}" aria-pressed="${x==T}">${x} ${n(x).length}</button>`).join("");$("stocknote").textContent=DESC[T];
@@ -93,6 +92,5 @@ const raw=$("data"),go=j=>{D=j;draw()};
 if(raw)go(JSON.parse(raw.textContent));else fetch("data.json",{cache:"no-store"}).then(r=>r.ok?r.json():Promise.reject(r.status)).then(go).catch(()=>{$("when").textContent="자료를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요."});
 }
 </script>
-<!--NAV-->
 </body>
 </html>
