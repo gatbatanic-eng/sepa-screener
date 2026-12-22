@@ -11,7 +11,7 @@ on:
         description: "평가 시작일"
         default: "2024-09-02"
       only:
-        description: "all=기존 백테스트+robust+운용형, ops=운용형만, index=지수 필터만, search=대규모 규칙 탐색, portfolio=탐색 한국 상위 후보 포트폴리오 재검증, fundcollect=분기 재무(PIT) 수집, searchfund=재무 신호 대규모 탐색, members=S&P500 편입일 수집"
+        description: "all=기존 백테스트+robust+운용형, ops=운용형만, index=지수 필터만, search=대규모 규칙 탐색, portfolio=탐색 한국 상위 후보 포트폴리오 재검증, fundcollect=분기 재무(PIT) 수집, searchfund=재무 신호 대규모 탐색, members=S&P500 편입일 수집, themereview=테마 분류 점검, themelab=테마 단계 규칙 검증"
         default: "all"
       search_n:
         description: "search: 탐색 조합 수"
@@ -137,12 +137,19 @@ jobs:
       - name: Fetch S&P500 membership dates
         if: inputs.only == 'members'
         run: python -m leader_backtest.sp500_members
+      - name: Review theme map co-movement
+        if: inputs.only == 'themereview'
+        run: python -m unittest tests.test_theme_lab -v && python -m theme_lab.review
+      - name: Run theme stage validation
+        if: inputs.only == 'themelab'
+        run: python -m unittest tests.test_theme_lab -v && python -m theme_lab.stages
       - name: Save
         if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add -f research/leader_backtest
+          mkdir -p research/theme_lab && git add -f research/theme_lab
           git add -f research/leader_backtest/archive_2026-10-10
           git diff --cached --quiet && exit 0
           git commit -m "주도주 진입 규칙 백테스트 ($(date -u +%Y-%m-%dT%H:%M:%SZ))"
