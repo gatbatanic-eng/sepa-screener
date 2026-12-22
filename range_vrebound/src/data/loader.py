@@ -23,6 +23,7 @@ except ImportError as exc:  # pragma: no cover
         "`pip install -r range_vrebound/requirements.txt`"
     ) from exc
 
+from src.data.kr_regular_close import regular_close
 from src.data.naver_listing import naver_kr_listing
 from src.models.market_data import MarketIndexBar, OHLCVBar
 
@@ -65,7 +66,7 @@ def fetch_kr_universe(top_n: int) -> pd.DataFrame:
 
 def fetch_ohlcv(symbol: str, start: date_, end: date_) -> list[OHLCVBar]:
     """단일 종목의 일봉 OHLCV를 조회한다 (네트워크 호출)."""
-    df = fdr.DataReader(symbol, start, end)
+    df = regular_close(fdr.DataReader(symbol, start, end), symbol)
     return dataframe_to_ohlcv_bars(df, symbol)
 
 

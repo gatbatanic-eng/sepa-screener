@@ -5,6 +5,23 @@ from pathlib import Path
 from research_tracker import align_latest_rows, digest, outcome, process, session_closed, strategy_series_id
 
 DATES = ['2026-09-01','2026-09-02','2026-09-03','2026-09-04','2026-09-07','2026-09-08']
+class PriceBasisTests(unittest.TestCase):
+    def state(self):
+        done = lambda d: {'status': 'complete', 'targetDate': d, 'excessPct': 1.0}
+        return {'days': {'a': {'date': '2026-12-21'}, 'b': {'date': '2026-12-22'}, 'c': {'date': '2026-09-11'}},
+                'signals': [{'date': '2026-12-14', 'outcomes': {'5': done('2026-12-21'), '20': {'status': 'pending'}}},
+                            {'date': '2026-12-15', 'outcomes': {'5': done('2026-12-22')}}]}
+
+    def test_marks_basis_without_changing_values(self):
+        from research_tracker import mark_price_basis
+        s = mark_price_basis(self.state(), 'kr')
+        self.assertEqual([d.get('priceBasis') for d in s['days'].values()], ['after-market', 'regular', None])
+        self.assertEqual(s['signals'][0]['outcomes'], {'5': {'status': 'complete', 'targetDate': '2026-12-21', 'excessPct': 1.0, 'priceBasis': 'after-market'}, '20': {'status': 'pending'}})
+        self.assertEqual(s['signals'][1]['outcomes']['5']['priceBasis'], 'regular')
+        self.assertEqual(mark_price_basis(copy.deepcopy(s), 'kr'), s)
+        self.assertEqual(mark_price_basis(self.state(), 'us'), self.state())
+
+
 class ResearchTests(unittest.TestCase):
     def test_stale_quotes_cannot_be_live_signals_and_same_day_repair_is_once(self):
         with tempfile.TemporaryDirectory() as tmp:

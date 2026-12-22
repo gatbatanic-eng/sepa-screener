@@ -208,6 +208,28 @@ def reject_unclosed(state, market):
         state['membership'].pop(f"{identity}:{signal['code']}:{signal['group']}", None)
     state['latestSession'] = max((d['date'] for d in state['days'].values()), default='')
 
+KR_AFTER_MARKET = ('2026-09-14', '2026-12-21')   # 이 기간 한국 기록의 가격에는 애프터마켓 거래가 섞여 있다
+
+def mark_price_basis(state, market):
+    """한국 기록에 가격 기준을 적는다. 가격·신호·성과 값은 바꾸지 않는다.
+
+    네이버 일봉이 애프터마켓 가격을 종가로 준 기간(2026-09-14~12-21)에 관측한 날과 그 기간에 확정된 성과는
+    after-market, 그 뒤는 regular(정규장 15:30)다. 정규장 기준 재계산은 research/kr_regular/에 따로 있다.
+    """
+    if market != 'kr':
+        return state
+    first, last = KR_AFTER_MARKET
+    for day in state.get('days', {}).values():
+        if day['date'] >= first:
+            day['priceBasis'] = 'after-market' if day['date'] <= last else 'regular'
+    for signal in state.get('signals', []):
+        for result in signal.get('outcomes', {}).values():
+            if result.get('status') == 'complete' and signal['date'] >= first:
+                result['priceBasis'] = 'after-market' if result['targetDate'] <= last else 'regular'
+    state['priceBasisNote'] = ('한국 종가 기준 변경: 2026-09-14~2026-12-21 기록은 애프터마켓 가격이 섞인 네이버 일봉, 2026-12-22부터 정규장(15:30) 종가. '
+                               '같은 기간의 정규장 기준 재계산은 research/kr_regular/ 참고')
+    return state
+
 def _outcome_rank(signal):
     outcomes = signal.get('outcomes', {})
     return (sum(o.get('status') == 'complete' for o in outcomes.values()),
@@ -438,6 +460,7 @@ def main():
         if not state.get('days'):
             print(f'{market}: 정규장 마감 후 첫 기록을 기다립니다.')
             continue
+        mark_price_basis(state, market)
         write_json(target, state)
         write_json(ROOT / 'docs' / 'research' / f'{dataset}.json', public_view(state))
         print(f'{market}: {len(state["days"])} daily observations, {len(state["signals"])} signal episodes; {state["latestSession"]}')

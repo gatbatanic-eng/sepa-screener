@@ -92,6 +92,28 @@ class MixedRowsTest(unittest.TestCase):
             nl.naver_kr_listing(get=fake_get_factory(kospi=300, kosdaq=200))
 
 
+class FundFilterTest(unittest.TestCase):
+    def test_funds_are_removed_and_companies_kept(self):
+        for name in ("KODEX 200", "TIGER CD1년금리액티브(합성)", "ACE 미국30년국채액티브(H)", "SOL 조선TOP3플러스", "삼성 인버스 2X WTI원유 선물 ETN",
+                     "메리츠 KIS국고채30년 ETN(H)", "1Q 머니마켓액티브", "IBK 200", "삼성 블룸버그 인버스2X WTI원유선물 ETN B"):
+            self.assertTrue(nl.is_fund(name), name)
+        for name in ("삼성전자", "YG PLUS", "BNK금융지주", "HK이노엔", "SM C&C", "NHN KCP", "THE E&M", "솔루스첨단소재", "파워로직스", "에이스침대", "타임X AI"):
+            self.assertFalse(nl.is_fund(name), name)
+        self.assertTrue(nl.is_fund("새 브랜드 상품", "etf"))
+        self.assertFalse(nl.is_fund("삼성전자", "stock"))
+
+    def test_page_full_of_funds_does_not_end_paging(self):
+        def get(url, params=None, **kw):
+            response = fake_get_factory()(url, params, **kw)
+            if params["page"] == 2:
+                for row in response.data["stocks"]:
+                    row["stockName"] = "KODEX " + row["stockName"]
+            return response
+        frame = nl.naver_kr_listing(get=get)
+        self.assertEqual(len(frame), 2000)
+        self.assertFalse(frame["Name"].str.startswith("KODEX").any())
+
+
 class ScreenerFallbackTest(unittest.TestCase):
     def test_krx_listing_retries_then_falls_back(self):
         from screener import data_kr

@@ -67,7 +67,8 @@ def _fetch(code: str, start: dt.date) -> pd.DataFrame:
         try:
             df = fdr.DataReader(code, start)
             if df is not None and not df.empty:
-                return df.dropna(subset=["Close"])
+                from kr_regular_close import regular_close
+                return regular_close(df.dropna(subset=["Close"]), code)
         except Exception as exc:  # noqa: BLE001
             last = exc
         time.sleep(1.6 ** i)

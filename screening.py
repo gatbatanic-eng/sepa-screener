@@ -70,6 +70,7 @@ except ImportError as exc:  # pragma: no cover
 # SEPA Screener v2 코어 (순수 함수 패키지)
 from sepa import regime as v2_regime
 from sepa import states as v2_states
+from kr_regular_close import regular_close
 from sepa import universe as v2_universe
 from sepa.config import load_config
 from sepa.pipeline import compute_rs_v2, evaluate_stock_v2
@@ -558,6 +559,12 @@ def _merge_price_patch(history: pd.DataFrame, patch: pd.DataFrame) -> pd.DataFra
 
 
 def fetch_price_history(code: str, start: str, market: Optional[str] = None) -> pd.DataFrame:
+    """가격 이력. 한국 종목은 애프터마켓 가격이 섞이지 않게 정규장 종가로 맞춘다."""
+    frame = _fetch_price_history(code, start, market)
+    return frame if market == "US" else regular_close(frame, code, market)
+
+
+def _fetch_price_history(code: str, start: str, market: Optional[str] = None) -> pd.DataFrame:
     """가격 이력을 조회하고, 한국 시세가 늦으면 Yahoo의 더 최신 데이터를 사용한다."""
     last_exc: Optional[Exception] = None
     primary: Optional[pd.DataFrame] = None
