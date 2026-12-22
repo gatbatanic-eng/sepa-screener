@@ -17,6 +17,11 @@ def _frame(last_day: str) -> pd.DataFrame:
 
 
 class KoreanPriceFallbackTest(unittest.TestCase):
+    def setUp(self):                      # 정규장 보정은 tests/test_kr_regular_close.py에서 따로 검사한다
+        p = patch("screening.regular_close", side_effect=lambda frame, code, market=None: frame)
+        p.start()
+        self.addCleanup(p.stop)
+
     @patch("screening._latest_closed_kr_session", return_value=pd.Timestamp("2026-09-18"))
     @patch("screening._download_yahoo_history")
     @patch("screening.fdr.DataReader")
