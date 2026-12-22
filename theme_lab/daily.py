@@ -19,7 +19,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from .data import OUT, ROOT, load_map
+from .data import OUT, ROOT, load_map_all
 from .stages import ACCEL, MIN_MEMBERS, MIN_TV, NO_THEME, STAGES, theme_stages
 
 SERIES = "406db561327735b34334"
@@ -134,7 +134,7 @@ def scoreboard(rets: dict[str, pd.DataFrame], tm: pd.DataFrame, briefs: list[dic
 
 
 def main() -> None:
-    tm = load_map()
+    tm = load_map_all()
     out, rets = {}, {}
     for m in ("us", "kr"):
         days = load_days(m)

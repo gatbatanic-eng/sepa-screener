@@ -8,7 +8,7 @@ import logging
 import numpy as np
 import pandas as pd
 
-from .data import OUT, daily_returns, load_map, load_prices
+from .data import OUT, daily_returns, load_map, load_map_all, load_prices
 
 RECENT, MIN_OBS = 500, 60
 log = logging.getLogger("theme_lab.review")
@@ -86,6 +86,8 @@ def main() -> None:
     tm = sectors(load_map())
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "review.json").write_text(json.dumps({m: run(m, tm) for m in ("kr", "us")}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    ex = load_map_all()                                    # 한국 추가 종목까지 넣은 점검
+    (OUT / "review_extra.json").write_text(json.dumps({"kr": run("kr", ex[ex["market"] == "kr"])}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
 
 if __name__ == "__main__":

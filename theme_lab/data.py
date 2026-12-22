@@ -9,6 +9,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
 MAP_CSV = ROOT / "data" / "theme_map.csv"
+EXTRA_CSV = ROOT / "data" / "theme_map_extra.csv"
 OUT = ROOT / "research" / "theme_lab"
 INDEX = {"kr": "^KS11", "us": "^GSPC"}
 FETCH_START = os.environ.get("TL_FETCH_START") or "2020-07-01"
@@ -21,6 +22,14 @@ def load_map(path: Path = MAP_CSV) -> pd.DataFrame:
         raise ValueError("테마 분류표에 같은 종목이 두 번 있음")
     if (df["theme"] == "").any():
         raise ValueError("테마가 빈 종목이 있음")
+    return df
+
+
+def load_map_all() -> pd.DataFrame:
+    """분류표 + 자주 들어오는 한국 종목 추가분. 매일 쓰는 요약용이다. 5년 검증은 고정된 분류표(load_map)만 쓴다."""
+    df = pd.concat([load_map(), load_map(EXTRA_CSV)], ignore_index=True)
+    if df.duplicated(["market", "code"]).any():
+        raise ValueError("추가 분류표가 원래 분류표와 겹침")
     return df
 
 

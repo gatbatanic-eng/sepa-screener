@@ -117,3 +117,12 @@ class DailyTests(unittest.TestCase):
         self.assertEqual((len(s["rows"]), s["summary"]["call"]["after5"]["n"], s["summary"]["call"]["after5"]["hitPct"]), (4, 1, 100))
         with self.assertRaises(ValueError):
             scoreboard({"kr": ret}, tm, [{**b, "calls": [{"market": "kr", "theme": "없음"}]}])
+
+    def test_extra_map_uses_known_themes(self):
+        from theme_lab.data import load_map, load_map_all
+        a, b = load_map(), load_map_all()
+        self.assertGreater(len(b), len(a))
+        k = a[a["market"] == "kr"].drop_duplicates("theme").set_index("theme")["group"]
+        x = b.iloc[len(a):]
+        self.assertTrue((x["market"] == "kr").all())
+        self.assertEqual(list(x["theme"].map(k)), list(x["group"]))
