@@ -88,3 +88,10 @@ class StageTests(unittest.TestCase):
         self.assertAlmostEqual(x.sum(), ((1.01 ** TRANCHE - 1) - .005) / TRANCHE)
         self.assertEqual(x[0], 0)
         self.assertEqual(x[1], 0)
+
+
+class SupplementTests(unittest.TestCase):
+    def test_upswings(self):
+        from theme_lab.supplement import upswings
+        e = np.array([1, .9, 1.0, 1.2, 1.3, 1.1, 1.05, 1.4, 1.5, 1.49])
+        self.assertEqual(upswings(e, .25, .12), [(1, 4), (6, 8)])

@@ -292,6 +292,8 @@ def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     res = {"rulesFrozen": "2026-12-22", "evalStart": EVAL_START, "markets": {m: run(m, tm) for m in ("kr", "us")}}
     (OUT / "stages.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
+    from .supplement import run_all
+    run_all(tm)
 
 
 if __name__ == "__main__":
