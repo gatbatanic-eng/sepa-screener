@@ -28,11 +28,11 @@ for c in ("전체통과(8개AND)", "EntryState", "ExitState", "BreakoutSignal", 
     if c != "ExitState" and c != "유니버스포함":
         d = [(a.at[i, "종목명"], x[i], y[i]) for i in a.index if x[i] != y[i]]; print("@   ", d[:60])
 print("@ 레거시·야후 최신일", screening._latest_closed_kr_session())
-codes = [c for c in listing["Code"].astype(str) if rc.is_kr_stock(c)][:1500]; t = time.time()
-from concurrent.futures import ThreadPoolExecutor
-got = dict(zip(codes, ThreadPoolExecutor(8).map(rc.fetch_yahoo, codes))); last = pd.Timestamp("2026-12-21")
-print("@ 대량 1500종목 초", round(time.time() - t), "빈 응답", sum(len(v) == 0 for v in got.values()), "21일 있음", sum(last in v.index for v in got.values()))
-for p in sorted(glob.glob("docs/market/money_flow/2026*.json")):
-    d = os.path.basename(p)[:8]; day = f"{d[:4]}-{d[4:6]}-{d[6:]}"; n = rc.broker_closes(day)
-    m = [(n[c], got[c].at[pd.Timestamp(day), "Close"]) for c in n if c in got and pd.Timestamp(day) in got[c].index]
-    print("@ 증권사 파일", day, "신뢰" if n else "사용 안 함", len(m), "야후와 일치", round(sum(abs(x / y - 1) < 1e-4 for x, y in m) / max(len(m), 1), 3))
+
+x, y = a["ExitState"].fillna("-"), b["ExitState"].reindex(a.index).fillna("-")
+g = collections.defaultdict(list)
+for i in a.index:
+    if x[i] != y[i]: g[f"{x[i]} -> {y[i]}"].append((a.at[i, "종목명"], a.at[i, "종가"], b.at[i, "종가"]))
+for k, v in g.items(): print("@ EXIT", k, v)
+print("@ 미확정", [(a.at[c, "종목명"], a.at[c, "상태"], a.at[c, "제외사유"], b.at[c, "상태"]) for c in bad if c in a.index])
+z = (a["종가"].astype(float) / b["종가"].astype(float) - 1).abs().dropna(); print("@ 21일 종가 차이", len(z), "같음", int((z < 1e-6).sum()), "1% 이상", int((z >= .01).sum()), "3% 이상", int((z >= .03).sum()))
