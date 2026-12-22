@@ -15,6 +15,7 @@
 
   var GROUPS = [
     { key: "today", label: "오늘", pages: [
+      { key: "now", label: "오늘 시장과 종목", path: "today/" },
       { key: "market", label: "오늘의 돈과 관심", path: "market/" },
       { key: "advisory", label: "투자 자문 위원회", path: "advisory/" },
       { key: "picks", label: "오늘의 추천", path: "picks/", board: ["picks"] },
