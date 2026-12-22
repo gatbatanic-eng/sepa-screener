@@ -2,6 +2,7 @@
 규칙과 합격 기준은 2026-12-22, 이 백테스트 결과를 보기 전에 고정했다. 결과를 보고 바꾸지 않는다(바꾸면 새 계열).
 
 자료: 현재 세파 유니버스(한국 유동성 상위 약 700, 미국 S&P500 등 511)의 Yahoo 수정주가. 평가 2022-01-03부터. 매 거래일 t의 종가까지만 쓴다.
+보완(2026-12-22, 결과를 보기 전): 분류표에서 테마로 묶이지 않는 '개별 재료' 종목은 단계 판정에서 뺀다(ALL 평균에는 남는다).
 대상 종목: 과거 252거래일 이상, 20일 평균 거래대금 한국 5억원·미국 2천만달러 이상. 테마는 대상 종목이 5개 이상인 날만 판정한다.
 RS: 지수 대비 초과수익(21·63·126·252일)의 그날 백분위를 0.10·0.40·0.30·0.20으로 가중(세파 RS v2와 같은 식). 변화 = RS - 20거래일 전 RS.
 테마 지표: 강도 = RS 중앙값, 변화 = 강도 - 같은 종목들의 20일 전 RS 중앙값, 급가속 비율 = RS 변화 +15 이상 종목 비율, 거래 증가 = 5일/60일 거래대금 비율이 그날 테마들의 중앙값보다 큼.
@@ -42,6 +43,7 @@ MIN_TV = {"kr": 5e8, "us": 2e7}
 COST = {"kr": 0.005, "us": 0.002}
 TRANCHE = 20
 N_BOOT, SEED, N_SHUFFLE = 2000, 20261222, int(os.environ.get("TL_SHUFFLE") or 40)
+NO_THEME = "개별 재료"
 STAGES = ("SPROUT", "SPREAD", "LEAD", "FADE", "RET20")
 
 
@@ -263,6 +265,7 @@ def run(market: str, tm: pd.DataFrame) -> dict:
     close, tv, idx = load_prices(market, tm)
     d = prepare(close, tv, idx, market)
     sub = tm[tm["market"] == market].set_index("code")
+    sub["theme"] = sub["theme"].where(sub["theme"] != NO_THEME, "")
     out = evaluate(d, sub["theme"], market)
     out["universe"] = {"stocks": int(close.shape[1]), "from": str(close.index[0].date()), "to": str(close.index[-1].date()),
                        "validPerYear": {int(y): int(g.sum(axis=1).mean()) for y, g in d["valid"].groupby(d["valid"].index.year)}}
