@@ -95,3 +95,25 @@ class SupplementTests(unittest.TestCase):
         from theme_lab.supplement import upswings
         e = np.array([1, .9, 1.0, 1.2, 1.3, 1.1, 1.05, 1.4, 1.5, 1.49])
         self.assertEqual(upswings(e, .25, .12), [(1, 4), (6, 8)])
+
+
+class DailyTests(unittest.TestCase):
+    def test_score_call_excludes_entry_gap(self):
+        from theme_lab.daily import score_call
+        ix = pd.bdate_range("2026-01-05", periods=8)
+        ret = pd.DataFrame({"A": [0, .10] + [.01] * 6, "B": [0, 0.0] + [.0] * 6}, index=ix)
+        s = score_call(ret, ["A"], str(ix[0].date()))
+        self.assertEqual(s["day1"], 5.0)                                   # 첫날 갭 포함 하루
+        self.assertAlmostEqual(s["after5"], round((1.01 ** 5 - 1) / 2 * 100, 2), places=2)
+        self.assertIsNone(score_call(ret.iloc[:6], ["A"], str(ix[0].date()))["after5"])      # 5거래일이 안 찼으면 비워 둔다
+
+    def test_scoreboard_direction_and_pilot(self):
+        from theme_lab.daily import scoreboard
+        ix = pd.bdate_range("2026-01-05", periods=8)
+        ret = pd.DataFrame({"A": [0] + [-.02] * 7, "B": [0.0] * 8}, index=ix)
+        tm = pd.DataFrame({"market": ["kr", "kr"], "theme": ["가", "나"], "code": ["A", "B"]})
+        b = {"date": "2026-01-06", "base": {"kr": str(ix[0].date())}, "calls": [{"market": "kr", "theme": "가", "dir": "down"}], "stageOnly": {"kr": ["나"]}}
+        s = scoreboard({"kr": ret}, tm, [b, {**b, "pilot": True}])
+        self.assertEqual((len(s["rows"]), s["summary"]["call"]["after5"]["n"], s["summary"]["call"]["after5"]["hitPct"]), (4, 1, 100))
+        with self.assertRaises(ValueError):
+            scoreboard({"kr": ret}, tm, [{**b, "calls": [{"market": "kr", "theme": "없음"}]}])
