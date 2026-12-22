@@ -9,6 +9,7 @@ from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parent
+MIN_COVERAGE = .8  # 이 비율 미만으로 수집된 거래일은 완료로 치지 않고 다음 예약에서 다시 수집
 SCHEDULES = {'7 11 * * 1-5': 'KR', '43 11 * * 1-5': 'KR', '39 12 * * 1-5': 'KR', '7 5 * * 2-6': 'US', '43 5 * * 2-6': 'US'}
 SCHEDULES.update({'41 6,7 * * 1-5':'KR','53 6 * * 1-5':'KR',
                   '23 2,6 * * 2-6':'US','37 3 * * 2-6':'US','13 7 * * 2-6':'US'})
@@ -69,6 +70,18 @@ def caught_up(observed, expected):
     """저장된 거래일이 기준 지수 완결일 이상이면 반영 완료. 기준 지수(Yahoo)가 종목 시세보다 늦게 확정돼 expected가 뒤처질 수 있다."""
     return bool(observed and expected and observed >= expected)
 
+def session_coverage(research):
+    """마지막 거래일에 실제로 관측된 종목 비율. 관측 목록이 없는 옛 기록은 None(판단하지 않음)."""
+    latest = research.get('latestSession')
+    ratios = [len(d['observedCodes']) / d['rows'] for d in (research.get('days') or {}).values()
+              if d.get('date') == latest and d.get('rows') and isinstance(d.get('observedCodes'), list)]
+    return max(ratios, default=None)
+
+def covered_session(research):
+    """수집 완료로 인정할 마지막 거래일. 날짜만 찍히고 종목이 비어 있으면(시세 기준일 불일치 등) None -> 재수집 대상."""
+    coverage = session_coverage(research)
+    return None if coverage is not None and coverage < MIN_COVERAGE else research.get('latestSession')
+
 def route(event, schedule, requested, message, expected, saved):
     if event == 'schedule':
         if schedule not in SCHEDULES:
@@ -95,7 +108,7 @@ def verify(plan, health, root=ROOT):
         session = state.get('priceAsOf')
         expected = plan['expected'].get(market)
         print('CHECK', market, session, expected, len(valid), '/', len(rows))
-        if (not valid or len(valid) < .8 * len(rows) or
+        if (not valid or len(valid) < MIN_COVERAGE * len(rows) or
                 len(set(x['code'] for x in rows)) != len(rows) or
                 not expected or session != expected or state['status'] != 'current' or
                 state.get('collectionStartedAt') != plan.get('startedAt')):
@@ -118,7 +131,7 @@ def main():
             except Exception as exc:
                 expected[m] = None
                 errors[m] = type(exc).__name__ + ': 기준지수 완결일 확인 실패'
-        saved = {m: read(ROOT / 'docs' / 'research' / (m.lower()+'.json')).get('latestSession') for m in ('KR', 'US')}
+        saved = {m: covered_session(read(ROOT / 'docs' / 'research' / (m.lower()+'.json'))) for m in ('KR', 'US')}
         plan = {**route(os.getenv('COLLECTION_EVENT', 'workflow_dispatch'), os.getenv('COLLECTION_SCHEDULE', ''), os.getenv('COLLECTION_MARKET', 'ALL'), os.getenv('COLLECTION_PUSH_MESSAGE', ''), expected, saved), 'startedAt': at, 'expected': expected, 'probeErrors': errors}
         plan_path.parent.mkdir(parents=True, exist_ok=True)
         plan_path.write_text(json.dumps(plan, ensure_ascii=False), encoding='utf-8')
@@ -139,9 +152,9 @@ def main():
         research = read(ROOT / 'docs' / 'research' / (m.lower()+'.json'))
         expected = plan.get('expected', {}).get(m)
         observed = research.get('latestSession')
-        state = 'unverified' if expected is None else 'current' if caught_up(observed, expected) else 'pending' if m not in plan.get('markets', []) else 'stale'
+        state = 'unverified' if expected is None else 'current' if caught_up(covered_session(research), expected) else 'pending' if m not in plan.get('markets', []) else 'stale'
         attempted = m in plan.get('markets', [])
-        health['markets'][m] = {'status': state, 'expectedSession': expected, 'priceAsOf': observed, 'collectionStartedAt': plan.get('startedAt') if attempted else previous.get('collectionStartedAt'), 'checkedAt': at, 'researchUpdatedAt': research.get('updatedAt'), 'runId': os.getenv('GITHUB_RUN_ID') if attempted else previous.get('runId'), 'checkRunId': os.getenv('GITHUB_RUN_ID'), 'attempted': attempted, 'scheduleLabel': PLAN_LABELS[m], 'reason': plan.get('probeErrors', {}).get(m) or ('기준지수와 연구 기록 날짜 일치' if state == 'current' else '새 거래일 기록 미반영 · 마지막 정상 자료 보존')}
+        health['markets'][m] = {'status': state, 'expectedSession': expected, 'priceAsOf': observed, 'collectionStartedAt': plan.get('startedAt') if attempted else previous.get('collectionStartedAt'), 'checkedAt': at, 'researchUpdatedAt': research.get('updatedAt'), 'runId': os.getenv('GITHUB_RUN_ID') if attempted else previous.get('runId'), 'checkRunId': os.getenv('GITHUB_RUN_ID'), 'attempted': attempted, 'scheduleLabel': PLAN_LABELS[m], 'reason': plan.get('probeErrors', {}).get(m) or ('기준지수와 연구 기록 날짜 일치' if state == 'current' else '종목 수집률 부족 · 다음 예약에서 재수집' if caught_up(observed, expected) else '새 거래일 기록 미반영 · 마지막 정상 자료 보존')}
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(health, ensure_ascii=False, indent=2), encoding='utf-8')
     if any(health['markets'][m]['status'] != 'current' for m in plan.get('markets', [])):

@@ -67,3 +67,59 @@ class VerifySessions(unittest.TestCase):
         for rows in ([], [row,row]):
             with patch.object(h,'read',return_value=rows), self.assertRaises(SystemExit):
                 h.verify(plan,health)
+
+
+class RetryLowCoverage(unittest.TestCase):
+    """2026-12-09·12-15 미국: 종목 시세가 지수보다 하루 늦어 508종목이 전부 빠졌는데 완료로 처리돼 재수집되지 않았다."""
+    EXPECTED = {'KR': '2026-12-15', 'US': '2026-12-15'}
+
+    def payload(self, quote_day, recorded_at, n=10):
+        codes = [f'S{i}' for i in range(n)]
+        return {'market': 'us', 'strategyId': 's', 'strategySeriesId': 'x', 'strategy': {'config': {}}, 'recordedAt': recorded_at,
+                'rows': [{'code': c, 'name': c, 'market': 'US', 'status': 'OK', 'close': 10.0, 'priceAsOf': quote_day,
+                          'trendOk': True, 'inUniverse': True} for c in codes],
+                'prices': {c: {quote_day: 10.0} for c in codes},
+                'benchmarks': {'US': {'2026-12-14': 1.0, '2026-12-15': 1.0}}}
+
+    def plan(self, state):
+        from collection_health import covered_session
+        return route('schedule', '23 2,6 * * 2-6', '', '', self.EXPECTED, {'KR': '2026-12-15', 'US': covered_session(state)})
+
+    def test_empty_session_is_retried_then_repaired(self):
+        import tempfile
+        from pathlib import Path
+        from research_tracker import process
+        with tempfile.TemporaryDirectory() as tmp:
+            state = process(self.payload('2026-12-14', '2026-12-16T01:06:00+00:00'), {}, root=Path(tmp))
+            self.assertEqual(state['latestSession'], '2026-12-15')
+            self.assertEqual(self.plan(state)['markets'], ['US'])
+            state = process(self.payload('2026-12-15', '2026-12-16T02:38:00+00:00'), state, root=Path(tmp))
+        self.assertFalse(self.plan(state)['needed'])
+        self.assertEqual([s['date'] for s in state['signals']], ['2026-12-15'] * 10)
+
+    def test_threshold_and_legacy_records(self):
+        from collection_health import covered_session
+        def state(seen, rows=10):
+            return {'latestSession': 'd', 'days': {'x:d': {'date': 'd', 'rows': rows, 'observedCodes': ['a'] * seen}}}
+        self.assertIsNone(covered_session(state(7)))
+        self.assertEqual(covered_session(state(8)), 'd')
+        self.assertEqual(covered_session({'latestSession': 'd', 'days': {'x:d': {'date': 'd', 'rows': 10}}}), 'd')
+        self.assertIsNone(covered_session({}))
+
+    def test_status_reports_low_coverage_as_stale(self):
+        import json, tempfile
+        from pathlib import Path
+        import collection_health as h
+        with tempfile.TemporaryDirectory() as tmp, patch.object(h, 'ROOT', Path(tmp)), patch('sys.argv', ['x', 'status']):
+            (Path(tmp) / 'output').mkdir()
+            research = Path(tmp) / 'docs' / 'research'
+            research.mkdir(parents=True)
+            (Path(tmp) / 'output' / 'collection_plan.json').write_text(json.dumps(
+                {'markets': ['US'], 'startedAt': 't', 'expected': self.EXPECTED}), encoding='utf-8')
+            for seen, status in ((0, 'stale'), (10, 'current')):
+                (research / 'us.json').write_text(json.dumps({'latestSession': '2026-12-15', 'days': {
+                    'x:d': {'date': '2026-12-15', 'rows': 10, 'observedCodes': ['a'] * seen}}}), encoding='utf-8')
+                h.main()
+                us = json.loads((research / 'collection_status.json').read_text(encoding='utf-8'))['markets']['US']
+                self.assertEqual(us['status'], status)
+                self.assertEqual('재수집' in us['reason'], status == 'stale')
