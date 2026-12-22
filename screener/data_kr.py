@@ -22,6 +22,7 @@ import pandas as pd
 import requests
 
 from . import schema
+from .kr_regular_close import regular_close
 
 MIN_MARCAP_KRW = 1_000 * 100_000_000  # 1,000억 원
 _TRADING_6M = 126
@@ -84,7 +85,7 @@ def load(
     for i, rec in enumerate(listing.itertuples(index=False), 1):
         code = str(rec.Code)
         try:
-            hist = fdr.DataReader(code, start)
+            hist = regular_close(fdr.DataReader(code, start), code, rec.Market)
             close = hist["Close"].dropna().astype(float)
             close = close[close > 0]
         except Exception as e:  # noqa: BLE001

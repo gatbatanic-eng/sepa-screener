@@ -30,6 +30,7 @@ except ImportError as exc:  # pragma: no cover
     ) from exc
 
 import config as cfg
+from kr_regular_close import regular_close
 from naver_listing import naver_kr_listing
 
 logger = logging.getLogger(__name__)
@@ -82,7 +83,7 @@ def clean_ohlcv(df: pd.DataFrame) -> pd.DataFrame:
 
 def fetch_ohlcv(code: str, start: dt.date) -> pd.DataFrame:
     """단일 종목의 일봉 OHLCV DataFrame(Open/High/Low/Close/Volume, DatetimeIndex 오름차순)."""
-    return clean_ohlcv(fdr.DataReader(code, start))
+    return clean_ohlcv(regular_close(fdr.DataReader(code, start), code))
 
 
 def fetch_index_ohlcv(index_code: str, start: dt.date) -> pd.DataFrame:
