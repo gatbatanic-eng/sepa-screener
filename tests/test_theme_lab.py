@@ -23,3 +23,68 @@ class ReviewTests(unittest.TestCase):
         c, _ = theme_corr(weekly_excess(ret), th)
         self.assertEqual(c.loc["a0"].idxmax(), "a")
         self.assertEqual(c.loc["a4"].idxmax(), "a")
+
+
+class StageTests(unittest.TestCase):
+    @staticmethod
+    def panel(seed=1, days=900, themes=12, per=6):
+        rng = np.random.default_rng(seed)
+        idx = pd.bdate_range("2020-01-01", periods=days)
+        lab, cols = {}, {}
+        for t in range(themes):
+            f = rng.normal(0, .01, days)
+            if t == 0:
+                f[600:660] += .012       # 600일째부터 60일간 새로 강해지는 테마
+            for i in range(per):
+                c = f"T{t:02d}_{i}"
+                lab[c] = f"T{t:02d}"
+                cols[c] = f + rng.normal(0, .012, days)
+        r = pd.DataFrame(cols, index=idx)
+        close = 1000 * (1 + r).cumprod()
+        tv = pd.DataFrame(1e10, index=idx, columns=close.columns)
+        tv.iloc[600:660, :per] *= 3
+        return close, tv, 100 * (1 + r.mean(axis=1)).cumprod(), pd.Series(lab)
+
+    def test_emerging_theme_is_detected(self):
+        from theme_lab.stages import prepare, theme_stages
+        close, tv, idx, lab = self.panel()
+        st = theme_stages(prepare(close, tv, idx, "kr"), lab)
+        first = lambda s: int(np.flatnonzero(st[s]["T00"].to_numpy()[600:])[0])
+        self.assertLess(first("SPROUT"), 30)
+        self.assertLess(first("LEAD"), 60)
+        self.assertTrue(st["SPREAD"]["T00"].iloc[600:660].any())
+
+    def test_stages_do_not_use_the_future(self):
+        from theme_lab.stages import pick_masks, prepare, theme_stages
+        close, tv, idx, lab = self.panel()
+        cut = 640
+        c2, t2 = close.copy(), tv.copy()
+        c2.iloc[cut + 1:] *= np.linspace(1, 1.5, len(close) - cut - 1)[:, None] * np.random.default_rng(9).uniform(.95, 1.05, c2.iloc[cut + 1:].shape)
+        t2.iloc[cut + 1:] *= 7
+        a, b = prepare(close, tv, idx, "kr"), prepare(c2, t2, idx, "kr")
+        sa, sb = theme_stages(a, lab), theme_stages(b, lab)
+        for k in sa:
+            pd.testing.assert_frame_equal(sa[k].iloc[:cut + 1], sb[k].iloc[:cut + 1])
+        ma, mb = pick_masks(a, lab, sa), pick_masks(b, lab, sb)
+        for k in ma:
+            np.testing.assert_array_equal(ma[k][:cut + 1], mb[k][:cut + 1])
+
+    def test_forward_return_enters_next_close(self):
+        from theme_lab.stages import prepare
+        close, tv, idx, _ = self.panel()
+        d = prepare(close, tv, idx, "kr")
+        c = close.columns[3]
+        self.assertAlmostEqual(d["fwd"][5][c].iloc[700], close[c].iloc[706] / close[c].iloc[701] - 1, places=9)
+        self.assertTrue(np.isnan(d["fwd"][5][c].iloc[-6]))
+        self.assertFalse(np.isnan(d["fwd"][5][c].iloc[-7]))
+
+    def test_tranche_curve_matches_hand_calculation(self):
+        from theme_lab.stages import TRANCHE, tranche_curve
+        r = np.full((40, 2), .01)
+        m = np.zeros((40, 2), bool)
+        m[0] = True
+        x = tranche_curve(r, m, .005)
+        self.assertEqual(np.count_nonzero(x), TRANCHE)
+        self.assertAlmostEqual(x.sum(), ((1.01 ** TRANCHE - 1) - .005) / TRANCHE)
+        self.assertEqual(x[0], 0)
+        self.assertEqual(x[1], 0)
