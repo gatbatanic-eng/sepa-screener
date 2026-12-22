@@ -1,0 +1,17 @@
+name: KR Regular Close Compare
+on:
+  push:
+    branches: [claude/kr-regular-close-compare]
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -q -r requirements.txt
+      - run: PYTHONPATH=. python -W ignore tools/regular_close_compare.py
