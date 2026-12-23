@@ -26,7 +26,7 @@ def page(pair):
     market, number = pair
     try:
         rows = request(f"stock/exchange/{market}/marketValue?page={number}&pageSize=100")["stocks"]
-        return [(row["symbolCode"].replace(".", "-"), row["reutersCode"]) for row in rows
+        return [(row["symbolCode"].replace(".", "-").replace(" ", "-"), row["reutersCode"]) for row in rows
                 if row.get("nationType") == "USA" and (row.get("currencyType") or {}).get("code") == "USD"
                 and (row.get("stockExchangeType") or {}).get("name") == market
                 and row.get("symbolCode") and re.fullmatch(r"[A-Za-z0-9.\-]+", row.get("reutersCode") or "")]
