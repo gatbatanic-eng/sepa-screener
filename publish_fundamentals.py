@@ -141,10 +141,14 @@ def fetch_reports(api, corp_code, code, now, cache_dir=None):
         save_cache(code, cache, cache_dir)
     return reports
 
+class UnmappedStock(RuntimeError):
+    """DART 기업 목록에 종목코드가 없다(신규 상장·코드 변경 등). 수집 실패가 아니라 해당 없음으로 센다."""
+
+
 def collect_stock(api, corps, stock, now, cache_dir=None):
     code = str(stock['code']).zfill(6)
     if code not in corps:
-        raise RuntimeError('DART corporation mapping unavailable')
+        raise UnmappedStock('DART corporation mapping unavailable')
     company = api.request('company.json', corp_code=corps[code])
     quarters = normalize(fetch_reports(api, corps[code], code, now, cache_dir))
     return code, company, quarters
@@ -298,6 +302,10 @@ def main():
             try:
                 _, company, quarters = fut.result()
                 finish(stock, company, quarters)
+            except UnmappedStock as exc:
+                # 기업 목록에 없는 종목: 이전 파일을 그대로 두고 색인에만 남긴다. 워크플로 실패로 세지 않는다.
+                index['symbols'][code] = {'status': 'unmapped', 'reason': str(exc)}
+                print(code, 'unmapped (not in DART corporation list)', flush=True)
             except Exception as exc:
                 failed += 1
                 # Errors contain no request URLs, response bodies, or credentials.

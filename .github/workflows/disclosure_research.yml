@@ -53,8 +53,11 @@ jobs:
           git config user.email 'github-actions[bot]@users.noreply.github.com'
           if ! git diff --cached --quiet; then
             git commit -m 'Record primary DART disclosure research pilot'
-            git pull --rebase --autostash origin "$TARGET_REF"
-            git push origin HEAD:"$TARGET_REF"
+            for i in 1 2 3; do
+              git pull --rebase --autostash origin "$TARGET_REF" && git push origin HEAD:"$TARGET_REF" && break
+              [ "$i" = 3 ] && exit 1
+              echo "push 경합 또는 일시 오류 — 재시도 $i/3"; sleep $((i * 5))
+            done
           fi
       - name: Report collection errors
         if: steps.collect.outcome == 'failure'

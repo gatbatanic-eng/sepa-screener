@@ -54,5 +54,8 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add data/screener.db ../docs/range_vrebound/
           git diff --cached --quiet || git commit -m "range_vrebound 일일 스크리닝 결과 갱신 ($(date -u +%Y-%m-%dT%H:%M:%SZ))"
-          git pull --rebase origin master
-          git push
+          for i in 1 2 3; do
+            git pull --rebase origin master && git push && exit 0
+            echo "push 경합 또는 일시 오류 — 재시도 $i/3"; sleep $((i * 5))
+          done
+          exit 1
