@@ -561,7 +561,10 @@ def _merge_price_patch(history: pd.DataFrame, patch: pd.DataFrame) -> pd.DataFra
 def fetch_price_history(code: str, start: str, market: Optional[str] = None) -> pd.DataFrame:
     """가격 이력. 한국 종목은 애프터마켓 가격이 섞이지 않게 정규장 종가로 맞춘다."""
     frame = _fetch_price_history(code, start, market)
-    return frame if market == "US" else regular_close(frame, code, market)
+    if market == "US":
+        from us_regular import fill
+        return fill(code, frame, _latest_closed_us_session())
+    return regular_close(frame, code, market)
 
 
 def _fetch_price_history(code: str, start: str, market: Optional[str] = None) -> pd.DataFrame:
@@ -851,10 +854,12 @@ def enrich_kr_listing_market_data(listing: pd.DataFrame) -> pd.DataFrame:
         return listing
 
 
-def fetch_stock_listing(market: str) -> pd.DataFrame:
-    """fdr.StockListing을 재시도와 함께 호출한다 (유니버스 조회는 실패 시 전체가 죽으므로 특히 중요)."""
+def fetch_stock_listing(market: str, attempts: Optional[int] = None) -> pd.DataFrame:
+    """fdr.StockListing을 재시도와 함께 호출한다 (유니버스 조회는 실패 시 전체가 죽으므로 특히 중요).
+    attempts로 재시도 횟수를 늘릴 수 있다(기본 MAX_RETRIES)."""
     last_exc: Optional[Exception] = None
-    for attempt in range(1, MAX_RETRIES + 1):
+    total = attempts or MAX_RETRIES
+    for attempt in range(1, total + 1):
         try:
             listing = fdr.StockListing(market)
             if listing is None or listing.empty:
@@ -865,7 +870,7 @@ def fetch_stock_listing(market: str) -> pd.DataFrame:
             wait = (RETRY_BACKOFF_BASE ** attempt) + random.uniform(0, 1.0)
             logger.warning(
                 "종목 목록(%s) 조회 실패 (attempt %d/%d): %s -> %.1fs 후 재시도",
-                market, attempt, MAX_RETRIES, exc, wait,
+                market, attempt, total, exc, wait,
             )
             time.sleep(wait)
     if market == "KRX":

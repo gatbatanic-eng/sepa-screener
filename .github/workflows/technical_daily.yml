@@ -84,5 +84,8 @@ jobs:
           git add ../docs/technical/
           if [ -e ../research/ledger ]; then git add -f ../research/ledger; fi
           git diff --cached --quiet || git commit -m "기술적 신호 스크리너 갱신 ($(date -u +%Y-%m-%dT%H:%M:%SZ))"
-          git pull --rebase origin master
-          git push
+          for i in 1 2 3; do
+            git pull --rebase origin master && git push && exit 0
+            echo "push 경합 또는 일시 오류 — 재시도 $i/3"; sleep $((i * 5))
+          done
+          exit 1
