@@ -561,7 +561,10 @@ def _merge_price_patch(history: pd.DataFrame, patch: pd.DataFrame) -> pd.DataFra
 def fetch_price_history(code: str, start: str, market: Optional[str] = None) -> pd.DataFrame:
     """가격 이력. 한국 종목은 애프터마켓 가격이 섞이지 않게 정규장 종가로 맞춘다."""
     frame = _fetch_price_history(code, start, market)
-    return frame if market == "US" else regular_close(frame, code, market)
+    if market == "US":
+        from us_regular import fill
+        return fill(code, frame, _latest_closed_us_session())
+    return regular_close(frame, code, market)
 
 
 def _fetch_price_history(code: str, start: str, market: Optional[str] = None) -> pd.DataFrame:

@@ -414,7 +414,7 @@ def supplement_prices(payload, state):
         if s['code'] not in payload['prices'] and any(s.get('outcomes', {}).get(str(h), {}).get('status') != 'complete' for h in payload.get('horizons', HORIZONS)):
             earliest[s['code']] = min(earliest.get(s['code'], s['date']), s['date'])
     def fetch(code, start):
-        frame = fetch_price_history(code, start)
+        frame = fetch_price_history(code, start, market='US') if payload.get('market') == 'us' else fetch_price_history(code, start)
         return series_prices(frame['Close']) if frame is not None and not frame.empty else {}
     with ThreadPoolExecutor(max_workers=4) as pool:
         futures = {pool.submit(fetch, c, d): c for c, d in earliest.items()}
