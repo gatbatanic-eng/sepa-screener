@@ -41,7 +41,7 @@ def make_chart(frame,code,name,market,benchmark_date,now=None):
         data[k]=arr[-252:] if k=='dates' else [round(float(v),6) if v is not None and math.isfinite(float(v)) else None for v in arr[-252:]]
     return dict(schemaVersion=1,code=code,name=name,market=market,currency='KRW' if market=='kr' else 'USD',
                 priceAsOf=data['dates'][-1],benchmarkAsOf=benchmark_date,generatedAt=now.isoformat(),
-                source='FinanceDataReader · 장중 일봉 제외',rsiPeriod=14,**data)
+                source=('FinanceDataReader · Yahoo · Naver 미국 마감 일봉 보완' if market=='us' else 'FinanceDataReader · 장중 일봉 제외'),rsiPeriod=14,**data)
 
 def save(path,obj):
     path.parent.mkdir(parents=True,exist_ok=True)
@@ -52,14 +52,18 @@ def publish(market):
     rows=json.loads((ROOT/'docs'/'data'/f'latest_{market}.json').read_text())
     selected=[r for r in rows if r.get('status')=='OK' and r.get('inUniverse') is True and (r.get('trendOk') is True or r.get('setupReady') is True or r.get('entryState') in ('GO_BREAKOUT','GO_PULLBACK'))]
     start=(datetime.now(timezone.utc)-timedelta(days=900)).date().isoformat()
+    def history(code):
+        return fetch_price_history(code,start,market='US') if market=='us' else fetch_price_history(code,start)
     benchmarks={}
     for name,code in ({'KOSPI':KOSPI_INDEX_CODE,'KOSDAQ':KOSDAQ_INDEX_CODE} if market=='kr' else {'US':US_INDEX_CODE}).items():
-        frame=fetch_price_history(code,start)
+        frame=history(code)
         benchmarks[name]=make_chart(frame,code,name,market,None)['priceAsOf']
     target=ROOT/'docs'/'data'/'stock_charts'/market
     def fetch(row):
         code=str(row['code']).zfill(6) if market=='kr' else str(row['code'])
-        chart=make_chart(fetch_price_history(code,start),code,row['name'],market,benchmarks.get(row['market'] if market=='kr' else 'US'))
+        chart=make_chart(history(code),code,row['name'],market,benchmarks.get(row['market'] if market=='kr' else 'US'))
+        if market=='us' and (chart['priceAsOf'] != benchmarks['US'] or not row.get('close') or abs(chart['close'][-1]/row['close'] - 1) > .001):
+            raise ValueError('미국 기준일 또는 종가 불일치')
         save(target/f'{code}.json',chart)
         return code,{'priceAsOf':chart['priceAsOf'],'benchmarkAsOf':chart['benchmarkAsOf'],'status':'ok'}
     results={}
