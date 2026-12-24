@@ -5,8 +5,9 @@ import numpy as np
 import pandas as pd
 
 LB = {"일": 1, "주": 5, "월": 21, "분기": 63, "연": 252}
-MIN_VAL = {"us": 1e7, "kr": 1e9}
+MIN_VAL = {"us": 1e7, "kr": 1e8}
 MIN_MEMBERS = 3
+PENNY = {"kr": 1000.0}                                # 원. 그날 주가가 이보다 낮은 동전주는 뺀다
 
 
 def clean(px, index=None):
@@ -137,6 +138,8 @@ def prepare(px, uni, market):
     base = pd.DataFrame({s: A.index >= first[s] for s in A}, index=A.index)
     A2 = (1 + r.fillna(0)).cumprod().where(base & A.notna())
     ok = (V.rolling(20, min_periods=15).mean() >= MIN_VAL[market]) & A2.notna()
+    if market in PENNY:
+        ok &= px["raw"].reindex(index=A.index, columns=A.columns).ffill(limit=5) >= PENNY[market]
     u = uni.set_index("symbol").loc[list(A)]
     add = pd.to_datetime(u["added"])
     if add.notna().any():
