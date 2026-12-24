@@ -9,6 +9,7 @@ from .engine import LB
 from pathlib import Path
 
 DIR = Path(__file__).resolve().parent / "history"
+START = {"kr": "2026-12-24"}      # 한국은 종목 목록을 전체 시장으로 넓힌 날부터 채점(이전 기록은 보관만 한다)
 
 
 def files(m):
@@ -37,7 +38,7 @@ def save(m, d, G, S):
 
 def score(m, adj):
     """기간 p 순위 상위의 다음 같은 길이 기간(t+1 종가 -> t+1+h 종가) 초과수익과 적중률 평균."""
-    fs = files(m); P = adj[adj.notna().sum(axis=1) >= .5 * adj.ffill(limit=5).notna().sum(axis=1)].ffill()   # 거래가 멈춘 종목은 마지막 가격 유지
+    fs = [f for f in files(m) if f.name[:10] >= START.get(m, "")]; P = adj[adj.notna().sum(axis=1) >= .5 * adj.ffill(limit=5).notna().sum(axis=1)].ffill()   # 거래가 멈춘 종목은 마지막 가격 유지
     acc = {l: {p: [] for p in LB} for l in ("섹터", "산업", "종목")}; lost = 0
     for f in fs:
         t = pd.Timestamp(f.name[:10])

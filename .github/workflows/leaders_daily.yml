@@ -27,7 +27,7 @@ jobs:
         with:
           python-version: "3.13"
       - name: 의존성 설치
-        run: pip install "pandas==3.0.5" numpy requests lxml pytest
+        run: pip install "pandas==3.0.5" numpy requests lxml pytest finance-datareader
       - name: 단위 테스트
         run: python -m pytest leaders/tests -q
       - name: 시세 수집
