@@ -29,15 +29,28 @@ GICS_KO = {"Information Technology": "정보기술", "Health Care": "헬스케�
            "Utilities": "유틸리티", "Real Estate": "부동산", "Materials": "소재"}
 
 
-def sp500():
-    r = requests.get("https://en.wikipedia.org/wiki/List_of_S%26P_500_companies", headers=UA, timeout=60)
+SP = {500: ("대형", 480, 520), 400: ("중형", 380, 420), 600: ("소형", 570, 630)}
+
+
+def sp_table(n):
+    r = requests.get(f"https://en.wikipedia.org/wiki/List_of_S%26P_{n}_companies", headers=UA, timeout=60)
     r.raise_for_status()
-    t = pd.read_html(io.StringIO(r.text), attrs={"id": "constituents"})[0]
-    us = pd.DataFrame({"symbol": t["Symbol"].str.replace(".", "-", regex=False), "name": t["Security"], "sector": t["GICS Sector"].map(GICS_KO),
-                       "industry": t["GICS Sub-Industry"], "added": pd.to_datetime(t["Date added"].astype(str).str[:10], errors="coerce")})
-    if not 480 <= len(us) <= 520 or us[["symbol", "sector", "industry"]].isna().any().any():
-        raise ValueError(f"목록이 이상함: {len(us)}종목")
-    return us
+    return pd.read_html(io.StringIO(r.text), attrs={"id": "constituents"})[0]
+
+
+def sp1500(get=sp_table):
+    """S&P 500(대형)·400(중형)·600(소형). 지수를 옮기는 중이라 두 곳에 나오면 큰 쪽으로 센다."""
+    out = []
+    for n, (size, lo, hi) in SP.items():
+        t = get(n).copy()
+        for c in ("Symbol", "Security", "GICS Sector", "GICS Sub-Industry"):
+            t[c] = t[c].astype("str").str.replace(r"\[\d+\]", "", regex=True).str.strip()      # 위키백과 각주 번호
+        u = pd.DataFrame({"symbol": t["Symbol"].astype(str).str.strip().str.replace(".", "-", regex=False), "name": t["Security"],
+                          "sector": t["GICS Sector"].map(GICS_KO), "industry": t["GICS Sub-Industry"], "added": pd.NaT, "size": size})
+        if not lo <= len(u) <= hi or u[["symbol", "sector", "industry"]].isna().any().any():
+            raise ValueError(f"S&P {n} 목록이 이상함: {len(u)}종목")
+        out.append(u)
+    return pd.concat(out).drop_duplicates("symbol").reset_index(drop=True)
 
 
 def fill_sector(sec, industry):
@@ -86,11 +99,11 @@ def korea():
 
 
 def universe():
-    """us/kr 종목표: symbol(야후), name, sector, industry, added(미국 지수 편입일). 한국은 코스피·코스닥 보통주 전체."""
+    """us/kr 종목표: symbol(야후), name, sector, industry, added(편입일, 지금은 쓰지 않음). 미국은 S&P 1500, 한국은 코스피·코스닥 보통주 전체."""
     try:
-        us = sp500(); us.to_csv(HERE / "results" / "universe_us.csv", index=False)
+        us = sp1500(); us.to_csv(HERE / "results" / "universe_us.csv", index=False)
     except Exception as e:                                        # 위키백과 장애·표 형식 변경 때는 마지막 목록을 쓴다
-        us = pd.read_csv(HERE / "results" / "universe_us.csv"); print("::warning::S&P 500 목록을 새로 받지 못해 저장된 목록 사용:", str(e)[:150], flush=True)
+        us = pd.read_csv(HERE / "results" / "universe_us.csv"); print("::warning::S&P 1500 목록을 새로 받지 못해 저장된 목록 사용:", str(e)[:150], flush=True)
     import sector_strength as S                                   # 기존 섹터 분류를 읽기만 한다
     kr = korea()
     ksic = json.loads((ROOT / "docs/data/sector_map_kr.json").read_text())["industry"]

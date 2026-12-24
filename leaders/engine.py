@@ -7,7 +7,7 @@ import pandas as pd
 LB = {"일": 1, "주": 5, "월": 21, "분기": 63, "연": 252}
 MIN_VAL = {"us": 1e7, "kr": 1e8}
 MIN_MEMBERS = 3
-PENNY = {"kr": 1000.0}                                # 원. 그날 주가가 이보다 낮은 동전주는 뺀다
+PENNY = {"kr": 1000.0, "us": 5.0}                     # 원·달러. 그날 주가가 이보다 낮은 동전주는 뺀다
 
 
 def clean(px, index=None):
