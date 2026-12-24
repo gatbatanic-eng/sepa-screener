@@ -22,6 +22,7 @@
     ] },
     { key: "screens", label: "스크리너", pages: [
       { key: "sepa", label: "SEPA 추세템플릿", path: "", board: ["sepa"] },
+      { key: "leaders", label: "주도주 지도", path: "leaders/" },
       { key: "sector", label: "섹터 강도", path: "sector/" },
       { key: "technical", label: "기술적 신호", path: "technical/", board: ["technical"] },
       { key: "screener", label: "멀티팩터", path: "screener/", board: ["multifactor"] },
