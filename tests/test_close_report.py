@@ -1,3 +1,4 @@
+import datetime as dt
 import unittest
 
 from nhplug import close_report as cr
@@ -74,3 +75,23 @@ class CloseReportTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ReportDateTest(unittest.TestCase):
+    NOW = dt.datetime(2026, 12, 24, 1, 30, tzinfo=dt.timezone.utc)  # 12-24 10:30 KST
+
+    def test_default_is_today_kst(self):
+        self.assertEqual(cr.report_date(None, self.NOW), ("20261224", False))
+        self.assertEqual(cr.report_date("", self.NOW), ("20261224", False))
+
+    def test_past_date_is_backfill(self):
+        self.assertEqual(cr.report_date("2026-12-23", self.NOW), ("20261223", True))
+        self.assertEqual(cr.report_date("20261223", self.NOW), ("20261223", True))
+
+    def test_today_future_and_bad_dates_are_refused(self):
+        for bad in ("2026-12-24", "2026-12-25", "2026-13-01", "yesterday"):
+            with self.assertRaises(SystemExit):
+                cr.report_date(bad, self.NOW)
+
+    def test_date_arg_reads_flag_then_env(self):
+        self.assertEqual(cr._date_arg(["--date", "2026-12-23"]), "2026-12-23")
