@@ -1,0 +1,1653 @@
+{
+  "schemaVersion": 2,
+  "source": "NHPLUG",
+  "exchange": "KRX",
+  "mode": "REST polling",
+  "startedAt": "2026-12-24T12:44:37.978069+09:00",
+  "generatedAt": "2026-12-24T12:44:49.287552+09:00",
+  "requestedCount": 2,
+  "receivedCount": 2,
+  "universeCount": 701,
+  "runId": "51502922232",
+  "maxQuoteAgeSeconds": 300,
+  "status": "ok",
+  "quotes": [
+    {
+      "code": "007810",
+      "name": "코리아써키트",
+      "market": "KRX",
+      "observedAt": "2026-12-24T12:44:39.454309+09:00",
+      "quoteTime": "2026-12-24T12:44:39+09:00",
+      "quoteDateVerified": true,
+      "quoteAgeSeconds": 10.287552,
+      "price": 69600.0,
+      "previousClose": 70000.0,
+      "changePct": -0.57,
+      "changePctRaw": 0.57,
+      "directionCode": "",
+      "directionMethod": "same-response price/base consistency",
+      "open": 71100.0,
+      "high": 71500.0,
+      "low": 69500.0,
+      "volume": 73964.0,
+      "turnoverKRW": 5202000000.0,
+      "turnoverRaw": 5202.0,
+      "turnoverMultiplier": 1000000,
+      "turnoverUnitMethod": "inferred by OHLC/VWAP consistency",
+      "vwap": 70331.51262776485,
+      "distanceFromHighPct": -2.657342657342654,
+      "rangePosition": 0.05,
+      "sector": "코스피 전기·전자",
+      "sectorCode": "KGS09P",
+      "warnings": [],
+      "quoteDateVerificationMethod": "same-symbol daily bar queried after quote"
+    },
+    {
+      "code": "353200",
+      "name": "대덕전자",
+      "market": "KRX",
+      "observedAt": "2026-12-24T12:44:42.038584+09:00",
+      "quoteTime": "2026-12-24T12:44:41+09:00",
+      "quoteDateVerified": true,
+      "quoteAgeSeconds": 8.287552,
+      "price": 79200.0,
+      "previousClose": 79200.0,
+      "changePct": 0.0,
+      "changePctRaw": 0.0,
+      "directionCode": "",
+      "directionMethod": "same-response price/base consistency",
+      "open": 80700.0,
+      "high": 81400.0,
+      "low": 79000.0,
+      "volume": 216260.0,
+      "turnoverKRW": 17271000000.0,
+      "turnoverRaw": 17271.0,
+      "turnoverMultiplier": 1000000,
+      "turnoverUnitMethod": "inferred by OHLC/VWAP consistency",
+      "vwap": 79862.20290391195,
+      "distanceFromHighPct": -2.7027027027026973,
+      "rangePosition": 0.08333333333333333,
+      "sector": "코스피 전기·전자",
+      "sectorCode": "KGS09P",
+      "warnings": [],
+      "quoteDateVerificationMethod": "same-symbol daily bar queried after quote"
+    }
+  ],
+  "errors": [],
+  "details": {
+    "007810": {
+      "queryDate": "20261224",
+      "queryTime": "124444",
+      "barTimeNote": "API labels may be interval end; latest bar is not necessarily complete",
+      "bars5m": [
+        {
+          "bsop_date": "20261224",
+          "bsop_time": "124500",
+          "stck_oprc": "69600",
+          "stck_hgpr": "69600",
+          "stck_lwpr": "69500",
+          "stck_prpr": "69600",
+          "vol": "246",
+          "tr_pbmn": "17121600",
+          "completeByQueryTime": false
+        },
+        {
+          "bsop_date": "20261224",
+          "bsop_time": "124000",
+          "stck_oprc": "69700",
+          "stck_hgpr": "69700",
+          "stck_lwpr": "69500",
+          "stck_prpr": "69600",
+          "vol": "1225",
+          "tr_pbmn": "85273900",
+          "completeByQueryTime": true
+        },
+        {
+          "bsop_date": "20261224",
+          "bsop_time": "123500",
+          "stck_oprc": "69600",
+          "stck_hgpr": "69700",
+          "stck_lwpr": "69600",
+          "stck_prpr": "69700",
+          "vol": "212",
+          "tr_pbmn": "14776400",
+          "completeByQueryTime": true
+        },
+        {
+          "bsop_date": "20261224",
+          "bsop_time": "123000",
+          "stck_oprc": "69700",
+          "stck_hgpr": "69700",
+          "stck_lwpr": "69600",
+          "stck_prpr": "69700",
+          "vol": "228",
+          "tr_pbmn": "15879100",
+          "completeByQueryTime": true
+        },
+        {
+          "bsop_date": "20261224",
+          "bsop_time": "122500",
+          "stck_oprc": "69700",
+          "stck_hgpr": "69800",
+          "stck_lwpr": "69600",
+          "stck_prpr": "69700",
+          "vol": "559",
+          "tr_pbmn": "38962300",
+          "completeByQueryTime": true
+        },
+        {
+          "bsop_date": "20261224",
+          "bsop_time": "122000",
+          "stck_oprc": "69800",
+          "stck_hgpr": "69800",
+          "stck_lwpr": "69700",
+          "stck_prpr": "69800",
+          "vol": "405",
+          "tr_pbmn": "28266900",
+          "completeByQueryTime": true
+        },
+        {
+          "bsop_date": "20261224",
+          "bsop_time": "121500",
+          "stck_oprc": "69800",
+          "stck_hgpr": "69800",
+          "stck_lwpr": "69700",
+          "stck_prpr": "69800",
+          "vol": "229",
+          "tr_pbmn": "15969900",
+          "completeByQueryTime": true
+        },
+        {
+          "bsop_date": "20261224",
+          "bsop_time": "121000",
+          "stck_oprc": "69900",
+          "stck_hgpr": "69900",
+          "stck_lwpr": "69800",
+          "stck_prpr": "69800",
+          "vol": "286",
+          "tr_pbmn": "19984200",
+          "completeByQueryTime": true
+        },
+        {
+          "bsop_date": "20261224",
+          "bsop_time": "120500",
+          "stck_oprc": "69900",
+          "stck_hgpr": "69900",
+          "stck_lwpr": "69800",
+          "stck_prpr": "69900",
+          "vol": "228",
+          "tr_pbmn": "15915700",
+          "completeByQueryTime": true
+        },
+        {
+          "bsop_date": "20261224",
+          "bsop_time": "120000",
+          "stck_oprc": "69900",
+          "stck_hgpr": "70000",
+          "stck_lwpr": "69800",
+          "stck_prpr": "69800",
+          "vol": "583",
+          "tr_pbmn": "40756300",
+          "completeByQueryTime": true
+        },
+        {
+          "bsop_date": "20261224",
+          "bsop_time": "115500",
+          "stck_oprc": "69900",
+          "stck_hgpr": "70000",
+          "stck_lwpr": "69900",
+          "stck_prpr": "69900",
+          "vol": "226",
+          "tr_pbmn": "15804200",
+          "completeByQueryTime": true
+        },
+        {
+          "bsop_date": "20261224",
+          "bsop_time": "115000",
+          "stck_oprc": "69800",
+          "stck_hgpr": "69900",
+          "stck_lwpr": "69700",
+          "stck_prpr": "69900",
+          "vol": "379",
+          "tr_pbmn": "26491200",
+          "completeByQueryTime": true
+        },
+        {
+          "bsop_date": "20261224",
+          "bsop_time": "114500",
+          "stck_oprc": "69800",
+          "stck_hgpr": "69800",
+          "stck_lwpr": "69700",
+          "stck_prpr": "69700",
+          "vol": "489",
+          "tr_pbmn": "34130300",
+          "completeByQueryTime": true
+        },
+        {
+          "bsop_date": "20261224",
+          "bsop_time": "114000",
+          "stck_oprc": "69800",
+          "stck_hgpr": "69800",
+          "stck_lwpr": "69700",
+          "stck_prpr": "69700",
+          "vol": "334",
+          "tr_pbmn": "23307500",
+          "completeByQueryTime": true
+        },
+        {
+          "bsop_date": "20261224",
+          "bsop_time": "113500",
+          "stck_oprc": "69900",
+          "stck_hgpr": "69900",
+          "stck_lwpr": "69700",
+          "stck_prpr": "69800",
+          "vol": "335",
+          "tr_pbmn": "23406700",
+          "completeByQueryTime": true
+        },
+        {
+          "bsop_date": "20261224",
+          "bsop_time": "113000",
+          "stck_oprc": "69700",
+          "stck_hgpr": "69900",
+          "stck_lwpr": "69700",
+          "stck_prpr": "69900",
+          "vol": "737",
+          "tr_pbmn": "51407500",
+          "completeByQueryTime": true
+        },
+        {
+          "bsop_date": "20261224",
+          "bsop_time": "112500",
+          "stck_oprc": "69900",
+          "stck_hgpr": "70000",
+          "stck_lwpr": "69700",
+          "stck_prpr": "69800",
+          "vol": "488",
+          "tr_pbmn": "34065800",
+          "completeByQueryTime": true
+        },
+        {
+          "bsop_date": "20261224",
+          "bsop_time": "112000",
+          "stck_oprc": "69900",
+          "stck_hgpr": "70000",
+          "stck_lwpr": "69900",
+          "stck_prpr": "70000",
+          "vol": "227",
+          "tr_pbmn": "15890000",
+          "completeByQueryTime": true
+        },
+        {
+          "bsop_date": "20261224",
+          "bsop_time": "111500",
+          "stck_oprc": "69800",
+          "stck_hgpr": "70000",
+          "stck_lwpr": "69700",
+          "stck_prpr": "69900",
+          "vol": "731",
+          "tr_pbmn": "50992700",
+          "completeByQueryTime": true
+        },
+        {
+          "bsop_date": "20261224",
+          "bsop_time": "111000",
+          "stck_oprc": "69850",
+          "stck_hgpr": "69900",
+          "stck_lwpr": "69600",
+          "stck_prpr": "69800",
+          "vol": "1288",
+          "tr_pbmn": "89787800",
+          "completeByQueryTime": true
+        },
+        {
+          "bsop_date": "20261224",
+          "bsop_time": "110500",
+          "stck_oprc": "70000",
+          "stck_hgpr": "70000",
+          "stck_lwpr": "69800",
+          "stck_prpr": "69900",
+          "vol": "466",
+          "tr_pbmn": "32546700",
+          "completeByQueryTime": true
+        },
+        {
+          "bsop_date": "20261224",
+          "bsop_time": "110000",
+          "stck_oprc": "70000",
+          "stck_hgpr": "70000",
+          "stck_lwpr": "69800",
+          "stck_prpr": "69900",
+          "vol": "918",
+          "tr_pbmn": "64171600",
+          "completeByQueryTime": true
+        },
+        {
+          "bsop_date": "20261224",
+          "bsop_time": "105500",
+          "stck_oprc": "70100",
+          "stck_hgpr": "70200",
+          "stck_lwpr": "69900",
+          "stck_prpr": "69900",
+          "vol": "1310",
+          "tr_pbmn": "91599200",
+          "completeByQueryTime": true
+        },
+        {
+          "bsop_date": "20261224",
+          "bsop_time": "105000",
+          "stck_oprc": "70000",
+          "stck_hgpr": "70200",
+          "stck_lwpr": "70000",
+          "stck_prpr": "70100",
+          "vol": "1055",
+          "tr_pbmn": "73955500",
+          "completeByQueryTime": true
+        },
+        {
+          "bsop_date": "20261224",
+          "bsop_time": "104500",
+          "stck_oprc": "70100",
+          "stck_hgpr": "70200",
+          "stck_lwpr": "70000",
+          "stck_prpr": "70100",
+          "vol": "419",
+          "tr_pbmn": "29374600",
+          "completeByQueryTime": true
+        },
+        {
+          "bsop_date": "20261224",
+          "bsop_time": "104000",
+          "stck_oprc": "70400",
+          "stck_hgpr": "70400",
+          "stck_lwpr": "70100",
+          "stck_prpr": "70200",
+          "vol": "1134",
+          "tr_pbmn": "79613300",
+          "completeByQueryTime": true
+        },
+        {
+          "bsop_date": "20261224",
+          "bsop_time": "103500",
+          "stck_oprc": "70100",
+          "stck_hgpr": "71500",
+          "stck_lwpr": "70000",
+          "stck_prpr": "70400",
+          "vol": "13319",
+          "tr_pbmn": "936288300",
+          "completeByQueryTime": true
+        },
+        {
+          "bsop_date": "20261224",
+          "bsop_time": "103000",
+          "stck_oprc": "70300",
+          "stck_hgpr": "70500",
+          "stck_lwpr": "70100",
+          "stck_prpr": "70100",
+          "vol": "4654",
+          "tr_pbmn": "326452900",
+          "completeByQueryTime": true
+        },
+        {
+          "bsop_date": "20261224",
+          "bsop_time": "102500",
+          "stck_oprc": "70300",
+          "stck_hgpr": "70400",
+          "stck_lwpr": "70200",
+          "stck_prpr": "70400",
+          "vol": "812",
+          "tr_pbmn": "57135900",
+          "completeByQueryTime": true
+        },
+        {
+          "bsop_date": "20261224",
+          "bsop_time": "102000",
+          "stck_oprc": "70100",
+          "stck_hgpr": "70300",
+          "stck_lwpr": "70100",
+          "stck_prpr": "70300",
+          "vol": "788",
+          "tr_pbmn": "55322100",
+          "completeByQueryTime": true
+        },
+        {
+          "bsop_date": "20261224",
+          "bsop_time": "101500",
+          "stck_oprc": "70300",
+          "stck_hgpr": "70400",
+          "stck_lwpr": "70100",
+          "stck_prpr": "70200",
+          "vol": "898",
+          "tr_pbmn": "63001900",
+          "completeByQueryTime": true
+        },
+        {
+          "bsop_date": "20261224",
+          "bsop_time": "101000",
+          "stck_oprc": "70200",
+          "stck_hgpr": "70500",
+          "stck_lwpr": "70000",
+          "stck_prpr": "70400",
+          "vol": "1901",
+          "tr_pbmn": "133491000",
+          "completeByQueryTime": true
+        },
+        {
+          "bsop_date": "20261224",
+          "bsop_time": "100500",
+          "stck_oprc": "69900",
+          "stck_hgpr": "70900",
+          "stck_lwpr": "69800",
+          "stck_prpr": "70100",
+          "vol": "6908",
+          "tr_pbmn": "483920400",
+          "completeByQueryTime": true
+        },
+        {
+          "bsop_date": "20261224",
+          "bsop_time": "100000",
+          "stck_oprc": "69800",
+          "stck_hgpr": "69900",
+          "stck_lwpr": "69700",
+          "stck_prpr": "69800",
+          "vol": "740",
+          "tr_pbmn": "51703100",
+          "completeByQueryTime": true
+        },
+        {
+          "bsop_date": "20261224",
+          "bsop_time": "095500",
+          "stck_oprc": "69800",
+          "stck_hgpr": "70000",
+          "stck_lwpr": "69700",
+          "stck_prpr": "69800",
+          "vol": "807",
+          "tr_pbmn": "56279150",
+          "completeByQueryTime": true
+        },
+        {
+          "bsop_date": "20261224",
+          "bsop_time": "095000",
+          "stck_oprc": "69700",
+          "stck_hgpr": "69900",
+          "stck_lwpr": "69500",
+          "stck_prpr": "69900",
+          "vol": "2715",
+          "tr_pbmn": "189141450",
+          "completeByQueryTime": true
+        },
+        {
+          "bsop_date": "20261224",
+          "bsop_time": "094500",
+          "stck_oprc": "70100",
+          "stck_hgpr": "70100",
+          "stck_lwpr": "69600",
+          "stck_prpr": "69700",
+          "vol": "5451",
+          "tr_pbmn": "380163300",
+          "completeByQueryTime": true
+        },
+        {
+          "bsop_date": "20261224",
+          "bsop_time": "094000",
+          "stck_oprc": "70200",
+          "stck_hgpr": "70300",
+          "stck_lwpr": "70000",
+          "stck_prpr": "70000",
+          "vol": "1049",
+          "tr_pbmn": "73599200",
+          "completeByQueryTime": true
+        },
+        {
+          "bsop_date": "20261224",
+          "bsop_time": "093500",
+          "stck_oprc": "70100",
+          "stck_hgpr": "70400",
+          "stck_lwpr": "70000",
+          "stck_prpr": "70200",
+          "vol": "1134",
+          "tr_pbmn": "79672800",
+          "completeByQueryTime": true
+        },
+        {
+          "bsop_date": "20261224",
+          "bsop_time": "093000",
+          "stck_oprc": "70500",
+          "stck_hgpr": "70500",
+          "stck_lwpr": "70100",
+          "stck_prpr": "70200",
+          "vol": "3216",
+          "tr_pbmn": "225914100",
+          "completeByQueryTime": true
+        },
+        {
+          "bsop_date": "20261224",
+          "bsop_time": "092500",
+          "stck_oprc": "69900",
+          "stck_hgpr": "70500",
+          "stck_lwpr": "69900",
+          "stck_prpr": "70500",
+          "vol": "1603",
+          "tr_pbmn": "112829200",
+          "completeByQueryTime": true
+        },
+        {
+          "bsop_date": "20261224",
+          "bsop_time": "092000",
+          "stck_oprc": "70100",
+          "stck_hgpr": "70200",
+          "stck_lwpr": "69700",
+          "stck_prpr": "69900",
+          "vol": "4110",
+          "tr_pbmn": "287538200",
+          "completeByQueryTime": true
+        },
+        {
+          "bsop_date": "20261224",
+          "bsop_time": "091500",
+          "stck_oprc": "70500",
+          "stck_hgpr": "70500",
+          "stck_lwpr": "70100",
+          "stck_prpr": "70200",
+          "vol": "2029",
+          "tr_pbmn": "142581100",
+          "completeByQueryTime": true
+        },
+        {
+          "bsop_date": "20261224",
+          "bsop_time": "091000",
+          "stck_oprc": "70700",
+          "stck_hgpr": "70900",
+          "stck_lwpr": "70400",
+          "stck_prpr": "70400",
+          "vol": "1723",
+          "tr_pbmn": "121621400",
+          "completeByQueryTime": true
+        }
+      ],
+      "investor": {
+        "message": {
+          "code": "00000",
+          "text": "조회가 완료되었습니다."
+        },
+        "responseKeys": [
+          "Output_0",
+          "rsp_cd",
+          "rsp_msg"
+        ],
+        "rows": [
+          {
+            "bsop_date1": "20261224",
+            "invest": -4000,
+            "gigwan": 0,
+            "person": 0,
+            "program": 8236,
+            "stck_prpr": 69600,
+            "acml_vol": 73966
+          },
+          {
+            "bsop_date1": "20261223",
+            "invest": 3133,
+            "gigwan": 7357,
+            "person": -10709,
+            "program": 10656,
+            "stck_prpr": 70400,
+            "acml_vol": 135344
+          },
+          {
+            "bsop_date1": "20261222",
+            "invest": 5072,
+            "gigwan": -107794,
+            "person": 102562,
+            "program": 6578,
+            "stck_prpr": 69600,
+            "acml_vol": 253509
+          },
+          {
+            "bsop_date1": "20261221",
+            "invest": 2472,
+            "gigwan": -24417,
+            "person": 22775,
+            "program": -2487,
+            "stck_prpr": 75700,
+            "acml_vol": 190538
+          },
+          {
+            "bsop_date1": "20261218",
+            "invest": -1952,
+            "gigwan": -31193,
+            "person": 32793,
+            "program": -8883,
+            "stck_prpr": 75600,
+            "acml_vol": 224605
+          },
+          {
+            "bsop_date1": "20261217",
+            "invest": 28314,
+            "gigwan": 24842,
+            "person": -52708,
+            "program": 35708,
+            "stck_prpr": 78400,
+            "acml_vol": 266925
+          },
+          {
+            "bsop_date1": "20261216",
+            "invest": 22985,
+            "gigwan": -110709,
+            "person": 89747,
+            "program": 16271,
+            "stck_prpr": 76500,
+            "acml_vol": 377077
+          },
+          {
+            "bsop_date1": "20261215",
+            "invest": 12438,
+            "gigwan": -2213,
+            "person": -7691,
+            "program": 1962,
+            "stck_prpr": 75000,
+            "acml_vol": 162810
+          },
+          {
+            "bsop_date1": "20261214",
+            "invest": -21493,
+            "gigwan": -3780,
+            "person": 24168,
+            "program": -22662,
+            "stck_prpr": 74600,
+            "acml_vol": 169899
+          },
+          {
+            "bsop_date1": "20261211",
+            "invest": -119634,
+            "gigwan": 170102,
+            "person": -48270,
+            "program": 75347,
+            "stck_prpr": 77900,
+            "acml_vol": 569451
+          },
+          {
+            "bsop_date1": "20261210",
+            "invest": 31834,
+            "gigwan": 30926,
+            "person": -64358,
+            "program": 55097,
+            "stck_prpr": 78200,
+            "acml_vol": 335810
+          },
+          {
+            "bsop_date1": "20261209",
+            "invest": 8808,
+            "gigwan": 5096,
+            "person": -13496,
+            "program": 40517,
+            "stck_prpr": 73100,
+            "acml_vol": 225814
+          },
+          {
+            "bsop_date1": "20261208",
+            "invest": 39507,
+            "gigwan": -17281,
+            "person": -23537,
+            "program": 34056,
+            "stck_prpr": 72300,
+            "acml_vol": 279185
+          },
+          {
+            "bsop_date1": "20261207",
+            "invest": 14800,
+            "gigwan": -50836,
+            "person": 36143,
+            "program": 2825,
+            "stck_prpr": 69800,
+            "acml_vol": 282415
+          },
+          {
+            "bsop_date1": "20261204",
+            "invest": -64285,
+            "gigwan": -140501,
+            "person": 200510,
+            "program": -54554,
+            "stck_prpr": 73400,
+            "acml_vol": 738470
+          },
+          {
+            "bsop_date1": "20261203",
+            "invest": 43505,
+            "gigwan": 47604,
+            "person": -91964,
+            "program": 53274,
+            "stck_prpr": 81800,
+            "acml_vol": 645662
+          },
+          {
+            "bsop_date1": "20261202",
+            "invest": 9905,
+            "gigwan": -7233,
+            "person": -677,
+            "program": -40540,
+            "stck_prpr": 77200,
+            "acml_vol": 596902
+          },
+          {
+            "bsop_date1": "20261201",
+            "invest": 17016,
+            "gigwan": -31231,
+            "person": 10070,
+            "program": 28327,
+            "stck_prpr": 81000,
+            "acml_vol": 650923
+          },
+          {
+            "bsop_date1": "20261130",
+            "invest": 112447,
+            "gigwan": 6810,
+            "person": -120866,
+            "program": 125701,
+            "stck_prpr": 82500,
+            "acml_vol": 829087
+          },
+          {
+            "bsop_date1": "20261127",
+            "invest": 26895,
+            "gigwan": -101315,
+            "person": 72154,
+            "program": 17593,
+            "stck_prpr": 76900,
+            "acml_vol": 909449
+          },
+          {
+            "bsop_date1": "20261126",
+            "invest": -3885,
+            "gigwan": -48051,
+            "person": 51789,
+            "program": -7355,
+            "stck_prpr": 74700,
+            "acml_vol": 599064
+          },
+          {
+            "bsop_date1": "20261125",
+            "invest": 1131,
+            "gigwan": -129907,
+            "person": 126127,
+            "program": 8991,
+            "stck_prpr": 75400,
+            "acml_vol": 739296
+          },
+          {
+            "bsop_date1": "20261124",
+            "invest": -20155,
+            "gigwan": -4040,
+            "person": 22793,
+            "program": -20181,
+            "stck_prpr": 87400,
+            "acml_vol": 839363
+          },
+          {
+            "bsop_date1": "20261123",
+            "invest": 20024,
+            "gigwan": 3392,
+            "person": -20348,
+            "program": 58020,
+            "stck_prpr": 94000,
+            "acml_vol": 939943
+          },
+          {
+            "bsop_date1": "20261120",
+            "invest": -32232,
+            "gigwan": -63011,
+            "person": 87821,
+            "program": -57516,
+            "stck_prpr": 88800,
+            "acml_vol": 733996
+          },
+          {
+            "bsop_date1": "20261119",
+            "invest": 38628,
+            "gigwan": 51478,
+            "person": -96471,
+            "program": 41936,
+            "stck_prpr": 100400,
+            "acml_vol": 1025346
+          },
+          {
+            "bsop_date1": "20261118",
+            "invest": -61023,
+            "gigwan": 4922,
+            "person": 61084,
+            "program": -71293,
+            "stck_prpr": 94600,
+            "acml_vol": 981392
+          },
+          {
+            "bsop_date1": "20261117",
+            "invest": 17883,
+            "gigwan": 6071,
+            "person": -37010,
+            "program": 58266,
+            "stck_prpr": 91700,
+            "acml_vol": 1302333
+          },
+          {
+            "bsop_date1": "20261116",
+            "invest": 17984,
+            "gigwan": -5228,
+            "person": -14706,
+            "program": 26169,
+            "stck_prpr": 87700,
+            "acml_vol": 755243
+          },
+          {
+            "bsop_date1": "20261113",
+            "invest": -18998,
+            "gigwan": 8095,
+            "person": 19474,
+            "program": -10381,
+            "stck_prpr": 91400,
+            "acml_vol": 1358696
+          },
+          {
+            "bsop_date1": "20261112",
+            "invest": 17959,
+            "gigwan": 61909,
+            "person": -87711,
+            "program": 111437,
+            "stck_prpr": 87300,
+            "acml_vol": 1292743
+          }
+        ]
+      }
+    },
+    "353200": {
+      "queryDate": "20261224",
+      "queryTime": "124448",
+      "barTimeNote": "API labels may be interval end; latest bar is not necessarily complete",
+      "bars5m": [
+        {
+          "bsop_date": "20261224",
+          "bsop_time": "124500",
+          "stck_oprc": "79100",
+          "stck_hgpr": "79200",
+          "stck_lwpr": "79100",
+          "stck_prpr": "79200",
+          "vol": "2353",
+          "tr_pbmn": "186245350",
+          "completeByQueryTime": false
+        },
+        {
+          "bsop_date": "20261224",
+          "bsop_time": "124000",
+          "stck_oprc": "79300",
+          "stck_hgpr": "79300",
+          "stck_lwpr": "79100",
+          "stck_prpr": "79200",
+          "vol": "1674",
+          "tr_pbmn": "132594800",
+          "completeByQueryTime": true
+        },
+        {
+          "bsop_date": "20261224",
+          "bsop_time": "123500",
+          "stck_oprc": "79500",
+          "stck_hgpr": "79500",
+          "stck_lwpr": "79200",
+          "stck_prpr": "79300",
+          "vol": "1741",
+          "tr_pbmn": "138080000",
+          "completeByQueryTime": true
+        },
+        {
+          "bsop_date": "20261224",
+          "bsop_time": "123000",
+          "stck_oprc": "79200",
+          "stck_hgpr": "79500",
+          "stck_lwpr": "79200",
+          "stck_prpr": "79500",
+          "vol": "2047",
+          "tr_pbmn": "162487900",
+          "completeByQueryTime": true
+        },
+        {
+          "bsop_date": "20261224",
+          "bsop_time": "122500",
+          "stck_oprc": "79500",
+          "stck_hgpr": "79500",
+          "stck_lwpr": "79200",
+          "stck_prpr": "79300",
+          "vol": "1784",
+          "tr_pbmn": "141547200",
+          "completeByQueryTime": true
+        },
+        {
+          "bsop_date": "20261224",
+          "bsop_time": "122000",
+          "stck_oprc": "79500",
+          "stck_hgpr": "79500",
+          "stck_lwpr": "79300",
+          "stck_prpr": "79500",
+          "vol": "1317",
+          "tr_pbmn": "104597700",
+          "completeByQueryTime": true
+        },
+        {
+          "bsop_date": "20261224",
+          "bsop_time": "121500",
+          "stck_oprc": "79500",
+          "stck_hgpr": "79500",
+          "stck_lwpr": "79200",
+          "stck_prpr": "79500",
+          "vol": "1503",
+          "tr_pbmn": "119398200",
+          "completeByQueryTime": true
+        },
+        {
+          "bsop_date": "20261224",
+          "bsop_time": "121000",
+          "stck_oprc": "79400",
+          "stck_hgpr": "79500",
+          "stck_lwpr": "79200",
+          "stck_prpr": "79400",
+          "vol": "1832",
+          "tr_pbmn": "145359300",
+          "completeByQueryTime": true
+        },
+        {
+          "bsop_date": "20261224",
+          "bsop_time": "120500",
+          "stck_oprc": "79400",
+          "stck_hgpr": "79500",
+          "stck_lwpr": "79300",
+          "stck_prpr": "79400",
+          "vol": "1147",
+          "tr_pbmn": "91096400",
+          "completeByQueryTime": true
+        },
+        {
+          "bsop_date": "20261224",
+          "bsop_time": "120000",
+          "stck_oprc": "79700",
+          "stck_hgpr": "79700",
+          "stck_lwpr": "79400",
+          "stck_prpr": "79400",
+          "vol": "2163",
+          "tr_pbmn": "171970600",
+          "completeByQueryTime": true
+        },
+        {
+          "bsop_date": "20261224",
+          "bsop_time": "115500",
+          "stck_oprc": "79700",
+          "stck_hgpr": "79700",
+          "stck_lwpr": "79600",
+          "stck_prpr": "79700",
+          "vol": "1397",
+          "tr_pbmn": "111282000",
+          "completeByQueryTime": true
+        },
+        {
+          "bsop_date": "20261224",
+          "bsop_time": "115000",
+          "stck_oprc": "79600",
+          "stck_hgpr": "79700",
+          "stck_lwpr": "79400",
+          "stck_prpr": "79600",
+          "vol": "2229",
+          "tr_pbmn": "177316600",
+          "completeByQueryTime": true
+        },
+        {
+          "bsop_date": "20261224",
+          "bsop_time": "114500",
+          "stck_oprc": "79300",
+          "stck_hgpr": "79600",
+          "stck_lwpr": "79200",
+          "stck_prpr": "79400",
+          "vol": "1824",
+          "tr_pbmn": "144770500",
+          "completeByQueryTime": true
+        },
+        {
+          "bsop_date": "20261224",
+          "bsop_time": "114000",
+          "stck_oprc": "79300",
+          "stck_hgpr": "79400",
+          "stck_lwpr": "79200",
+          "stck_prpr": "79300",
+          "vol": "2468",
+          "tr_pbmn": "195630200",
+          "completeByQueryTime": true
+        },
+        {
+          "bsop_date": "20261224",
+          "bsop_time": "113500",
+          "stck_oprc": "79550",
+          "stck_hgpr": "79700",
+          "stck_lwpr": "79200",
+          "stck_prpr": "79300",
+          "vol": "1793",
+          "tr_pbmn": "142242600",
+          "completeByQueryTime": true
+        },
+        {
+          "bsop_date": "20261224",
+          "bsop_time": "113000",
+          "stck_oprc": "79200",
+          "stck_hgpr": "80100",
+          "stck_lwpr": "79100",
+          "stck_prpr": "79700",
+          "vol": "7382",
+          "tr_pbmn": "588358000",
+          "completeByQueryTime": true
+        },
+        {
+          "bsop_date": "20261224",
+          "bsop_time": "112500",
+          "stck_oprc": "79200",
+          "stck_hgpr": "79300",
+          "stck_lwpr": "79100",
+          "stck_prpr": "79200",
+          "vol": "2052",
+          "tr_pbmn": "162581900",
+          "completeByQueryTime": true
+        },
+        {
+          "bsop_date": "20261224",
+          "bsop_time": "112000",
+          "stck_oprc": "79400",
+          "stck_hgpr": "79500",
+          "stck_lwpr": "79200",
+          "stck_prpr": "79300",
+          "vol": "3712",
+          "tr_pbmn": "294209300",
+          "completeByQueryTime": true
+        },
+        {
+          "bsop_date": "20261224",
+          "bsop_time": "111500",
+          "stck_oprc": "79200",
+          "stck_hgpr": "79400",
+          "stck_lwpr": "79000",
+          "stck_prpr": "79400",
+          "vol": "3777",
+          "tr_pbmn": "299159800",
+          "completeByQueryTime": true
+        },
+        {
+          "bsop_date": "20261224",
+          "bsop_time": "111000",
+          "stck_oprc": "79400",
+          "stck_hgpr": "79400",
+          "stck_lwpr": "79100",
+          "stck_prpr": "79100",
+          "vol": "8237",
+          "tr_pbmn": "651766800",
+          "completeByQueryTime": true
+        },
+        {
+          "bsop_date": "20261224",
+          "bsop_time": "110500",
+          "stck_oprc": "79500",
+          "stck_hgpr": "79500",
+          "stck_lwpr": "79300",
+          "stck_prpr": "79400",
+          "vol": "4021",
+          "tr_pbmn": "318943600",
+          "completeByQueryTime": true
+        },
+        {
+          "bsop_date": "20261224",
+          "bsop_time": "110000",
+          "stck_oprc": "79800",
+          "stck_hgpr": "79900",
+          "stck_lwpr": "79400",
+          "stck_prpr": "79400",
+          "vol": "3642",
+          "tr_pbmn": "289874700",
+          "completeByQueryTime": true
+        },
+        {
+          "bsop_date": "20261224",
+          "bsop_time": "105500",
+          "stck_oprc": "80150",
+          "stck_hgpr": "80150",
+          "stck_lwpr": "79600",
+          "stck_prpr": "79700",
+          "vol": "2657",
+          "tr_pbmn": "211926000",
+          "completeByQueryTime": true
+        },
+        {
+          "bsop_date": "20261224",
+          "bsop_time": "105000",
+          "stck_oprc": "80000",
+          "stck_hgpr": "80200",
+          "stck_lwpr": "79900",
+          "stck_prpr": "80200",
+          "vol": "2000",
+          "tr_pbmn": "160200150",
+          "completeByQueryTime": true
+        },
+        {
+          "bsop_date": "20261224",
+          "bsop_time": "104500",
+          "stck_oprc": "80000",
+          "stck_hgpr": "80100",
+          "stck_lwpr": "79900",
+          "stck_prpr": "80000",
+          "vol": "2403",
+          "tr_pbmn": "192329100",
+          "completeByQueryTime": true
+        },
+        {
+          "bsop_date": "20261224",
+          "bsop_time": "104000",
+          "stck_oprc": "80100",
+          "stck_hgpr": "80200",
+          "stck_lwpr": "79800",
+          "stck_prpr": "80100",
+          "vol": "2368",
+          "tr_pbmn": "189624000",
+          "completeByQueryTime": true
+        },
+        {
+          "bsop_date": "20261224",
+          "bsop_time": "103500",
+          "stck_oprc": "79800",
+          "stck_hgpr": "80100",
+          "stck_lwpr": "79700",
+          "stck_prpr": "80100",
+          "vol": "2206",
+          "tr_pbmn": "176242400",
+          "completeByQueryTime": true
+        },
+        {
+          "bsop_date": "20261224",
+          "bsop_time": "103000",
+          "stck_oprc": "80100",
+          "stck_hgpr": "80400",
+          "stck_lwpr": "79700",
+          "stck_prpr": "79700",
+          "vol": "11919",
+          "tr_pbmn": "955825900",
+          "completeByQueryTime": true
+        },
+        {
+          "bsop_date": "20261224",
+          "bsop_time": "102500",
+          "stck_oprc": "80000",
+          "stck_hgpr": "80200",
+          "stck_lwpr": "79800",
+          "stck_prpr": "80200",
+          "vol": "6236",
+          "tr_pbmn": "499837200",
+          "completeByQueryTime": true
+        },
+        {
+          "bsop_date": "20261224",
+          "bsop_time": "102000",
+          "stck_oprc": "79700",
+          "stck_hgpr": "80000",
+          "stck_lwpr": "79600",
+          "stck_prpr": "80000",
+          "vol": "4572",
+          "tr_pbmn": "365193850",
+          "completeByQueryTime": true
+        },
+        {
+          "bsop_date": "20261224",
+          "bsop_time": "101500",
+          "stck_oprc": "79700",
+          "stck_hgpr": "79900",
+          "stck_lwpr": "79500",
+          "stck_prpr": "79700",
+          "vol": "3965",
+          "tr_pbmn": "315831900",
+          "completeByQueryTime": true
+        },
+        {
+          "bsop_date": "20261224",
+          "bsop_time": "101000",
+          "stck_oprc": "79300",
+          "stck_hgpr": "79800",
+          "stck_lwpr": "79300",
+          "stck_prpr": "79700",
+          "vol": "3933",
+          "tr_pbmn": "312985500",
+          "completeByQueryTime": true
+        },
+        {
+          "bsop_date": "20261224",
+          "bsop_time": "100500",
+          "stck_oprc": "79400",
+          "stck_hgpr": "79500",
+          "stck_lwpr": "79200",
+          "stck_prpr": "79300",
+          "vol": "5381",
+          "tr_pbmn": "426937300",
+          "completeByQueryTime": true
+        },
+        {
+          "bsop_date": "20261224",
+          "bsop_time": "100000",
+          "stck_oprc": "79300",
+          "stck_hgpr": "79600",
+          "stck_lwpr": "79200",
+          "stck_prpr": "79400",
+          "vol": "3136",
+          "tr_pbmn": "248855200",
+          "completeByQueryTime": true
+        },
+        {
+          "bsop_date": "20261224",
+          "bsop_time": "095500",
+          "stck_oprc": "79600",
+          "stck_hgpr": "79600",
+          "stck_lwpr": "79300",
+          "stck_prpr": "79300",
+          "vol": "4205",
+          "tr_pbmn": "333894200",
+          "completeByQueryTime": true
+        },
+        {
+          "bsop_date": "20261224",
+          "bsop_time": "095000",
+          "stck_oprc": "79300",
+          "stck_hgpr": "79500",
+          "stck_lwpr": "79200",
+          "stck_prpr": "79500",
+          "vol": "8797",
+          "tr_pbmn": "698314900",
+          "completeByQueryTime": true
+        },
+        {
+          "bsop_date": "20261224",
+          "bsop_time": "094500",
+          "stck_oprc": "79800",
+          "stck_hgpr": "79800",
+          "stck_lwpr": "79400",
+          "stck_prpr": "79400",
+          "vol": "10163",
+          "tr_pbmn": "808646400",
+          "completeByQueryTime": true
+        },
+        {
+          "bsop_date": "20261224",
+          "bsop_time": "094000",
+          "stck_oprc": "80300",
+          "stck_hgpr": "80400",
+          "stck_lwpr": "79700",
+          "stck_prpr": "79900",
+          "vol": "9931",
+          "tr_pbmn": "794193700",
+          "completeByQueryTime": true
+        },
+        {
+          "bsop_date": "20261224",
+          "bsop_time": "093500",
+          "stck_oprc": "80100",
+          "stck_hgpr": "80500",
+          "stck_lwpr": "79900",
+          "stck_prpr": "80500",
+          "vol": "6488",
+          "tr_pbmn": "521446600",
+          "completeByQueryTime": true
+        },
+        {
+          "bsop_date": "20261224",
+          "bsop_time": "093000",
+          "stck_oprc": "80300",
+          "stck_hgpr": "80300",
+          "stck_lwpr": "79900",
+          "stck_prpr": "80100",
+          "vol": "4123",
+          "tr_pbmn": "330190500",
+          "completeByQueryTime": true
+        },
+        {
+          "bsop_date": "20261224",
+          "bsop_time": "092500",
+          "stck_oprc": "79600",
+          "stck_hgpr": "80400",
+          "stck_lwpr": "79600",
+          "stck_prpr": "80400",
+          "vol": "5563",
+          "tr_pbmn": "446588000",
+          "completeByQueryTime": true
+        },
+        {
+          "bsop_date": "20261224",
+          "bsop_time": "092000",
+          "stck_oprc": "79700",
+          "stck_hgpr": "79900",
+          "stck_lwpr": "79500",
+          "stck_prpr": "79600",
+          "vol": "6395",
+          "tr_pbmn": "509292500",
+          "completeByQueryTime": true
+        },
+        {
+          "bsop_date": "20261224",
+          "bsop_time": "091500",
+          "stck_oprc": "80300",
+          "stck_hgpr": "80400",
+          "stck_lwpr": "79500",
+          "stck_prpr": "79800",
+          "vol": "10218",
+          "tr_pbmn": "817594600",
+          "completeByQueryTime": true
+        },
+        {
+          "bsop_date": "20261224",
+          "bsop_time": "091000",
+          "stck_oprc": "80500",
+          "stck_hgpr": "80700",
+          "stck_lwpr": "80300",
+          "stck_prpr": "80400",
+          "vol": "14207",
+          "tr_pbmn": "1142689200",
+          "completeByQueryTime": true
+        }
+      ],
+      "investor": {
+        "message": {
+          "code": "00000",
+          "text": "조회가 완료되었습니다."
+        },
+        "responseKeys": [
+          "Output_0",
+          "rsp_cd",
+          "rsp_msg"
+        ],
+        "rows": [
+          {
+            "bsop_date1": "20261224",
+            "invest": 5000,
+            "gigwan": -1000,
+            "person": 0,
+            "program": 17894,
+            "stck_prpr": 79200,
+            "acml_vol": 216294
+          },
+          {
+            "bsop_date1": "20261223",
+            "invest": 31159,
+            "gigwan": -16108,
+            "person": -11921,
+            "program": 56571,
+            "stck_prpr": 80000,
+            "acml_vol": 722874
+          },
+          {
+            "bsop_date1": "20261222",
+            "invest": -73073,
+            "gigwan": -165093,
+            "person": 235600,
+            "program": -101633,
+            "stck_prpr": 78600,
+            "acml_vol": 794172
+          },
+          {
+            "bsop_date1": "20261221",
+            "invest": 86364,
+            "gigwan": -117220,
+            "person": 31074,
+            "program": 77828,
+            "stck_prpr": 85900,
+            "acml_vol": 824115
+          },
+          {
+            "bsop_date1": "20261218",
+            "invest": 59116,
+            "gigwan": -4472,
+            "person": -55244,
+            "program": 69220,
+            "stck_prpr": 84900,
+            "acml_vol": 742067
+          },
+          {
+            "bsop_date1": "20261217",
+            "invest": 41998,
+            "gigwan": -9643,
+            "person": -28113,
+            "program": -7944,
+            "stck_prpr": 86800,
+            "acml_vol": 1046298
+          },
+          {
+            "bsop_date1": "20261216",
+            "invest": 71291,
+            "gigwan": 47523,
+            "person": -105919,
+            "program": 46411,
+            "stck_prpr": 84200,
+            "acml_vol": 970685
+          },
+          {
+            "bsop_date1": "20261215",
+            "invest": -2075,
+            "gigwan": -715,
+            "person": -502,
+            "program": 9558,
+            "stck_prpr": 81500,
+            "acml_vol": 624876
+          },
+          {
+            "bsop_date1": "20261214",
+            "invest": -225476,
+            "gigwan": -145839,
+            "person": 377570,
+            "program": -318175,
+            "stck_prpr": 81100,
+            "acml_vol": 1100119
+          },
+          {
+            "bsop_date1": "20261211",
+            "invest": -473815,
+            "gigwan": 346468,
+            "person": 127071,
+            "program": -165841,
+            "stck_prpr": 86900,
+            "acml_vol": 1463644
+          },
+          {
+            "bsop_date1": "20261210",
+            "invest": -1251956,
+            "gigwan": 1289453,
+            "person": -35105,
+            "program": -168230,
+            "stck_prpr": 90100,
+            "acml_vol": 2420584
+          },
+          {
+            "bsop_date1": "20261209",
+            "invest": -105565,
+            "gigwan": 200324,
+            "person": -91235,
+            "program": -104620,
+            "stck_prpr": 86900,
+            "acml_vol": 809075
+          },
+          {
+            "bsop_date1": "20261208",
+            "invest": -36037,
+            "gigwan": 72095,
+            "person": -33646,
+            "program": -5994,
+            "stck_prpr": 85200,
+            "acml_vol": 941777
+          },
+          {
+            "bsop_date1": "20261207",
+            "invest": -92586,
+            "gigwan": 19789,
+            "person": 66817,
+            "program": -82532,
+            "stck_prpr": 82000,
+            "acml_vol": 908968
+          },
+          {
+            "bsop_date1": "20261204",
+            "invest": 63996,
+            "gigwan": 8152,
+            "person": -56790,
+            "program": 47126,
+            "stck_prpr": 85300,
+            "acml_vol": 1497516
+          },
+          {
+            "bsop_date1": "20261203",
+            "invest": 95278,
+            "gigwan": 162099,
+            "person": -259611,
+            "program": 134746,
+            "stck_prpr": 91600,
+            "acml_vol": 1343582
+          },
+          {
+            "bsop_date1": "20261202",
+            "invest": -41377,
+            "gigwan": 178645,
+            "person": -137079,
+            "program": -13312,
+            "stck_prpr": 82400,
+            "acml_vol": 1314978
+          },
+          {
+            "bsop_date1": "20261201",
+            "invest": -37173,
+            "gigwan": 118952,
+            "person": -88556,
+            "program": -8618,
+            "stck_prpr": 84600,
+            "acml_vol": 1616236
+          },
+          {
+            "bsop_date1": "20261130",
+            "invest": 81768,
+            "gigwan": 54244,
+            "person": -143531,
+            "program": 93550,
+            "stck_prpr": 80600,
+            "acml_vol": 1076421
+          },
+          {
+            "bsop_date1": "20261127",
+            "invest": 39638,
+            "gigwan": -49804,
+            "person": 12320,
+            "program": 74080,
+            "stck_prpr": 73600,
+            "acml_vol": 1126424
+          },
+          {
+            "bsop_date1": "20261126",
+            "invest": 189955,
+            "gigwan": -46306,
+            "person": -142034,
+            "program": 202762,
+            "stck_prpr": 69700,
+            "acml_vol": 944664
+          },
+          {
+            "bsop_date1": "20261125",
+            "invest": 94120,
+            "gigwan": -350709,
+            "person": 253823,
+            "program": 83198,
+            "stck_prpr": 66200,
+            "acml_vol": 1529408
+          },
+          {
+            "bsop_date1": "20261124",
+            "invest": 134107,
+            "gigwan": -23503,
+            "person": -98383,
+            "program": 107493,
+            "stck_prpr": 74900,
+            "acml_vol": 1199097
+          },
+          {
+            "bsop_date1": "20261123",
+            "invest": 88468,
+            "gigwan": 16486,
+            "person": -100655,
+            "program": 91011,
+            "stck_prpr": 76300,
+            "acml_vol": 1287650
+          },
+          {
+            "bsop_date1": "20261120",
+            "invest": 17158,
+            "gigwan": -181143,
+            "person": 182862,
+            "program": 46054,
+            "stck_prpr": 72400,
+            "acml_vol": 1242396
+          },
+          {
+            "bsop_date1": "20261119",
+            "invest": -17810,
+            "gigwan": 10570,
+            "person": 16631,
+            "program": 1973,
+            "stck_prpr": 85000,
+            "acml_vol": 945170
+          },
+          {
+            "bsop_date1": "20261118",
+            "invest": -70793,
+            "gigwan": -65575,
+            "person": 138838,
+            "program": -111870,
+            "stck_prpr": 82900,
+            "acml_vol": 1442489
+          },
+          {
+            "bsop_date1": "20261117",
+            "invest": -40859,
+            "gigwan": 21613,
+            "person": 15770,
+            "program": -54084,
+            "stck_prpr": 80300,
+            "acml_vol": 1207052
+          },
+          {
+            "bsop_date1": "20261116",
+            "invest": 172259,
+            "gigwan": -77767,
+            "person": -93234,
+            "program": 146359,
+            "stck_prpr": 81400,
+            "acml_vol": 1173911
+          },
+          {
+            "bsop_date1": "20261113",
+            "invest": -140278,
+            "gigwan": 78857,
+            "person": 57163,
+            "program": -119414,
+            "stck_prpr": 93100,
+            "acml_vol": 1695795
+          },
+          {
+            "bsop_date1": "20261112",
+            "invest": -152662,
+            "gigwan": 197210,
+            "person": -40034,
+            "program": -147411,
+            "stck_prpr": 92200,
+            "acml_vol": 2716804
+          }
+        ]
+      }
+    }
+  },
+  "summary": {
+    "eligibleQuotes": 2,
+    "advancing": 0,
+    "declining": 1,
+    "sectors": [],
+    "observationCandidates": [],
+    "note": "감시 유니버스 표본. 후보는 검증 전 관찰용이며 매수 신호가 아님. 뉴스·익일 위험 별도 확인."
+  }
+}
