@@ -6,15 +6,15 @@
 
 | 기간 | 섹터 | 산업 | 종목 |
 |---|---|---|---|
-| 일 | 산업재 +1.1%, 정보기술 +0.8% | 전자부품 +2.8%, 항공사 +2.5%, 전기장비 +2.4% | Supermicro +5.5%, Coherent Corp. +5.3%, Bloom Energy +5.1%, Nvidia +4.4%, Lululemon Athletica +4.1% |
-| 주 | 에너지 +8.1%, 커뮤니케이션 +7.2% | 인터넷 플랫폼 +10.9%, 유전 서비스 +9.9%, 컴퓨터·저장장치 +9.6% | Supermicro +18.9%, Reddit +18.0%, Robinhood Markets +17.3%, Everpure +14.9%, Fortinet +14.5% |
-| 월 | 커뮤니케이션 +14.0%, 정보기술 +7.2% | 통신장비 +22.5%, 영화·엔터 +17.7%, 전자제품 위탁생산 +14.5% | Fortinet +52.1%, Palo Alto Networks +40.5%, Charter Communications +40.1%, F5, Inc. +39.5%, Axon Enterprise +37.8% |
-| 분기 | 유틸리티 +11.9%, 헬스케어 +9.6% | 통신탑 리츠 +23.8%, 보험중개 +20.9%, 외식 +20.1% | AppLovin +58.9%, Charter Communications +52.4%, PTC Inc. +43.0%, Idexx Laboratories +41.1%, Gen Digital +40.3% |
-| 연 | 에너지 +39.2%, 정보기술 +31.6% | 컴퓨터·저장장치 +127.1%, 정유 +118.6%, 바이오 +86.3% | Moderna +622.4%, Sandisk +189.8%, Dell Technologies +188.0%, Micron Technology +179.1%, Palo Alto Networks +162.1% |
+| 일 | 소재 +0.9%, 산업재 +0.8% | 철강 +2.3%, 석탄·연료 +2.2%, 항공사 +2.2% | Brighthouse Financial +8.3%, Wingstop +7.2%, Power Integrations +6.9%, Acadia Pharmaceuticals +5.8%, Supermicro +5.5% |
+| 주 | 에너지 +8.1%, 커뮤니케이션 +5.3% | 철강 +12.9%, 석탄·연료 +12.6%, 석유·가스 시추 +11.8% | Cleveland-Cliffs +25.8%, MP Materials +23.2%, CarMax, Inc. +21.0%, Navient +19.0%, Supermicro +18.9% |
+| 월 | 커뮤니케이션 +10.5%, 정보기술 +4.0% | 케이블·위성방송 +23.6%, 통신장비 +17.0%, 항공우주·방산 +13.3% | Lattice Semiconductor +62.8%, Fortinet +52.1%, AeroVironment +51.6%, A10 Networks, Inc. +45.1%, Alkermes plc +43.3% |
+| 분기 | 헬스케어 +8.7%, 유틸리티 +8.3% | 케이블·위성방송 +34.4%, 리서치·컨설팅 +24.2%, 통신탑 리츠 +23.8% | Upbound Group, Inc. +97.2%, Glaukos +80.4%, A10 Networks, Inc. +79.2%, Trupanion +74.5%, Wingstop +65.4% |
+| 연 | 정보기술 +31.9%, 에너지 +29.2% | 컴퓨터·저장장치 +121.7%, 정유 +84.1%, 통신장비 +63.8% | Moderna +622.4%, Sandisk +189.8%, Dell Technologies +188.0%, Micron Technology +179.1%, MaxLinear, Inc. +173.8% |
 
-여러 기간을 함께 이끄는 종목: Palo Alto Networks(4/5), Fortinet(4/5), Nucor(4/5), Moderna(4/5), Cisco(4/5), Arista Networks(4/5), Roivant Sciences(4/5), CrowdStrike(4/5), SharkNinja(4/5), Walt Disney Company (The)(4/5)
+여러 기간을 함께 이끄는 종목: A10 Networks, Inc.(5/5), Remitly(5/5), ATI Inc.(5/5), Ralliant Corp(5/5), Palo Alto Networks(4/5), Concentra Group Holdings Parent, Inc.(4/5), Moderna(4/5), Nucor(4/5), International Seaways, Inc.(4/5), Glaukos(4/5)
 
-실전 기록: 1일 저장(2026-12-23부터)
+실전 기록: 0일 저장(2026-12-24부터)
 
 ## 한국 (2026-12-24 종가)
 
