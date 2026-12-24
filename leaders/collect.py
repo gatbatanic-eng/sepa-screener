@@ -85,6 +85,9 @@ def prices(market, mode):
         syms += sorted(known(market) - set(syms))
     with ThreadPoolExecutor(8) as ex:
         got = dict(zip(syms, ex.map(lambda s: chart(s, p1, p2), syms)))
+    if mode == "now":                                             # 일시적으로 비어 온 종목은 한 번 더 받는다
+        for s in [s for s, f in got.items() if f is None][:60]:
+            time.sleep(1); got[s] = chart(s, p1, p2)
     miss = [s for s, f in got.items() if f is None]
     if mode == "now" and sum(got[s] is None for s in u.symbol) > .05 * len(u):
         raise RuntimeError(f"{market} 시세를 못 받은 종목이 5%를 넘어 중단: {len(miss)}")
