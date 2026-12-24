@@ -40,3 +40,10 @@ def test_groups_need_three_members_and_grade_rules():
     r = {"t": 3.5, "앞절반": 1, "뒤절반": 1}
     assert E.grade(r) == "높음" and E.grade(r, True) == "보통" and E.grade({**r, "뒤절반": -1}) == "낮음" and E.grade({**r, "t": -2.5}) == "되돌림"
     assert E.nw_t(np.random.default_rng(0).normal(1, 1, 400), 0) == pytest.approx(20, abs=3)
+
+
+def test_real_jumps_are_kept_and_split_errors_removed():
+    r = pd.DataFrame({"a": [0, 1.77, -.5]}); on, off = r == r, pd.DataFrame({"a": [False] * 3})
+    assert not E.bad_ticks(r, on, "us").any().any()
+    k = pd.DataFrame({"a": [0, -.5, .6]})
+    assert E.bad_ticks(k, on, "kr")["a"].tolist() == [False, True, True] and not E.bad_ticks(k, off, "kr").any().any()

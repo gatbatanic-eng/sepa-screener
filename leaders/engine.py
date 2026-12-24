@@ -18,9 +18,20 @@ def clean(px, index=None):
     return a.ffill(limit=5), v
 
 
-def bad_ticks(r, lim=1.0):
-    """하루 +100% 초과 또는 -70% 미만은 자료 오류나 병합·분할 누락으로 보고 뺀다(개수는 보고)."""
-    return (r > lim) | (r < -.7)
+def bad_ticks(r, traded, market):
+    """자료 오류로 볼 일수익.
+    미국: 10배 초과·-95% 미만만(하루 +177% 같은 실제 급등은 남긴다).
+    한국: 전날 거래가 있었는데 가격제한폭(±30%)을 크게 벗어나면 분할 미반영으로 본다. 거래정지 뒤 첫날은 +100%·-60%까지 인정한다."""
+    if market == "us":
+        return (r > 9) | (r < -.95)
+    prev = traded.shift(1, fill_value=False)
+    return (prev & ((r > .35) | (r < -.35))) | (r > 1) | (r < -.6)
+
+
+def frozen(A, n=5):
+    """최근 n거래일 가격이 전혀 움직이지 않은 종목(거래정지·시세 멈춤)."""
+    t = A.iloc[-n - 1:]
+    return t.max() == t.min()
 
 
 def members(names, labels):
@@ -116,14 +127,11 @@ def grade(r, demote=False):
     return GRADES[max(1, g - 1) if demote else g]
 
 
-BAD = {"us": (1.0, -.7), "kr": (.35, -.35)}           # 한국은 가격제한폭(±30%) 밖이면 분할·병합 누락으로 본다
-
-
 def prepare(px, uni, market):
     """정리된 가격, 일수익, 편입·유동성 여부, 산업·섹터 사전, 오류로 뺀 일수익 개수."""
     A, V = clean(px)
-    r = A.pct_change(fill_method=None); hi, lo = BAD[market]
-    bad = (r > hi) | (r < lo)
+    r = A.pct_change(fill_method=None)
+    bad = bad_ticks(r, (V > 0) & px["adj"].reindex(A.index).notna(), market)
     r = r.mask(bad)
     first = A.notna().idxmax()
     base = pd.DataFrame({s: A.index >= first[s] for s in A}, index=A.index)
