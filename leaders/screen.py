@@ -38,6 +38,7 @@ def build(m):
     now = ok.loc[d] & ~stop; S = pd.DataFrame({k: (A / A.shift(n) - 1).loc[d] for k, n in E.LB.items()})
     S["지속"] = E.stock_score(A, score, u["industry"].to_dict(), ok).loc[d]
     S["고점대비"] = (A / A.rolling(252, min_periods=240).max()).loc[d] - 1
+    S["거래대금"] = px["val"].reindex(A.index)[list(A)].rolling(20, min_periods=15).mean().loc[d]     # 20일 평균(원·달러)
     S = S[now]
     S["주도기간수"] = sum((S[k].rank(pct=True) > .8).astype(int) for k in E.LB)
     S.insert(0, "이름", u["name"]); S.insert(1, "섹터", u["sector"]); S.insert(2, "산업", u["industry"])
@@ -74,7 +75,7 @@ def main():
             ev.setdefault(x["단위"], {}).setdefault(x["순위기준"], []).append([x["다음"], x["등급"], num(x["초과수익"], 5), num(x["적중률"], 3), num(x["t"], 1)])
         grp = {lev: [[ko(k), *[num(v[p]) for p in E.LB], num(v["지속"], 3), int(v["종목수"])] for k, v in t.iterrows()] for lev, t in G.items()}
         st = [[c.split(".")[0] if m == "kr" else c, v["이름"], v["섹터"] if isinstance(v["섹터"], str) else "미분류", ko(v["산업"]) if isinstance(v["산업"], str) else "미분류",
-               *[num(v[p]) for p in E.LB], num(v["지속"], 3), num(v["고점대비"], 3), int(v["주도기간수"])] for c, v in S.iterrows()]
+               *[num(v[p]) for p in E.LB], num(v["지속"], 3), num(v["고점대비"], 3), int(v["주도기간수"]), int(v["거래대금"])] for c, v in S.iterrows()]
         D["시장"][nm] = {"기준일": str(d.date()), "근거": ev, **grp, "종목": st, "기록": T}
     h = (HERE / "page.html").read_text(encoding="utf-8").replace("/*DATA*/null", json.dumps(D, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"))
     (OUT / "latest.md").write_text("# 주도주 지도\n\n규칙에 따른 계산이며 투자 권유가 아닙니다. 검증 등급과 한계는 [README](../README.md)를 보세요.\n\n" + "\n".join(md), encoding="utf-8")

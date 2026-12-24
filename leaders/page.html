@@ -33,8 +33,8 @@ input{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--sub
 <div class="note"><h2 id="sayh"></h2><p id="say"></p></div>
 <section class="two"><div><h2>섹터</h2><p class="sub">소속 종목 평균 수익률. 누르면 아래 종목이 걸러집니다.</p><div id="sec"></div></div>
 <div><h2>산업 상위 12</h2><p class="sub">종목이 3개 이상인 산업만 셉니다.</p><div id="ind"></div></div></section>
-<section><h2 id="sth"></h2><p class="sub">추세 점수는 12개월 추세, 52주 최고가 근접도, 산업 강도를 합친 0~100점입니다. 주도 기간은 다섯 기간 중 수익률 상위 20%에 든 개수입니다.</p>
-<div class="tools"><button id="s0">기간 수익률순</button><button id="s1">여러 기간 주도순</button><input id="q" type="search" placeholder="종목 이름·코드 찾기" aria-label="종목 찾기"><button id="clr" hidden></button></div>
+<section><h2 id="sth"></h2><p class="sub">추세 점수는 12개월 추세, 52주 최고가 근접도, 산업 강도를 합친 0~100점입니다. 주도 기간은 다섯 기간 중 수익률 상위 20%에 든 개수입니다. 거래대금은 20일 하루 평균이며, 작을수록 원하는 값에 사고팔기 어렵습니다.</p>
+<div class="tools"><button id="s0">기간 수익률순</button><button id="s1">여러 기간 주도순</button><input id="q" type="search" placeholder="종목 이름·코드 찾기" aria-label="종목 찾기"><button id="lq" hidden>거래대금 10억원 이상만</button><button id="clr" hidden></button></div>
 <div class="scroll"><table><thead><tr><th>종목</th><th id="ph"></th><th class="hide">시장 중앙값 대비</th><th>추세 점수</th><th>주도 기간</th><th class="hide">52주 최고가 대비</th></tr></thead><tbody id="st"></tbody></table></div><button id="more" style="margin-top:12px">더 보기</button></section>
 <section><h2 id="evh"></h2><p class="sub">과거에 이 기간의 상위 20%(섹터는 상위 3개)가 다음 기간에 평균보다 얼마나 더 올랐는지, 그중 중앙값을 이긴 비율입니다. 50%면 동전 던지기와 같습니다.</p><div class="scroll"><table id="ev"></table></div></section>
 <section><h2>실전 기록</h2><p class="sub" id="trh"></p><div class="scroll"><table id="tr"></table></div></section>
@@ -45,27 +45,27 @@ input{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--sub
 <p>미국 산업 분류는 등급 자료와 화면이 조금 다릅니다. 매매 비용과 세금은 빠져 있습니다. 규칙에 따른 계산이고 투자 권유가 아닙니다.</p></section>
 </main><script>{
 const D=/*DATA*/null,P=D.기간,$=i=>document.getElementById(i),NX={일:"다음 날",주:"다음 주",월:"다음 달",분기:"다음 분기",연:"다음 1년"},LK={일:"최근 하루",주:"최근 1주",월:"최근 1개월",분기:"최근 3개월",연:"최근 1년"};
-const S={m:"미국",p:"월",f:null,s:0,n:20,q:""};try{Object.assign(S,JSON.parse(localStorage.leaders||"{}"),{f:null,q:"",n:20})}catch(e){}if(!D.시장[S.m])S.m="미국";if(!P.includes(S.p))S.p="월";
+const S={m:"미국",p:"월",f:null,s:0,n:20,q:"",l:0};try{Object.assign(S,JSON.parse(localStorage.leaders||"{}"),{f:null,q:"",n:20})}catch(e){}if(!D.시장[S.m])S.m="미국";if(!P.includes(S.p))S.p="월";
 const esc=x=>String(x).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";"),pc=(x,d=1)=>x==null?"–":(x>0?"+":"")+(x*100).toFixed(d)+"%",GC={높음:"g3",보통:"g2",낮음:"g1",되돌림:"gr"};
 const med=a=>{a=a.filter(x=>x!=null).sort((x,y)=>x-y);return a[a.length>>1]};
 const seg=(id,a,k)=>{$(id).innerHTML=a.map(x=>`<button aria-pressed="${S[k]===x}" data-v="${x}">${x}</button>`).join("");$(id).onclick=e=>{const v=e.target.dataset.v;if(v){S[k]=v;if(k==="m")S.f=null;S.n=20;draw()}}};
 const bars=(id,rows,kind,i)=>{const mx=Math.max(0,...rows.map(r=>r[i])),mn=Math.min(0,...rows.map(r=>r[i])),w=mx-mn||1,z=-mn/w*100;
 $(id).innerHTML=rows.map(r=>`<button class="bar" title="${esc(r[0])} ${pc(r[i],2)}, 종목 ${r[7]}개" aria-pressed="${!!S.f&&S.f[0]===kind&&S.f[1]===r[0]}" data-g="${esc(r[0])}"><span>${esc(r[0])}</span><span class="track"><i class="${r[i]<0?"n":""}" style="left:${r[i]<0?z-(-r[i]/w*100):z}%;width:${Math.abs(r[i])/w*100}%"></i></span><span class="v">${pc(r[i])}</span></button>`).join("");
 $(id).onclick=e=>{const b=e.target.closest("[data-g]");if(!b)return;const g=b.dataset.g;S.f=S.f&&S.f[0]===kind&&S.f[1]===g?null:[kind,g];S.n=20;draw()}};
-function draw(){rec();try{localStorage.leaders=JSON.stringify({m:S.m,p:S.p,s:S.s})}catch(e){}
+function draw(){rec();try{localStorage.leaders=JSON.stringify({m:S.m,p:S.p,s:S.s,l:S.l})}catch(e){}
 const M=D.시장[S.m],old=Math.floor((Date.now()-Date.parse(M.기준일))/864e5),k=P.indexOf(S.p),gi=1+k,si=4+k;seg("mk",Object.keys(D.시장),"m");seg("pd",P,"p");$("date").textContent=`${S.m} ${M.기준일} 종가 기준, 종목 ${M.종목.length}개`+(old>4?`. ${old}일 전 자료입니다(연휴이거나 갱신이 늦어진 상태).`:"");
 const by=t=>M[t].filter(r=>r[gi]!=null).sort((a,b)=>b[gi]-a[gi]),sec=by("섹터"),ind=by("산업");bars("sec",sec,2,gi);bars("ind",ind.slice(0,12),3,gi);
 const g=l=>M.근거[l][S.p].map(x=>[x[0],x[1]]),good=[],bad=[];for(const l of["섹터","산업","종목"])for(const[n,x]of g(l)){if(x==="높음"||x==="보통")good.push(`${l}(${NX[n]})`);if(x==="되돌림")bad.push(`${l}(${NX[n]})`)}
 $("sayh").textContent=`${LK[S.p]} 주도: ${sec.slice(0,2).map(r=>r[0]).join(", ")} 섹터`;
 $("say").textContent=(good.length?`과거에 주도력이 이어진 곳: ${good.join(", ")}. `:"과거 자료에서 이 기간의 주도력이 이어졌다는 근거는 약합니다. ")+(bad.length?`되돌린 곳: ${bad.join(", ")}. `:"")+(S.m==="미국"&&bad.length?"미국 종목의 되돌림은 상장폐지 종목을 포함한 자료에서는 뚜렷하지 않아 약한 근거입니다.":"");
-const md=med(M.종목.map(r=>r[si]));let R=M.종목.filter(r=>r[si]!=null);if(S.f)R=R.filter(r=>r[S.f[0]]===S.f[1]);const q=S.q.trim().toLowerCase();if(q)R=R.filter(r=>(r[0]+" "+r[1]).toLowerCase().includes(q));
+const md=med(M.종목.map(r=>r[si]));let R=M.종목.filter(r=>r[si]!=null);if(S.f)R=R.filter(r=>r[S.f[0]]===S.f[1]);const KR=S.m==="한국";$("lq").hidden=!KR;$("lq").setAttribute("aria-pressed",!!S.l);if(KR&&S.l)R=R.filter(r=>r[12]>=1e9);const q=S.q.trim().toLowerCase();if(q)R=R.filter(r=>(r[0]+" "+r[1]).toLowerCase().includes(q));
 R.sort(S.s?(a,b)=>b[11]-a[11]||(b[9]??-1)-(a[9]??-1):(a,b)=>b[si]-a[si]);
 $("sth").textContent=(S.f?S.f[1]+" ":"")+(S.s?"여러 기간을 함께 이끄는 종목":`${LK[S.p]} 주도 종목`);$("ph").textContent=LK[S.p];
-$("st").innerHTML=R.slice(0,S.n).map(r=>`<tr><td><b>${esc(r[1])}</b> <span class="sub">${esc(r[0])}</span><small>${esc(r[3])}</small></td><td>${pc(r[si])}</td><td class="hide">${pc(r[si]-md)}</td><td>${r[9]==null?"–":Math.round(r[9]*100)}</td><td>${r[11]} / 5</td><td class="hide">${pc(r[10])}</td></tr>`).join("")||`<tr><td colspan="6">맞는 종목이 없습니다.</td></tr>`;
+$("st").innerHTML=R.slice(0,S.n).map(r=>`<tr><td><b>${esc(r[1])}</b> <span class="sub">${esc(r[0])}</span><small>${esc(r[3])}, 거래대금 ${KR?Math.round(r[12]/1e8).toLocaleString()+"억원":"$"+Math.round(r[12]/1e6).toLocaleString()+"M"}</small></td><td>${pc(r[si])}</td><td class="hide">${pc(r[si]-md)}</td><td>${r[9]==null?"–":Math.round(r[9]*100)}</td><td>${r[11]} / 5</td><td class="hide">${pc(r[10])}</td></tr>`).join("")||`<tr><td colspan="6">맞는 종목이 없습니다.</td></tr>`;
 $("more").hidden=R.length<=S.n;$("s0").setAttribute("aria-pressed",!S.s);$("s1").setAttribute("aria-pressed",!!S.s);$("clr").hidden=!S.f;$("clr").textContent=S.f?`${S.f[1]} 해제`:"";
 $("evh").textContent=`${S.m}: ${LK[S.p]} 순위는 얼마나 이어졌나`;
 $("ev").innerHTML=`<thead><tr><th>순위 기준</th>${P.map(x=>`<th>${NX[x]}</th>`).join("")}</tr></thead><tbody>`+["섹터","산업","종목"].flatMap(l=>[[l,`${LK[S.p]} 수익률`,S.p],[l,"추세 점수","지속점수"]]).map(([l,t,b])=>`<tr><td><b>${l}</b><small>${t}</small></td>${M.근거[l][b].map(x=>`<td><span class="g ${GC[x[1]]||""}">${x[1]}</span><small>${pc(x[2],2)}, ${Math.round(x[3]*100)}%</small></td>`).join("")}</tr>`).join("")+"</tbody>"}
 function rec(){const T=D.시장[S.m].기록;$("trh").textContent=`${T.시작}부터 매일 저장한 순위를 나중에 고치지 않고 채점합니다. 현재 ${T.일수}일 저장. 상위 20%(섹터는 상위 3개)의 같은 길이 다음 기간 초과수익과 적중률입니다.`+(T.누락?` 시세가 사라져 채점하지 못한 종목 기록 ${T.누락}건.`:"");
 $("tr").innerHTML=`<thead><tr><th>단위</th>${P.map(p=>`<th>${p} → ${NX[p]}</th>`).join("")}</tr></thead><tbody>`+["섹터","산업","종목"].map(l=>`<tr><td><b>${l}</b></td>${P.map(p=>{const r=T.표[l][p];return`<td>${r?`${pc(r[1],2)}, ${Math.round(r[2]*100)}%<small>${r[0]}회</small>`:"아직 없음"}</td>`}).join("")}</tr>`).join("")+"</tbody>"}
-$("s0").onclick=()=>{S.s=0;draw()};$("s1").onclick=()=>{S.s=1;draw()};$("more").onclick=()=>{S.n+=30;draw()};$("clr").onclick=()=>{S.f=null;draw()};$("q").oninput=e=>{S.q=e.target.value;S.n=20;draw()};draw()
+$("s0").onclick=()=>{S.s=0;draw()};$("s1").onclick=()=>{S.s=1;draw()};$("lq").onclick=()=>{S.l=S.l?0:1;S.n=20;draw()};$("more").onclick=()=>{S.n+=30;draw()};$("clr").onclick=()=>{S.f=null;draw()};$("q").oninput=e=>{S.q=e.target.value;S.n=20;draw()};draw()
 }</script></body></html>

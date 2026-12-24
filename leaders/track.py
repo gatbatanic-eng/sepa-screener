@@ -59,4 +59,4 @@ def score(m, adj):
                 n = 3 if l == "섹터" else max(1, round(.2 * len(x))); top = x.nlargest(n, "s")["f"]
                 acc[l][p].append((top.mean() - x["f"].mean(), (top > x["f"].median()).mean()))
     tab = {l: {p: [len(v), *[round(float(z), 5) for z in np.mean(v, axis=0)]] if v else None for p, v in q.items()} for l, q in acc.items()}
-    return {"일수": len(fs), "시작": fs[0].name[:10] if fs else None, "누락": lost, "표": tab}
+    return {"일수": len(fs), "시작": fs[0].name[:10] if fs else START.get(m), "누락": lost, "표": tab}
