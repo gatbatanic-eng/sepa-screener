@@ -390,5 +390,33 @@ class DailyRecordTest(unittest.TestCase):
         self.assertEqual(set(data_kr.collect.degraded), {"corpList", "events"})
 
 
+class LastSessionTest(unittest.TestCase):
+    """Yahoo는 한국 일봉의 최근 종가를 하루이틀 비워 두지만 주봉 마지막 값은 이미 그날 확정가다(2026-12 확인).
+    거래일은 '가격이 실제로 찍힌 날'이어야 한다."""
+
+    def session(self, closes, market_time):
+        from unittest import mock
+        from funnel import prices
+        idx = pd.DatetimeIndex(["2026-12-21", "2026-12-22", "2026-12-23"], tz="Asia/Seoul")
+        ticker = mock.Mock(history_metadata={"regularMarketTime": market_time, "exchangeTimezoneName": "Asia/Seoul"})
+        ticker.history.return_value = pd.DataFrame({"Close": closes}, index=idx)
+        with mock.patch("yfinance.Ticker", return_value=ticker), mock.patch.object(prices.time, "sleep"):
+            return prices.last_session("^KS11")
+
+    def test_blank_recent_closes_use_last_trade_day(self):
+        nan = float("nan")
+        t = pd.Timestamp("2026-12-23 15:30:03", tz="Asia/Seoul")
+        self.assertEqual(self.session([1.0, nan, nan], t), dt.date(2026, 12, 23))
+        self.assertEqual(self.session([1.0, nan, nan], int(t.timestamp())), dt.date(2026, 12, 23))   # 숫자 시각도 받는다
+
+    def test_holiday_blank_row_keeps_last_trade_day(self):
+        t = pd.Timestamp("2026-12-22 15:30:03", tz="Asia/Seoul")
+        self.assertEqual(self.session([1.0, 2.0, float("nan")], t), dt.date(2026, 12, 22))
+
+    def test_unknown_trade_time_is_not_guessed(self):
+        self.assertIsNone(self.session([1.0, 2.0, float("nan")], None))     # 어느 날 가격인지 모르면 기록하지 않는다
+        self.assertEqual(self.session([1.0, 2.0, 3.0], None), dt.date(2026, 12, 23))
+
+
 if __name__ == "__main__":
     unittest.main()

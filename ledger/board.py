@@ -19,6 +19,12 @@ from .signals import effective_date
 from .store import read_json
 
 KR_DUE_UTC = dt.time(13, 0)   # 한국 거래일 d의 기록이 '있어야 하는' 시각: d 13:00 UTC (22:00 KST). SEPA 20:00 KST·RANGE-MR 20:30 KST 실행과 지연 여유
+# 전략마다 실제로 도는 시각이 다르다(며칠 뒤, UTC 시각). GitHub 예약이 4~7시간 늦게 도는 것까지 본 값이다(2026-12 관측).
+# 여기 없는 전략은 KR_DUE_UTC. 이 시각까지도 기록이 없으면 진짜 지연이다.
+_MORNING = (0, dt.time(23, 0))                 # 다음 날 08:00 KST
+KR_DUE = {"funnel": _MORNING, "multifactor": _MORNING, "technical": _MORNING, "fpd": _MORNING,
+          "picks": (1, dt.time(2, 0)),         # 추천은 다음 날 아침 원장 실행(08:17 KST~)이 쓴다: 11:00 KST
+          "accumulation": (1, dt.time(19, 0))}  # 매집은 다음 날 확정 수급으로 쓴다: 그다음 날 04:00 KST
 US_DUE_UTC = dt.time(12, 0)   # 미국 거래일 d의 기록이 있어야 하는 시각: d+1 12:00 UTC. 예약 실행(05~12시 UTC)과 지연 여유
 WEEKLY_DUE_UTC = dt.time(12, 0)  # 주간 실행(토 00:17 UTC)은 같은 날 12:00 UTC까지는 지연을 봐준다
 MIN_OBSERVED_RATIO = 0.80     # 판정 가능한 종목 비율이 이 미만이면 지연으로 본다
@@ -73,10 +79,10 @@ def kr_holidays(bars: list[str] | None, checked_at: dt.datetime | None = None) -
     return out
 
 
-def expected_session(market: str, now: dt.datetime, holidays: set[str] | None = None) -> dt.date:
-    """지금 시각에 기록이 있어야 하는 가장 최근 거래일. 한국 d는 d 13:00 UTC, 미국 d는 d+1일 12:00 UTC가 기한이다."""
+def expected_session(market: str, now: dt.datetime, holidays: set[str] | None = None, due: tuple[int, dt.time] | None = None) -> dt.date:
+    """지금 시각에 기록이 있어야 하는 가장 최근 거래일. 한국 d는 d 13:00 UTC, 미국 d는 d+1일 12:00 UTC가 기한이다. due=(며칠 뒤, 시각)를 주면 그것을 쓴다."""
     holidays = holidays or set()
-    due, lag = (KR_DUE_UTC, 0) if market == "kr" else (US_DUE_UTC, 1)
+    lag, due = due or ((0, KR_DUE_UTC) if market == "kr" else (1, US_DUE_UTC))
     day = now.date()
     while True:
         deadline = dt.datetime.combine(day + dt.timedelta(days=lag), due, tzinfo=dt.timezone.utc)
@@ -107,7 +113,7 @@ def last_saturday(now: dt.datetime) -> dt.date:
 
 
 def judge_status(last: str | None, cadence: str, market: str, now: dt.datetime, holidays: set[str] | None = None,
-                 run_date: str | None = None) -> tuple[str, dict]:
+                 run_date: str | None = None, due: tuple[int, dt.time] | None = None) -> tuple[str, dict]:
     if not last:
         return "wait", {}
     if cadence == "weekly":
@@ -117,7 +123,7 @@ def judge_status(last: str | None, cadence: str, market: str, now: dt.datetime, 
         if late <= 0:
             return "ok", {"expected": sat.isoformat(), "behind": 0}
         return ("lag" if late <= 3 else "down"), {"expected": sat.isoformat(), "behind": late, "unit": "일"}
-    exp = expected_session(market, now, holidays)
+    exp = expected_session(market, now, holidays, due)
     behind = sessions_behind(last, exp, holidays)
     return ("ok" if behind == 0 else "lag" if behind == 1 else "down"), {"expected": exp.isoformat(), "behind": behind, "unit": "거래일"}
 
@@ -282,7 +288,8 @@ def build(ledger: dict, now: dt.datetime | None = None, root: Path | None = None
             data = read_row(spec, market, root)
             last = (data or {}).get("last")
             run_date = ((data or {}).get("updatedAt") or "")[:10] or None
-            status, why = judge_status(last, spec["cadence"], market, now, holidays[market], run_date)
+            status, why = judge_status(last, spec["cadence"], market, now, holidays[market], run_date,
+                                       KR_DUE.get(spec["key"]) if market == "kr" else None)
             notes = []
             cov = (data or {}).get("coverage")
             if status == "ok" and cov and cov["ratio"] < MIN_OBSERVED_RATIO:

@@ -15,6 +15,18 @@ def at(*a):
 
 
 class SessionRuleTest(unittest.TestCase):
+    def test_kr_due_follows_each_strategy_schedule(self):
+        # 10-08(목) 기록: SEPA는 당일 22시 KST, 밤에 도는 작업은 다음 날 08시, 추천은 11시, 매집은 수급 확정 뒤(다음 날 밤)
+        exp = lambda key, t: board.expected_session("kr", t, due=board.KR_DUE.get(key))  # noqa: E731
+        self.assertEqual(exp("sepa", at(2026, 10, 8, 15, 11)), dt.date(2026, 10, 8))
+        for key in ("funnel", "technical", "multifactor", "fpd"):
+            self.assertEqual(exp(key, at(2026, 10, 8, 15, 11)), dt.date(2026, 10, 7), key)
+            self.assertEqual(exp(key, at(2026, 10, 8, 23, 5)), dt.date(2026, 10, 8), key)
+        self.assertEqual(exp("picks", at(2026, 10, 9, 1, 0)), dt.date(2026, 10, 7))
+        self.assertEqual(exp("picks", at(2026, 10, 9, 2, 5)), dt.date(2026, 10, 8))
+        self.assertEqual(exp("accumulation", at(2026, 10, 9, 18, 0)), dt.date(2026, 10, 7))
+        self.assertEqual(exp("accumulation", at(2026, 10, 9, 19, 5)), dt.date(2026, 10, 8))
+
     def test_expected_session_waits_for_the_due_time(self):
         self.assertEqual(board.expected_session("kr", at(2026, 10, 8, 12, 0)), dt.date(2026, 10, 7))   # 13:00 UTC 전
         self.assertEqual(board.expected_session("kr", at(2026, 10, 8, 13, 5)), dt.date(2026, 10, 8))
