@@ -4,19 +4,19 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#120d0b);--ink:light-dark(#111,#f5efec);--sub:light-dark(#5c5653,#b3a8a3);--line:light-dark(#dedad8,#3a302c);--hot:light-dark(#ff4a1c,#ff5a30);--cold:light-dark(#c9c4c1,#5a4e49);--soft:light-dark(#f5f2f0,#1f1714)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#120d0b);--ink:light-dark(#111,#f5efec);--sub:light-dark(#5c5653,#b3a8a3);--line:light-dark(#dedad8,#3a302c);--hot:light-dark(#ff4a1c,#ff5a30);--cold:light-dark(#c9c4c1,#5a4e49);--accent:#c2330f;--soft:light-dark(#f5f2f0,#1f1714)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
 main{max-width:1240px;margin:auto;padding:28px 16px 56px}
 h1{font-size:clamp(30px,5vw,46px);line-height:1.1;font-weight:800;margin:0 0 6px}h2{font-size:21px;font-weight:700;margin:0 0 4px}
 p{margin:0 0 12px;max-width:70ch}.sub{color:var(--sub);font-size:14px}
-nav{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;flex-wrap:wrap;gap:8px 20px;padding:10px 0;border-bottom:1px solid var(--line);margin-bottom:24px}
-nav div{display:flex}button{font:inherit;color:inherit;background:none;border:1px solid var(--line);min-height:44px;padding:0 15px;cursor:pointer;margin-left:-1px}
-button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+.pick{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;flex-wrap:wrap;gap:8px 20px;padding:10px 0;border-bottom:1px solid var(--line);margin-bottom:24px}
+.pick div{display:flex}main button{font:inherit;color:inherit;background:none;border:1px solid var(--line);min-height:44px;padding:0 15px;cursor:pointer;margin-left:-1px}
+main button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
 :focus-visible{outline:3px solid var(--hot);outline-offset:2px}
 section{margin-bottom:40px}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
-.bar{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 5.2em;gap:10px;align-items:center;width:100%;border:0;text-align:left;min-height:34px;padding:2px 4px;margin:0;font-size:15px}
+main .bar{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 5.2em;gap:10px;align-items:center;width:100%;border:0;text-align:left;min-height:34px;padding:2px 4px;margin:0;font-size:15px}
 .bar:hover{background:var(--soft)}.bar span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bar[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .track{position:relative;height:16px}.track i{position:absolute;top:0;height:16px;background:var(--hot);border-radius:0 4px 4px 0}.track i.n{background:var(--cold);border-radius:4px 0 0 4px}
 .v{text-align:right;font-variant-numeric:tabular-nums}
@@ -25,10 +25,11 @@ th:first-child,td:first-child{text-align:left}.scroll{overflow-x:auto}#ev td:fir
 .g{font-weight:700;white-space:nowrap}.g::before{content:"";display:inline-block;width:10px;height:10px;margin-right:6px;border:2px solid var(--ink);border-radius:50%}.g3::before,.g2::before{background:var(--ink)}.g2::before{background:linear-gradient(90deg,var(--ink) 50%,transparent 50%)}.gr{text-decoration:underline;text-decoration-color:var(--hot);text-decoration-thickness:3px;text-underline-offset:4px}.gr::before{border-color:var(--hot);border-radius:0}
 .note{background:var(--soft);padding:16px 18px;margin-bottom:28px}.note p:last-child{margin:0}
 input{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--sub);min-height:44px;padding:0 12px;width:min(100%,260px)}.tools{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:10px 0}
-@media(max-width:600px){table{font-size:14px}td,th{padding:7px 6px}.bar{grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 4.8em}.hide{display:none}}
-</style></head><body><main>
+@media(max-width:600px){table{font-size:14px}td,th{padding:7px 6px}main .bar{grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 4.8em}.hide{display:none}}
+.top{max-width:1240px;margin:auto;padding:0 16px}
+</style></head><body><div class="top"><nav id="gc-nav" data-page="leaders"></nav><script src="../nav.js"></script></div><main>
 <h1>주도주 지도</h1><p class="sub" id="date"></p>
-<nav><div id="mk" role="group" aria-label="시장"></div><div id="pd" role="group" aria-label="기간"></div></nav>
+<div class="pick"><div id="mk" role="group" aria-label="시장"></div><div id="pd" role="group" aria-label="기간"></div></div>
 <div class="note"><h2 id="sayh"></h2><p id="say"></p></div>
 <section class="two"><div><h2>섹터</h2><p class="sub">소속 종목 평균 수익률. 누르면 아래 종목이 걸러집니다.</p><div id="sec"></div></div>
 <div><h2>산업 상위 12</h2><p class="sub">종목이 3개 이상인 산업만 셉니다.</p><div id="ind"></div></div></section>
@@ -51,7 +52,7 @@ const bars=(id,rows,kind,i)=>{const mx=Math.max(0,...rows.map(r=>r[i])),mn=Math.
 $(id).innerHTML=rows.map(r=>`<button class="bar" title="${esc(r[0])} ${pc(r[i],2)}, 종목 ${r[7]}개" aria-pressed="${!!S.f&&S.f[0]===kind&&S.f[1]===r[0]}" data-g="${esc(r[0])}"><span>${esc(r[0])}</span><span class="track"><i class="${r[i]<0?"n":""}" style="left:${r[i]<0?z-(-r[i]/w*100):z}%;width:${Math.abs(r[i])/w*100}%"></i></span><span class="v">${pc(r[i])}</span></button>`).join("");
 $(id).onclick=e=>{const b=e.target.closest("[data-g]");if(!b)return;const g=b.dataset.g;S.f=S.f&&S.f[0]===kind&&S.f[1]===g?null:[kind,g];S.n=20;draw()}};
 function draw(){rec();try{localStorage.leaders=JSON.stringify({m:S.m,p:S.p,s:S.s})}catch(e){}
-const M=D.시장[S.m],k=P.indexOf(S.p),gi=1+k,si=4+k;seg("mk",Object.keys(D.시장),"m");seg("pd",P,"p");$("date").textContent=`${S.m} ${M.기준일} 종가 기준, 종목 ${M.종목.length}개`;
+const M=D.시장[S.m],old=Math.floor((Date.now()-Date.parse(M.기준일))/864e5),k=P.indexOf(S.p),gi=1+k,si=4+k;seg("mk",Object.keys(D.시장),"m");seg("pd",P,"p");$("date").textContent=`${S.m} ${M.기준일} 종가 기준, 종목 ${M.종목.length}개`+(old>4?`. ${old}일 전 자료입니다(연휴이거나 갱신이 늦어진 상태).`:"");
 const by=t=>M[t].filter(r=>r[gi]!=null).sort((a,b)=>b[gi]-a[gi]),sec=by("섹터"),ind=by("산업");bars("sec",sec,2,gi);bars("ind",ind.slice(0,12),3,gi);
 const g=l=>M.근거[l][S.p].map(x=>[x[0],x[1]]),good=[],bad=[];for(const l of["섹터","산업","종목"])for(const[n,x]of g(l)){if(x==="높음"||x==="보통")good.push(`${l}(${NX[n]})`);if(x==="되돌림")bad.push(`${l}(${NX[n]})`)}
 $("sayh").textContent=`${LK[S.p]} 주도: ${sec.slice(0,2).map(r=>r[0]).join(", ")} 섹터`;

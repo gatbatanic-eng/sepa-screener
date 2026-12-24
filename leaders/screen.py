@@ -13,6 +13,7 @@ from .names import ko
 from . import track
 
 OUT = HERE / "results"
+PAGE = HERE.parent / "docs" / "leaders" / "index.html"      # 공개 페이지(메뉴는 docs/nav.js)
 TZ = {"us": "America/New_York", "kr": "Asia/Seoul"}
 
 
@@ -77,7 +78,8 @@ def main():
         D["시장"][nm] = {"기준일": str(d.date()), "근거": ev, **grp, "종목": st, "기록": T}
     h = (HERE / "page.html").read_text(encoding="utf-8").replace("/*DATA*/null", json.dumps(D, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"))
     (OUT / "latest.md").write_text("# 주도주 지도\n\n규칙에 따른 계산이며 투자 권유가 아닙니다. 검증 등급과 한계는 [README](../README.md)를 보세요.\n\n" + "\n".join(md), encoding="utf-8")
-    (OUT / "leaders.html").write_text(h, encoding="utf-8")
+    PAGE.parent.mkdir(parents=True, exist_ok=True)
+    PAGE.write_text(h, encoding="utf-8")
 
 
 if __name__ == "__main__":

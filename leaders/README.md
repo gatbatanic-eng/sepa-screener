@@ -1,18 +1,18 @@
 # 주도주 지도 (2026-12-24)
 
 일·주·월·분기·연(1·5·21·63·252거래일) 단위로 미국(S&P 500)과 한국(SEPA 목록 701종목)의 주도 섹터·산업·종목을 뽑고,
-그 순위가 다음 기간에도 이어진 근거를 등급으로 붙인다. 연구·참고용이며 매수 신호가 아니다. 기존 SEPA 코드와 공개 페이지는 바꾸지 않았다.
+그 순위가 다음 기간에도 이어진 근거를 등급으로 붙인다. 연구·참고용이며 매수 신호가 아니다. 기존 SEPA 코드는 바꾸지 않았고, 공개 페이지에는 메뉴 한 줄과 새 화면만 추가했다.
 
 ## 실행 (PowerShell, 저장소 폴더에서)
 - `python -m leaders.collect now` : 최근 시세 받기
-- `python -m leaders.screen` : 순위 계산, `leaders/results/leaders.html`과 `latest_us.csv`·`latest_kr.csv` 저장
+- `python -m leaders.screen` : 순위 계산, 공개 페이지 `docs/leaders/index.html`(메뉴: 스크리너 → 주도주 지도)과 `latest_us.csv`·`latest_kr.csv` 저장
 - `python -m leaders.collect dev` 후 `python -m leaders.validate` : 등급표 다시 만들기(평소에는 필요 없음)
 
 ## 자동 갱신과 실전 기록
 - `.github/workflows/leaders_daily.yml`: 평일 18:37(한국 장 마감 후), 화~토 07:52(미국 장 마감 후, 한국 시각). GitHub 사정으로 늦어질 수 있다. 예약 실행은 master 에 있을 때만 돈다.
 - 그날 순위는 `history/{us,kr}/날짜.csv.gz`에 **한 번만** 저장하고 고치지 않는다. 채점(`track.py`)은 같은 길이의 다음 기간 수익률로 하고, 화면의 "실전 기록"에 나온다. 하루 실행이 빠지면 그날 기록은 비고 나중에 채우지 않는다.
 - 시세를 못 받은 종목이 5%를 넘거나 시세가 12일 넘게 오래되면 실패로 멈추고 이전 결과를 남긴다.
-- 한눈에 보기: `results/latest.md`
+- 한눈에 보기: `results/latest.md`, 공개 페이지 `docs/leaders/`(템플릿은 `page.html`)
 
 ## 검증 결과 (규칙 `PREREG.md`, 2022년까지, 전체 표 `results/persistence.csv`)
 | 대상 | 이어진 근거 |
