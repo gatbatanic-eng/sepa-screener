@@ -42,3 +42,15 @@ def test_missing_sector_follows_official_majority_or_stays_empty():
     k = lambda s, src="krx": {"sector": s, "source": src}
     got = C.fill_sector([k("음식료"), k("음식료"), k("유통"), {}, {}, k("추정", "ksic"), {}], ["식품", "식품", "식품", "식품", "가구", "가구", None])
     assert got[3] == "음식료" and pd.isna(got[4]) and pd.isna(got[6])
+
+
+def test_sp1500_strips_footnotes_and_keeps_larger_index():
+    n = {500: 503, 400: 400, 600: 603}
+    def get(k):
+        s = ["BRK.B" if i == 0 and k == 500 else "DUP" if i == 1 and k != 600 else f"S{k}X{i}" for i in range(n[k])]
+        return pd.DataFrame({"Symbol": s, "Security": "회사[3]", "GICS Sector": "Energy", "GICS Sub-Industry": "Steel[25]"})
+    u = C.sp1500(get)
+    assert len(u) == 1505 and u["symbol"][0] == "BRK-B" and set(u["industry"]) == {"Steel"} and set(u["name"]) == {"회사"}
+    assert u.set_index("symbol")["size"]["DUP"] == "대형"
+    with pytest.raises(ValueError):
+        C.sp1500(lambda k: get(k).head(100))

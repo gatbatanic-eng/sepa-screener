@@ -41,7 +41,7 @@ def market(m):
         rows += table(g, s, start, {**tag, "단위": lev}, demote=m == "kr", n_top=3 if lev == "섹터" else None)
         if lev == "산업":
             sc = s
-    rows += table(A, E.stock_score(A, sc, u["industry"].to_dict(), ok), start, {**tag, "단위": "종목"}, ok=ok, demote=m == "kr", min_n=50)
+    rows += table(A, E.stock_score(A, sc, u["industry"].to_dict(), ok), start, {**tag, "단위": "종목"}, ok=ok, demote=True, min_n=50)
     return rows
 
 
