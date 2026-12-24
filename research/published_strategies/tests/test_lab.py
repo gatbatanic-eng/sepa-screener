@@ -36,3 +36,13 @@ def test_month_end_excludes_unfinished_last_day_and_haa_canary():
     assert dd[0] == pd.Timestamp("2000-01-31") and dd[-1] < P.index[-1]
     P["TIPS"] = np.linspace(200, 100, len(P)); P["ITB"] = np.linspace(200, 100, len(P))
     assert L.weights("HAA", P, dd[30]) == {}          # 물가채 하락, 중기국채도 약함 → 현금
+
+
+def test_verdict_handles_numpy_bool():
+    f, t = np.bool_(False), np.bool_(True)
+    assert [L.verdict(t, t, f), L.verdict(t, t, None), L.verdict(t, t, t), L.verdict(f, t, None), L.verdict(t, f, t)] == ["탈락", "보류", "통과", "탈락", "탈락"]
+
+
+def test_lookback_uses_month_end_prices():
+    P, _ = data(); d = pd.Timestamp("2004-02-27")     # 2월 마지막 거래일
+    assert L.at(P["US"], d, 1) == P["US"][pd.Timestamp("2004-01-30")] and L.at(P["US"], d, 3) == P["US"][pd.Timestamp("2003-11-28")]

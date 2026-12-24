@@ -70,7 +70,13 @@ def decision_days(idx, offset=0):
 
 
 def at(p, d, months):
-    q = p.loc[:d - pd.DateOffset(months=months)] if months else p.loc[:d]
+    """d 의 months 개월 전 가격. d 가 월말 거래일이면 원문대로 월말 종가, 아니면(판단일을 미룬 시험) 같은 날짜."""
+    if months:
+        i = p.index.get_loc(d)
+        month_end = i + 1 < len(p) and p.index[i + 1].month != d.month
+        q = p.loc[:(d.to_period("M") - months).end_time if month_end else d - pd.DateOffset(months=months)]
+    else:
+        q = p.loc[:d]
     return q.iloc[-1] if len(q) else np.nan
 
 
@@ -188,6 +194,13 @@ def boot(a, b, cr, n=2000, block=63, seed=0):
     return np.percentile(out, [2.5, 97.5])
 
 
+def verdict(a, b, c):
+    """c=None 은 발표 후 자료 5년 미만."""
+    if not (a and b) or (c is not None and not c):
+        return "탈락"
+    return "보류" if c is None else "통과"
+
+
 def cut(nav, start):
     return nav[nav.index >= pd.Timestamp(start)]
 
@@ -227,7 +240,7 @@ def run():
                 post.append({"전략": n, "시작": p0.date(), "년": yrs, "샤프": ps["샤프"], "6040 샤프": pb["샤프"], "CAGR": ps["CAGR"],
                              "6040 CAGR": pb["CAGR"], "낙폭": ps["최대낙폭"], "6040 낙폭": pb["최대낙폭"]})
             row.update({"a": A, "b": B if n in TACTICAL else "-", "c": "자료 부족" if C is None else C,
-                        "판정": "탈락" if not (A and B) or C is False else ("보류" if C is None else "통과")})
+                        "판정": verdict(A, B, C)})
         rows.append(row)
     ann = pd.DataFrame({n: (lambda y: y / y.shift(1) - 1)(a[0].resample("YE").last()) for n, a in acc.items()}).dropna()
     ann.index = ann.index.year
@@ -244,7 +257,7 @@ def run():
         dd = m[m >= m[m < pd.Timestamp(st)][-1]]
         for k, w in d.items():
             real.append({"시작": st, "상품": k, **stats(cut(account(P, cr, {x: w for x in dd}, st)[0], st), cr)})
-    chk = pd.concat([base.pct_change(), P["VBINX"].pct_change(fill_method=None)], axis=1).loc[START:].dropna()
+    chk = pd.concat([base.pct_change(), P["VBINX"].pct_change(fill_method=None).reindex(base.index)], axis=1).loc[START:].dropna()
     print("빈 날:", {k: v for k, v in gaps.items() if v}, "| 6040과 실제 밸런스드펀드 상관", round(chk.corr().iloc[0, 1], 4),
           "| 펀드 CAGR", round(stats(P["VBINX"].loc[START:], cr)["CAGR"], 4))
     R = {"results": pd.DataFrame(rows), "static_twin": pd.DataFrame(twin), "post_publication": pd.DataFrame(post),
