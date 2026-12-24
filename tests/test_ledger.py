@@ -246,5 +246,31 @@ class RunTest(unittest.TestCase):
                 config.SIGNALS_DIR, config.OUTCOMES_DIR, _ = old
 
 
+class DateCorrectionTest(unittest.TestCase):
+    def test_correction_moves_date_keeps_original_and_drops_duplicate(self):
+        from ledger.store import read_gz, write_immutable_gz, write_json
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for d in ("2026-10-12", "2026-10-13", "2026-10-26"):
+                write_immutable_gz(root / "funnel" / "kr" / f"{d}.json.gz",
+                                   {"effectiveDate": d, "rows": [{"symbol": "000001", "price": 1.0, "groups": ["TOP50"]}]})
+            table = root / "fix.json"
+            write_json(table, {"corrections": {"funnel": {"kr": {"2026-10-12": {"to": "2026-10-13", "duplicate": True}, "2026-10-26": {"to": "2026-10-27"}}}}})
+            rows = adapters.ledger_signals("funnel", "kr", root, table)
+            self.assertEqual([(r["id"], r["date"]) for r in rows], [
+                ("funnel:kr:2026-10-13:000001:TOP50", "2026-10-13"),
+                ("funnel:kr:2026-10-26:000001:TOP50@2026-10-27", "2026-10-27")])
+            self.assertEqual(read_gz(root / "funnel" / "kr" / "2026-10-26.json.gz")["effectiveDate"], "2026-10-26")
+            self.assertEqual(len(adapters.ledger_signals("funnel", "us", root, table)), 0)
+
+    def test_committed_table_only_moves_later(self):
+        doc = json.loads(config.DATE_CORRECTIONS.read_text(encoding="utf-8"))
+        for strategy, markets in doc["corrections"].items():
+            for name, fix in markets["kr"].items():
+                self.assertGreater(fix["to"], fix["from"], (strategy, name))
+                self.assertLessEqual(fix["to"], effective_date(fix["recordedAt"], "kr").isoformat())
+                self.assertTrue((config.SIGNALS_DIR / strategy / "kr" / f"{name}.json.gz").exists())
+
+
 if __name__ == "__main__":
     unittest.main()

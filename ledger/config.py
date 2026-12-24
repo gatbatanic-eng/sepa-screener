@@ -7,6 +7,7 @@ ROOT = Path(__file__).resolve().parents[1]
 LEDGER_DIR = ROOT / "research" / "ledger"
 SIGNALS_DIR = LEDGER_DIR / "signals"
 OUTCOMES_DIR = LEDGER_DIR / "outcomes"
+DATE_CORRECTIONS = LEDGER_DIR / "date_corrections.json"   # 신호일이 이르게 적힌 과거 기록의 정정표(원본은 그대로)
 EXCHANGE_CACHE = LEDGER_DIR / "exchange_kr.json"
 PUBLIC_JSON = ROOT / "docs" / "research" / "ledger.json"
 BOARD_JSON = ROOT / "docs" / "research" / "board.json"

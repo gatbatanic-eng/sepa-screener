@@ -200,10 +200,20 @@ def ingest_picks(market: str, picks_dir: Path | None = None, signals_dir: Path |
     return added
 
 
-def ledger_signals(strategy: str, market: str, signals_dir: Path | None = None) -> list[dict]:
+def ledger_signals(strategy: str, market: str, signals_dir: Path | None = None, corrections_path: Path | None = None) -> list[dict]:
+    """원장 신호. 정정표에 있는 기록은 신호일을 바로잡고 id 끝에 @정정일을 붙인다.
+    id가 달라지므로 예전 날짜로 고정된 성과는 파일에 그대로 남고, 바른 날짜의 성과가 새로 계산된다."""
+    table = (read_json(corrections_path or config.DATE_CORRECTIONS, {}) or {}).get("corrections", {}).get(strategy, {}).get(market, {})
     out: list[dict] = []
     for file in sorted(((signals_dir or config.SIGNALS_DIR) / strategy / market).glob("*.json.gz")):
-        out.extend(expand_file(strategy, market, file.name.split(".")[0], read_gz(file)))
+        file_date = file.name.split(".")[0]
+        fix = table.get(file_date)
+        if fix and fix.get("duplicate"):
+            continue
+        rows = expand_file(strategy, market, file_date, read_gz(file))
+        if fix:
+            rows = [{**r, "date": fix["to"], "id": f"{r['id']}@{fix['to']}"} for r in rows]
+        out.extend(rows)
     return out
 
 
