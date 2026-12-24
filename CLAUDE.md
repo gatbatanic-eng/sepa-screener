@@ -2,3 +2,6 @@
 
 - **TQQQ 변동성조절 운용 / 라오어 백테스트 작업**을 이어받는 세션은 `laoer_backtest/CLAUDE.md`부터 읽는다. 현재 규칙, 계좌 상태, 매일 아침 보고 절차, 체결 반영 방법, 연구 기록이 정리되어 있다.
 - **주도주(미니버스식 추세추종) 백테스트**를 이어받으면 `research/leader_backtest/RESEARCH.md`를 먼저 읽는다. 고정 규칙, 실행 이력, 결과, 한계, 다음 후보가 있다.
+- **Index Compass(지수별 비중 조절 연구, v2.2 지시서)**를 이어받으면 `index_compass/README.md`와 `index_compass/reports/stage1/REVIEW.md`, `index_compass/reports/stage2/REVIEW.md`, `index_compass/reports/stage3_5/REVIEW.md`를 먼저 읽는다. 원자료(`index_compass/data/`)는 커밋하지 않고, 1차는 봉인 검증 "제외"로 끝났다(`index_compass/reports/stage7/REVIEW.md`). 2023-01~2026-11 구간을 다른 모델로 다시 채점하지 않는다.
+- **공개 전략 비교(HAA·영구 포트폴리오·듀얼 모멘텀 등 8종)**를 이어받으면 `research/published_strategies/REPORT.md`와 `PREREG.md`를 먼저 읽는다. 2023년 이후 자료는 아직 열지 않았다.
+- **주도주 지도(일·주·월·분기·연 단위 주도 섹터·산업·종목)**를 이어받으면 `leaders/README.md`와 `leaders/PREREG.md`를 먼저 읽는다. 사용자는 자산배분이 아니라 주식 스크리너를 원한다. 2023년 이후 적중 여부는 채점하지 않았고, 2026-12-23부터 `leaders/history`에 쌓는 실전 기록만 채점한다. 저장된 기록은 고치지 않는다.

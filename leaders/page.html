@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>주도주 지도</title>
+<meta name="claude:search" content="미국과 한국 주식의 주도 섹터, 산업, 종목을 일, 주, 월, 분기, 연 단위로 보여주는 스크리너. 시장과 기간을 고르고 산업을 누르면 소속 종목만 볼 수 있다. 과거에 그 순위가 다음 기간에도 이어졌는지 등급을 함께 보여준다. 흰 바탕에 주황 막대.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#120d0b);--ink:light-dark(#111,#f5efec);--sub:light-dark(#5c5653,#b3a8a3);--line:light-dark(#dedad8,#3a302c);--hot:light-dark(#ff4a1c,#ff5a30);--cold:light-dark(#c9c4c1,#5a4e49);--soft:light-dark(#f5f2f0,#1f1714)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:auto;padding:28px 16px 56px}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.1;font-weight:800;margin:0 0 6px}h2{font-size:21px;font-weight:700;margin:0 0 4px}
+p{margin:0 0 12px;max-width:70ch}.sub{color:var(--sub);font-size:14px}
+nav{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;flex-wrap:wrap;gap:8px 20px;padding:10px 0;border-bottom:1px solid var(--line);margin-bottom:24px}
+nav div{display:flex}button{font:inherit;color:inherit;background:none;border:1px solid var(--line);min-height:44px;padding:0 15px;cursor:pointer;margin-left:-1px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+section{margin-bottom:40px}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.bar{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 5.2em;gap:10px;align-items:center;width:100%;border:0;text-align:left;min-height:34px;padding:2px 4px;margin:0;font-size:15px}
+.bar:hover{background:var(--soft)}.bar span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bar[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.track{position:relative;height:16px}.track i{position:absolute;top:0;height:16px;background:var(--hot);border-radius:0 4px 4px 0}.track i.n{background:var(--cold);border-radius:4px 0 0 4px}
+.v{text-align:right;font-variant-numeric:tabular-nums}
+table{border-collapse:collapse;width:100%;font-size:15px}th{font-weight:500;color:var(--sub);font-size:13px;text-align:right;padding:6px 8px;border-bottom:1px solid var(--ink)}td{padding:8px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}.scroll{overflow-x:auto}#ev td:first-child,#tr td:first-child{min-width:8.5em}td small{color:var(--sub);display:block;font-size:13px}
+.g{font-weight:700;white-space:nowrap}.g::before{content:"";display:inline-block;width:10px;height:10px;margin-right:6px;border:2px solid var(--ink);border-radius:50%}.g3::before,.g2::before{background:var(--ink)}.g2::before{background:linear-gradient(90deg,var(--ink) 50%,transparent 50%)}.gr{text-decoration:underline;text-decoration-color:var(--hot);text-decoration-thickness:3px;text-underline-offset:4px}.gr::before{border-color:var(--hot);border-radius:0}
+.note{background:var(--soft);padding:16px 18px;margin-bottom:28px}.note p:last-child{margin:0}
+input{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--sub);min-height:44px;padding:0 12px;width:min(100%,260px)}.tools{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:10px 0}
+@media(max-width:600px){table{font-size:14px}td,th{padding:7px 6px}.bar{grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 4.8em}.hide{display:none}}
+</style></head><body><main>
+<h1>주도주 지도</h1><p class="sub" id="date"></p>
+<nav><div id="mk" role="group" aria-label="시장"></div><div id="pd" role="group" aria-label="기간"></div></nav>
+<div class="note"><h2 id="sayh"></h2><p id="say"></p></div>
+<section class="two"><div><h2>섹터</h2><p class="sub">소속 종목 평균 수익률. 누르면 아래 종목이 걸러집니다.</p><div id="sec"></div></div>
+<div><h2>산업 상위 12</h2><p class="sub">종목이 3개 이상인 산업만 셉니다.</p><div id="ind"></div></div></section>
+<section><h2 id="sth"></h2><p class="sub">추세 점수는 12개월 추세, 52주 최고가 근접도, 산업 강도를 합친 0~100점입니다. 주도 기간은 다섯 기간 중 수익률 상위 20%에 든 개수입니다.</p>
+<div class="tools"><button id="s0">기간 수익률순</button><button id="s1">여러 기간 주도순</button><input id="q" type="search" placeholder="종목 이름·코드 찾기" aria-label="종목 찾기"><button id="clr" hidden></button></div>
+<div class="scroll"><table><thead><tr><th>종목</th><th id="ph"></th><th class="hide">시장 중앙값 대비</th><th>추세 점수</th><th>주도 기간</th><th class="hide">52주 최고가 대비</th></tr></thead><tbody id="st"></tbody></table></div><button id="more" style="margin-top:12px">더 보기</button></section>
+<section><h2 id="evh"></h2><p class="sub">과거에 이 기간의 상위 20%(섹터는 상위 3개)가 다음 기간에 평균보다 얼마나 더 올랐는지, 그중 중앙값을 이긴 비율입니다. 50%면 동전 던지기와 같습니다.</p><div class="scroll"><table id="ev"></table></div></section>
+<section><h2>실전 기록</h2><p class="sub" id="trh"></p><div class="scroll"><table id="tr"></table></div></section>
+<section><h2>등급과 한계</h2>
+<p><b>높음·보통</b>은 과거에 주도력이 이어진 근거가 통계적으로 있다는 뜻입니다. <b>낮음</b>은 근거가 없고, <b>되돌림</b>은 앞서간 뒤 오히려 뒤처진 경향입니다. 높음이라도 적중률은 50%대 초반입니다.</p>
+<p>등급은 2022년까지의 자료로 매겼습니다. 미국 섹터·산업은 상장폐지 종목까지 포함한 대학 공개 자료(1990년~)를 씁니다. 종목과 한국은 지금 상장된 종목만으로 계산해 왜곡이 있어, 한국은 등급을 한 단계 낮췄습니다.</p>
+<p>미국 산업 분류는 등급 자료와 화면이 조금 다릅니다. 매매 비용과 세금은 빠져 있습니다. 규칙에 따른 계산이고 투자 권유가 아닙니다.</p></section>
+</main><script>{
+const D=/*DATA*/null,P=D.기간,$=i=>document.getElementById(i),NX={일:"다음 날",주:"다음 주",월:"다음 달",분기:"다음 분기",연:"다음 1년"},LK={일:"최근 하루",주:"최근 1주",월:"최근 1개월",분기:"최근 3개월",연:"최근 1년"};
+const S={m:"미국",p:"월",f:null,s:0,n:20,q:""};try{Object.assign(S,JSON.parse(localStorage.leaders||"{}"),{f:null,q:"",n:20})}catch(e){}if(!D.시장[S.m])S.m="미국";if(!P.includes(S.p))S.p="월";
+const esc=x=>String(x).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";"),pc=(x,d=1)=>x==null?"–":(x>0?"+":"")+(x*100).toFixed(d)+"%",GC={높음:"g3",보통:"g2",낮음:"g1",되돌림:"gr"};
+const med=a=>{a=a.filter(x=>x!=null).sort((x,y)=>x-y);return a[a.length>>1]};
+const seg=(id,a,k)=>{$(id).innerHTML=a.map(x=>`<button aria-pressed="${S[k]===x}" data-v="${x}">${x}</button>`).join("");$(id).onclick=e=>{const v=e.target.dataset.v;if(v){S[k]=v;if(k==="m")S.f=null;S.n=20;draw()}}};
+const bars=(id,rows,kind,i)=>{const mx=Math.max(0,...rows.map(r=>r[i])),mn=Math.min(0,...rows.map(r=>r[i])),w=mx-mn||1,z=-mn/w*100;
+$(id).innerHTML=rows.map(r=>`<button class="bar" title="${esc(r[0])} ${pc(r[i],2)}, 종목 ${r[7]}개" aria-pressed="${!!S.f&&S.f[0]===kind&&S.f[1]===r[0]}" data-g="${esc(r[0])}"><span>${esc(r[0])}</span><span class="track"><i class="${r[i]<0?"n":""}" style="left:${r[i]<0?z-(-r[i]/w*100):z}%;width:${Math.abs(r[i])/w*100}%"></i></span><span class="v">${pc(r[i])}</span></button>`).join("");
+$(id).onclick=e=>{const b=e.target.closest("[data-g]");if(!b)return;const g=b.dataset.g;S.f=S.f&&S.f[0]===kind&&S.f[1]===g?null:[kind,g];S.n=20;draw()}};
+function draw(){rec();try{localStorage.leaders=JSON.stringify({m:S.m,p:S.p,s:S.s})}catch(e){}
+const M=D.시장[S.m],k=P.indexOf(S.p),gi=1+k,si=4+k;seg("mk",Object.keys(D.시장),"m");seg("pd",P,"p");$("date").textContent=`${S.m} ${M.기준일} 종가 기준, 종목 ${M.종목.length}개`;
+const by=t=>M[t].filter(r=>r[gi]!=null).sort((a,b)=>b[gi]-a[gi]),sec=by("섹터"),ind=by("산업");bars("sec",sec,2,gi);bars("ind",ind.slice(0,12),3,gi);
+const g=l=>M.근거[l][S.p].map(x=>[x[0],x[1]]),good=[],bad=[];for(const l of["섹터","산업","종목"])for(const[n,x]of g(l)){if(x==="높음"||x==="보통")good.push(`${l}(${NX[n]})`);if(x==="되돌림")bad.push(`${l}(${NX[n]})`)}
+$("sayh").textContent=`${LK[S.p]} 주도: ${sec.slice(0,2).map(r=>r[0]).join(", ")} 섹터`;
+$("say").textContent=(good.length?`과거에 주도력이 이어진 곳: ${good.join(", ")}. `:"과거 자료에서 이 기간의 주도력이 이어졌다는 근거는 약합니다. ")+(bad.length?`되돌린 곳: ${bad.join(", ")}. `:"")+(S.m==="미국"&&bad.length?"미국 종목의 되돌림은 상장폐지 종목을 포함한 자료에서는 뚜렷하지 않아 약한 근거입니다.":"");
+const md=med(M.종목.map(r=>r[si]));let R=M.종목.filter(r=>r[si]!=null);if(S.f)R=R.filter(r=>r[S.f[0]]===S.f[1]);const q=S.q.trim().toLowerCase();if(q)R=R.filter(r=>(r[0]+" "+r[1]).toLowerCase().includes(q));
+R.sort(S.s?(a,b)=>b[11]-a[11]||(b[9]??-1)-(a[9]??-1):(a,b)=>b[si]-a[si]);
+$("sth").textContent=(S.f?S.f[1]+" ":"")+(S.s?"여러 기간을 함께 이끄는 종목":`${LK[S.p]} 주도 종목`);$("ph").textContent=LK[S.p];
+$("st").innerHTML=R.slice(0,S.n).map(r=>`<tr><td><b>${esc(r[1])}</b> <span class="sub">${esc(r[0])}</span><small>${esc(r[3])}</small></td><td>${pc(r[si])}</td><td class="hide">${pc(r[si]-md)}</td><td>${r[9]==null?"–":Math.round(r[9]*100)}</td><td>${r[11]} / 5</td><td class="hide">${pc(r[10])}</td></tr>`).join("")||`<tr><td colspan="6">맞는 종목이 없습니다.</td></tr>`;
+$("more").hidden=R.length<=S.n;$("s0").setAttribute("aria-pressed",!S.s);$("s1").setAttribute("aria-pressed",!!S.s);$("clr").hidden=!S.f;$("clr").textContent=S.f?`${S.f[1]} 해제`:"";
+$("evh").textContent=`${S.m}: ${LK[S.p]} 순위는 얼마나 이어졌나`;
+$("ev").innerHTML=`<thead><tr><th>순위 기준</th>${P.map(x=>`<th>${NX[x]}</th>`).join("")}</tr></thead><tbody>`+["섹터","산업","종목"].flatMap(l=>[[l,`${LK[S.p]} 수익률`,S.p],[l,"추세 점수","지속점수"]]).map(([l,t,b])=>`<tr><td><b>${l}</b><small>${t}</small></td>${M.근거[l][b].map(x=>`<td><span class="g ${GC[x[1]]||""}">${x[1]}</span><small>${pc(x[2],2)}, ${Math.round(x[3]*100)}%</small></td>`).join("")}</tr>`).join("")+"</tbody>"}
+function rec(){const T=D.시장[S.m].기록;$("trh").textContent=`${T.시작}부터 매일 저장한 순위를 나중에 고치지 않고 채점합니다. 현재 ${T.일수}일 저장. 상위 20%(섹터는 상위 3개)의 같은 길이 다음 기간 초과수익과 적중률입니다.`+(T.누락?` 시세가 사라져 채점하지 못한 종목 기록 ${T.누락}건.`:"");
+$("tr").innerHTML=`<thead><tr><th>단위</th>${P.map(p=>`<th>${p} → ${NX[p]}</th>`).join("")}</tr></thead><tbody>`+["섹터","산업","종목"].map(l=>`<tr><td><b>${l}</b></td>${P.map(p=>{const r=T.표[l][p];return`<td>${r?`${pc(r[1],2)}, ${Math.round(r[2]*100)}%<small>${r[0]}회</small>`:"아직 없음"}</td>`}).join("")}</tr>`).join("")+"</tbody>"}
+$("s0").onclick=()=>{S.s=0;draw()};$("s1").onclick=()=>{S.s=1;draw()};$("more").onclick=()=>{S.n+=30;draw()};$("clr").onclick=()=>{S.f=null;draw()};$("q").oninput=e=>{S.q=e.target.value;S.n=20;draw()};draw()
+}</script></body></html>

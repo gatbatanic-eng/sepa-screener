@@ -1,0 +1,128 @@
+"""주도주 스크리너 자료 수집.  python -m leaders.collect [dev|now|all]
+
+dev: 검증용(2022-12-31까지만 저장).  now: 현재 순위용(최근 약 16개월). 두 자료는 섞지 않는다.
+"""
+from __future__ import annotations
+
+import io
+import json
+import re
+import sys
+import time
+import zipfile
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import requests
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+DATA = HERE / "data"
+DEV_END = pd.Timestamp("2022-12-31")
+UA = {"User-Agent": "Mozilla/5.0 AppleWebKit/537.36"}
+FRENCH = {"us_ind49": "49_Industry_Portfolios_daily", "us_ind12": "12_Industry_Portfolios_daily",
+          "us_mom": "10_Portfolios_Prior_12_2", "us_rev": "10_Portfolios_Prior_1_0", "us_long": "10_Portfolios_Prior_60_13"}
+GICS_KO = {"Information Technology": "정보기술", "Health Care": "헬스케어", "Financials": "금융", "Consumer Discretionary": "경기소비재",
+           "Communication Services": "커뮤니케이션", "Industrials": "산업재", "Consumer Staples": "필수소비재", "Energy": "에너지",
+           "Utilities": "유틸리티", "Real Estate": "부동산", "Materials": "소재"}
+
+
+def sp500():
+    r = requests.get("https://en.wikipedia.org/wiki/List_of_S%26P_500_companies", headers=UA, timeout=60)
+    r.raise_for_status()
+    t = pd.read_html(io.StringIO(r.text), attrs={"id": "constituents"})[0]
+    us = pd.DataFrame({"symbol": t["Symbol"].str.replace(".", "-", regex=False), "name": t["Security"], "sector": t["GICS Sector"].map(GICS_KO),
+                       "industry": t["GICS Sub-Industry"], "added": pd.to_datetime(t["Date added"].astype(str).str[:10], errors="coerce")})
+    if not 480 <= len(us) <= 520 or us[["symbol", "sector", "industry"]].isna().any().any():
+        raise ValueError(f"목록이 이상함: {len(us)}종목")
+    return us
+
+
+def universe():
+    """us/kr 종목표: symbol(야후), name, sector, industry, added(미국 지수 편입일)."""
+    try:
+        us = sp500(); us.to_csv(HERE / "results" / "universe_us.csv", index=False)
+    except Exception as e:                                        # 위키백과 장애·표 형식 변경 때는 마지막 목록을 쓴다
+        us = pd.read_csv(HERE / "results" / "universe_us.csv"); print("::warning::S&P 500 목록을 새로 받지 못해 저장된 목록 사용:", str(e)[:150], flush=True)
+    import sector_strength as S                                   # 기존 섹터 분류를 읽기만 한다
+    rows = json.loads((ROOT / "docs/data/latest_kr.json").read_text())
+    ksic = json.loads((ROOT / "docs/data/sector_map_kr.json").read_text())["industry"]
+    sec = S.kr_sector_map({d["code"] for d in rows}, fetch=False)
+    kr = pd.DataFrame([{"symbol": d["code"] + (".KQ" if "KOSDAQ" in d["market"] else ".KS"), "name": d["name"], "sector": sec.get(d["code"], {}).get("sector"),
+                        "industry": ksic.get(d["code"]), "added": pd.NaT} for d in rows])
+    DATA.mkdir(exist_ok=True)
+    us.to_csv(DATA / "uni_us.csv", index=False); kr.to_csv(DATA / "uni_kr.csv", index=False)
+    return us, kr
+
+
+def chart(sym, p1, p2):
+    for k in range(5):
+        r = requests.get(f"https://query2.finance.yahoo.com/v8/finance/chart/{sym}?period1={p1}&period2={p2}&interval=1d&includeAdjustedClose=true", headers=UA, timeout=60)
+        if r.status_code == 200:
+            break
+        if r.status_code in (400, 404):
+            return None
+        time.sleep(3 * (k + 1))
+    else:
+        raise RuntimeError(f"{sym} HTTP {r.status_code}")
+    j = r.json()["chart"]["result"]
+    if not j or "timestamp" not in j[0]:
+        return None
+    j = j[0]; q = j["indicators"]["quote"][0]
+    d = pd.to_datetime(j["timestamp"], unit="s", utc=True).tz_convert(j["meta"]["exchangeTimezoneName"]).tz_localize(None).normalize()
+    f = pd.DataFrame({"adj": j["indicators"]["adjclose"][0]["adjclose"], "val": np.array(q["close"], float) * np.array(q["volume"], float)}, index=d, dtype=float)
+    return f[~f.index.duplicated(keep="last")]
+
+
+def prices(market, mode):
+    u = pd.read_csv(DATA / f"uni_{market}.csv")
+    p1, p2 = (820454400, int(DEV_END.timestamp())) if mode == "dev" else (int(time.time()) - 610 * 86400, int(time.time()))
+    syms = list(u.symbol)
+    if mode == "now":                                             # 목록에서 빠진 종목도 기록 채점용으로 계속 받는다
+        from .track import known
+        syms += sorted(known(market) - set(syms))
+    with ThreadPoolExecutor(8) as ex:
+        got = dict(zip(syms, ex.map(lambda s: chart(s, p1, p2), syms)))
+    if mode == "now":                                             # 일시적으로 비어 온 종목은 한 번 더 받는다
+        for s in [s for s, f in got.items() if f is None][:60]:
+            time.sleep(1); got[s] = chart(s, p1, p2)
+    miss = [s for s, f in got.items() if f is None]
+    if mode == "now" and sum(got[s] is None for s in u.symbol) > .05 * len(u):
+        raise RuntimeError(f"{market} 시세를 못 받은 종목이 5%를 넘어 중단: {len(miss)}")
+    ok = {s: f for s, f in got.items() if f is not None}
+    out = {k: pd.DataFrame({s: f[k] for s, f in ok.items()}).sort_index().astype("float64") for k in ("adj", "val")}
+    if mode == "dev":
+        assert out["adj"].index.max() < DEV_END
+    pd.to_pickle(out, DATA / f"px_{market}_{mode}.pkl")
+    print(market, mode, out["adj"].shape, out["adj"].index[0].date(), out["adj"].index[-1].date(), "자료 없음", len(miss), miss[:12], flush=True)
+
+
+def french():
+    for k, n in FRENCH.items():
+        z = requests.get(f"https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/{n}_CSV.zip", headers=UA, timeout=90)
+        z.raise_for_status()
+        zf = zipfile.ZipFile(io.BytesIO(z.content)); lines = zf.read(zf.namelist()[0]).decode("latin1").splitlines()
+        h = next(i for i, x in enumerate(lines) if "alue Weight" in x); head = [c.strip() for c in lines[h + 1].split(",")]
+        rows = []
+        for x in lines[h + 2:]:                                   # 첫 표(시가총액 가중)만
+            if not re.match(r"\s*\d{6,8}\s*,", x):
+                break
+            rows.append([c.strip() for c in x.split(",")])
+        d = pd.DataFrame(rows, columns=["d"] + head[1:]).set_index("d").astype(float)
+        d = d.where(d > -99) / 100
+        d.index = pd.to_datetime(d.index, format="%Y%m%d") if len(d.index[0]) == 8 else pd.to_datetime(d.index, format="%Y%m") + pd.offsets.MonthEnd(0)
+        d = d[d.index <= DEV_END]; d.to_pickle(DATA / f"{k}.pkl")
+        print(k, d.shape, d.index[0].date(), d.index[-1].date(), "결측", int(d.isna().sum().sum()), flush=True)
+
+
+if __name__ == "__main__":
+    m = sys.argv[1] if len(sys.argv) > 1 else "all"
+    us, kr = universe(); print("종목", len(us), len(kr), "섹터없음", us.sector.isna().sum(), kr.sector.isna().sum(), "산업수", us.industry.nunique(), kr.industry.nunique(), "편입일 없음", us.added.isna().sum(), flush=True)
+    if m in ("dev", "all"):
+        french()
+    for mode in ("dev", "now"):
+        if m in (mode, "all"):
+            for mk in ("us", "kr"):
+                prices(mk, mode)
