@@ -106,3 +106,18 @@ def test_unseal_end_extends_then_reseals(tmp_path, monkeypatch):
         assert guard.data_end() == pd.Timestamp("2023-01-31")
     assert guard.read_dev_csv("X").index.max() == pd.Timestamp("2022-12-30")
     assert guard.data_end() == settings.dev_end()
+
+
+def test_seal_refuses_second_open_and_judges(tmp_path, monkeypatch):
+    from index_compass import seal
+    monkeypatch.setattr(seal, "OUT", tmp_path)
+    monkeypatch.setattr(seal, "evaluate", lambda *a: pytest.fail("다시 열면 안 됨"))
+    (tmp_path / "OPENED.txt").write_text("x")
+    assert seal.main(["--open"]) == 1
+    c = CFG["sealed_eval"]
+    m = lambda s, dd, n=50: {"샤프": s, "최대낙폭": dd, "매매 횟수": n}  # noqa: E731
+    base = {"단순보유": m(.4, -.3), "같은비중 고정": m(.4, -.25), "10개월 추세": m(.45, -.2)}
+    assert seal.judge({**base, "전략": m(.5, -.2)}, c) == "통과"
+    assert seal.judge({**base, "전략": m(.44, -.2)}, c) == "제외"
+    assert seal.judge({**base, "전략": m(.5, -.2, 2)}, c) == "미판정"
+    assert seal.judge({**base, "단순보유": m(.4, -.05), "전략": m(.5, -.04)}, c) == "미판정"

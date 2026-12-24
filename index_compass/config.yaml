@@ -223,3 +223,9 @@ model:
 sealed_eval:
   start_year: 2023
   end_date: "2026-11-30"          # 수집 당일(2026-12-17) 미국 장중 값이 섞이지 않게 월말로 고정
+  # 7단계 동결(개발 결과로 정해진 유일한 후보). 봉인을 연 뒤에는 바꾸지 않는다.
+  asset: NASDAQ
+  model: simple                   # 200일선 대비 위치 + 20일 변동성 로지스틱, C만 쓰는 비중식
+  retrain: "매년 첫 판단 전, 그때까지 확정된 정답만"
+  undecided_if_bh_mdd_above: -0.10   # 단순보유 낙폭이 10%보다 얕으면 미판정
+  undecided_if_trades_below: 5       # 매매가 5회 미만이면 미판정

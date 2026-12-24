@@ -2,7 +2,9 @@
 from __future__ import annotations
 
 import json
+import os
 import shutil
+from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
 import pandas as pd
@@ -108,43 +110,50 @@ def run_asset(sid, cfg, years):
     return d, pred, ev, main, pols, rtab
 
 
-def run(write=True):
+def asset_tables(sid):
+    """한 자산의 모든 표. 자산끼리 독립이라 병렬로 돌린다."""
     cfg = load_config()
     c = cfg["model"]
     years = list(range(c["first_test_year"], c["last_dev_test_year"] + 1))
     E, S, V, X, R, W, K = [], [], [], [], [], [], []
-    for sid in cfg["assets"]:
-        d, pred, ev, main, pols, rtab = run_asset(sid, cfg, years)
-        E += ev
-        K.append(pred["C"][2].assign(자산=sid)); W.append(rtab.assign(자산=sid))
-        for m in M.MODELS[1:]:
-            R.append(M.reliability(pred["C"][0], d["lab"]["C"], m).assign(자산=sid))
-        reg = d["score"]["regime"][lambda s: s.index.year >= years[0]]
-        for name, (raw, avg) in pols.items():
-            for cost in cfg["costs"]["sensitivity"]:
-                met, sims = compare(d, raw, avg, years, cfg, cost)
-                first, timing = verdict(met)
-                is_main = main is not None and name == f"{main}|C"
-                V.append({"자산": sid, "정책": name, "편도비용": cost, "주 정책": is_main, "1차 판정": first, "타이밍 인정": timing,
-                          "샤프차(보유)": met["전략"]["샤프"] - met["단순보유"]["샤프"],
-                          "샤프차(같은비중)": met["전략"]["샤프"] - met["같은비중 고정"]["샤프"],
-                          "샤프차(실현비중)": met["전략"]["샤프"] - met["실현비중 고정(진단)"]["샤프"],
-                          "샤프차(추세)": met["전략"]["샤프"] - met["10개월 추세"]["샤프"],
-                          "낙폭차(보유)": met["전략"]["최대낙폭"] - met["단순보유"]["최대낙폭"],
-                          "낙폭차(같은비중)": met["전략"]["최대낙폭"] - met["같은비중 고정"]["최대낙폭"]})
-                for k, v in met.items():
-                    S.append({"자산": sid, "정책": name, "편도비용": cost, "계좌": k, **v})
-                if cost == cfg["costs"]["base_one_way"]:
-                    for cn, (a, b) in c["crises"].items():
-                        sh = {k: P.ex_period_sharpe(s, d["cash"], a, b) for k, s in sims.items()}
-                        X.append({"자산": sid, "정책": name, "제외한 위기": cn, **{f"샤프차({k})": sh["전략"] - sh[k]
-                                  for k in ("단순보유", "같은비중 고정", "10개월 추세")}})
-        cand = main is not None and not d["sub"] and any(
-            v["자산"] == sid and v["주 정책"] and v["편도비용"] == cfg["costs"]["base_one_way"] and v["타이밍 인정"] for v in V)
-        S_reg = reg.value_counts(normalize=True).round(3).to_dict()
-        print(f"{sid:7s} 주모델={main} 탐색용={d['sub']} 봉인후보={cand} 국면={S_reg}", flush=True)
-        K[-1].attrs = {}
-        V.append({"자산": sid, "정책": "== 결론", "주 정책": main, "1차 판정": cand})
+    d, pred, ev, main, pols, rtab = run_asset(sid, cfg, years)
+    E += ev
+    K.append(pred["C"][2].assign(자산=sid)); W.append(rtab.assign(자산=sid))
+    for m in M.MODELS[1:]:
+        R.append(M.reliability(pred["C"][0], d["lab"]["C"], m).assign(자산=sid))
+    reg = d["score"]["regime"][lambda s: s.index.year >= years[0]]
+    for name, (raw, avg) in pols.items():
+        for cost in cfg["costs"]["sensitivity"]:
+            met, sims = compare(d, raw, avg, years, cfg, cost)
+            first, timing = verdict(met)
+            is_main = main is not None and name == f"{main}|C"
+            V.append({"자산": sid, "정책": name, "편도비용": cost, "주 정책": is_main, "1차 판정": first, "타이밍 인정": timing,
+                      "샤프차(보유)": met["전략"]["샤프"] - met["단순보유"]["샤프"],
+                      "샤프차(같은비중)": met["전략"]["샤프"] - met["같은비중 고정"]["샤프"],
+                      "샤프차(실현비중)": met["전략"]["샤프"] - met["실현비중 고정(진단)"]["샤프"],
+                      "샤프차(추세)": met["전략"]["샤프"] - met["10개월 추세"]["샤프"],
+                      "낙폭차(보유)": met["전략"]["최대낙폭"] - met["단순보유"]["최대낙폭"],
+                      "낙폭차(같은비중)": met["전략"]["최대낙폭"] - met["같은비중 고정"]["최대낙폭"]})
+            for k, v in met.items():
+                S.append({"자산": sid, "정책": name, "편도비용": cost, "계좌": k, **v})
+            if cost == cfg["costs"]["base_one_way"]:
+                for cn, (a, b) in c["crises"].items():
+                    sh = {k: P.ex_period_sharpe(s, d["cash"], a, b) for k, s in sims.items()}
+                    X.append({"자산": sid, "정책": name, "제외한 위기": cn, **{f"샤프차({k})": sh["전략"] - sh[k]
+                              for k in ("단순보유", "같은비중 고정", "10개월 추세")}})
+    cand = main is not None and not d["sub"] and any(
+        v["자산"] == sid and v["주 정책"] and v["편도비용"] == cfg["costs"]["base_one_way"] and v["타이밍 인정"] for v in V)
+    S_reg = reg.value_counts(normalize=True).round(3).to_dict()
+    print(f"{sid:7s} 주모델={main} 탐색용={d['sub']} 봉인후보={cand} 국면={S_reg}", flush=True)
+    V.append({"자산": sid, "정책": "== 결론", "주 정책": main, "1차 판정": cand})
+    return E, S, V, X, R, W, K
+
+
+def run(write=True):
+    cfg = load_config()
+    with ProcessPoolExecutor(min(3, os.cpu_count() or 1)) as ex:
+        parts = list(ex.map(asset_tables, cfg["assets"]))
+    E, S, V, X, R, W, K = ([r for part in parts for r in part[i]] for i in range(7))
     vf = pd.DataFrame(V)
     concl = vf[vf["정책"] == "== 결론"][["자산", "주 정책", "1차 판정"]].rename(columns={"주 정책": "주 모델(C 합격)", "1차 판정": "봉인 검증 후보"})
     res = {"probability": pd.DataFrame(E), "accounts": pd.DataFrame(S), "verdict": vf[vf["정책"] != "== 결론"],

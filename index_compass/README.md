@@ -13,7 +13,8 @@
 |---|---|
 | 1 데이터 감사 | **완료 — 보고서 `reports/stage1/stage1_audit.md`, 검토 메모 `reports/stage1/REVIEW.md`** |
 | 2 라벨·시간 정렬 | **완료 — 보고서 `reports/stage2/stage2_report.md`, 검토 메모 `reports/stage2/REVIEW.md`** |
-| 3~5, 7 | 대기 (3단계는 사용자 확인 후 진행) |
+| 3~5 점수·확률·비중 | **완료 — 규칙 `PREREG.md`, 결과 해석 `reports/stage3_5/REVIEW.md`** (봉인 후보: 나스닥 하나) |
+| 7 봉인 검증 | 절차 동결·예행연습 완료, **개봉은 사용자 승인 대기** |
 
 검증을 통과하기 전에는 예측 확률이나 권장 비중을 출력하지 않는다.
 
@@ -37,7 +38,11 @@ python -m index_compass.collect KRCD91
 python -m index_compass.audit
 # 8) 2단계: 라벨·신호 패널 만들기 (data\derived 에 저장, 요약은 reports\stage2)
 python -m index_compass.stage2
-# 9) 자동 검사(회귀 테스트) 돌리기 — 인터넷 없이 합성 자료로 검사
+# 9) 3~5단계 백테스트(개발 구간)
+python -m index_compass.backtest
+# 10) 7단계 예행연습(봉인을 열지 않음)
+python -m index_compass.seal
+# 11) 자동 검사(회귀 테스트) 돌리기 — 인터넷 없이 합성 자료로 검사
 python -m pytest index_compass\tests -q
 ```
 
@@ -55,4 +60,7 @@ python -m pytest index_compass\tests -q
 | `features.py` | 2단계 신호 가공과 판단 시각 기준 시차 정렬 |
 | `execution.py` | 체결·수익 귀속·거래비용 회계 규칙(전략 없음) |
 | `stage2.py` | 2단계 실행과 보고서 |
+| `model.py`·`policy.py`·`backtest.py` | 3~5단계 규칙 점수, 확률 모델, 비중·비교 |
+| `diagnose.py` | 판정에 쓰지 않는 사후 진단 |
+| `seal.py` | 7단계 봉인 검증(기본은 예행연습, `--open`은 한 번만) |
 | `tests/` | 회귀 테스트 |
