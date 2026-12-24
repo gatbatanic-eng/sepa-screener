@@ -1,0 +1,52 @@
+name: Leaders Map (KR+US)
+
+on:
+  schedule:
+    # 한국 장 마감 후: 평일 18:37 KST = UTC 09:37 / 미국 장 마감 후: 화~토 07:52 KST = UTC 22:52 (전날 월~금)
+    - cron: "37 9 * * 1-5"
+    - cron: "52 22 * * 1-5"
+  workflow_dispatch:
+  push:
+    branches: [master, claude/charming-lamport-5czbl2]
+    paths: ["leaders/*.py", "leaders/page.html", ".github/workflows/leaders_daily.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: leaders-map
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: 의존성 설치
+        run: pip install "pandas==3.0.5" numpy requests lxml pytest
+      - name: 단위 테스트
+        run: python -m pytest leaders/tests -q
+      - name: 시세 수집
+        run: python -m leaders.collect now
+      - name: 순위 계산과 실전 기록
+        run: |
+          python -m leaders.screen
+          cat leaders/results/latest.md >> "$GITHUB_STEP_SUMMARY"
+      - name: 결과 커밋 & 푸시
+        env:
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add leaders/results leaders/history
+          git diff --cached --quiet && { echo "바뀐 내용 없음"; exit 0; }
+          git commit -m "주도주 지도 갱신 ($(date -u +%Y-%m-%dT%H:%M:%SZ))"
+          for i in 1 2 3 4; do
+            git pull --rebase origin "$BRANCH" && git push origin "HEAD:$BRANCH" && exit 0
+            sleep $((i * 5))
+          done
+          exit 1

@@ -29,13 +29,23 @@ GICS_KO = {"Information Technology": "정보기술", "Health Care": "헬스케�
            "Utilities": "유틸리티", "Real Estate": "부동산", "Materials": "소재"}
 
 
-def universe():
-    """us/kr 종목표: symbol(야후), name, sector, industry, added(미국 지수 편입일)."""
+def sp500():
     r = requests.get("https://en.wikipedia.org/wiki/List_of_S%26P_500_companies", headers=UA, timeout=60)
     r.raise_for_status()
     t = pd.read_html(io.StringIO(r.text), attrs={"id": "constituents"})[0]
     us = pd.DataFrame({"symbol": t["Symbol"].str.replace(".", "-", regex=False), "name": t["Security"], "sector": t["GICS Sector"].map(GICS_KO),
                        "industry": t["GICS Sub-Industry"], "added": pd.to_datetime(t["Date added"].astype(str).str[:10], errors="coerce")})
+    if not 480 <= len(us) <= 520 or us[["symbol", "sector", "industry"]].isna().any().any():
+        raise ValueError(f"목록이 이상함: {len(us)}종목")
+    return us
+
+
+def universe():
+    """us/kr 종목표: symbol(야후), name, sector, industry, added(미국 지수 편입일)."""
+    try:
+        us = sp500(); us.to_csv(HERE / "results" / "universe_us.csv", index=False)
+    except Exception as e:                                        # 위키백과 장애·표 형식 변경 때는 마지막 목록을 쓴다
+        us = pd.read_csv(HERE / "results" / "universe_us.csv"); print("::warning::S&P 500 목록을 새로 받지 못해 저장된 목록 사용:", str(e)[:150], flush=True)
     import sector_strength as S                                   # 기존 섹터 분류를 읽기만 한다
     rows = json.loads((ROOT / "docs/data/latest_kr.json").read_text())
     ksic = json.loads((ROOT / "docs/data/sector_map_kr.json").read_text())["industry"]
@@ -68,10 +78,16 @@ def chart(sym, p1, p2):
 
 def prices(market, mode):
     u = pd.read_csv(DATA / f"uni_{market}.csv")
-    p1, p2 = (820454400, int(DEV_END.timestamp())) if mode == "dev" else (int(pd.Timestamp("2025-08-15").timestamp()), int(time.time()))
+    p1, p2 = (820454400, int(DEV_END.timestamp())) if mode == "dev" else (int(time.time()) - 610 * 86400, int(time.time()))
+    syms = list(u.symbol)
+    if mode == "now":                                             # 목록에서 빠진 종목도 기록 채점용으로 계속 받는다
+        from .track import known
+        syms += sorted(known(market) - set(syms))
     with ThreadPoolExecutor(8) as ex:
-        got = dict(zip(u.symbol, ex.map(lambda s: chart(s, p1, p2), u.symbol)))
+        got = dict(zip(syms, ex.map(lambda s: chart(s, p1, p2), syms)))
     miss = [s for s, f in got.items() if f is None]
+    if mode == "now" and sum(got[s] is None for s in u.symbol) > .05 * len(u):
+        raise RuntimeError(f"{market} 시세를 못 받은 종목이 5%를 넘어 중단: {len(miss)}")
     ok = {s: f for s, f in got.items() if f is not None}
     out = {k: pd.DataFrame({s: f[k] for s, f in ok.items()}).sort_index().astype("float64") for k in ("adj", "val")}
     if mode == "dev":
