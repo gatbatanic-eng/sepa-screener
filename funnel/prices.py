@@ -66,20 +66,37 @@ def download_weekly(symbols: list[str], period: str = "4y") -> dict[str, pd.Seri
     return out
 
 
+def _trade_day(meta: dict) -> dt.date | None:
+    """Yahoo 응답의 마지막 체결 시각이 가리키는 현지 날짜."""
+    t = (meta or {}).get("regularMarketTime")
+    if t is None or pd.isna(t):
+        return None
+    ts = pd.Timestamp(t, unit="s", tz="UTC") if isinstance(t, (int, float)) else pd.Timestamp(t)
+    ts = ts.tz_localize("UTC") if ts.tzinfo is None else ts
+    return ts.tz_convert(meta.get("exchangeTimezoneName") or "UTC").date()
+
+
 def last_session(symbol: str) -> dt.date | None:
-    """벤치마크 일봉의 마지막 봉 날짜 = 가격이 가리키는 시장의 거래일. 못 받으면 None.
-    주간 가격(download_weekly)은 마지막 봉 날짜가 그 주 월요일이라 거래일을 알 수 없어 따로 확인한다."""
+    """가격이 실제로 가리키는 시장의 거래일. 알 수 없으면 None.
+    주간 가격(download_weekly)의 마지막 값은 '마지막 체결가'인데 봉 날짜는 그 주 월요일이라 거래일을 따로 확인한다.
+    Yahoo는 한국 일봉의 최근 종가를 하루이틀 비워 두므로 '종가가 있는 마지막 일봉'을 쓰면 새 가격에 전날 날짜가 붙거나
+    거래일을 통째로 놓친다(2026-12-22 누락). 그래서 마지막 체결 시각의 날짜를 쓴다."""
     import yfinance as yf
 
     for attempt in range(3):
         try:
-            frame = yf.download(symbol, period="10d", interval="1d", auto_adjust=True, progress=False)
+            ticker = yf.Ticker(symbol)
+            frame = ticker.history(period="10d", interval="1d", auto_adjust=True)
             if frame is not None and not frame.empty:
                 close = frame["Close"]
-                close = close.iloc[:, 0] if hasattr(close, "columns") else close
-                close = close.dropna()
-                if not close.empty:
-                    return pd.Timestamp(close.index[-1]).date()
+                valid = close.dropna()
+                bar = pd.Timestamp(valid.index[-1]).date() if not valid.empty else None
+                traded = _trade_day(ticker.history_metadata)
+                if traded:
+                    return max(traded, bar) if bar else traded
+                if bar and not pd.isna(close.iloc[-1]):
+                    return bar
+                log.warning("%s: 최근 종가가 비어 있고 마지막 체결 시각도 없어 거래일을 알 수 없음 (%d/3)", symbol, attempt + 1)
         except Exception as exc:  # noqa: BLE001
             log.warning("벤치마크 일봉 조회 실패 (%d/%d): %s", attempt + 1, 3, exc)
         time.sleep(3 * (attempt + 1))
