@@ -9,7 +9,7 @@ from .engine import LB
 from pathlib import Path
 
 DIR = Path(__file__).resolve().parent / "history"
-START = {"kr": "2026-12-24"}      # 한국은 종목 목록을 전체 시장으로 넓힌 날부터 채점(이전 기록은 보관만 한다)
+START = {"kr": "2026-12-28"}      # 한국은 종목 목록을 전체 시장으로 넓힌 날부터 채점(이전 기록은 보관만 한다)
 
 
 def files(m):

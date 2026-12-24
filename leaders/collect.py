@@ -40,6 +40,13 @@ def sp500():
     return us
 
 
+def fill_sector(sec, industry):
+    """섹터가 빈 종목은 같은 산업 종목들의 거래소 공식 섹터(source=krx) 중 가장 많은 것을 따른다. 근거가 없으면 비워 둔다."""
+    t = pd.DataFrame({"s": [x.get("sector") for x in sec], "src": [x.get("source") for x in sec], "i": list(industry)})
+    k = t[(t["src"] == "krx") & t["i"].notna()].groupby(["i", "s"]).size().reset_index(name="n").sort_values(["n", "s"], ascending=[False, True])
+    return t["s"].fillna(t["i"].map(k.drop_duplicates("i").set_index("i")["s"])).tolist()
+
+
 def common_stocks(t):
     """상장 목록(Code·Name·Market) -> 코스피·코스닥 보통주. 우선주(코드 끝이 0이 아님)·스팩·코넥스를 뺀다."""
     t = pd.DataFrame({"code": t["Code"].astype(str).str.zfill(6), "name": t["Name"].astype(str).str.strip(),
@@ -89,7 +96,7 @@ def universe():
     ksic = json.loads((ROOT / "docs/data/sector_map_kr.json").read_text())["industry"]
     sec = S.kr_sector_map(set(kr["code"]), fetch=False)
     kr = pd.DataFrame({"symbol": kr["code"] + kr["market"].map({"KOSPI": ".KS", "KOSDAQ": ".KQ"}), "name": kr["name"],
-                       "sector": [sec.get(c, {}).get("sector") for c in kr["code"]], "industry": kr["code"].map(ksic), "added": pd.NaT})
+                       "sector": fill_sector([sec.get(c, {}) for c in kr["code"]], kr["code"].map(ksic)), "industry": kr["code"].map(ksic), "added": pd.NaT})
     DATA.mkdir(exist_ok=True)
     us.to_csv(DATA / "uni_us.csv", index=False); kr.to_csv(DATA / "uni_kr.csv", index=False)
     return us, kr

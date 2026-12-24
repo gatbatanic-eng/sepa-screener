@@ -36,3 +36,9 @@ def test_penny_stocks_are_excluded():
     px = {"adj": one(100.), "val": one(5e9), "raw": one({"a": 999., "b": 1000., "c": 5000.})}
     ok = E.prepare(px, pd.DataFrame({"symbol": list("abc"), "added": pd.NaT}), "kr")[2]
     assert ok.iloc[-1].tolist() == [False, True, True]
+
+
+def test_missing_sector_follows_official_majority_or_stays_empty():
+    k = lambda s, src="krx": {"sector": s, "source": src}
+    got = C.fill_sector([k("음식료"), k("음식료"), k("유통"), {}, {}, k("추정", "ksic"), {}], ["식품", "식품", "식품", "식품", "가구", "가구", None])
+    assert got[3] == "음식료" and pd.isna(got[4]) and pd.isna(got[6])
