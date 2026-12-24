@@ -17,7 +17,7 @@ from . import cash as cashmod
 from .audit import git_info, md_table, table_hash
 from .calendars import sessions
 from .features import asset_price, build_features, feature_columns
-from .guard import read_dev_csv
+from .guard import data_end, read_dev_csv
 from .labels import build_labels
 from .settings import CONFIG_PATH, ROOT, dev_end, dev_start, load_config, path_of
 
@@ -34,7 +34,7 @@ def cash_returns(cid: str, calendar: str, cfg: dict) -> pd.Series | None:
     r = read_dev_csv(cid)["Close"].dropna()
     if spec.get("quote") == "discount":
         r = cashmod.discount_to_bey(r, spec.get("maturity_days", 91))
-    sess = sessions(calendar, "1990-01-01", dev_end())
+    sess = sessions(calendar, "1990-01-01", data_end())
     return cashmod.daily_growth(r, sess, spec.get("daycount", 365), cfg["stage2"]["cash_max_stale_days"])
 
 
@@ -45,7 +45,7 @@ def build_asset(sid: str, cfg: dict) -> tuple[pd.DataFrame, pd.DataFrame, str]:
     cid = s2["cash_for"][sid]
     cr = cash_returns(cid, cal, cfg)
     note = "-" if cr is not None else f"현금 계열 {cid} 보류 → A·B(현금 초과) 미산출, A0·B0·C 만 산출"
-    lab = build_labels(p, cal, s2["horizons"], s2["c_window"], s2["c_drawdown"], cr, last_data_date=dev_end())
+    lab = build_labels(p, cal, s2["horizons"], s2["c_window"], s2["c_drawdown"], cr, last_data_date=data_end())
     feat = build_features(sid, cfg)
     return lab, feat, note
 

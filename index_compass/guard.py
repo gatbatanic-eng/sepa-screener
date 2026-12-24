@@ -84,16 +84,21 @@ def install_open_guard() -> None:
         _installed = True
 
 
+def data_end() -> pd.Timestamp:
+    """지금 허용된 자료의 끝. 평소에는 dev_end_date, unseal(end=...) 안에서는 평가 종료일."""
+    return getattr(_state, "end", None) or dev_end()
+
+
 @contextmanager
-def unseal(reason: str):
-    """7단계 봉인 검증 전용. 사유를 반드시 남긴다."""
+def unseal(reason: str, end=None):
+    """7단계 봉인 검증 전용. 사유를 반드시 남긴다. end 를 주면 read_dev_csv 가 그 날까지 이어 읽는다."""
     if not reason or len(reason.strip()) < 5:
         raise ValueError("unseal 사유를 적어야 한다")
-    _state.unsealed = True
+    _state.unsealed, _state.end = True, (pd.Timestamp(end) if end is not None else None)
     try:
         yield
     finally:
-        _state.unsealed = False
+        _state.unsealed, _state.end = False, None
 
 
 def dev_file(name: str) -> Path:
@@ -108,4 +113,7 @@ def read_dev_csv(name: str) -> pd.DataFrame:
     df = pd.read_csv(dev_file(name), index_col=0, parse_dates=True)
     if len(df) and df.index.max() > dev_end():
         raise DevLeakError(f"{name}: 개발 파일에 {df.index.max().date()} 자료(> dev_end_date)")
+    if _unsealed() and getattr(_state, "end", None) is not None:
+        more = pd.read_csv(path_of("sealed") / f"{name}.csv", index_col=0, parse_dates=True)
+        df = pd.concat([df, more[more.index <= _state.end]])
     return df
