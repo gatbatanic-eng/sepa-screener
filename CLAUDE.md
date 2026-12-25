@@ -5,3 +5,4 @@
 - **Index Compass(지수별 비중 조절 연구, v2.2 지시서)**를 이어받으면 `index_compass/README.md`와 `index_compass/reports/stage1/REVIEW.md`, `index_compass/reports/stage2/REVIEW.md`, `index_compass/reports/stage3_5/REVIEW.md`를 먼저 읽는다. 원자료(`index_compass/data/`)는 커밋하지 않고, 1차는 봉인 검증 "제외"로 끝났다(`index_compass/reports/stage7/REVIEW.md`). 2023-01~2026-11 구간을 다른 모델로 다시 채점하지 않는다.
 - **공개 전략 비교(HAA·영구 포트폴리오·듀얼 모멘텀 등 8종)**를 이어받으면 `research/published_strategies/REPORT.md`와 `PREREG.md`를 먼저 읽는다. 2023년 이후 자료는 아직 열지 않았다.
 - **주도주 지도(일·주·월·분기·연 단위 주도 섹터·산업·종목)**를 이어받으면 `leaders/README.md`와 `leaders/PREREG.md`를 먼저 읽는다. 사용자는 자산배분이 아니라 주식 스크리너를 원한다. 2023년 이후 적중 여부는 채점하지 않았고, 2026-12-23부터 `leaders/history`에 쌓는 실전 기록만 채점한다. 저장된 기록은 고치지 않는다.
+- **전략 탐색(수익률·승률이 유의미한 주식 선별 규칙 찾기)**을 이어받으면 `research/strategy_search/REPORT.md`와 `PREREG.md`를 먼저 읽는다. 4라운드 300개 모두 탈락했고 2023년 이후는 열지 않았다. 새 자료 없이 라운드를 더하지 않는다.
