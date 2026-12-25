@@ -54,7 +54,9 @@ def candidates(end=END):
         t = table(f"10_Portfolios_Prior_{f}", "1963-07", end)
         for j, e in ((0, 0), (9, 4)): C[f"{x}{'하위' if e == 0 else '상위'}10%"] = (t.iloc[:, j], cost(x, 0), ("uni", x, e))
     for x, f in SZ.items():
-        t = table(f, "1963-07", end); assert t.shape[1] == 25, f
+        t = table(f, "1963-07", end)
+        if x == "NI" and t.shape[1] == 35: t = t.iloc[:, [7 * a + b for a in range(5) for b in (0, 3, 4, 5, 6)]]      # 크기마다 순매입(<0)·0·발행 5분위. 하위 끝은 순매입
+        assert t.shape[1] == 25, f
         for s in (1, 2, 3, 4):
             for e in (0, 4): C[f"크기{s+1}/5 x {x}{'하위' if e == 0 else '상위'}"] = (t.iloc[:, 5 * s + e], cost(x, s < 3), ("size", x, s, e))
     for (a, b), f in TWO.items():
