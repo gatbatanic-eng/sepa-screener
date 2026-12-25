@@ -1,0 +1,51 @@
+name: Industry Follow Record
+
+on:
+  schedule:
+    - cron: "23 3 1-6 * *"      # 매달 1~6일 12:23 KST. 지난달 말 종가가 확정된 뒤, 미국 장이 열리기 전
+  workflow_dispatch:
+  push:
+    branches: [master, claude/charming-lamport-5czbl2]
+    paths: ["industry_follow/**.py", ".github/workflows/industry_follow.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: industry-follow
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}      # 앞 실행이 방금 저장한 기록까지 받아 온다
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: 의존성 설치
+        run: pip install "pandas==3.0.5" numpy requests pytest
+      - name: 단위 테스트
+        run: python -m pytest industry_follow/tests -q
+      - name: 기록과 채점
+        run: |
+          python -m industry_follow.run
+          cat industry_follow/results/latest.md >> "$GITHUB_STEP_SUMMARY"
+      - name: 결과 커밋 & 푸시
+        if: github.ref_name == 'master'
+        env:
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -f industry_follow/history industry_follow/results
+          git diff --cached --quiet && { echo "바뀐 내용 없음"; exit 0; }
+          git commit -m "산업 따라가기 기록 갱신 ($(date -u +%Y-%m-%dT%H:%M:%SZ))"
+          for i in 1 2 3 4; do
+            git pull --rebase origin "$BRANCH" && git push origin "HEAD:$BRANCH" && exit 0
+            sleep $((i * 5))
+          done
+          exit 1
