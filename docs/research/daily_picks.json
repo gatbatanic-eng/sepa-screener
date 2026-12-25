@@ -1,34 +1,14 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-25T15:13:46.140888+00:00",
+ "generatedAt": "2026-12-25T23:24:23.959480+00:00",
  "latest": {
   "kr": {
    "market": "kr",
    "regime": "RED",
    "gate": "중립",
    "candidates": 81,
-   "suitable": 10,
+   "suitable": 6,
    "picks": [
-    {
-     "code": "068270",
-     "name": "셀트리온",
-     "market": "KOSPI",
-     "price": 212000.0,
-     "score": 2,
-     "strategies": {
-      "funnel": 9
-     },
-     "funnelRank": 9,
-     "entry": {
-      "riskPct": 5.04,
-      "riskSource": "SEPA",
-      "verdict": null,
-      "chase": [],
-      "liquidityOk": true,
-      "zone": "SETUP"
-     },
-     "reject": null
-    },
     {
      "code": "040910",
      "name": "아이씨디",
@@ -50,17 +30,17 @@
      "reject": null
     },
     {
-     "code": "093370",
-     "name": "후성",
-     "market": "KOSPI",
-     "price": 8600.0,
+     "code": "032580",
+     "name": "피델릭스",
+     "market": "KOSDAQ",
+     "price": 3700.0,
      "score": 2,
      "strategies": {
-      "funnel": 17
+      "funnel": 18
      },
-     "funnelRank": 17,
+     "funnelRank": 18,
      "entry": {
-      "riskPct": 1.51,
+      "riskPct": 6.49,
       "riskSource": "SEPA",
       "verdict": null,
       "chase": [],
@@ -68,10 +48,30 @@
       "zone": "SETUP"
      },
      "reject": null
+    },
+    {
+     "code": "234920",
+     "name": "자이글",
+     "market": "KOSDAQ",
+     "price": 5310.0,
+     "score": 2,
+     "strategies": {
+      "funnel": 41
+     },
+     "funnelRank": 41,
+     "entry": {
+      "riskPct": 0.98,
+      "riskSource": "기술적",
+      "verdict": null,
+      "chase": [],
+      "liquidityOk": null,
+      "zone": null
+     },
+     "reject": null
     }
    ],
    "rejectSummary": {
-    "손절폭 8% 초과": 67,
+    "손절폭 8% 초과": 71,
     "SEPA 진입 NO-GO": 2,
     "유동성 부족": 1,
     "손절폭 미확인": 1
@@ -83,12 +83,12 @@
     "150900": 12520.0,
     "007610": 3395.0,
     "136150": 7150.0,
-    "192820": 344000.0,
-    "028050": 71100.0,
     "089860": 58300.0,
+    "028050": 71100.0,
+    "092870": 64800.0,
+    "192820": 344000.0,
     "018260": 306000.0,
     "281820": 115000.0,
-    "092870": 64800.0,
     "484120": 16140.0,
     "079810": 3030.0,
     "234030": 2580.0,
@@ -137,7 +137,6 @@
     "382800": 4850.0,
     "489460": 19050.0,
     "356680": 27200.0,
-    "029460": 55800.0,
     "104700": 11100.0,
     "290550": 30000.0,
     "069510": 27650.0,
@@ -145,20 +144,21 @@
     "036710": 7480.0,
     "236200": 71400.0,
     "042510": 28350.0,
-    "089590": 9570.0,
     "203650": 3695.0,
     "012030": 2635.0,
     "263860": 75000.0,
-    "181710": 76900.0,
-    "010640": 5330.0,
     "005430": 111100.0,
-    "077500": 13780.0,
     "051160": 18280.0,
     "192440": 12810.0,
-    "051630": 6900.0,
+    "077500": 13780.0,
+    "029460": 55800.0,
     "052460": 9330.0,
+    "181710": 76900.0,
+    "089590": 9570.0,
+    "010640": 5330.0,
     "000700": 12850.0,
-    "136540": 27100.0
+    "136540": 27100.0,
+    "051630": 6900.0
    },
    "directComputed": [],
    "entryUnknown": 1,
@@ -169,57 +169,6 @@
     "maxPicks": 3
    },
    "picksV2": [
-    {
-     "code": "036570",
-     "name": "NC",
-     "market": "KOSPI",
-     "price": 183300.0,
-     "score": 2,
-     "strategies": {
-      "funnel": 33
-     },
-     "funnelRank": 33,
-     "entry": {
-      "riskPct": 7.26,
-      "riskSource": "SEPA",
-      "verdict": null,
-      "chase": [],
-      "liquidityOk": true,
-      "zone": "SETUP"
-     },
-     "v2": {
-      "score": 2,
-      "sector": "IT 서비스",
-      "sectorAdj": 1,
-      "marketAdj": -1
-     },
-     "why": [
-      {
-       "kind": "strategy",
-       "text": "실적 턴어라운드 33위 선정 (v1 점수 2)"
-      },
-      {
-       "kind": "entry",
-       "text": "손절폭 7.26%(SEPA), 추격·NO-GO·유동성 조건 통과"
-      },
-      {
-       "kind": "sector",
-       "text": "업종 IT 서비스 강세: 50일선 위 87%, 평균 RS 67, 18개 업종 중 2위 (점수 +1)"
-      },
-      {
-       "kind": "market",
-       "text": "시장 KOSPI RED (점수 -1)"
-      },
-      {
-       "kind": "consensus",
-       "text": "컨센서스(네이버, 12/25): 2026년 EPS 추정 19,146원 · 평균 목표가 321,750원 (현재가 대비 +76%) · 투자의견 평균 4.0/5 (참고, 점수 아님)"
-      },
-      {
-       "kind": "macro",
-       "text": "매크로 리스크오프 (VIX 14.8, 달러지수 106.1, 원/달러 1,333, 미 10년 5.02%) — 참고, 점수 아님"
-      }
-     ]
-    },
     {
      "code": "137310",
      "name": "에스디바이오센서",
@@ -241,8 +190,8 @@
      "v2": {
       "score": 2,
       "sector": "의료·정밀기기",
-      "sectorAdj": 1,
-      "marketAdj": -1
+      "sectorAdj": 0,
+      "marketAdj": 0
      },
      "why": [
       {
@@ -255,11 +204,7 @@
       },
       {
        "kind": "sector",
-       "text": "업종 의료·정밀기기 강세: 50일선 위 76%, 평균 RS 54, 18개 업종 중 5위 (점수 +1)"
-      },
-      {
-       "kind": "market",
-       "text": "시장 KOSPI RED (점수 -1)"
+       "text": "업종 의료·정밀기기 중간: 50일선 위 82%, 평균 RS 44, 12개 업종 중 6위 (점수 +0)"
       },
       {
        "kind": "macro",
@@ -302,11 +247,66 @@
       },
       {
        "kind": "sector",
-       "text": "업종 IT 서비스 강세: 50일선 위 87%, 평균 RS 67, 18개 업종 중 2위 (점수 +1)"
+       "text": "업종 IT 서비스 강세: 50일선 위 92%, 평균 RS 66, 12개 업종 중 2위 (점수 +1)"
       },
       {
        "kind": "market",
        "text": "시장 KOSDAQ RED (점수 -1)"
+      },
+      {
+       "kind": "macro",
+       "text": "매크로 리스크오프 (VIX 14.8, 달러지수 106.1, 원/달러 1,333, 미 10년 5.02%) — 참고, 점수 아님"
+      }
+     ]
+    },
+    {
+     "code": "074600",
+     "name": "원익QnC",
+     "market": "KOSDAQ",
+     "price": 23950.0,
+     "score": 2,
+     "strategies": {
+      "funnel": 45
+     },
+     "funnelRank": 45,
+     "entry": {
+      "riskPct": 2.86,
+      "riskSource": "SEPA",
+      "verdict": null,
+      "chase": [],
+      "liquidityOk": true,
+      "zone": "SETUP"
+     },
+     "v2": {
+      "score": 1,
+      "sector": "비금속",
+      "sectorAdj": 0,
+      "marketAdj": -1
+     },
+     "why": [
+      {
+       "kind": "strategy",
+       "text": "실적 턴어라운드 45위 선정 (v1 점수 2)"
+      },
+      {
+       "kind": "entry",
+       "text": "손절폭 2.86%(SEPA), 추격·NO-GO·유동성 조건 통과"
+      },
+      {
+       "kind": "sector",
+       "text": "업종 비금속: 세파 유니버스 종목이 5개 미만이라 강도를 계산하지 않음 (점수 0)"
+      },
+      {
+       "kind": "market",
+       "text": "시장 KOSDAQ RED (점수 -1)"
+      },
+      {
+       "kind": "sector",
+       "text": "오늘 업종 약세: 평균 -5.0%, 수급/거래대금 +2.4% (참고, 점수 아님)"
+      },
+      {
+       "kind": "consensus",
+       "text": "컨센서스(네이버, 12/25): 2026년 EPS 추정 2,870원 · 평균 목표가 38,500원 (현재가 대비 +61%) · 투자의견 평균 4.0/5 (참고, 점수 아님)"
       },
       {
        "kind": "macro",
@@ -365,7 +365,7 @@
       },
       {
        "kind": "sector",
-       "text": "업종 IT 서비스 강세: 50일선 위 87%, 평균 RS 67, 18개 업종 중 2위 (점수 +1)"
+       "text": "업종 IT 서비스 강세: 50일선 위 92%, 평균 RS 66, 12개 업종 중 2위 (점수 +1)"
       },
       {
        "kind": "market",
@@ -420,7 +420,7 @@
       },
       {
        "kind": "sector",
-       "text": "업종 IT 서비스 강세: 50일선 위 87%, 평균 RS 67, 18개 업종 중 2위 (점수 +1)"
+       "text": "업종 IT 서비스 강세: 50일선 위 92%, 평균 RS 66, 12개 업종 중 2위 (점수 +1)"
       },
       {
        "kind": "market",
@@ -434,34 +434,33 @@
      "weight": 0.29
     },
     {
-     "code": "028050",
-     "name": "삼성E&A",
+     "code": "018260",
+     "name": "삼성에스디에스",
      "market": "KOSPI",
-     "price": 71100.0,
+     "price": 306000.0,
      "score": 3,
      "strategies": {
       "sepa": [
        "TREND"
       ],
       "multifactor": [
-       "WATCH",
-       "CONTROL"
+       "WATCH"
       ]
      },
      "funnelRank": null,
      "entry": {
-      "riskPct": 13.42,
-      "riskSource": "SEPA",
-      "verdict": "NO-GO",
+      "riskPct": 46.82,
+      "riskSource": "기술적",
+      "verdict": null,
       "chase": [],
-      "liquidityOk": true,
-      "zone": "BREAKOUT_ZONE"
+      "liquidityOk": null,
+      "zone": null
      },
      "v2": {
-      "score": 3,
-      "sector": "일반서비스",
+      "score": 4,
+      "sector": "IT 서비스",
       "sectorAdj": 1,
-      "marketAdj": -1
+      "marketAdj": 0
      },
      "why": [
       {
@@ -470,34 +469,22 @@
       },
       {
        "kind": "entry",
-       "text": "손절폭 13.42%(SEPA) → 권고 비중 60% (8% 초과분은 8%÷손절폭으로 축소)"
-      },
-      {
-       "kind": "entry",
-       "text": "참고: SEPA NO-GO — 백테스트에서 이 필터는 성과를 개선하지 않았음(v3는 거르지 않고 비중으로 조절)"
+       "text": "손절폭 46.82%(기술적) → 권고 비중 17% (8% 초과분은 8%÷손절폭으로 축소)"
       },
       {
        "kind": "sector",
-       "text": "업종 일반서비스 강세: 50일선 위 76%, 평균 RS 50, 18개 업종 중 6위 (점수 +1)"
-      },
-      {
-       "kind": "market",
-       "text": "시장 KOSPI RED (점수 -1)"
-      },
-      {
-       "kind": "sector",
-       "text": "오늘 업종 약세: 평균 -2.1%, 수급/거래대금 -4.0% (참고, 점수 아님)"
+       "text": "업종 IT 서비스 강세: 50일선 위 92%, 평균 RS 66, 12개 업종 중 2위 (점수 +1)"
       },
       {
        "kind": "consensus",
-       "text": "컨센서스(네이버, 12/25): 2026년 EPS 추정 4,454원 · 평균 목표가 83,182원 (현재가 대비 +17%) · 투자의견 평균 4.0/5 (참고, 점수 아님)"
+       "text": "컨센서스(네이버, 12/25): 2026년 EPS 추정 8,646원 · 평균 목표가 301,200원 (현재가 대비 -2%) · 투자의견 평균 4.0/5 (참고, 점수 아님)"
       },
       {
        "kind": "macro",
        "text": "매크로 리스크오프 (VIX 14.8, 달러지수 106.1, 원/달러 1,333, 미 10년 5.02%) — 참고, 점수 아님"
       }
      ],
-     "weight": 0.6
+     "weight": 0.17
     }
    ],
    "v3": {
@@ -515,8 +502,7 @@
    },
    "context": {
     "regimes": {
-     "KOSDAQ": "RED",
-     "KOSPI": "RED"
+     "KOSDAQ": "RED"
     },
     "macro": {
      "label": "리스크오프",
@@ -540,183 +526,123 @@
     },
     "sectors": [
      {
-      "sector": "통신",
-      "n": 5,
-      "above50Pct": 100.0,
-      "avgRs": 56.9,
-      "strength": 78.4,
+      "sector": "운송장비·부품",
+      "n": 9,
+      "above50Pct": 88.9,
+      "avgRs": 76.3,
+      "strength": 82.6,
       "rank": 1,
-      "of": 18,
+      "of": 12,
       "adj": 1
      },
      {
       "sector": "IT 서비스",
-      "n": 63,
-      "above50Pct": 87.3,
-      "avgRs": 67.4,
-      "strength": 77.3,
+      "n": 51,
+      "above50Pct": 92.2,
+      "avgRs": 66.1,
+      "strength": 79.1,
       "rank": 2,
-      "of": 18,
+      "of": 12,
       "adj": 1
      },
      {
-      "sector": "운송·창고",
-      "n": 10,
-      "above50Pct": 80.0,
-      "avgRs": 65.0,
-      "strength": 72.5,
+      "sector": "오락·문화",
+      "n": 6,
+      "above50Pct": 83.3,
+      "avgRs": 51.9,
+      "strength": 67.6,
       "rank": 3,
-      "of": 18,
-      "adj": 1
-     },
-     {
-      "sector": "운송장비·부품",
-      "n": 25,
-      "above50Pct": 92.0,
-      "avgRs": 50.6,
-      "strength": 71.3,
-      "rank": 4,
-      "of": 18,
-      "adj": 1
-     },
-     {
-      "sector": "의료·정밀기기",
-      "n": 17,
-      "above50Pct": 76.5,
-      "avgRs": 54.3,
-      "strength": 65.4,
-      "rank": 5,
-      "of": 18,
-      "adj": 1
-     },
-     {
-      "sector": "일반서비스",
-      "n": 33,
-      "above50Pct": 75.8,
-      "avgRs": 49.9,
-      "strength": 62.8,
-      "rank": 6,
-      "of": 18,
+      "of": 12,
       "adj": 1
      },
      {
       "sector": "금융",
-      "n": 49,
-      "above50Pct": 73.5,
-      "avgRs": 51.8,
-      "strength": 62.6,
-      "rank": 7,
-      "of": 18,
-      "adj": 0
-     },
-     {
-      "sector": "보험",
       "n": 9,
-      "above50Pct": 66.7,
-      "avgRs": 56.5,
-      "strength": 61.6,
-      "rank": 8,
-      "of": 18,
-      "adj": 0
-     },
-     {
-      "sector": "건설",
-      "n": 9,
-      "above50Pct": 66.7,
-      "avgRs": 51.9,
-      "strength": 59.3,
-      "rank": 9,
-      "of": 18,
-      "adj": 0
+      "above50Pct": 77.8,
+      "avgRs": 53.4,
+      "strength": 65.6,
+      "rank": 4,
+      "of": 12,
+      "adj": 1
      },
      {
       "sector": "금속",
-      "n": 24,
+      "n": 12,
       "above50Pct": 75.0,
-      "avgRs": 43.3,
-      "strength": 59.2,
-      "rank": 10,
-      "of": 18,
+      "avgRs": 52.8,
+      "strength": 63.9,
+      "rank": 5,
+      "of": 12,
       "adj": 0
      },
      {
-      "sector": "증권",
-      "n": 6,
-      "above50Pct": 83.3,
-      "avgRs": 32.2,
-      "strength": 57.7,
-      "rank": 11,
-      "of": 18,
+      "sector": "의료·정밀기기",
+      "n": 11,
+      "above50Pct": 81.8,
+      "avgRs": 44.2,
+      "strength": 63.0,
+      "rank": 6,
+      "of": 12,
+      "adj": 0
+     },
+     {
+      "sector": "일반서비스",
+      "n": 25,
+      "above50Pct": 76.0,
+      "avgRs": 46.7,
+      "strength": 61.4,
+      "rank": 7,
+      "of": 12,
       "adj": 0
      },
      {
       "sector": "화학",
-      "n": 47,
-      "above50Pct": 61.7,
-      "avgRs": 48.8,
-      "strength": 55.2,
-      "rank": 12,
-      "of": 18,
+      "n": 17,
+      "above50Pct": 64.7,
+      "avgRs": 52.3,
+      "strength": 58.5,
+      "rank": 8,
+      "of": 12,
       "adj": 0
      },
      {
-      "sector": "기계·장비",
-      "n": 64,
-      "above50Pct": 59.4,
-      "avgRs": 48.2,
-      "strength": 53.8,
-      "rank": 13,
-      "of": 18,
-      "adj": -1
-     },
-     {
-      "sector": "오락·문화",
-      "n": 10,
-      "above50Pct": 60.0,
-      "avgRs": 46.0,
-      "strength": 53.0,
-      "rank": 14,
-      "of": 18,
-      "adj": -1
-     },
-     {
       "sector": "전기·전자",
-      "n": 108,
-      "above50Pct": 52.8,
-      "avgRs": 53.3,
-      "strength": 53.0,
-      "rank": 15,
-      "of": 18,
+      "n": 71,
+      "above50Pct": 53.5,
+      "avgRs": 55.2,
+      "strength": 54.3,
+      "rank": 9,
+      "of": 12,
+      "adj": -1
+     },
+     {
+      "sector": "기계·장비",
+      "n": 52,
+      "above50Pct": 55.8,
+      "avgRs": 49.6,
+      "strength": 52.7,
+      "rank": 10,
+      "of": 12,
       "adj": -1
      },
      {
       "sector": "유통",
-      "n": 22,
-      "above50Pct": 54.5,
-      "avgRs": 43.6,
-      "strength": 49.1,
-      "rank": 16,
-      "of": 18,
-      "adj": -1
-     },
-     {
-      "sector": "음식료·담배",
-      "n": 9,
-      "above50Pct": 55.6,
-      "avgRs": 42.5,
-      "strength": 49.0,
-      "rank": 17,
-      "of": 18,
+      "n": 6,
+      "above50Pct": 50.0,
+      "avgRs": 47.3,
+      "strength": 48.7,
+      "rank": 11,
+      "of": 12,
       "adj": -1
      },
      {
       "sector": "제약",
-      "n": 33,
-      "above50Pct": 60.6,
-      "avgRs": 36.6,
-      "strength": 48.6,
-      "rank": 18,
-      "of": 18,
+      "n": 23,
+      "above50Pct": 60.9,
+      "avgRs": 29.7,
+      "strength": 45.3,
+      "rank": 12,
+      "of": 12,
       "adj": -1
      }
     ]
