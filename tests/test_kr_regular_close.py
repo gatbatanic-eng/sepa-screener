@@ -71,6 +71,28 @@ class RegularCloseTest(unittest.TestCase):
         self.assertEqual(len(rc.parse_chart({"chart": {"result": [body]}})), 1)
         self.assertTrue(rc.parse_chart({"chart": {"result": None}}).empty)
 
+    def chart(self, **meta):       # 새벽 실행: 12-21 일봉은 비어 있고 확정가는 meta에만 있다
+        ts = lambda d: int(datetime.fromisoformat(d + "+09:00").timestamp())
+        meta["regularMarketTime"] = ts(meta["regularMarketTime"])
+        quote = {"open": [269500, None], "high": [278500, None], "low": [263500, None], "close": [272500, None]}
+        return {"chart": {"result": [{"timestamp": [ts("2026-12-18T09:00"), ts("2026-12-21T09:00")], "indicators": {"quote": [quote]}, "meta": meta}]}}
+
+    def test_final_price_is_used_without_day_high_low(self):
+        for extra in ({}, {"regularMarketDayHigh": 0, "regularMarketDayLow": 0}):
+            y = rc.parse_chart(self.chart(regularMarketTime="2026-12-21T15:30", regularMarketPrice=314000, **extra))
+            out = self.run_merge(y, now=datetime(2026, 12, 22, 3, 16, tzinfo=rc.KST))
+            self.assertEqual((str(out.index[-1].date()), out.Close.iloc[-1], out.attrs["krCloseBasis"]), ("2026-12-21", 314000, "regular"))
+            self.assertEqual((out.Open.iloc[-1], out.High.iloc[-1], out.Low.iloc[-1]), (273500, 320500, 273500))   # 고가·저가는 네이버 값을 쓴다
+
+    def test_clock_already_moved_to_next_morning(self):
+        y = rc.parse_chart(self.chart(regularMarketTime="2026-12-22T00:00", regularMarketPrice=314000, regularMarketDayHigh=1, regularMarketDayLow=1))
+        self.assertEqual((str(y.index[-1].date()), y.Close.iloc[-1], len(y)), ("2026-12-21", 314000, 2))
+        self.assertTrue(pd.isna(y.High.iloc[-1]))                             # 다음 날 고가·저가를 전날에 붙이지 않는다
+
+    def test_intraday_price_is_never_a_close(self):
+        self.assertEqual(len(rc.parse_chart(self.chart(regularMarketTime="2026-12-21T11:00", regularMarketPrice=314000))), 1)
+        self.assertEqual(len(rc.parse_chart(self.chart(regularMarketTime="2026-12-22T11:00", regularMarketPrice=314000))), 1)
+
     def test_index_us_and_old_frames_never_call_network(self):
         with mock.patch.object(rc, "fetch_yahoo", side_effect=AssertionError):
             for code in ("KS11", "AAPL", "US500"):

@@ -246,6 +246,16 @@ class RunTest(unittest.TestCase):
                 config.SIGNALS_DIR, config.OUTCOMES_DIR, _ = old
 
 
+class CollectTechnicalTest(unittest.TestCase):
+    def test_records_this_run_not_the_published_previous_one(self):
+        # 화면 파일(docs/technical/data)은 이 단계 뒤에 갱신된다. 이번 실행이 막 만든 output을 읽어야 한다.
+        from unittest import mock
+        from ledger import collect_technical
+        with mock.patch("sys.argv", ["x", "--market", "KR"]), mock.patch.object(adapters, "ingest_technical", return_value=1) as ingest:
+            collect_technical.main()
+        self.assertEqual(ingest.call_args.args[1], config.ROOT / "technical_signals" / "output" / "latest_kr.json")
+
+
 class DateCorrectionTest(unittest.TestCase):
     def test_correction_moves_date_keeps_original_and_drops_duplicate(self):
         from ledger.store import read_gz, write_immutable_gz, write_json

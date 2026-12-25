@@ -48,7 +48,8 @@ def _session():
 
 
 def parse_chart(payload: dict) -> pd.DataFrame:
-    """야후 차트 응답 → 정규장 일봉. 마지막 거래일 봉이 비어 있으면 현재가 정보(meta)로 채운다."""
+    """야후 차트 응답 → 정규장 일봉. 마지막 거래일 봉이 비어 있으면 현재가 정보(meta)로 채운다.
+    확정 가격만 있으면 채운다. 고가·저가까지 있어야 채우던 때(2026-12-22·23 새벽)에는 거의 모든 종목의 마지막 날이 버려졌다."""
     row = ((payload.get("chart") or {}).get("result") or [{}])[0] or {}
     quote = ((row.get("indicators") or {}).get("quote") or [{}])[0] or {}
     stamps = row.get("timestamp") or []
@@ -59,12 +60,25 @@ def parse_chart(payload: dict) -> pd.DataFrame:
     meta = row.get("meta") or {}
     seen, price = meta.get("regularMarketTime"), meta.get("regularMarketPrice")
     if seen and price:
-        at = datetime.fromtimestamp(seen, KST)
-        last = pd.Timestamp(at.date())
-        hi, lo = meta.get("regularMarketDayHigh"), meta.get("regularMarketDayLow")
-        if last not in frame.index and (at.hour, at.minute) >= (15, 20) and hi and lo:
-            frame.loc[last] = [float("nan"), float(hi), float(lo), float(price)]
+        at, nan = datetime.fromtimestamp(seen, KST), float("nan")
+        last, hi, lo = pd.Timestamp(at.date()), meta.get("regularMarketDayHigh") or nan, meta.get("regularMarketDayLow") or nan
+        if (at.hour, at.minute) < (9, 0):          # 시각이 다음 거래일 새벽으로 넘어갔으면 가격은 직전 거래일 종가다. 고가·저가는 어느 날 것인지 몰라 쓰지 않는다
+            past = [day(s) for s in stamps if day(s) < last]
+            last, hi, lo = (max(past) if past else None), nan, nan
+        elif (at.hour, at.minute) < (15, 20):      # 장중 가격은 종가가 아니다
+            last = None
+        if last is not None and last not in frame.index:
+            frame.loc[last] = [nan, float(hi), float(lo), float(price)]
     return frame.sort_index()
+
+
+def _meta_note(payload: dict) -> str:
+    """마지막 봉을 버렸을 때 원인을 알 수 있게 남기는 야후 응답 요약."""
+    row = payload["chart"]["result"][0]
+    meta, quote = row.get("meta") or {}, ((row.get("indicators") or {}).get("quote") or [{}])[0] or {}
+    tail = lambda values: (values or [])[-2:]
+    return (f"일봉시각={tail(row.get('timestamp'))} 종가={tail(quote.get('close'))} "
+            + " ".join(f"{k[13:]}={meta.get(k)}" for k in ("regularMarketTime", "regularMarketPrice", "regularMarketDayHigh", "regularMarketDayLow")))
 
 
 def fetch_yahoo(code: str, market: str | None = None) -> pd.DataFrame:
@@ -78,9 +92,11 @@ def fetch_yahoo(code: str, market: str | None = None) -> pd.DataFrame:
                 if response.status_code == 404:
                     break
                 response.raise_for_status()
-                frame = parse_chart(response.json())
+                payload = response.json()
+                frame = parse_chart(payload)
                 if len(frame) > len(best):
                     best = frame
+                    best.attrs["meta"] = _meta_note(payload)
                 break
             except Exception as exc:  # noqa: BLE001 - 종목 하나의 실패가 전체를 멈추지 않게 한다
                 logger.info("[%s] 야후 정규장 시세 실패(%d/3): %s", code, attempt + 1, exc)
@@ -119,6 +135,8 @@ def merge_regular(frame: pd.DataFrame, yahoo: pd.DataFrame, code: str, now: date
                 new["Open"] = old["Open"]
             elif old["Open"] > 0 and abs(new["Open"] / old["Open"] - 1) > 1e-3:      # 수정주가 배율이 다르면 네이버 배율로 맞춘다
                 new = new * (old["Open"] / new["Open"])
+            for k in ("High", "Low"):                       # 야후에 없으면 네이버 값(애프터마켓이 섞일 수 있다)
+                new[k] = old[k] if pd.isna(new[k]) else new[k]
             new["High"], new["Low"] = max(new), min(new)
             out.iloc[pos, [out.columns.get_loc(c) for c in OHLC]] = new.to_numpy()
             basis = "regular"
@@ -151,7 +169,8 @@ def regular_close(frame: pd.DataFrame, code: str, market: str | None = None) -> 
         return frame
     if pd.Timestamp(frame.index.max()).tz_localize(None) < AFTER_MARKET_START:
         return frame
-    out = merge_regular(frame, fetch_yahoo(str(code), market), str(code))
+    yahoo = fetch_yahoo(str(code), market)
+    out = merge_regular(frame, yahoo, str(code))
     if out.attrs["krCloseBasis"] == "dropped":
-        logger.warning("[%s] 정규장 종가 미확정 — 마지막 봉을 쓰지 않음", code)
+        logger.warning("[%s] 정규장 종가 미확정 — 마지막 봉을 쓰지 않음 (네이버 마지막 %s, 야후 %s)", code, frame.index.max(), yahoo.attrs.get("meta"))
     return out
