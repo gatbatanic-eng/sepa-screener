@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>아침 시황판</title>
+<meta name="claude:search" content="평일 아침에 보는 주식 시황 한 화면. 새로 움직이는 테마, 간밤 미국 업종, 이미 뜬 테마의 상태, 오늘 확인할 것과 지금까지 성적을 막대와 점 그림으로 보여 준다. 모닝 브리핑, 테마 시황판.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#14161a);--ink:light-dark(#15171c,#eef0f3);--soft:light-dark(#5b616c,#a4abb7);--line:light-dark(#dfe2e7,#30343c);--hero:light-dark(#ffe45c,#3a3312);--heroink:light-dark(#17150a,#fff3b8);--herosoft:light-dark(#5a5120,#d3c88c);--up:light-dark(#d0202e,#ff7b80);--dn:light-dark(#1d5fd0,#7fb0ff);--tint:light-dark(#f3f4f6,#1f2228)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR","Apple SD Gothic Neo","Noto Sans KR",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}em{font-style:normal}
+.hero{background:var(--hero);color:var(--heroink);padding:22px max(20px,calc(50vw - 420px)) 26px}
+main{padding:0 max(20px,calc(50vw - 420px)) 48px}
+h1{font-size:clamp(27px,6.6vw,42px);line-height:1.25;letter-spacing:-.02em;margin:6px 0 10px;text-wrap:balance}
+h2{font-size:21px;line-height:1.3;margin-bottom:14px}h3{font-size:17px;line-height:1.35}
+.hero h2{font-size:17px;margin:24px 0 12px}
+.date{font-size:14px;font-weight:500}.note{font-size:13px;color:var(--soft);margin-top:10px}.hero .note{color:var(--herosoft)}
+section{padding:32px 0 0}section+section{margin-top:32px;border-top:1px solid var(--line)}section>p{margin:12px 0}
+.up{color:var(--up)}.dn{color:var(--dn)}
+.move{background:linear-gradient(var(--heroink),var(--heroink)) 50% 0/1px 100% no-repeat;display:grid;gap:20px}
+.move h3,.move p{position:relative}.move h3 {width:fit-content;background:var(--hero);padding-right:8px}
+.track{position:relative;height:26px}.track>*{position:absolute;top:50%}
+.track u{height:4px;margin-top:-2px;background:var(--heroink)}
+.track s,.track b{width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;border:3px solid var(--heroink);background:var(--hero)}
+.track b{background:var(--heroink);width:22px;height:22px;margin:-11px 0 0 -11px}
+.move p{display:flex;justify-content:space-between;font-size:15px}.move span,.move strong{background:var(--hero);padding-inline:2px}
+.axis{display:flex;justify-content:space-between;font-size:13px;margin-top:14px;color:var(--herosoft)}
+.mk{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 20px}.mk li{font-size:14px;color:var(--soft)}.mk strong{display:block;font-size:21px;line-height:1.3;color:var(--ink)}.mk em{font-weight:500}
+.rows li{display:grid;grid-template-columns:minmax(0,8.5em) 1fr 5em;gap:10px;align-items:center;padding:7px 0}.rows em{text-align:right;font-weight:700}
+.two .rows li{grid-template-columns:1fr auto}
+.bar{position:relative;height:16px;background:linear-gradient(var(--soft),var(--soft)) 50% 0/1px 100% no-repeat}.bar b{position:absolute;top:0;bottom:0;background:currentColor;min-width:2px}
+.hot li{grid-template-columns:1fr auto;gap:8px 12px;padding:14px 0}.hot div{display:flex;flex-wrap:wrap;gap:0 10px;align-items:baseline}.hot em{font-size:18px}.full{grid-column:1/-1;height:12px;background:var(--tint)}.full b{display:block;height:100%;min-width:3px;background:currentColor}.hot li+li{border-top:1px solid var(--line)}.hot p{grid-column:1/-1;font-size:15px}
+.st{display:inline-block;font-size:14px;font-weight:700}.st::before{content:"– "}.st[data-s="계속"]::before{content:"▲ "}.st[data-s="식는 중"]::before,.st[data-s="힘 빠짐"]::before{content:"▼ "}.st[data-s="거래만 과열"]::before{content:"! "}
+.cards{display:grid;gap:14px}article{background:var(--tint);border-radius:10px;padding:18px 16px}article p{margin-top:8px}
+article header{display:flex;justify-content:space-between;align-items:baseline;gap:12px}article header h3{font-size:19px}.conf{font-size:14px;color:var(--soft);flex:none}
+.won{font-size:32px;font-weight:700;line-height:1.2}.won small{display:block;font-size:14px;font-weight:400;color:var(--soft);line-height:1.5;margin-top:2px}
+.flag{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.flag li{font-size:13px;border:1px solid var(--soft);border-radius:4px;padding:2px 8px}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:15px}th,td{padding:8px 0;border-top:1px solid var(--line);text-align:right;vertical-align:top}th{text-align:left;font-weight:500;padding-right:8px}thead th,thead td{font-size:13px;color:var(--soft);font-weight:400;border:0;padding:4px 0}td,thead td{padding-left:12px;white-space:nowrap}
+article table{font-size:14px}article tbody td{width:5.4em}
+.ok strong,.no strong{display:inline-block;width:4.4em}.ok,.no{display:grid;grid-template-columns:4.6em 1fr}
+.list li{display:grid;grid-template-columns:5.6em 1fr;gap:10px;padding:9px 0}.list li+li{border-top:1px solid var(--line)}.list small{display:block;color:var(--soft);font-size:13px}
+footer{margin-top:36px;font-size:14px;color:var(--soft)}summary{cursor:pointer;min-height:44px;display:flex;align-items:center}footer li{padding:5px 0}a{color:inherit}
+@media(min-width:680px){.mk{grid-template-columns:repeat(4,1fr)}.two{display:grid;grid-template-columns:1fr 1fr;gap:32px}.rows:not(.hot)>li{grid-template-columns:12em 1fr 6em}.two .rows>li{grid-template-columns:1fr auto!important}}
+</style></head><body>
+<!--BODY-->
+</body></html>
