@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>시장상황 · 주도 섹터 · 주도 종목</title>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f5f6f8,#0f1115);--card:light-dark(#fff,#171a21);--line:light-dark(#dfe2e8,#2d323d);--ink:light-dark(#16191f,#eceef3);--dim:light-dark(#5c6472,#a2aab9);--accent:light-dark(#1f57d6,#4f7fe8);--up:light-dark(#cf2222,#ff7a76);--down:light-dark(#1a56db,#7fb0ff);--soft:light-dark(#e9ecf2,#232833);--good:light-dark(#0f6b3e,#74d79a);--goodbg:light-dark(#e2f5ea,#12331f);--bad:light-dark(#ab1f16,#ffa29b);--badbg:light-dark(#fdeceb,#3b1816)}
+:root{color-scheme:light dark;--bg:light-dark(#f5f6f8,#0f1115);--card:light-dark(#fff,#171a21);--line:light-dark(#dfe2e8,#2d323d);--ink:light-dark(#16191f,#eceef3);--dim:light-dark(#5c6472,#a2aab9);--accent:light-dark(#1f57d6,#4f7fe8);--up:light-dark(#cf2222,#ff7a76);--down:light-dark(#1a56db,#7fb0ff);--soft:light-dark(#e9ecf2,#232833);--mid:light-dark(#efefef,#2b2e35);--hot:light-dark(#d03b3b,#e66767);--cold:light-dark(#2a78d6,#3987e5);--good:light-dark(#0f6b3e,#74d79a);--goodbg:light-dark(#e2f5ea,#12331f);--bad:light-dark(#ab1f16,#ffa29b);--badbg:light-dark(#fdeceb,#3b1816)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
 .wrap{max-width:1000px;margin:0 auto;padding:10px 16px 48px}
@@ -24,15 +24,18 @@ section{background:var(--card);border:1px solid var(--line);border-radius:14px;p
 #market.bull{background:var(--goodbg);border-color:transparent}#market.bull h1{color:var(--good)}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}.facts b{display:block;font-size:20px;line-height:1.25}.facts span{font-size:13px}
 details{margin-top:12px;font-size:14px}summary{cursor:pointer;font-weight:600;padding:4px 0}details ul{margin:6px 0;padding-left:18px}details li{margin:4px 0}
-.sec{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) 66px;gap:10px;align-items:center;width:100%;min-height:44px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;padding:4px 6px}
-.sec:last-child,.st:last-child{border-bottom:0}.sec[aria-pressed=true]{background:var(--soft);border-radius:8px}
-.sec b,.st b{font-weight:700}.trk{height:12px;background:var(--soft);border-radius:4px;overflow:hidden}.trk i{display:block;height:100%;background:var(--accent)}.r{text-align:right;font-weight:700}
+.r{text-align:right;font-weight:700}.st b{font-weight:700}.st:last-child{border-bottom:0}
+#pd{margin-bottom:14px}#pd button{flex:1}
+.top3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}.top3 button{border:1px solid var(--line);background:none;border-radius:12px;padding:10px;text-align:left;vertical-align:top;display:flex;flex-direction:column}.top3 button[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}.top3 b{line-height:1.25}.top3 strong{font-size:20px;margin:4px 0 2px}.top3 small{color:var(--dim);font-size:12px}
+.hm{display:grid;gap:2px;margin-top:10px}.hm button{border:0;padding:0;min-height:32px;border-radius:3px;font-size:11px}.hm .nm{background:none;text-align:left;font-size:13px;font-weight:600;padding-right:4px;line-height:1.15}.hm .nm[aria-pressed=true]{color:var(--accent)}.hm .hd{background:none;font-size:11px;color:var(--dim);line-height:1.2;border-radius:6px}.hm .hd.on{background:var(--ink);color:var(--card);font-weight:700}.hm .c.on{outline:2px solid var(--ink);outline-offset:-1px}.hm .c{color:var(--ink);font-weight:800;font-size:13px}.hm .c.k{color:#fff}
+.lg{display:flex;gap:6px;align-items:center;margin:10px 0;font-size:12px;color:var(--dim);flex-wrap:wrap}.lg i{width:16px;height:12px;border-radius:2px}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--card);padding:6px 9px;border-radius:7px;font-size:13px;display:none;z-index:9;max-width:220px}
 .st{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 6px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
 .st:hover b{text-decoration:underline}.st small{display:block;color:var(--dim);font-size:13px}.st .r small{font-weight:400}
 .chip{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:0 7px;white-space:nowrap;background:var(--goodbg);color:var(--good)}
 .pill{min-height:38px;border:1px solid var(--line);background:none;border-radius:999px;padding:0 14px;font-size:14px;font-weight:600}.pill[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
 .empty{padding:14px 6px;color:var(--dim)}
-@media(min-width:820px){.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:14px;align-items:start}}
+@media(min-width:820px){.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-areas:"a b" "c b";grid-template-rows:auto 1fr;gap:14px;align-items:start}.two section{margin:0}#boxSec{grid-area:a}#boxSt{grid-area:b}#boxFlow{grid-area:c}}
 </style>
 </head>
 <body>
@@ -40,15 +43,17 @@ details{margin-top:12px;font-size:14px}summary{cursor:pointer;font-weight:600;pa
 <nav id="gc-nav" data-page="home"></nav><script src="nav.js"></script>
 <div class="top"><span class="dim" id="when">불러오는 중</span><div class="seg" role="group" aria-label="시장 고르기"><button data-m="kr">한국</button><button data-m="us">미국</button></div></div>
 <section id="market"></section>
+<div class="seg" id="pd" role="group" aria-label="기간 고르기"><button data-p="d">오늘</button><button data-p="w">1주</button><button data-p="m">1개월</button></div>
 <div class="two">
-<section><div class="sh"><h2>주도 섹터</h2><a id="secAll" href="leaders/">전체 보기 →</a></div><p class="dim" id="secNote"></p><div id="secs"></div></section>
-<section><div class="sh"><h2 id="stTitle">주도 종목</h2><a id="stAll" href="leaders/">전체 보기 →</a></div>
-<p class="dim">5개 기간(하루·1주·1개월·3개월·1년) 중 상위 20%에 든 개수순. 오른쪽은 최근 1개월 등락.</p>
+<section id="boxSec"><div class="sh"><h2 id="secTitle">오늘 주도 섹터</h2><a id="secAll" href="leaders/">전체 보기 →</a></div><p class="dim">소속 종목 평균 등락. 누르면 그 섹터 종목만 보여요.</p><div class="top3" id="secs"></div></section>
+<section id="boxSt"><h2 id="stTitle">오늘 주도 종목</h2><p class="dim" id="stNote"></p>
 <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px"><button class="pill" id="sepa">SEPA 통과만</button><button class="pill" id="clear" hidden></button></div>
 <div id="stocks"></div><button class="pill" id="more" style="margin-top:10px">더 보기</button></section>
+<section id="boxFlow"><h2>날짜별 섹터 흐름</h2><p class="dim">빨강은 오른 날, 파랑은 내린 날. 숫자는 그날 1~3위. 날짜를 누르면 섹터와 종목이 그날로 바뀌어요.</p><div id="flow"></div><button class="pill" id="allSec"></button></section>
 </div>
-<p class="dim">지금 강한 종목이지 매수 신호가 아니에요. 과거 자료로 검증했을 때 종목의 강세가 계속된다는 근거는 없었고, 한국은 단기 급등 뒤 되돌림이 많았어요.</p>
+<p class="dim" style="margin-top:14px">많이 오른 순서이지 매수 신호가 아니에요. 과거 자료로 검증했을 때 종목의 강세가 계속된다는 근거는 없었고, 한국은 단기 급등 뒤 되돌림이 많았어요.</p>
 </div>
+<div id="tip" aria-hidden="true"></div>
 <script>
 (() => {
 const $ = i => document.getElementById(i), esc = s => String(s ?? "").replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
@@ -56,7 +61,7 @@ const sg = (v, d = 1) => v == null ? "–" : (v > 0 ? "+" : v < 0 ? "−" : "") 
 const NAME = { kr: "한국", us: "미국" }, SEG = { KOSPI: "코스피", KOSDAQ: "코스닥", US: "미국" };
 const REG = { GREEN: "정상", YELLOW: "축소", RED: "방어", RECOVERY: "회복 초기" };
 const days = d => (Date.now() - Date.parse(d)) / 864e5, md = d => { const [, m, x] = d.split("-"); return `${+m}월 ${+x}일`; };
-let T = null, X = null, L = null, S = { m: "kr", sec: null, sepa: false, n: 10 };
+let T = null, X = null, L = null, S = { m: "kr", p: "d", i: null, sec: null, sepa: false, n: 5, all: false };
 try { const m = localStorage.homeMarket; if (NAME[m]) S.m = m; } catch (e) {}
 
 function market() {
@@ -79,38 +84,76 @@ function market() {
 }
 const sgn = v => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v);
 
+const WD = d => "일월화수목금토"[new Date(d + "T00:00Z").getUTCDay()], sh = d => `${+d.slice(5, 7)}/${+d.slice(8)}(${WD(d)})`;
+// 기간 이름, 종목 행에서 등락이 있는 칸, 주도주 지도 주소의 기간
+const PD = { d: ["오늘", 4, "일"], w: ["최근 1주", 5, "주"], m: ["최근 1개월", 6, "월"] };
+const STRONG = { kr: 4, us: 2.5 };          // 색이 가장 진해지는 하루 등락(%)
+const shade = x => x == null ? "none" : `color-mix(in oklab,var(--${x > 0 ? "hot" : "cold"}) ${Math.round(Math.min(1, Math.abs(x) / STRONG[S.m]) * 100)}%,var(--mid))`;
+
 function lists() {
-  const v = L && L.markets[S.m], q = "leaders/?m=" + encodeURIComponent(NAME[S.m]) + "&p=" + encodeURIComponent("월");
-  $("secAll").href = q; $("stAll").href = q + "&s=1";
-  if (!v) { $("secNote").textContent = ""; $("secs").innerHTML = $("stocks").innerHTML = '<p class="empty">자료를 불러오지 못했어요.</p>'; $("more").hidden = true; return; }
-  const top = v.sectors.slice(0, 5), mx = Math.max(...top.map(s => s[1]), 1e-9);
-  $("secNote").textContent = "최근 1개월 소속 종목 평균. 누르면 그 섹터 종목만 보여요.";
-  $("secs").innerHTML = top.map(s => `<button class="sec" data-sec="${esc(s[0])}" aria-pressed="${s[0] === S.sec}"><span><b>${esc(s[0])}</b> <span class="dim">${s[2]}종목</span></span><span class="trk"><i style="width:${Math.max(0, s[1] / mx * 100)}%"></i></span><span class="r n ${cl(s[1])}">${sg(s[1] * 100)}</span></button>`).join("");
-  const pass = T && T.markets[S.m] ? new Set(T.markets[S.m].stocks.map(s => s.code)) : null;
+  const v = L && L.markets && L.markets[S.m], ok = v && v.dates && v.now;
+  $("pd").hidden = $("boxFlow").hidden = !ok;
+  if (!ok) { $("secs").innerHTML = ""; $("stocks").innerHTML = '<p class="empty">자료를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.</p>'; $("more").hidden = $("sepa").hidden = $("clear").hidden = true; return; }
+  const last = v.dates.length - 1, i = S.i == null ? last : S.i, today = i === last, names = Object.keys(v.sectors);
+  const [label0, col, unit] = PD[S.p], label = S.p === "d" && !today ? sh(v.dates[i]) : label0;
+  const by = f => names.filter(k => f(k) != null).sort((a, b) => f(b) - f(a));
+  const ranks = v.dates.map((_, j) => by(k => v.sectors[k].d[j])), cnt = k => ranks.filter(r => r.indexOf(k) >= 0 && r.indexOf(k) < 3).length;
+  const val = k => S.p === "d" ? v.sectors[k].d[i] : v.sectors[k][S.p], top = by(val).slice(0, 3);
+  const q = `leaders/?m=${encodeURIComponent(NAME[S.m])}&p=${encodeURIComponent(unit)}`;
+  document.querySelectorAll("#pd [data-p]").forEach(b => b.setAttribute("aria-pressed", b.dataset.p === S.p));
+  document.querySelector('#pd [data-p="d"]').textContent = today ? "오늘" : sh(v.dates[i]);
+  $("secAll").href = q; $("secAll").hidden = S.p === "d" && !today;
+  $("secTitle").textContent = `${label} 주도 섹터`;
+  $("secs").innerHTML = top.map(k => `<button data-sec="${esc(k)}" aria-pressed="${k === S.sec}"><b>${esc(k)}</b><strong class="n ${cl(val(k))}">${sg(val(k))}</strong><small>${v.dates.length}일 중 ${cnt(k)}일<br>3위 안</small></button>`).join("");
+
+  const past = S.p === "d" && !today, pass = !past && T && T.markets[S.m] ? new Set(T.markets[S.m].stocks.map(s => s.code)) : null;
   $("sepa").hidden = !pass; $("sepa").setAttribute("aria-pressed", S.sepa);
   $("clear").hidden = !S.sec; $("clear").textContent = `${S.sec} ✕`; $("clear").setAttribute("aria-label", `${S.sec} 섹터 선택 해제`);
-  $("stTitle").textContent = S.sec ? `${S.sec} 강한 종목` : "주도 종목";
-  let r = v.stocks.filter(s => S.sec ? s.sector === S.sec : s.periods >= 4);
-  if (S.sepa && pass) r = r.filter(s => pass.has(s.code));
-  $("stocks").innerHTML = r.slice(0, S.n).map((s, i) => `<a class="st" target="_blank" rel="noopener noreferrer" href="${S.m === "kr" ? "https://finance.naver.com/item/main.naver?code=" : "https://finance.yahoo.com/quote/"}${encodeURIComponent(s.code)}"><span class="dim n">${i + 1}</span><span><b>${esc(s.name)}</b>${pass && pass.has(s.code) ? ' <span class="chip">SEPA 통과</span>' : ""}<small>${esc(s.industry)}</small></span><span class="r n"><span class="${cl(s.month)}">${s.month == null ? "–" : sg(s.month * 100)}</span><small>${s.periods}/5 기간</small></span></a>`).join("") || '<p class="empty">조건에 맞는 종목이 없어요.</p>';
+  $("stTitle").textContent = `${label} ${S.sec ? S.sec + " " : ""}주도 종목`;
+  $("stNote").textContent = `많이 오른 순서. ${past ? "그날" : "최근 마감일"} 거래대금 ${S.m === "kr" ? "50억원" : "5천만 달러"} 이상만.`;
+  let r = (past ? v.days[v.dates[i]] || [] : v.now).filter(x => x[col] != null && (!S.sec || x[2] === S.sec)).sort((a, b) => b[col] - a[col]);
+  if (past) r = r.slice(0, S.sec ? 5 : 10);          // 지난 날짜는 전체 상위 10개, 섹터별 상위 5개만 저장돼 있다
+  if (S.sepa && pass) r = r.filter(x => pass.has(x[0]));
+  $("stocks").innerHTML = r.slice(0, S.n).map((x, j) => `<a class="st" target="_blank" rel="noopener noreferrer" href="${S.m === "kr" ? "https://finance.naver.com/item/main.naver?code=" : "https://finance.yahoo.com/quote/"}${encodeURIComponent(x[0])}"><span class="dim n">${j + 1}</span><span><b>${esc(x[1])}</b>${pass && pass.has(x[0]) ? ' <span class="chip">SEPA 통과</span>' : ""}<small>${esc(x[2])} · 거래대금 ${S.m === "kr" ? x[7].toLocaleString() + "억" : "$" + x[7].toLocaleString() + "M"}</small></span><span class="r n"><span class="${cl(x[col])}">${sg(x[col])}</span><small>${S.p === "m" ? "하루 " + sg(x[4]) : "1개월 " + sg(x[6])}</small></span></a>`).join("") || '<p class="empty">조건에 맞는 종목이 없어요.</p>';
   $("more").hidden = r.length <= S.n;
+
+  // 3위 안에 자주 든 순서로 12개. 지금 고른 화면의 1~3위와 누른 섹터는 밀려나도 넣는다.
+  const order = names.filter(k => v.sectors[k].d.some(x => x != null)).sort((a, b) => cnt(b) - cnt(a) || (v.sectors[b].m ?? -999) - (v.sectors[a].m ?? -999));
+  const show = S.all ? order : order.filter((k, j) => j < 12 || top.includes(k) || k === S.sec);
+  $("flow").innerHTML = `<div class="hm" style="grid-template-columns:minmax(74px,1.6fr) repeat(${v.dates.length},minmax(0,1fr))"><span></span>` +
+    v.dates.map((d, j) => `<button class="hd ${S.p === "d" && j === i ? "on" : ""}" data-i="${j}" aria-label="${sh(d)} 보기">${+d.slice(8)}<br>${WD(d)}</button>`).join("") +
+    show.map(k => `<button class="nm" data-sec="${esc(k)}" aria-pressed="${k === S.sec}">${esc(k)}</button>` + v.dates.map((d, j) => {
+      const x = v.sectors[k].d[j], n = ranks[j].indexOf(k) + 1, t = `${k} ${sh(d)}: ${x == null ? "자료 없음" : sg(x) + ", " + n + "위"}`;
+      return `<button class="c n ${S.p === "d" && j === i ? "on" : ""} ${Math.abs(x) > STRONG[S.m] * .7 ? "k" : ""}" tabindex="-1" data-i="${j}" data-tip="${esc(t)}" aria-label="${esc(t)}" style="background:${shade(x)}">${n && n <= 3 ? n : ""}</button>`; }).join("")).join("") +
+    `</div><div class="lg"><i style="background:${shade(-9)}"></i>−${STRONG[S.m]}%<i style="background:${shade(0)}"></i>0<i style="background:${shade(9)}"></i>+${STRONG[S.m]}% · 3위 안에 자주 든 순서</div>`;
+  $("allSec").hidden = order.length <= 12; $("allSec").textContent = S.all ? "줄여서 보기" : `섹터 ${order.length}개 모두 보기`;
 }
 function draw() {
-  document.querySelectorAll(".seg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.m === S.m));
-  const a = T && T.markets[S.m] && T.markets[S.m].session, b = L && L.markets[S.m] && L.markets[S.m].date;
+  document.querySelectorAll(".seg [data-m]").forEach(b => b.setAttribute("aria-pressed", b.dataset.m === S.m));
+  const a = T && T.markets[S.m] && T.markets[S.m].session, b = L && L.markets && L.markets[S.m] && L.markets[S.m].date;
   const t = a && b && a !== b ? `시장 ${md(a)} · 종목 ${md(b)} 마감` : a || b ? `${md(a || b)} 마감 기준` : "";
   $("when").textContent = t + ([a, b].some(d => d && days(d) > 6) ? " · 갱신이 늦어지고 있어요" : "");
   market(); lists();
 }
 document.addEventListener("click", e => {
-  const m = e.target.closest("[data-m]"), s = e.target.closest("[data-sec]");
-  if (m) { S = { ...S, m: m.dataset.m, sec: null, n: 10 }; try { localStorage.homeMarket = S.m; } catch (x) {} draw(); }
-  else if (s) { const v = s.dataset.sec, y = S.sec === v ? null : v; S.sec = y; S.n = 10; lists(); [...document.querySelectorAll("[data-sec]")].find(b => b.dataset.sec === v)?.focus({ preventScroll: true });
-    const box = $("stTitle").closest("section"); if (y && box.getBoundingClientRect().top > innerHeight * 0.5) box.scrollIntoView({ block: "start" }); }
+  const m = e.target.closest("[data-m]"), s = e.target.closest("[data-sec]"), p = e.target.closest("[data-p]"), c = e.target.closest("[data-i]");
+  if (m) { S = { ...S, m: m.dataset.m, i: null, sec: null, n: 5, all: false }; try { localStorage.homeMarket = S.m; } catch (x) {} draw(); }
+  else if (s) { const v = s.dataset.sec, y = S.sec === v ? null : v, id = s.closest("#flow") ? "#flow" : "#secs"; S.sec = y; S.n = 5; lists(); refocus(id, "sec", v); if (y) reveal("boxSt"); }
+  else if (p) { if (p.dataset.p === "d" && S.p === "d") S.i = null; S.p = p.dataset.p; S.n = 5; lists(); }
+  else if (c) { S.i = +c.dataset.i; S.p = "d"; S.n = 5; lists(); refocus("#flow", "i", c.dataset.i); reveal("pd"); }
 });
-$("sepa").onclick = () => { S.sepa = !S.sepa; S.n = 10; lists(); };
-$("clear").onclick = () => { S.sec = null; S.n = 10; lists(); $("sepa").focus({ preventScroll: true }); };
-$("more").onclick = () => { S.n += 20; lists(); };
+// 다시 그리면 누른 버튼이 새로 만들어지므로 키보드 위치를 돌려놓고, 바뀐 내용이 화면 밖이면 그리로 옮긴다.
+function refocus(box, key, v) { [...document.querySelectorAll(`${box} [data-${key}]`)].find(b => b.dataset[key] === v)?.focus({ preventScroll: true }); }
+function reveal(id) { const t = $(id).getBoundingClientRect().top; if (t < 0 || t > innerHeight * .6) $(id).scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" }); }
+document.addEventListener("pointermove", e => {
+  const c = e.pointerType === "mouse" && e.target.closest?.("[data-tip]"), t = $("tip");
+  if (!c) { t.style.display = "none"; return; }
+  t.textContent = c.dataset.tip; t.style.display = "block"; t.style.left = Math.min(e.clientX + 12, innerWidth - 230) + "px"; t.style.top = e.clientY + 14 + "px";
+});
+$("sepa").onclick = () => { S.sepa = !S.sepa; S.n = 5; lists(); };
+$("clear").onclick = () => { S.sec = null; S.n = 5; lists(); $("stTitle").scrollIntoView({ block: "nearest" }); };
+$("more").onclick = () => { S.n += 15; lists(); };
+$("allSec").onclick = () => { S.all = !S.all; lists(); };
 const get = u => fetch(u, { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null);
 Promise.all([get("today/data.json"), get("macro.json"), get("leaders/home.json")]).then(r => { [T, X, L] = r; draw(); });
 })();
