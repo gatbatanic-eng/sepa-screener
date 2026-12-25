@@ -13,7 +13,7 @@
 | RANGE-MR | `research/range_{kr,us}.json` 추적기(기존) | RANGE_GO·RANGE_WATCH | SEPA와 같은 방식(추적기 성과를 그대로 읽음). 대조군 없음 |
 | 계좌복구(공격) | `research/aggressive_{kr,us}.json` 추적기(기존) | AGGR_GO·AGGR_WATCH | 〃 |
 | 반등관찰(한국) | `research/rebound_kr.json` 추적기(기존) | REB_WATCH | 〃. 미국 없음 |
-| 기술적 신호 | `docs/technical/data/latest_{kr,us}.json` → `python -m ledger.collect_technical` | TREND_REVIEW·TREND_WATCH·TREND_HOLD·REBOUND_REVIEW·REBOUND_WATCH·REBOUND_HOLD, CONTROL | 판정(매수검토·관찰·진입보류)이 나온 종목만 기록, 대조군은 상태 OK 종목에서 150. 2026-10-10부터(소급 불가). 신호가 하루 수 종목뿐이라 표본이 천천히 쌓인다 |
+| 기술적 신호 | `technical_signals/output/latest_{kr,us}.json`(이번 실행 결과) → `python -m ledger.collect_technical` | TREND_REVIEW·TREND_WATCH·TREND_HOLD·REBOUND_REVIEW·REBOUND_WATCH·REBOUND_HOLD, CONTROL | 판정(매수검토·관찰·진입보류)이 나온 종목만 기록, 대조군은 상태 OK 종목에서 150. 2026-10-10부터(소급 불가). 신호가 하루 수 종목뿐이라 표본이 천천히 쌓인다 |
 | FPD·매집 필터 | 원장 대상 아님 | | 현황판에 상태만 표시. 성과 검증은 각자의 연구 화면 |
 
 ## 고정 규칙
@@ -55,3 +55,4 @@
 | 2026-10-01 | 최초 규칙 고정. 해석 가능 조건을 '신호일 5일'이 아니라 '독립 구간 5개'로 정함 | 결과가 나오기 전에, 연속 신호일의 겹치는 보유 기간이 표본 수를 부풀리는 것을 막기 위해 |
 | 2026-10-10 | 원장 대상에 RANGE-MR·계좌복구·반등관찰(기존 추적기 성과를 그대로 읽음)과 기술적 신호(신규 기록)를 추가하고, 전략 성과 탭을 전략 현황판으로 확장 | 사용자 요청: 전략별 상태·선별·성과를 한 곳에서 보기. 기존 전략의 고정 규칙(horizon·표본 조건·통계)은 그대로이고 대상만 늘렸다 |
 | 2026-12-24 | 한국 실적 턴어라운드 48개 중 35개, 오늘의 추천 43개 중 33개 기록의 신호일을 뒤로 옮겨 성과를 다시 계산(정정표 `research/ledger/date_corrections.json`). 옮긴 날짜에 바르게 표시된 기록이 이미 있는 3개는 집계에서 뺀다 | Yahoo의 한국 지수 최근 종가가 비어 신호일이 실제보다 하루(금요일 기록은 주말을 건너 월요일) 이르게 적혔다. 진입가를 신호가 나오기 전 종가로 잡아 다음 날 움직임이 성과에 섞였다. 기준은 결과를 보기 전에 위 '신호일' 규칙(기록 시각에 이미 마감된 마지막 거래일)으로 정했다. 원본 신호 파일과 예전 날짜로 고정된 성과는 그대로 두고, 바른 성과는 id 끝에 `@정정일`을 붙여 따로 쌓는다. 통계 규칙은 바꾸지 않았다 |
+| 2026-12-25 | 기술적 신호를 이번 실행 결과(`technical_signals/output`)에서 읽는다. 그 전 기록(2026-10-10~12-25, 한국·미국)은 고치지 않았다 | 화면 파일이 갱신되기 전에 읽어 항상 직전 실행의 판정이 기록됐다. 미래 정보가 섞인 것은 아니지만 진입이 실제 신호보다 한 실행(보통 하루) 늦다 |
