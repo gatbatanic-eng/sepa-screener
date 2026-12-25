@@ -1,5 +1,5 @@
 """
-SEPA 스크리닝 결과를 정적 HTML 대시보드(docs/index.html)로 만든다.
+SEPA 스크리닝 결과를 정적 HTML 대시보드(docs/sepa/index.html)로 만든다.
 
 - 입력: screening.py가 이미 만들어 둔 output/latest_{kr,us}_full.csv
   (즉 이 스크립트는 새로 시세를 조회하지 않는다. screening.py 실행 후에 돌린다.)
@@ -13,7 +13,7 @@ SEPA 스크리닝 결과를 정적 HTML 대시보드(docs/index.html)로 만든�
 - docs/data/charts_{kr,us}.json 에는 8/8 통과 종목의 미니차트용 시계열
   (종가/SMA/거래량/RSI, screening.py가 만든 output/chart_data_*.json을
   그대로 옮긴 것)을 최신 스냅샷으로 유지한다.
-- 결과는 docs/index.html 하나로 자기완결적(외부 CDN/폰트 없음)이라
+- 결과는 docs/sepa/index.html 하나로 자기완결적(외부 CDN/폰트 없음)이라
   GitHub Pages(=docs 폴더 서빙)에 그대로 올리면 된다.
 
 실행 방법
@@ -35,6 +35,7 @@ BASE_DIR = Path(__file__).resolve().parent
 OUTPUT_DIR = BASE_DIR / "output"
 DOCS_DIR = BASE_DIR / "docs"
 DATA_DIR = DOCS_DIR / "data"
+PAGE = DOCS_DIR / "sepa" / "index.html"      # 홈(docs/index.html)은 손으로 쓴 화면이라 여기서 만들지 않는다
 
 MARKETS = {
     "kr": "한국 (코스피/코스닥)",
@@ -340,9 +341,9 @@ def build() -> None:
         print("생성할 데이터가 없습니다 (output/latest_*_full.csv를 먼저 만들어야 함: screening.py를 먼저 실행하세요)")
         return
 
-    DOCS_DIR.mkdir(parents=True, exist_ok=True)
-    (DOCS_DIR / "index.html").write_text(render_html(payload), encoding="utf-8")
-    print(f"대시보드 생성 완료: {DOCS_DIR / 'index.html'} (대상: {', '.join(payload.keys())})")
+    PAGE.parent.mkdir(parents=True, exist_ok=True)
+    PAGE.write_text(render_html(payload), encoding="utf-8")
+    print(f"대시보드 생성 완료: {PAGE} (대상: {', '.join(payload.keys())})")
 
 
 def render_html(payload: dict) -> str:
@@ -525,10 +526,10 @@ HTML_TEMPLATE = r"""<!doctype html>
   <header>
     <h1>SEPA 추세 템플릿 스크리너</h1>
     <div class="subtitle" id="subtitle">미너비니 추세 템플릿 8개 조건 1차 필터 + 타이밍 참고 지표 · 스테이지/베이스단계/펀더멘털/매매신호는 다루지 않음</div>
-    <nav id="gc-nav" data-page="sepa"></nav><script src="nav.js"></script>
+    <nav id="gc-nav" data-page="sepa"></nav><script src="../nav.js"></script>
   </header>
 
-  <div id="macro-card" data-src="macro.json" data-collapsed></div><script src="macro-card.js"></script>
+  <div id="macro-card" data-src="../macro.json" data-collapsed></div><script src="../macro-card.js"></script>
 
   <div class="tabs" id="tabs"></div>
 
@@ -995,7 +996,7 @@ function renderReboundNote(rows) {
   const part = (h) => t["n" + h] ? `${h}일 ${t["n" + h]}건·지수 대비 평균 ${t["excess" + h] > 0 ? "+" : ""}${t["excess" + h]}%p` : `${h}일 대기`;
   el.innerHTML = `<b>반등관찰 ${rows.length}종목</b> (기준일 ${R.asOf || "-"}) — 시가총액 3,000억 미만 · 60일 변동성 100% 이상 · 52주 고점 대비 -50% 이하. ` +
     `2026-08 반등 분석에서 +50% 이상 반등한 종목들의 공통 프로파일이지만, <b>같은 요인이 하락 위험도 키우고 과거 에피소드에서는 설명력이 일관되지 않았습니다(AUC 0.44~0.71).</b> ` +
-    `<b>매수 신호가 아니며</b> 판정 기준은 고정해 두고 이후 5·20·60거래일 성과를 연구 기록(<a href="research/rebound_kr.json">research/rebound_kr.json</a>)에 쌓아 검증합니다. ` +
+    `<b>매수 신호가 아니며</b> 판정 기준은 고정해 두고 이후 5·20·60거래일 성과를 연구 기록(<a href="../research/rebound_kr.json">research/rebound_kr.json</a>)에 쌓아 검증합니다. ` +
     `기록: 신호 ${t.episodes ?? 0}건 · ${part(5)} · ${part(20)} · ${part(60)} (완료 표본이 적을 땐 의미 없음). 종목명 옆 "반등관찰" 배지에 마우스를 올리면 지표가 보입니다.`;
   el.hidden = false;
 }
@@ -1260,7 +1261,7 @@ async function openFundModal(code) {
   body.innerHTML = `<div class="modal-note">불러오는 중…</div>`;
   document.getElementById("fundModal").classList.add("open");
   try {
-    const res = await fetch(`data/fundamentals/${currentMarket}/${code}.json`, { cache: "no-store" });
+    const res = await fetch(`../data/fundamentals/${currentMarket}/${code}.json`, { cache: "no-store" });
     if (!res.ok) throw new Error("fetch failed");
     const data = await res.json();
     body.innerHTML = renderFundamentals(data, row);
@@ -1306,7 +1307,7 @@ async function openPersonaModal(code) {
   body.innerHTML = `<div class="modal-note">불러오는 중…</div>`;
   document.getElementById("personaModal").classList.add("open");
   try {
-    const res = await fetch(`data/personas/${currentMarket}/${code}.json`, { cache: "no-store" });
+    const res = await fetch(`../data/personas/${currentMarket}/${code}.json`, { cache: "no-store" });
     if (!res.ok) throw new Error("fetch failed");
     const data = await res.json();
     body.innerHTML = renderPersonas(data);
@@ -1589,7 +1590,7 @@ function applyMacroRegime(regime) {
   if (note) note.hidden = (regime !== "risk_off");
   renderTable();
 }
-fetch("macro.json?t=" + Date.now())
+fetch("../macro.json?t=" + Date.now())
   .then(r => r.ok ? r.json() : Promise.reject(r.status))
   .then(d => applyMacroRegime(d.regime))
   .catch(() => { if (window.MACRO_REGIME) applyMacroRegime(window.MACRO_REGIME); });

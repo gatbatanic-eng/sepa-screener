@@ -61,6 +61,21 @@ def summary(nm, d, G, S, T):
     return "\n".join(o)
 
 
+def home(D):
+    """홈(docs/index.html)이 읽는 작은 요약. 섹터는 최근 1개월 수익률순, 종목은 주도 기간 수 → 추세 점수순.
+    주도 기간이 4개 이상인 종목은 모두, 나머지는 섹터마다 상위 10개까지만 싣는다."""
+    out = {"generatedAt": D["만든날"], "markets": {}}
+    for nm, M in D["시장"].items():
+        rows, seen = [], {}
+        for r in sorted(M["종목"], key=lambda r: (-r[11], -(r[9] if r[9] is not None else -1))):
+            seen[r[2]] = seen.get(r[2], 0) + 1
+            if r[11] >= 4 or seen[r[2]] <= 10:
+                rows.append({"code": r[0], "name": r[1], "sector": r[2], "industry": r[3], "month": r[6], "score": r[9], "high": r[10], "periods": r[11]})
+        sec = sorted(([r[0], r[3], r[7]] for r in M["섹터"] if r[3] is not None), key=lambda x: -x[1])
+        out["markets"][{"미국": "us", "한국": "kr"}[nm]] = {"date": M["기준일"], "sectors": sec, "stocks": rows}
+    return out
+
+
 def main():
     R = pd.read_csv(OUT / "persistence.csv"); D = {"만든날": str(pd.Timestamp.now(tz="Asia/Seoul").date()), "기간": list(E.LB), "시장": {}}; md = []
     for m, nm in (("us", "미국"), ("kr", "한국")):
@@ -83,6 +98,7 @@ def main():
     (OUT / "latest.md").write_text("# 주도주 지도\n\n규칙에 따른 계산이며 투자 권유가 아닙니다. 검증 등급과 한계는 [README](../README.md)를 보세요.\n\n" + "\n".join(md), encoding="utf-8")
     PAGE.parent.mkdir(parents=True, exist_ok=True)
     PAGE.write_text(h, encoding="utf-8")
+    (PAGE.parent / "home.json").write_text(json.dumps(home(D), ensure_ascii=False, separators=(",", ":"), allow_nan=False), encoding="utf-8")
 
 
 if __name__ == "__main__":

@@ -1,7 +1,7 @@
 """RANGE-MR / V-REBOUND 스크리닝 결과를 정적 HTML 대시보드로 만든다.
 
 - 입력: data/screener.db (run_daily_screen.py가 이미 채워둔 SQLite)
-- 출력: ../docs/range_vrebound/index.html — SEPA 대시보드(../docs/index.html)와
+- 출력: ../docs/range_vrebound/index.html — SEPA 대시보드(../docs/sepa/index.html)와
   경로가 겹치지 않는 하위 폴더. GitHub Pages가 docs/를 서빙하므로
   /range_vrebound/ 경로로 접근할 수 있다.
 - SEPA와 달리 별도 스냅샷/이력 JSON을 두지 않는다 — SQLite DB 자체가
