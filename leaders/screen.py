@@ -10,7 +10,7 @@ import pandas as pd
 from . import engine as E
 from .collect import DATA, HERE
 from .names import ko
-from . import track
+from . import home, track
 
 OUT = HERE / "results"
 PAGE = HERE.parent / "docs" / "leaders" / "index.html"      # 공개 페이지(메뉴는 docs/nav.js)
@@ -34,6 +34,8 @@ def build(m):
         t = pd.DataFrame({k: (g / g.shift(n) - 1).loc[d] for k, n in E.LB.items()}); t["지속"] = s.loc[d]
         t["종목수"] = [len(mem[x]) for x in t.index]
         G[lev] = t; score = s
+        if lev == "섹터":
+            H = home.market(m, A, g, ok, px["val"].reindex(A.index)[list(A)], u)
     stop = E.frozen(A); print(m, "시세 멈춤으로 제외:", ", ".join(u["name"][stop.index[stop & ok.loc[d]]]) or "없음")
     now = ok.loc[d] & ~stop; S = pd.DataFrame({k: (A / A.shift(n) - 1).loc[d] for k, n in E.LB.items()})
     S["지속"] = E.stock_score(A, score, u["industry"].to_dict(), ok).loc[d]
@@ -44,7 +46,7 @@ def build(m):
         S["규모"] = u["size"]
     S["주도기간수"] = sum((S[k].rank(pct=True) > .8).astype(int) for k in E.LB)
     S.insert(0, "이름", u["name"]); S.insert(1, "섹터", u["sector"]); S.insert(2, "산업", u["industry"])
-    return d, G, S, bad
+    return d, G, S, bad, H
 
 
 def num(x, n=4):
@@ -62,9 +64,9 @@ def summary(nm, d, G, S, T):
 
 
 def main():
-    R = pd.read_csv(OUT / "persistence.csv"); D = {"만든날": str(pd.Timestamp.now(tz="Asia/Seoul").date()), "기간": list(E.LB), "시장": {}}; md = []
+    R = pd.read_csv(OUT / "persistence.csv"); D = {"만든날": str(pd.Timestamp.now(tz="Asia/Seoul").date()), "기간": list(E.LB), "시장": {}}; md = []; HM = {}
     for m, nm in (("us", "미국"), ("kr", "한국")):
-        d, G, S, bad = build(m)
+        d, G, S, bad, HM[m] = build(m)
         print(nm, d.date(), "종목", len(S), "섹터", len(G["섹터"]), "산업", len(G["산업"]), "제외한 오류 수익률", bad)
         if (pd.Timestamp.now() - d).days > 12:
             raise RuntimeError(f"{nm} 시세가 오래됨: {d.date()}")
@@ -83,6 +85,7 @@ def main():
     (OUT / "latest.md").write_text("# 주도주 지도\n\n규칙에 따른 계산이며 투자 권유가 아닙니다. 검증 등급과 한계는 [README](../README.md)를 보세요.\n\n" + "\n".join(md), encoding="utf-8")
     PAGE.parent.mkdir(parents=True, exist_ok=True)
     PAGE.write_text(h, encoding="utf-8")
+    (PAGE.parent / "home.json").write_text(json.dumps({"generatedAt": D["만든날"], "markets": HM}, ensure_ascii=False, separators=(",", ":"), allow_nan=False), encoding="utf-8")
 
 
 if __name__ == "__main__":

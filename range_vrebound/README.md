@@ -193,7 +193,7 @@ pytest -v
     `build`.
   - `generate_dashboard.py`(루트): `data/screener.db`를 읽어
     `../docs/range_vrebound/index.html`을 만든다 — SEPA 대시보드
-    (`../docs/index.html`)와 경로가 겹치지 않는 별도 하위 폴더.
+    (`../docs/sepa/index.html`)와 경로가 겹치지 않는 별도 하위 폴더.
   - 워크플로우([.github/workflows/range_vrebound_daily.yml](../.github/workflows/range_vrebound_daily.yml))에
     스크리닝 뒤 대시보드 생성 + 커밋 단계를 추가했다(SEPA와 동일한 순서).
   - 실제 브라우저로 라이트/다크 모드, 탭 전환, 필터, 가로 스크롤까지

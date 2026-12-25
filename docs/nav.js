@@ -1,6 +1,6 @@
 /* 대시보드 공통 메뉴.
  *
- * 모든 페이지는 메뉴 자리에 아래 두 줄만 둔다(KEY는 아래 PAGES의 key, 홈은 src="nav.js").
+ * 모든 페이지는 메뉴 자리에 아래 두 줄만 둔다(KEY는 아래 PAGES의 key, 홈은 src="nav.js", 홈 외에는 "../nav.js").
  *   <nav id="gc-nav" data-page="KEY"></nav><script src="../nav.js"></script>
  * 탭을 추가·삭제·이름 변경·묶음 이동할 때는 이 파일의 GROUPS만 고친다.
  * 위 줄 = 묶음, 아래 줄 = 고른 묶음의 페이지. 페이지 색상 변수(--accent 등)가 있으면 따르고 없으면 기본색을 쓴다.
@@ -13,30 +13,33 @@
 (function () {
   "use strict";
 
+  // 보이는 페이지가 하나뿐인 묶음은 누르면 바로 그 페이지로 간다. hidden 페이지는 메뉴에 안 보이고 묶음 표시만 켠다.
   var GROUPS = [
-    { key: "today", label: "오늘", pages: [
-      { key: "now", label: "오늘 시장과 종목", path: "today/" },
-      { key: "market", label: "오늘의 돈과 관심", path: "market/" },
-      { key: "advisory", label: "투자 자문 위원회", path: "advisory/" },
-      { key: "picks", label: "오늘의 추천", path: "picks/", board: ["picks"] },
+    { key: "home", label: "홈", pages: [
+      { key: "home", label: "홈", path: "" },
+      { key: "now", label: "오늘 시장과 종목", path: "today/", hidden: true },
     ] },
-    { key: "screens", label: "스크리너", pages: [
-      { key: "sepa", label: "SEPA 추세템플릿", path: "", board: ["sepa"] },
+    { key: "leaders", label: "주도주", pages: [
       { key: "leaders", label: "주도주 지도", path: "leaders/" },
-      { key: "sector", label: "섹터 강도", path: "sector/" },
+    ] },
+    { key: "screens", label: "종목 찾기", pages: [
+      { key: "sepa", label: "SEPA 추세", path: "sepa/", board: ["sepa"] },
       { key: "technical", label: "기술적 신호", path: "technical/", board: ["technical"] },
       { key: "screener", label: "멀티팩터", path: "screener/", board: ["multifactor"] },
       { key: "range_vrebound", label: "RANGE · V-REBOUND", path: "range_vrebound/", board: ["range", "rebound"] },
       { key: "funnel", label: "실적 턴어라운드", path: "funnel/", board: ["funnel"] },
-      { key: "recovery", label: "계좌복구 공격매매", path: "recovery/", board: ["aggressive"] },
     ] },
     { key: "results", label: "성과", pages: [
       { key: "performance", label: "전략 현황", path: "performance/" },
       { key: "agents", label: "에이전트 리그", path: "agents/" },
+      { key: "picks", label: "오늘의 추천", path: "picks/", board: ["picks"] },
     ] },
-    // 보관함: 자주 보지 않는 연구 페이지. 메뉴 맨 끝에 흐리게 두고 묶음 점은 달지 않는다(데이터 갱신은 그대로 계속된다).
-    // 다시 자주 보게 되면 페이지 줄을 위 묶음으로 옮기기만 하면 된다.
-    { key: "archive", label: "보관함", archived: true, note: "보관한 연구 · 데이터 갱신은 계속됨", pages: [
+    // 더보기: 자주 보지 않는 페이지. 메뉴 맨 끝에 흐리게 두고 묶음 점은 달지 않는다(데이터 갱신은 그대로 계속된다).
+    { key: "archive", label: "더보기", archived: true, pages: [
+      { key: "market", label: "돈과 관심", path: "market/" },
+      { key: "advisory", label: "투자 자문 위원회", path: "advisory/" },
+      { key: "sector", label: "섹터 강도", path: "sector/" },
+      { key: "recovery", label: "계좌복구 공격매매", path: "recovery/", board: ["aggressive"] },
       { key: "fpd", label: "FPD 연구", path: "fpd/", board: ["fpd"] },
       { key: "accumulation", label: "매집 필터", path: "accumulation/", board: ["accumulation"] },
       { key: "disclosures", label: "공시 성장 검증", path: "disclosures/" },
@@ -68,7 +71,7 @@
         if (want ? page.key === want : new URL(base + page.path).pathname === here) return { group: GROUPS[g], page: page };
       }
     }
-    return { group: GROUPS[1], page: null };
+    return { group: GROUPS[0], page: null };
   }
 
   if (!document.getElementById("gc-nav-style")) {
@@ -78,7 +81,8 @@
       "#gc-nav{display:block;margin:10px 0 14px;font:13px/1.3 system-ui,-apple-system,'Segoe UI',sans-serif}",
       "#gc-nav .gc-row{display:flex;flex-wrap:wrap;gap:6px}",
       "#gc-nav .gc-groups{gap:4px;border-bottom:1px solid color-mix(in srgb,currentColor 18%,transparent);margin-bottom:8px}",
-      "#gc-nav .gc-group{appearance:none;background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:6px 10px;",
+      "#gc-nav .gc-pages:empty{display:none}",
+      "#gc-nav .gc-group{appearance:none;text-decoration:none;white-space:nowrap;background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:10px 9px;",
       "font:inherit;font-weight:600;color:inherit;opacity:.6;cursor:pointer}",
       "#gc-nav .gc-group:hover{opacity:1}",
       "#gc-nav .gc-group.gc-archive{margin-left:auto;font-weight:500;opacity:.45}",
@@ -149,11 +153,14 @@
   mount.appendChild(groupRow);
   mount.appendChild(pageRow);
 
+  function visible(group) { return group.pages.filter(function (p) { return !p.hidden; }); }
+
   function showGroup(group) {
     var buttons = groupRow.querySelectorAll(".gc-group");
     for (var i = 0; i < buttons.length; i++) buttons[i].setAttribute("aria-selected", String(buttons[i].getAttribute("data-group") === group.key));
     pageRow.innerHTML = "";
-    group.pages.forEach(function (page) {
+    var pages = visible(group);
+    if (pages.length > 1) pages.forEach(function (page) {
       var a = document.createElement("a");
       a.className = "gc-page";
       a.href = base + page.path;
@@ -171,13 +178,15 @@
   }
 
   GROUPS.forEach(function (group) {
-    var b = document.createElement("button");
-    b.type = "button";
+    var only = visible(group).length === 1 ? visible(group)[0] : null;
+    var b = document.createElement(only ? "a" : "button");
+    if (only) b.href = base + only.path;
+    else b.type = "button";
     b.className = "gc-group" + (group.archived ? " gc-archive" : "");
     b.setAttribute("role", "tab");
     b.setAttribute("data-group", group.key);
     b.textContent = group.label;
-    b.addEventListener("click", function () { showGroup(group); });
+    if (!only) b.addEventListener("click", function () { showGroup(group); });
     groupRow.appendChild(b);
   });
   showGroup(current.group);

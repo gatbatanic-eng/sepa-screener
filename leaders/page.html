@@ -45,7 +45,7 @@ input{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--sub
 <p>미국 산업 분류는 등급 자료와 화면이 조금 다릅니다. 매매 비용과 세금은 빠져 있습니다. 규칙에 따른 계산이고 투자 권유가 아닙니다.</p></section>
 </main><script>{
 const D=/*DATA*/null,P=D.기간,$=i=>document.getElementById(i),NX={일:"다음 날",주:"다음 주",월:"다음 달",분기:"다음 분기",연:"다음 1년"},LK={일:"최근 하루",주:"최근 1주",월:"최근 1개월",분기:"최근 3개월",연:"최근 1년"};
-const S={m:"미국",p:"월",f:null,s:0,n:20,q:"",l:0,b:0};try{Object.assign(S,JSON.parse(localStorage.leaders||"{}"),{f:null,q:"",n:20})}catch(e){}if(!D.시장[S.m])S.m="미국";if(!P.includes(S.p))S.p="월";
+const S={m:"미국",p:"월",f:null,s:0,n:20,q:"",l:0,b:0};try{Object.assign(S,JSON.parse(localStorage.leaders||"{}"),{f:null,q:"",n:20})}catch(e){}const U=new URLSearchParams(location.search);if(U.has("m"))S.m=U.get("m");if(U.has("p"))S.p=U.get("p");if(U.has("s"))S.s=U.get("s")==="1"?1:0;if(!D.시장[S.m])S.m="미국";if(!P.includes(S.p))S.p="월";
 const esc=x=>String(x).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";"),pc=(x,d=1)=>x==null?"–":(x>0?"+":"")+(x*100).toFixed(d)+"%",GC={높음:"g3",보통:"g2",낮음:"g1",되돌림:"gr"};
 const med=a=>{a=a.filter(x=>x!=null).sort((x,y)=>x-y);return a[a.length>>1]};
 const seg=(id,a,k)=>{$(id).innerHTML=a.map(x=>`<button aria-pressed="${S[k]===x}" data-v="${x}">${x}</button>`).join("");$(id).onclick=e=>{const v=e.target.dataset.v;if(v){S[k]=v;if(k==="m")S.f=null;S.n=20;draw()}}};
