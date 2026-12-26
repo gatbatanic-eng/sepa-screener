@@ -8,3 +8,4 @@
 - **전략 탐색(수익률·승률이 유의미한 주식 선별 규칙 찾기)**을 이어받으면 `research/strategy_search/REPORT.md`와 `PREREG.md`를 먼저 읽는다. 4라운드 300개 모두 탈락했고 2023년 이후는 열지 않았다. 새 자료 없이 라운드를 더하지 않는다.
 - **산업 따라가기 실전 기록(매달 미국 산업 상위 5개 저장·채점)**을 이어받으면 `industry_follow/README.md`와 `PREREG.md`를 먼저 읽는다. 저장된 기록과 규칙은 고치지 않고, 12개월 전에는 판단하지 않는다. 2023-01~2026-12 성과는 계산하지 않는다.
 - **홈 화면·메뉴 개편**을 이어받으면 `research/home_redesign/DESIGN.md`를 먼저 읽는다. 홈은 `docs/index.html`(손으로 쓴 화면), 메뉴는 `docs/nav.js`의 GROUPS, SEPA 표는 `docs/sepa/`(생성물)이다.
+- **20일선 눌림목 백테스트(한국 전 종목)**를 이어받으면 `research/pullback20/LONG_REPORT.md`와 `README.md`를 먼저 읽는다. 코스피 60일선 조건은 2010~2025-09 시험에서 불합격했다. 같은 구간에서 조건만 바꿔 다시 고르지 않는다.
