@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-26T14:27:54.555317+00:00",
+ "generatedAt": "2026-12-26T22:44:57.840310+00:00",
  "latest": {
   "kr": {
    "market": "kr",
@@ -204,7 +204,7 @@
       },
       {
        "kind": "sector",
-       "text": "업종 IT 서비스 강세: 50일선 위 87%, 평균 RS 67, 18개 업종 중 2위 (점수 +1)"
+       "text": "업종 IT 서비스 강세: 50일선 위 85%, 평균 RS 64, 19개 업종 중 2위 (점수 +1)"
       },
       {
        "kind": "market",
@@ -255,7 +255,7 @@
       },
       {
        "kind": "sector",
-       "text": "업종 의료·정밀기기 강세: 50일선 위 76%, 평균 RS 54, 18개 업종 중 5위 (점수 +1)"
+       "text": "업종 의료·정밀기기 강세: 50일선 위 77%, 평균 RS 53, 19개 업종 중 5위 (점수 +1)"
       },
       {
        "kind": "market",
@@ -302,7 +302,7 @@
       },
       {
        "kind": "sector",
-       "text": "업종 IT 서비스 강세: 50일선 위 87%, 평균 RS 67, 18개 업종 중 2위 (점수 +1)"
+       "text": "업종 IT 서비스 강세: 50일선 위 85%, 평균 RS 64, 19개 업종 중 2위 (점수 +1)"
       },
       {
        "kind": "market",
@@ -365,7 +365,7 @@
       },
       {
        "kind": "sector",
-       "text": "업종 IT 서비스 강세: 50일선 위 87%, 평균 RS 67, 18개 업종 중 2위 (점수 +1)"
+       "text": "업종 IT 서비스 강세: 50일선 위 85%, 평균 RS 64, 19개 업종 중 2위 (점수 +1)"
       },
       {
        "kind": "market",
@@ -420,7 +420,7 @@
       },
       {
        "kind": "sector",
-       "text": "업종 IT 서비스 강세: 50일선 위 87%, 평균 RS 67, 18개 업종 중 2위 (점수 +1)"
+       "text": "업종 IT 서비스 강세: 50일선 위 85%, 평균 RS 64, 19개 업종 중 2위 (점수 +1)"
       },
       {
        "kind": "market",
@@ -434,31 +434,32 @@
      "weight": 0.29
     },
     {
-     "code": "028050",
-     "name": "삼성E&A",
+     "code": "281820",
+     "name": "케이씨텍",
      "market": "KOSPI",
-     "price": 71100.0,
+     "price": 115000.0,
      "score": 3,
      "strategies": {
       "sepa": [
        "TREND"
       ],
       "multifactor": [
-       "WATCH"
+       "WATCH",
+       "CONTROL"
       ]
      },
      "funnelRank": null,
      "entry": {
-      "riskPct": 13.42,
+      "riskPct": 24.98,
       "riskSource": "SEPA",
       "verdict": "NO-GO",
       "chase": [],
       "liquidityOk": true,
-      "zone": "BREAKOUT_ZONE"
+      "zone": "SETUP"
      },
      "v2": {
       "score": 3,
-      "sector": "일반서비스",
+      "sector": "의료·정밀기기",
       "sectorAdj": 1,
       "marketAdj": -1
      },
@@ -469,7 +470,7 @@
       },
       {
        "kind": "entry",
-       "text": "손절폭 13.42%(SEPA) → 권고 비중 60% (8% 초과분은 8%÷손절폭으로 축소)"
+       "text": "손절폭 24.98%(SEPA) → 권고 비중 32% (8% 초과분은 8%÷손절폭으로 축소)"
       },
       {
        "kind": "entry",
@@ -477,26 +478,18 @@
       },
       {
        "kind": "sector",
-       "text": "업종 일반서비스 강세: 50일선 위 76%, 평균 RS 50, 18개 업종 중 6위 (점수 +1)"
+       "text": "업종 의료·정밀기기 강세: 50일선 위 77%, 평균 RS 53, 19개 업종 중 5위 (점수 +1)"
       },
       {
        "kind": "market",
        "text": "시장 KOSPI RED (점수 -1)"
       },
       {
-       "kind": "sector",
-       "text": "오늘 업종 약세: 평균 -2.1%, 수급/거래대금 -4.0% (참고, 점수 아님)"
-      },
-      {
-       "kind": "consensus",
-       "text": "컨센서스(네이버, 12/26): 2026년 EPS 추정 4,454원 · 평균 목표가 83,182원 (현재가 대비 +17%) · 투자의견 평균 4.0/5 (참고, 점수 아님)"
-      },
-      {
        "kind": "macro",
        "text": "매크로 리스크오프 (VIX 14.8, 달러지수 106.1, 원/달러 1,333, 미 10년 5.02%) — 참고, 점수 아님"
       }
      ],
-     "weight": 0.6
+     "weight": 0.32
     }
    ],
    "v3": {
@@ -534,7 +527,7 @@
      "candidates": 81
     },
     "sectorCoverage": {
-     "known": 75,
+     "known": 74,
      "candidates": 81
     },
     "sectors": [
@@ -545,17 +538,17 @@
       "avgRs": 56.9,
       "strength": 78.4,
       "rank": 1,
-      "of": 18,
+      "of": 19,
       "adj": 1
      },
      {
       "sector": "IT 서비스",
-      "n": 63,
-      "above50Pct": 87.3,
-      "avgRs": 67.4,
-      "strength": 77.3,
+      "n": 78,
+      "above50Pct": 84.6,
+      "avgRs": 64.2,
+      "strength": 74.4,
       "rank": 2,
-      "of": 18,
+      "of": 19,
       "adj": 1
      },
      {
@@ -565,47 +558,67 @@
       "avgRs": 65.0,
       "strength": 72.5,
       "rank": 3,
-      "of": 18,
-      "adj": 1
-     },
-     {
-      "sector": "운송장비·부품",
-      "n": 25,
-      "above50Pct": 92.0,
-      "avgRs": 50.6,
-      "strength": 71.3,
-      "rank": 4,
-      "of": 18,
-      "adj": 1
-     },
-     {
-      "sector": "의료·정밀기기",
-      "n": 17,
-      "above50Pct": 76.5,
-      "avgRs": 54.3,
-      "strength": 65.4,
-      "rank": 5,
-      "of": 18,
-      "adj": 1
-     },
-     {
-      "sector": "일반서비스",
-      "n": 33,
-      "above50Pct": 75.8,
-      "avgRs": 49.9,
-      "strength": 62.8,
-      "rank": 6,
-      "of": 18,
+      "of": 19,
       "adj": 1
      },
      {
       "sector": "금융",
-      "n": 49,
-      "above50Pct": 73.5,
-      "avgRs": 51.8,
-      "strength": 62.6,
+      "n": 58,
+      "above50Pct": 77.6,
+      "avgRs": 52.6,
+      "strength": 65.1,
+      "rank": 4,
+      "of": 19,
+      "adj": 1
+     },
+     {
+      "sector": "의료·정밀기기",
+      "n": 22,
+      "above50Pct": 77.3,
+      "avgRs": 52.9,
+      "strength": 65.1,
+      "rank": 5,
+      "of": 19,
+      "adj": 1
+     },
+     {
+      "sector": "운송장비·부품",
+      "n": 33,
+      "above50Pct": 84.8,
+      "avgRs": 44.1,
+      "strength": 64.5,
+      "rank": 6,
+      "of": 19,
+      "adj": 1
+     },
+     {
+      "sector": "증권",
+      "n": 10,
+      "above50Pct": 90.0,
+      "avgRs": 37.9,
+      "strength": 63.9,
       "rank": 7,
-      "of": 18,
+      "of": 19,
+      "adj": 0
+     },
+     {
+      "sector": "건설",
+      "n": 12,
+      "above50Pct": 75.0,
+      "avgRs": 51.9,
+      "strength": 63.5,
+      "rank": 8,
+      "of": 19,
+      "adj": 0
+     },
+     {
+      "sector": "금속",
+      "n": 29,
+      "above50Pct": 79.3,
+      "avgRs": 45.2,
+      "strength": 62.3,
+      "rank": 9,
+      "of": 19,
       "adj": 0
      },
      {
@@ -614,108 +627,98 @@
       "above50Pct": 66.7,
       "avgRs": 56.5,
       "strength": 61.6,
-      "rank": 8,
-      "of": 18,
-      "adj": 0
-     },
-     {
-      "sector": "건설",
-      "n": 9,
-      "above50Pct": 66.7,
-      "avgRs": 51.9,
-      "strength": 59.3,
-      "rank": 9,
-      "of": 18,
-      "adj": 0
-     },
-     {
-      "sector": "금속",
-      "n": 24,
-      "above50Pct": 75.0,
-      "avgRs": 43.3,
-      "strength": 59.2,
       "rank": 10,
-      "of": 18,
+      "of": 19,
       "adj": 0
      },
      {
-      "sector": "증권",
-      "n": 6,
-      "above50Pct": 83.3,
-      "avgRs": 32.2,
-      "strength": 57.7,
+      "sector": "일반서비스",
+      "n": 39,
+      "above50Pct": 71.8,
+      "avgRs": 48.5,
+      "strength": 60.1,
       "rank": 11,
-      "of": 18,
+      "of": 19,
       "adj": 0
      },
      {
       "sector": "화학",
-      "n": 47,
-      "above50Pct": 61.7,
-      "avgRs": 48.8,
-      "strength": 55.2,
+      "n": 55,
+      "above50Pct": 65.5,
+      "avgRs": 48.4,
+      "strength": 57.0,
       "rank": 12,
-      "of": 18,
+      "of": 19,
       "adj": 0
      },
      {
-      "sector": "기계·장비",
-      "n": 64,
-      "above50Pct": 59.4,
-      "avgRs": 48.2,
-      "strength": 53.8,
-      "rank": 13,
-      "of": 18,
-      "adj": -1
-     },
-     {
       "sector": "오락·문화",
-      "n": 10,
-      "above50Pct": 60.0,
-      "avgRs": 46.0,
-      "strength": 53.0,
-      "rank": 14,
-      "of": 18,
-      "adj": -1
+      "n": 13,
+      "above50Pct": 61.5,
+      "avgRs": 49.6,
+      "strength": 55.6,
+      "rank": 13,
+      "of": 19,
+      "adj": 0
      },
      {
       "sector": "전기·전자",
-      "n": 108,
-      "above50Pct": 52.8,
-      "avgRs": 53.3,
-      "strength": 53.0,
+      "n": 123,
+      "above50Pct": 53.7,
+      "avgRs": 50.6,
+      "strength": 52.1,
+      "rank": 14,
+      "of": 19,
+      "adj": -1
+     },
+     {
+      "sector": "기계·장비",
+      "n": 68,
+      "above50Pct": 57.4,
+      "avgRs": 46.1,
+      "strength": 51.7,
       "rank": 15,
-      "of": 18,
-      "adj": -1
-     },
-     {
-      "sector": "유통",
-      "n": 22,
-      "above50Pct": 54.5,
-      "avgRs": 43.6,
-      "strength": 49.1,
-      "rank": 16,
-      "of": 18,
-      "adj": -1
-     },
-     {
-      "sector": "음식료·담배",
-      "n": 9,
-      "above50Pct": 55.6,
-      "avgRs": 42.5,
-      "strength": 49.0,
-      "rank": 17,
-      "of": 18,
+      "of": 19,
       "adj": -1
      },
      {
       "sector": "제약",
-      "n": 33,
-      "above50Pct": 60.6,
-      "avgRs": 36.6,
-      "strength": 48.6,
+      "n": 40,
+      "above50Pct": 65.0,
+      "avgRs": 37.2,
+      "strength": 51.1,
+      "rank": 16,
+      "of": 19,
+      "adj": -1
+     },
+     {
+      "sector": "유통",
+      "n": 26,
+      "above50Pct": 53.8,
+      "avgRs": 46.0,
+      "strength": 49.9,
+      "rank": 17,
+      "of": 19,
+      "adj": -1
+     },
+     {
+      "sector": "음식료·담배",
+      "n": 10,
+      "above50Pct": 50.0,
+      "avgRs": 42.4,
+      "strength": 46.2,
       "rank": 18,
-      "of": 18,
+      "of": 19,
+      "adj": -1
+     },
+     {
+      "sector": "비금속",
+      "n": 7,
+      "above50Pct": 42.9,
+      "avgRs": 44.7,
+      "strength": 43.8,
+      "rank": 19,
+      "of": 19,
       "adj": -1
      }
     ]
