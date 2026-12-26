@@ -1,4 +1,4 @@
-"""상장 목록 + 야후 일봉(2년)을 받아 prices.pkl로 저장. 사용: python fetch.py <fdr_krx_data_cache 경로> <출력 폴더>"""
+"""상장 목록 + 야후 일봉(2년)을 받아 prices.pkl로 저장. 사용: python fetch.py <fdr_krx_data_cache 경로> <출력 폴더> [시작일 YYYY-MM-DD]"""
 import sys, time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -10,6 +10,7 @@ u = pd.concat(lists).drop_duplicates("Code")[["Code", "Name", "Market", "Marcap"
 u = u[u.Market.str.startswith(("KOSPI", "KOSDAQ")) & u.Code.str.endswith("0") & ~u.Name.str.contains("스팩")]
 u["mkt"] = u.Market.str[:6].str.strip()
 u["now"] = u.Code.isin(lists[0].Code)
+SPAN = {"interval": "1d"} | ({"period1": int(pd.Timestamp(sys.argv[3]).timestamp()), "period2": int(time.time())} if len(sys.argv) > 3 else {"range": "2y"})
 s = requests.Session(); s.headers["User-Agent"] = "Mozilla/5.0"
 s.mount("https://", requests.adapters.HTTPAdapter(pool_maxsize=12))
 
@@ -17,7 +18,7 @@ def get(sym):
     err = None
     for k in range(4):
         try:
-            r = s.get(f"https://query2.finance.yahoo.com/v8/finance/chart/{sym}", params={"range": "2y", "interval": "1d"}, timeout=15)
+            r = s.get(f"https://query2.finance.yahoo.com/v8/finance/chart/{sym}", params=SPAN, timeout=15)
             if r.status_code == 404: return sym, None, "404"
             r.raise_for_status()
             j = r.json()["chart"]["result"][0]; m = j["meta"]
