@@ -72,7 +72,7 @@ def main():
     parts = [("새 구간 2001~2009", J.date < NEW_END), ("2010~2025-09", J.date >= NEW_END)]
     show("구간별", [row(f"{c} {n}", J[J[c] & m]) for c in ("all", "A", "B") for n, m in parts] + [row("C 2011~2017", J[J.C & (J.date < "2018-01-01")]), row("C 2018~2025-09", J[J.C & (J.date >= "2018-01-01")])])
     show("거래대금 100억 이상", [row(c, J[J[c] & (J.amt20 >= 1e10)]) for c in "ABC"])
-    fk = np.full(N, np.nan); fk[:N - H] = ks[H:] / ks[:-H] - 1
+    fk = np.full(N, np.nan); fk[:N - H - 1] = ks[H + 1:] / ks[1:-H] - 1      # t일 밤 VIX를 본 뒤 t+1 종가에 사서 20거래일
     al = np.where(ac > 0, ap[:, -1] / np.maximum(ac, 1) - 1, np.nan)
     jd = (np.arange(N) >= a0) & (np.arange(N) < a1)
     def bucket(names, pre):
@@ -84,6 +84,22 @@ def main():
                          "코스피 2001~09%": np.nanmean(fk[m & (np.arange(N) < m0)]) * 100 if (m & (np.arange(N) < m0)).any() else np.nan, "코스피 2010~%": np.nanmean(fk[m & (np.arange(N) >= m0)]) * 100})
         return rows
     show("VIX 구간별", bucket(VB, "v")); show("공포탐욕 구간별(2011~)", bucket(GB, "g"))
+    rows = []
+    for lv in (25, 30, 35, 40):                                                   # 보조(탐색): 60거래일 이상 만에 처음 lv를 넘은 날의 다음 날 종가에 코스피 매수
+        k = np.flatnonzero((v >= lv) & jd); f = [j for n, j in enumerate(k) if n == 0 or j - k[n - 1] > 60]
+        z = {h: np.array([ks[j + 1 + h] / ks[j + 1] - 1 for j in f if j + 1 + h < N]) * 100 for h in (20, 60, 120, 250)}
+        dd = [(ks[j + 1:j + 252].min() / ks[j + 1] - 1) * 100 for j in f]
+        rows.append({"VIX": lv, "횟수": len(f)} | {f"{h}일 평균%": a.mean() for h, a in z.items()} | {f"{h}일 플러스": f"{(a > 0).sum()}/{len(a)}" for h, a in z.items()} | {"1년내 추가하락 중앙%": np.median(dd), "최악%": min(dd)})
+        if lv == 30: print("\nVIX 30 첫 돌파일", [(str(cal[j].date()), round(a, 1), round(c, 1)) for j, a, c in zip(f, z[20], z[120])])
+    show("보조: 공포 국면 첫 돌파에 코스피 매수", rows)
+    al20 = {h: np.array([ks[j + 1 + h] / ks[j + 1] - 1 for j in range(a0, a1) if j + 1 + h < N]) * 100 for h in (20, 60, 120, 250)}
+    print("아무 날이나 코스피 평균%", {h: round(a.mean(), 2) for h, a in al20.items()}, "플러스%", {h: round((a > 0).mean() * 100) for h, a in al20.items()})
+    q = pd.DataFrame({"i": np.arange(N), "f": fk, "on": v >= 30})[jd]; q = q[q.f.notna()]
+    G = lambda m: pd.DataFrame({"s": q.f.where(m, 0), "n": m.astype(float)}).to_numpy(); X, Y = G(q.on), G(~q.on); L = len(q); rng = np.random.default_rng(0); D = []
+    for _ in range(3000):
+        w = (rng.integers(0, L, L // 60 + 1)[:, None] + np.arange(60)).ravel() % L; a, c = X[w].sum(0), Y[w].sum(0)
+        if a[1] > 0: D.append(a[0] / a[1] - c[0] / c[1])
+    print("코스피 20일: VIX>=30 날", round(q.f[q.on].mean() * 100, 2), "그 외", round(q.f[~q.on].mean() * 100, 2), "차이 95%", np.percentile(D, [2.5, 97.5]).round(4) * 100)
     m = jd; print("코스피 전체 20일 평균%", round(np.nanmean(fk[m]) * 100, 2), "전 종목", round(np.nanmean(al[m]) * 100, 2))
     s = t[t.date >= SEEN]; show("참고 2025-09-25 이후", [row(c, s[s[c]]) for c in ("all", "A", "B", "C")])
     yb = t[t.B & t.r20.notna()].groupby(t.date.dt.year).agg(건수=("r20", "size"), 신호일=("i", "nunique"), 평균=("r20", "mean"), 초과=("x", "mean")); print("\n## B 연도별\n", yb.round(4))
