@@ -2,12 +2,15 @@
 평일 16:10 KST(07:10 UTC)에 NHPLUG(조회 전용)로 한국 약 700종목의 당일 일봉·업종·투자자별 순매수(잠정)를 받아
 시장 흐름, 강한 섹터, 수급이 쏠린 섹터, 오늘의 이슈(거래대금 급증·뉴스 건수·큰 등락), 우리 종목 점검을 정리한다.
 LLM을 쓰지 않는다. 모든 문장은 수치에서 나온다. 수급은 장 마감 직후 잠정치라 확정치와 다를 수 있다.
-저장: docs/market/kr_close/YYYY-MM-DD.{json,md} (같은 날은 한 번만 쓴다). 휴장일(대표 종목 당일 봉 없음)은 쓰지 않는다."""
+저장: docs/market/kr_close/YYYY-MM-DD.{json,md} (같은 날은 한 번만 쓴다). 휴장일(대표 종목 당일 봉 없음)은 쓰지 않는다.
+지난 날짜를 다시 만들 때: python -m nhplug.close_report --date YYYY-MM-DD (또는 환경변수 CLOSE_DATE).
+오늘보다 앞선 날짜만 받는다. 이때 뉴스 제목은 그날 것을 구할 수 없어 넣지 않고, 우리 종목 점검은 지금 포트폴리오 기준이다."""
 from __future__ import annotations
 
 import datetime as dt
 import html
 import json
+import os
 import re
 import statistics as st
 import sys
@@ -144,6 +147,8 @@ def stop_alerts(data: dict[str, dict], lines: list[dict]) -> list[dict]:
 def to_markdown(rep: dict) -> str:
     d = rep["date"]
     o = [f"# 한국 장 마감 정리 {d[:4]}-{d[4:6]}-{d[6:]}", "> 규칙 기반 자동 정리(LLM 미사용) · 투자 권유 아님 · 수급은 장 마감 직후 **잠정치** · 데이터: NH투자증권 Open API", ""]
+    if rep.get("backfill"):
+        o[-1:] = ["> **나중에 다시 만든 보고서**: 수급은 확정치일 수 있고, 뉴스 제목은 넣지 않았으며, 우리 종목 점검은 만든 시점의 포트폴리오 기준", ""]
     o.append("## 시장 흐름")
     for m, x in rep["market"].items():
         o.append(f"- {m}: 상승 {x['up']} · 하락 {x['down']} (분석 {x['n']}) · 중앙 등락 {x['medianChg']:+.2f}% · 거래대금 {x['turnoverEok']:,}억(20일 평균 대비 {x['turnoverVsAvg']}배) · 20일 고가 돌파 {x['newHigh20']}종목")
@@ -213,6 +218,23 @@ def headlines_for(items: list[tuple[str, str]]) -> dict[str, list[str]]:
     return out
 
 
+def report_date(arg: str | None, now: dt.datetime | None = None) -> tuple[str, bool]:
+    """보고서 날짜(YYYYMMDD)와 '지난 날짜 다시 만들기' 여부. arg 없으면 오늘(KST).
+    arg는 YYYY-MM-DD 또는 YYYYMMDD, 오늘(KST)보다 앞선 날짜만 받는다(장중 오늘 보고서를 막기 위해)."""
+    now = now or dt.datetime.now(dt.timezone.utc)
+    today = (now + dt.timedelta(hours=9)).strftime("%Y%m%d")
+    a = (arg or "").strip()
+    if not a:
+        return today, False
+    try:
+        d = dt.datetime.strptime(a.replace("-", ""), "%Y%m%d").strftime("%Y%m%d")
+    except ValueError:
+        raise SystemExit(f"날짜 형식이 아님: {a!r} (YYYY-MM-DD)") from None
+    if d >= today:
+        raise SystemExit(f"오늘({today}) 또는 미래 날짜는 지정할 수 없음: {d} — 오늘 보고서는 날짜 없이 실행")
+    return d, True
+
+
 def _read(path: Path, default):
     try:
         return json.loads(path.read_text(encoding="utf-8"))
@@ -220,8 +242,15 @@ def _read(path: Path, default):
         return default
 
 
-def main() -> None:
-    today = (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=9)).strftime("%Y%m%d")
+def _date_arg(argv: list[str]) -> str | None:
+    if "--date" in argv:
+        i = argv.index("--date")
+        return argv[i + 1] if i + 1 < len(argv) else ""
+    return os.environ.get("CLOSE_DATE")
+
+
+def main(argv: list[str] | None = None) -> None:
+    today, backfill = report_date(_date_arg(sys.argv[1:] if argv is None else argv))
     path = OUT_DIR / f"{today[:4]}-{today[4:6]}-{today[6:]}.json"
     if path.exists():
         print("이미 있음:", path)
@@ -229,7 +258,7 @@ def main() -> None:
     tok = token()
     probe = rows(kr_period(tok, "005930", "1", today, 1))
     if not probe or str(probe[0].get("bsop_date")) != today:
-        print("휴장일 또는 당일 봉 없음 — 보고서를 쓰지 않는다")
+        print("휴장일 또는 그날 봉 없음 — 보고서를 쓰지 않는다")
         return
     names = {str(r["code"]).zfill(6): r.get("market") for r in _read(ROOT / "docs" / "data" / "latest_kr.json", []) if r.get("code")}
     data, errors = {}, 0
@@ -255,7 +284,9 @@ def main() -> None:
              "공격 진입 추천": [str(p["code"]).zfill(6) for p in ((memo.get("picks") or {}).get("picks") or []) if str(p.get("market")).upper() != "US"],
              "매집 v1 FLOW": [p["code"] for p in latest.get("FLOW", [])][:10], "매집 v2": [p["code"] for p in latest.get("V2", [])][:10]}
     pre = build(today, data, names, watch)
-    rep = build(today, data, names, watch, headlines_for([(x["code"], x["name"]) for x in pre["issues"][:5]]))
+    rep = pre if backfill else build(today, data, names, watch, headlines_for([(x["code"], x["name"]) for x in pre["issues"][:5]]))
+    if backfill:
+        rep["backfill"] = True
     rep["stopAlerts"] = stop_alerts(data, lines)
     rep["errors"] = errors
     OUT_DIR.mkdir(parents=True, exist_ok=True)

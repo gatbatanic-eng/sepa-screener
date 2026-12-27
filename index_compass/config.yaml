@@ -1,0 +1,231 @@
+# Index Compass v2.2 — 설정은 이 파일 하나에 둔다.
+# 1차(MVP) 범위. 개발 결과를 보기 전에 고정하는 값들(0-2)도 여기에 기록한다.
+
+version: "2.2-mvp"
+
+# ---- 봉인 (0-2 / 1차 단순 처리) ----------------------------------------
+dev_start_date: "2000-01-01"     # 개발 평가 구간 시작
+dev_end_date: "2022-12-31"       # 이 날짜 이후 자료는 data/sealed/ 로만 저장
+collect_start_date: "1990-01-01" # 200일선·12개월·3년 백분위 준비용 앞 구간(평가에는 미사용)
+
+paths:                            # index_compass/ 기준 상대경로
+  data_dir: data
+  dev: data/dev
+  sealed: data/sealed
+  meta: data/meta
+  reports: reports
+
+# ---- 사전 고정값 (0-2 3번) — 1단계에서는 기록만 한다 ---------------------
+costs:
+  base_one_way: 0.0010
+  sensitivity: [0.0005, 0.0010, 0.0020]
+weights:
+  min: 0.20
+  max: 1.00
+  step: 0.10
+  min_hold_days: 5
+horizons: [20, 60]
+decision_times:
+  KR: {tz: "Asia/Seoul", time: "20:00", rule: "한국 시장일 t 20시. 직전에 마감된 미국 장까지 허용"}
+  US: {tz: "Asia/Seoul", time: "07:00", rule: "미국 시장일 t의 다음 한국 날짜 07시. 한국 t일 종가까지 허용"}
+
+# ---- 1단계 감사 기준 -----------------------------------------------------
+audit:
+  max_missing_rate: 0.005        # 예정 거래일 대비 결측률 상한(가격 6종)
+  abnormal_abs_return: 0.08      # |일간 수익률| 이 이상이면 목록에 올려 사람이 확인
+  stale_run_days: 3              # 같은 종가가 이 일수 이상 이어지면 표시
+  crosscheck_tolerance: 0.005    # 두 출처 종가 차이 허용(0.5%)
+
+# ---- 공개 시점 규칙 ------------------------------------------------------
+# market_close : 해당 거래소 달력의 실제 마감 시각(조기 폐장·서머타임 반영)
+# lagged       : 관측일로부터 lag_bdays 영업일(달력 bday_calendar) 뒤 time(tz)에 공개됐다고 보수적으로 가정
+publish_rules:
+  krx_close: {type: market_close, calendar: XKRX}
+  nyse_close: {type: market_close, calendar: XNYS}
+  fred_h15: {type: lagged, calendar: XNYS, lag_bdays: 1, time: "16:30", tz: "America/New_York"}
+  fred_h10: {type: lagged, calendar: XNYS, lag_bdays: 6, time: "16:30", tz: "America/New_York"}
+  fred_vix: {type: lagged, calendar: XNYS, lag_bdays: 0, time: "16:30", tz: "America/New_York"}  # VIX 종가는 장 마감(16:15) 직후 공개. 2단계에서 수정(성과 확인 전)
+  ice_dxy:  {type: lagged, calendar: XNYS, lag_bdays: 0, time: "18:00", tz: "America/New_York"}
+  ecos_daily: {type: lagged, calendar: XKRX, lag_bdays: 1, time: "09:00", tz: "Asia/Seoul"}
+
+# ---- 6개 대상 자산 -------------------------------------------------------
+# sources 첫 항목이 주 출처, 나머지는 대조용.
+assets:
+  KOSPI:
+    name: 코스피
+    calendar: XKRX
+    currency: KRW
+    unit: pt
+    index_type: "가격지수(배당 미포함)"
+    publish: krx_close
+    sources:
+      - {src: fdr, symbol: KS11}
+      - {src: yahoo, symbol: "^KS11"}
+  KOSDAQ:
+    name: 코스닥
+    calendar: XKRX
+    currency: KRW
+    unit: pt
+    index_type: "가격지수(배당 미포함)"
+    publish: krx_close
+    unit_break: {date: "2004-01-26", factor: 10}   # 기준지수 100→1000. 이미 소급 수정된 값이면 손대지 않는다
+    sources:
+      - {src: fdr, symbol: KQ11}
+      - {src: yahoo, symbol: "^KQ11"}
+  SP500:
+    name: S&P 500
+    calendar: XNYS
+    currency: USD
+    unit: pt
+    index_type: "가격지수(배당 미포함)"
+    publish: nyse_close
+    sources:
+      - {src: yahoo, symbol: "^GSPC"}
+      - {src: fred, symbol: SP500}
+  NASDAQ:
+    name: 나스닥 종합
+    calendar: XNYS
+    currency: USD
+    unit: pt
+    index_type: "가격지수(배당 미포함)"
+    publish: nyse_close
+    sources:
+      - {src: yahoo, symbol: "^IXIC"}
+      - {src: fred, symbol: NASDAQCOM}
+  SOX:
+    name: 필라델피아 반도체
+    calendar: XNYS
+    currency: USD
+    unit: pt
+    index_type: "가격지수(배당 미포함)"
+    publish: nyse_close
+    sources:
+      - {src: yahoo, symbol: "^SOX"}
+  XLV:
+    name: XLV(헬스케어 ETF)
+    calendar: XNYS
+    currency: USD
+    unit: USD
+    index_type: "ETF 종가(Close=분할만 반영) + 수정종가(AdjClose=배당·분할 반영)"
+    publish: nyse_close
+    sources:
+      - {src: yahoo, symbol: XLV}
+
+# ---- 1차 신호 (시장 가격 기반, 사후 수정 없음 가정) ------------------------
+signals:
+  US10Y:  {name: 미 10년물, unit: "%", calendar: XNYS, publish: fred_h15, sources: [{src: fred, symbol: DGS10}]}
+  US2Y:   {name: 미 2년물, unit: "%", calendar: XNYS, publish: fred_h15, sources: [{src: fred, symbol: DGS2}]}
+  T10Y2Y: {name: 10Y-2Y 금리차, unit: "%p", calendar: XNYS, publish: fred_h15, sources: [{src: fred, symbol: T10Y2Y}]}
+  TIPS10: {name: 10년 실질금리(TIPS), unit: "%", calendar: XNYS, publish: fred_h15, sources: [{src: fred, symbol: DFII10}]}
+  BAA10Y: {name: BAA-10년물 스프레드, unit: "%p", calendar: XNYS, publish: fred_h15, sources: [{src: fred, symbol: BAA10Y}],
+           note: "전 기간 단일 기준. 다른 계열과 이어 붙이지 않는다"}
+  DXY:    {name: 달러인덱스(ICE), unit: index, calendar: XNYS, publish: ice_dxy, sources: [{src: yahoo, symbol: "DX-Y.NYB"}]}
+  USDKRW: {name: 원달러, unit: "KRW per USD", calendar: XNYS, publish: fred_h10,
+           sources: [{src: fred, symbol: DEXKOUS}, {src: yahoo, symbol: "KRW=X"}],
+           note: "DEXKOUS는 뉴욕 정오 매입률. H.10 주간 공표라 6영업일 지연 가정"}
+  VIX:    {name: VIX, unit: index, calendar: XNYS, publish: fred_vix,
+           sources: [{src: fred, symbol: VIXCLS}, {src: yahoo, symbol: "^VIX"}]}
+
+# ---- 현금 (신호가 아니라 비교 계산용) ------------------------------------
+cash:
+  US3M:
+    name: 미국 3개월물 T-bill
+    calendar: XNYS
+    publish: fred_h15
+    unit: "% (할인율)"
+    quote: discount          # 할인율 → 채권등가 투자수익률로 변환 후 사용
+    maturity_days: 91
+    daycount: 365
+    sources: [{src: fred, symbol: DTB3}]
+  KRCD91:
+    name: 한국 CD91
+    calendar: XKRX
+    publish: ecos_daily
+    unit: "% (수익률)"
+    quote: yield
+    daycount: 365
+    sources: [{src: ecos, symbol: "817Y002/010502000"}]
+    substitute: {src: fred, symbol: IR3TIB01KRM156N, note: "OECD 월간 3개월 금리. 월간·개정 가능 계열이라 정식 대체 아님"}
+
+# ---- 파생 신호 (원자료에서 계산, 1단계에서는 사용 가능 시작일만 확인) -------
+derived:
+  SOX_SPX:   {name: SOX/S&P500, needs: [SOX, SP500]}
+  XLV_SPX:   {name: XLV/S&P500, needs: [XLV, SP500]}
+  KQ_KS:     {name: 코스닥/코스피, needs: [KOSDAQ, KOSPI]}
+  TREND_200: {name: 200일선 대비 위치, needs_obs: 200}
+  MOM_12M:   {name: 12개월 모멘텀, needs_obs: 252}
+  DRAWDOWN:  {name: 과거 고점 대비 낙폭, needs_obs: 1}
+
+# ---- 2단계: 목표변수와 시간 정렬 (결과를 보기 전에 고정) ------------------
+stage2:
+  execution: "판단일 t 종가로 신호 → 다음 현지 거래일 e 종가 체결. t→e 수익은 기존 비중"
+  horizons: [20, 60]          # A = 20일, B = 60일 (현금 초과 여부)
+  c_window: 60                # C: e ~ e+60 종가 경로
+  c_drawdown: 0.10            # 경로 중 직전 최고 종가 대비 10% 이상 하락
+  # 가격 필드: 지수는 가격지수 종가, XLV 는 수정종가로 만든 총수익 지수(과거 값이 미래 배당에 영향받지 않게 앞에서부터 누적)
+  price_field: {KOSPI: Close, KOSDAQ: Close, SP500: Close, NASDAQ: Close, SOX: Close, XLV: TR_from_AdjClose}
+  cash_for: {KOSPI: KRCD91, KOSDAQ: KRCD91, SP500: US3M, NASDAQ: US3M, SOX: US3M, XLV: US3M}
+  cash_max_stale_days: 10
+  percentile_window: 756      # 3년(거래일) 백분위, 최소 관측도 756
+  change_lag: 20              # 변화량 기준(해당 계열의 관측 20개 전)
+  rs_lag: 60                  # 상대강도 변화 기준
+  max_stale_days:             # 판단일 대비 관측일이 이보다 오래되면 결측(채우지 않음)
+    default: 10
+    fred_h10: 16
+  # 후보 신호 풀. 모델당 실제 사용은 10개 이하이며, 선택은 3~4단계에서 학습 구간 안에서만 한다.
+  rate_signals: [US10Y, US2Y, T10Y2Y, TIPS10, BAA10Y]   # 수준, 20관측 변화(bp)
+  pct_signals: [VIX, BAA10Y, T10Y2Y]                    # 3년 백분위
+  pricechg_signals: [DXY, USDKRW, VIX]                  # 20관측 변화율
+  level_signals: [VIX]
+  rel_strength: {RS_SOX_SPX: [SOX, SP500], RS_XLV_SPX: [XLV, SP500], RS_KQ_KS: [KOSDAQ, KOSPI]}
+
+# ---- 3~5단계: 결과를 보기 전에 고정 (근거·절차는 PREREG.md) ----------------
+model:
+  first_test_year: 2005           # 2000~2004 첫 5년 학습 → 1년씩 전진
+  last_dev_test_year: 2022
+  exploratory_assets: [KOSPI, KOSDAQ]   # CD91 미확보 → 월간 대체 금리, 정식 판정 제외
+  rs_signal: {KOSPI: RS_KQ_KS_60, KOSDAQ: RS_KQ_KS_60, SP500: RS_SOX_SPX_60, NASDAQ: RS_SOX_SPX_60, SOX: RS_SOX_SPX_60, XLV: RS_XLV_SPX_60}
+  # 규칙 점수: edges 는 오름차순 경계, points 는 구간별 점수(-2~+2)
+  score:
+    trend_200:      {edges: [-0.05, 0.0, 0.05], points: [-2, -1, 1, 2]}
+    mom_12m:        {edges: [-0.10, 0.0, 0.15], points: [-2, -1, 1, 2]}
+    dd_252:         {edges: [-0.20, -0.10, -0.05], points: [-2, -1, 0, 1]}
+    VIX_pct3y:      {edges: [0.30, 0.70, 0.90], points: [1, 0, -1, -2]}
+    BAA10Y_chg20bp: {edges: [-10, 10, 30], points: [1, 0, -1, -2]}
+    T10Y2Y_lvl:     {edges: [0.0], points: [-1, 0]}
+    FX:             {edges: [-0.03, 0.03, 0.06], points: [1, 0, -1, -2]}   # 미국=DXY_chg20, 한국=USDKRW_chg20
+    RS:             {edges: [-0.05, 0.05], points: [-1, 0, 1]}
+  regime:                         # 패닉을 먼저 판정
+    panic_vix: 35.0
+    panic_dd: -0.20               # dd_252 <= 이 값이고 VIX_pct3y >= panic_vix_pct 이면 패닉
+    panic_vix_pct: 0.90
+    risk_on_min: 4
+    risk_off_max: -3
+  regime_weight:
+    prior: {risk_on: 1.0, neutral: 0.8, risk_off: 0.5, panic: 0.8}
+    risk_aversion: 2.0            # w_data = 초과수익 평균 / (2 x 분산), 20~100%
+    prior_strength: 10            # 겹치지 않는 20일 표본 10개만큼 사전 비중 쪽으로 당김
+  logit:
+    l2_grid: [1, 10, 100, 1000]
+    feature_sets:
+      own: [trend_200, mom_12m, dd_252, vol_20, ret_20, ret_60]
+      mix: [trend_200, mom_12m, dd_252, vol_20, VIX_lvl, BAA10Y_lvl, BAA10Y_chg20bp, T10Y2Y_lvl, FX, RS]
+    inner_years: 3                # 학습 구간의 마지막 최대 3년으로 전진 검증
+    inner_min_train_years: 2
+  weight:                         # dX = logit(예측) - logit(학습 기준 확률)
+    center: 0.8
+    k_c: 0.4                      # C만: w = 0.8 - 0.4 dC
+    k_ab: 0.2                     # C+A·B: 위 식 + 0.2 (0.3 dA + 0.7 dB)
+  trend_baseline: {months: 10, above: 1.0, below: 0.5}
+  fixed_baseline: 0.6
+  alert_logit_gap: 0.6931         # 위험 경보 = 하락 위험 오즈가 평소의 2배 이상
+  crises: {금융위기: ["2007-10-09", "2009-03-09"], 코로나: ["2020-02-19", "2020-04-30"], 긴축: ["2022-01-03", "2022-12-30"]}
+sealed_eval:
+  start_year: 2023
+  end_date: "2026-11-30"          # 수집 당일(2026-12-17) 미국 장중 값이 섞이지 않게 월말로 고정
+  # 7단계 동결(개발 결과로 정해진 유일한 후보). 봉인을 연 뒤에는 바꾸지 않는다.
+  asset: NASDAQ
+  model: simple                   # 200일선 대비 위치 + 20일 변동성 로지스틱, C만 쓰는 비중식
+  retrain: "매년 첫 판단 전, 그때까지 확정된 정답만"
+  undecided_if_bh_mdd_above: -0.10   # 단순보유 낙폭이 10%보다 얕으면 미판정
+  undecided_if_trades_below: 5       # 매매가 5회 미만이면 미판정

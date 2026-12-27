@@ -3,8 +3,14 @@ name: KR Market Close Report
 # 평일 16:13 KST(07:13 UTC)부터 한국 장 마감 정리. NHPLUG 조회 전용. 휴장일은 보고서를 쓰지 않는다.
 # 새 보고서는 이슈 '한국 장 마감 정리'에 댓글로 올라온다(없으면 만든다).
 # GitHub 예약은 몇 시간씩 밀리거나 건너뛰어질 수 있어, 덜 붐비는 분에 여러 번 예약하고 먼저 뜬 실행만 쓴다(같은 날 보고서가 있으면 바로 끝냄).
+# 수동 실행에 date(YYYY-MM-DD, 오늘보다 앞선 날짜)를 주면 빠진 날의 보고서를 다시 만든다.
 on:
   workflow_dispatch:
+    inputs:
+      date:
+        description: "다시 만들 지난 날짜 YYYY-MM-DD (비우면 오늘)"
+        required: false
+        default: ""
   schedule:
     - cron: "13 7 * * 1-5"
     - cron: "47 7 * * 1-5"
@@ -27,10 +33,14 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.ref_name }}
-      - name: Skip if today's report exists
+      - name: Skip if the report exists
         id: gate
+        env:
+          CLOSE_DATE: ${{ inputs.date }}
         run: |
-          f="docs/market/kr_close/$(TZ=Asia/Seoul date +%Y-%m-%d).json"
+          d="${CLOSE_DATE:-$(TZ=Asia/Seoul date +%Y-%m-%d)}"
+          if ! [[ "$d" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then echo "날짜 형식이 아님: $d"; exit 1; fi
+          f="docs/market/kr_close/$d.json"
           if [ -f "$f" ]; then echo "이미 있음: $f"; echo "skip=true" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/setup-python@v5
         if: steps.gate.outputs.skip != 'true'
@@ -47,6 +57,7 @@ jobs:
         env:
           NHPLUG_APPKEY: ${{ secrets.NHPLUG_APPKEY }}
           NHPLUG_APPSECRET: ${{ secrets.NHPLUG_APPSECRET }}
+          CLOSE_DATE: ${{ inputs.date }}
         run: python -m nhplug.close_report
       - name: Save
         if: steps.gate.outputs.skip != 'true'

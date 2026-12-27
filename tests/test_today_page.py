@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from theme_lab.today import label_of, regime
+from theme_lab.today import label_of, regime, regimes
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -24,6 +24,11 @@ class TodayPage(unittest.TestCase):
         f = pd.DataFrame({"market": ["KOSPI", "KOSDAQ", "KOSDAQ"], "regime": ["GREEN", "RED", "RED"]})
         self.assertTrue(regime(f, "kr"))
         self.assertIsNone(regime(f.assign(regime=None), "kr"))
+
+    def test_regimes_per_market(self):
+        f = pd.DataFrame({"market": ["KOSPI", "KOSDAQ", "KOSDAQ"], "regime": [None, "RED", "RED"], "sizeFactor": [None, 0.2, 0.2]})
+        self.assertEqual(regimes(f), {"KOSDAQ": {"regime": "RED", "size": 0.2}})
+        self.assertEqual(regimes(f.drop(columns="sizeFactor")), {"KOSDAQ": {"regime": "RED", "size": None}})
 
     def test_data_file(self):
         j = json.loads((ROOT / "docs/today/data.json").read_text(encoding="utf-8"))

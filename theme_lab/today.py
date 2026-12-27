@@ -24,6 +24,15 @@ def regime(rows: pd.DataFrame, market: str) -> bool | None:
     return None if r.empty else r.mode().iloc[0] != "RED"
 
 
+def regimes(rows: pd.DataFrame) -> dict:
+    """시장(코스피·코스닥·미국)별 세파 시장국면과 권장 진입비중. 화면의 '근거'에 그대로 보인다."""
+    out = {}
+    for mk, f in rows.dropna(subset=["regime"]).groupby("market"):
+        size = pd.to_numeric(f["sizeFactor"], errors="coerce").dropna() if "sizeFactor" in f else pd.Series(dtype=float)
+        out[mk] = {"regime": f["regime"].mode().iloc[0], "size": None if size.empty else float(size.iloc[0])}
+    return out
+
+
 def index_line(market: str, session: str) -> dict | None:
     """대표 지수의 등락과 200일선까지 거리. 첫 번째가 상승장·하락장 판정에 쓰는 지수다. 못 받으면 비워 둔다."""
     codes = (("코스피", "KS11"), ("코스닥", "KQ11")) if market == "kr" else (("S&P500", "US500"),)
@@ -80,7 +89,7 @@ def build(market: str, tm: pd.DataFrame, ex: dict) -> dict:
     stocks.sort(key=lambda x: (order[x["label"]], -x["past"]["excess"], -(x["rs"] or 0)))
     themes = sorted((t for t in s["themes"] if t["judged"]), key=lambda t: -(t["rs"] or 0))
     keep = ("theme", "n", "d1", "d5", "d20", "up", "rs", "rsChg", "stage", "days", "top")
-    return {"session": s["session"], "up200": up, "index": line, "avg": s["avg"], "median": s["median"], "advance": round(100 * s["up"] / s["stocks"]), "count": s["stocks"],
+    return {"session": s["session"], "up200": up, "regimes": regimes(rows), "index": line, "avg": s["avg"], "median": s["median"], "advance": round(100 * s["up"] / s["stocks"]), "count": s["stocks"],
             "above50": round(float((rows["close"] > rows["sma50"]).mean()) * 100), "regimeStats": e["regime"]["상승장" if up else "하락장"], "themes": [{k: t[k] for k in keep} for t in themes], "stocks": stocks}
 
 
