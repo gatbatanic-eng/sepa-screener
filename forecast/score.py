@@ -50,13 +50,13 @@ def windows(rows: list[dict]) -> int:
     return n
 
 
-def summarize(rows: list[dict]) -> dict:
+def summarize(rows: list[dict], min_windows: int = config.MIN_WINDOWS) -> dict:
     if not rows:
         return {"status": "none", "n": 0, "windows": 0}
     w, n = windows(rows), len(rows)
     total = lambda k: sum(r[k] for r in rows)  # noqa: E731
     gain = lambda a, b: round(1 - total(a) / total(b), 4) if total(b) else None  # noqa: E731
-    return {"status": "ok" if n >= config.MIN_N and w >= config.MIN_WINDOWS else "thin", "n": n, "windows": w,
+    return {"status": "ok" if n >= config.MIN_N and w >= min_windows else "thin", "n": n, "windows": w,
             "hits": int(total("hit")), "hitRate": round(total("hit") / n, 4), "hitRateRaw": round(total("hitRaw") / n, 4),
             "vsSimple": gain("loss", "lossSimple"), "calibrationGain": gain("loss", "lossRaw"),
             "brier": round(total("brier") / n, 4), "brierBase": round(total("brierBase") / n, 4)}

@@ -31,6 +31,14 @@ CLOSE_FINAL = {"kr": (0, 9), "us": (1, 4)}
 NEXT_OPEN = {"kr": (0, 0), "us": (0, 13)}      # 다음 평일 기준
 GIVE_UP_DAYS = 56          # 만기 뒤 이만큼 지나도 가격이 없으면 채점 불가
 
+# 아침 예측(개장 전 한국장)
+MORNING_METHOD = "us-overnight-v1"
+MORNING_RIDGE = 0.1
+MORNING_MIN_HISTORY = 500
+MORNING_OPENS = (21, 30)   # UTC. 이 시각부터 다음 날 00시(한국 개장) 전까지만 기록한다. VIX 마감(겨울 21:15) 뒤다
+MORNING_MIN_DAYS = 20      # 하루짜리 예측은 겹치지 않으므로 날짜 수로 판단한다
+WEAK_SIGNAL = 0.55         # 오를 확률과 내릴 확률 중 큰 쪽이 이보다 작으면 "뚜렷한 방향 없음"
+
 
 def load(path: Path | None = None) -> dict:
     return yaml.safe_load((path or Path(__file__).with_name("config.yaml")).read_text(encoding="utf-8"))

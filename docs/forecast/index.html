@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>주가·지수 예측</title>
 <style>
-  :root { --bg:#f5f6f8; --panel:#fff; --border:#e3e5e9; --text:#1b1e24; --text-dim:#5f6673; --accent:#2563eb; --band:#9dbcf7;
+  :root { --bg:#f5f6f8; --panel:#fff; --border:#e3e5e9; --text:#1b1e24; --text-dim:#5f6673; --accent:#2563eb; --band:#9dbcf7; --up:#c62828; --down:#1d4ed8;
     --y-bg:#fff2e0; --y-text:#92400e; --y-border:#fbd9a8; }
   @media (prefers-color-scheme: dark) { :root { --bg:#0f1115; --panel:#171a21; --border:#2a2e37; --text:#e7e9ee; --text-dim:#9aa2b1;
-    --accent:#5b8def; --band:#36558f; --y-bg:#3a2712; --y-text:#f6b96a; --y-border:#6b4a1f; color-scheme:dark; } }
+    --accent:#5b8def; --band:#36558f; --up:#ff8a80; --down:#8ab4ff; --y-bg:#3a2712; --y-text:#f6b96a; --y-border:#6b4a1f; color-scheme:dark; } }
   * { box-sizing:border-box; }
   body { margin:0; background:var(--bg); color:var(--text); font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","Malgun Gothic",sans-serif; }
   .wrap { max-width:900px; margin:0 auto; padding:24px 16px 60px; }
@@ -34,15 +34,28 @@
   table { border-collapse:collapse; width:100%; font-variant-numeric:tabular-nums; }
   th,td { text-align:right; padding:8px 6px; border-bottom:1px solid var(--border); white-space:nowrap; } th { font-size:12px; color:var(--text-dim); }
   th:first-child,td:first-child { text-align:left; }
+  .call { font-weight:700; } .up { color:var(--up); } .down { color:var(--down); }
+  .why { margin:6px 0 0; padding:0; list-style:none; display:flex; gap:4px 14px; flex-wrap:wrap; }
+  [hidden] { display:none !important; }
   details { margin-top:12px; } summary { cursor:pointer; padding:6px 0; font-weight:600; }
 </style>
 </head>
 <body><div class="wrap">
 <header><h1>주가·지수 예측</h1>
-<div class="dim">거래일마다 종가로 앞으로의 80% 예상 범위를 기록하고, 만기가 되면 채점합니다. 참고용이며 매매 권유가 아닙니다.</div></header>
+<div class="dim">아침에는 그날 한국장의 방향과 예상가를, 장이 끝나면 앞으로의 80% 범위를 기록하고 채점합니다. 참고용이며 매매 권유가 아닙니다.</div></header>
 <nav id="gc-nav" data-page="forecast"></nav><script src="../nav.js"></script>
-<div id="notes"></div>
 <div class="tabs" id="tabs"></div>
+<div id="today">
+<section class="panel"><h2 id="mTitle">오늘 한국장</h2><div class="dim" id="mAsof" style="margin-bottom:12px"></div><div id="mRows"></div></section>
+<section class="panel"><h2>아침 예측 점검</h2><div class="dim">당일 종가가 직전 종가보다 오를지 내릴지 맞힌 비율입니다.</div>
+  <div id="mCheck"></div>
+  <details><summary>최근 10일</summary><div id="mRecent"></div></details>
+  <details><summary>신호 세기별 성적</summary><div id="mBins"></div></details>
+  <details><summary>보정 이력</summary><div id="mHistory"></div></details>
+  <details><summary>읽는 법</summary><p class="dim">간밤 미국 지수·반도체지수·VIX와 직전 거래일 등락으로 계산합니다. 뉴스와 실적은 보지 않습니다. 맞힌 움직임은 대부분 시가에 이미 반영되므로 시가에 사서 얻는 이익을 뜻하지 않습니다. 오를 확률과 내릴 확률이 모두 55%보다 작으면 뚜렷한 방향이 없다고 봅니다. 과거 재현은 지금 방식을 과거에 적용한 결과이며 실전 성적이 아닙니다. 실전은 20거래일이 지나야 판단합니다.</p></details>
+</section></div>
+<div id="range" hidden>
+<div id="notes"></div>
 <section class="panel"><h2 id="title"></h2><div class="dim" id="asof" style="margin-bottom:12px"></div>
   <div class="key dim"><span><i style="width:24px;height:8px;border-radius:4px;background:var(--band)"></i>80% 범위</span><span><i style="width:12px;height:12px;border-radius:50%;background:var(--accent)"></i>중간값</span><span><i style="width:1px;height:14px;background:var(--text-dim)"></i>기준가</span></div>
   <div id="rows"></div></section>
@@ -52,15 +65,15 @@
   <details><summary>크게 빗나간 예측</summary><div id="misses"></div></details>
   <details><summary>보정 이력</summary><div id="history"></div></details>
   <details><summary>읽는 법</summary><p class="dim">목표 적중률은 80%입니다. 매일 예측하면 기간이 서로 겹쳐 비슷한 결과가 반복됩니다. 그래서 건수보다 겹치지 않는 구간 수(독립)를 보고, 완료 30건 이상이면서 독립 5개 이상일 때만 판단합니다. 과거 재현은 지금 방식을 과거에 적용한 결과이며 실전 성적이 아닙니다. 단순 방식은 최근 변동성을 보지 않고 과거 수익률 분포만 쓴 범위입니다.</p></details>
-</section>
+</section></div>
 </div>
 <script>
 "use strict";
 const $ = (id) => document.getElementById(id);
-const state = { group: "index", h: 20 };
+const state = { group: "today", h: 20 };
 const GROUP = { index: "지수", stock: "종목" }, MARKET = { kr: "한국", us: "미국" };
 const TREND = ["50일선·200일선 아래", "50일선 위·200일선 아래", "50일선 아래·200일선 위", "50일선·200일선 위"];
-let D = null;
+let D = null, M = null;
 const pct = (v, d = 1) => (v > 0 ? "+" : "") + (v * 100).toFixed(d) + "%";
 const chg = (log) => Math.exp(log) - 1;
 function price(v, i) {
@@ -99,9 +112,52 @@ function checkRow(label, s, isLive) {
   [label, none ? "–" : (s.hitRate * 100).toFixed(1) + "%", verdict, none ? "0" : s.n.toLocaleString() + " (독립 " + s.windows + ")", g].forEach((c) => tr.appendChild(el("td", "", c)));
   return tr;
 }
+const dir = (v) => (v > 0 ? "up" : v < 0 ? "down" : "");
+const rate = (s) => (s && s.n ? (s.rate * 100).toFixed(0) + "%" : "–");
+const kst = () => new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10);
+const band = (p) => M.bins.filter((b) => b <= Math.max(p, 1 - p)).length - 1;
+function morningRow(open, close) {
+  const p = close.pUp, weak = Math.max(p, 1 - p) < M.weak, up = p > 0.5, r = el("div", "row"), name = el("span");
+  add(name, el("b", "", close.name), el("span", "dim", "  직전 종가 " + price(close.price, close)));
+  const call = el("span", "call " + (weak ? "dim" : up ? "up" : "down"), weak ? "뚜렷한 방향 없음 (오를 확률 " + Math.floor(p * 100) + "%)" : (up ? "▲ 상승 우세 " : "▼ 하락 우세 ") + Math.floor(Math.max(p, 1 - p) * 100 + 1e-9) + "%");
+  add(r, add(el("div", "head"), name, call));
+  const list = el("ul", "why"), text = (i, k) => price(i.price * Math.exp(i.band[k]), i) + " (" + pct(chg(i.band[k])) + ")";
+  const real = (i) => (i.result && i.result.status === "complete" ? " → 실제 " + price(i.price * Math.exp(i.result.actual), i) + " (" + pct(chg(i.result.actual)) + ")" : "");
+  add(list, el("li", "", "예상 시가 " + text(open, 1) + real(open)), el("li", "", "예상 종가 " + text(close, 1) + real(close)));
+  const why = [...close.reasons].sort((a, b) => Math.abs(b.effect) - Math.abs(a.effect)).filter((x) => Math.abs(x.effect) >= 0.0005).slice(0, 3);
+  add(r, list, el("div", "dim", "종가 80% 범위 " + text(close, 0) + " ~ " + text(close, 2)),
+    el("div", "dim", why.length ? "이유: " + why.map((x) => M.names[x.key] + " " + pct(chg(x.move)) + " → 예상 종가를 " + pct(Math.abs(x.effect), 2).slice(1) + "p " + (x.effect > 0 ? "올림" : "내림")).join(" · ") : "이유: 간밤 미국장의 영향이 작음"));
+  const past = ((M.replayRecent[close.group + ":close"] || {}).bins || [])[band(p)];
+  if (!weak && past && past.n) r.appendChild(el("div", "dim", "이 정도 신호일 때 최근 5년 과거 재현에서 " + rate(past) + " 적중 (" + GROUP[close.group] + " " + past.n.toLocaleString() + "건)"));
+  if (close.result && close.result.status !== "complete") r.appendChild(el("div", "dim", "채점하지 않음: " + close.result.reason));
+  return r;
+}
+function morning() {
+  if (!M) return;
+  const box = $("mRows"), by = {}; box.replaceChildren();
+  M.items.forEach((i) => { (by[i.symbol] = by[i.symbol] || {})[i.h] = i; });
+  $("mTitle").textContent = !M.day || M.day === kst() ? "오늘 한국장" : M.day > kst() ? "다음 한국장" : "지난 아침 예측";
+  $("mAsof").textContent = M.day ? M.day + " 예측 · 한국 " + M.basis + " 종가와 미국 " + M.usDate + " 마감 기준" : "";
+  if (M.day && M.day < kst()) box.appendChild(el("div", "note", "오늘 예측이 아닙니다." + (M.notMade && M.notMade.day === kst() ? " 기록하지 않은 이유: " + M.notMade.reason : " 새 예측은 평일 아침 7~8시대에 기록됩니다.")));
+  if (M.skipped.length) box.appendChild(el("div", "note", "예측하지 않은 대상: " + M.skipped.map((s) => s.name + " – " + s.reason).join(", ")));
+  if (M.missed.length) box.appendChild(el("div", "note", "아침 예측을 기록하지 못한 날: " + M.missed.slice(-5).join(", ")));
+  const rows = el("div"); Object.values(by).forEach((x) => rows.appendChild(morningRow(x.open, x.close))); box.appendChild(rows);
+  if (!M.items.length) box.appendChild(el("p", "dim", "아직 기록된 아침 예측이 없습니다. 평일 아침 7~8시대에 자동으로 기록됩니다." + (M.notMade ? " (" + M.notMade.reason + ")" : "")));
+  const line = (label, s, isLive) => [label, rate(s && s.direction), rate(s && s.signal), rate(s && s.alwaysUp), s && s.n ? (s.hitRate * 100).toFixed(0) + "%" : "–", !s || !s.n ? (isLive ? "결과 대기" : "자료 없음") : (isLive && s.status !== "ok" ? "아직 판단 불가 · " : "") + s.n.toLocaleString() + "건 (" + s.windows.toLocaleString() + "일)"];
+  const t = []; ["index", "stock"].forEach((g) => { const k = g + ":close"; t.push(line(GROUP[g] + " 실전", M.live[k], true), line(GROUP[g] + " 과거 재현 (최근 5년)", M.replayRecent[k])); });
+  fill("mCheck", table(["구분", "방향 적중", "신호 있을 때", "늘 오른다고 할 때", "80% 범위 적중", "건수"], t));
+  fill("mRecent", M.recent.length ? table(["날짜", "방향 적중", "신호 있던 것"], M.recent.map((d) => [d.day, d.right + "/" + d.n, d.signalN ? d.signalRight + "/" + d.signalN : "없음"])) : el("p", "dim", "아직 채점한 날이 없습니다."));
+  const labels = ["55% 미만 (방향 없음)", "55~60%", "60~70%", "70% 이상"], b = (k, i) => { const s = ((M.replayRecent[k] || {}).bins || [])[i]; return s && s.n ? rate(s) + " (" + s.n.toLocaleString() + "건)" : "–"; }, l = (k, i) => { const s = ((M.live[k] || {}).bins || [])[i]; return s && s.n ? rate(s) + " (" + s.n + "건)" : "–"; };
+  fill("mBins", table(["예측 확률", "지수 실전", "지수 과거 재현", "종목 실전", "종목 과거 재현"], labels.map((x, i) => [x, l("index:close", i), b("index:close", i), l("stock:close", i), b("stock:close", i)])));
+  const h = [...M.calibrationHistory].reverse(), nm = (k) => GROUP[k.split(":")[0]] + (k.endsWith("open") ? " 시가" : " 종가");
+  fill("mHistory", h.length ? table(["날짜", "대상", "범위 폭", "근거"], h.map((r) => [r.date, nm(r.key), r.from.toFixed(2) + " → " + r.to.toFixed(2) + "배", r.n + "건 (" + r.windows + "일)"])) : el("p", "dim", "아직 바꾼 적이 없습니다."));
+}
 function render() {
   const tabs = $("tabs"); tabs.replaceChildren();
   Object.keys(GROUP).forEach((g) => tabs.appendChild(tab(GROUP[g], state.group === g, () => { state.group = g; })));
+  tabs.prepend(tab("오늘 한국장", state.group === "today", () => { state.group = "today"; }));
+  $("today").hidden = state.group !== "today"; $("range").hidden = state.group === "today";
+  if (state.group === "today") return morning();
   tabs.appendChild(el("span"));
   [5, 20, 60].forEach((h) => tabs.appendChild(tab(h + "일", state.h === h, () => { state.h = h; })));
   $("title").textContent = GROUP[state.group] + " · " + state.h + "거래일 뒤";
@@ -131,6 +187,9 @@ function notes() {
   $("notes").replaceChildren(...out.map((t) => el("div", "note", t)));
 }
 render();
+fetch("../research/forecast_morning.json", { cache: "no-store" }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then((d) => { M = d; render(); })
+  .catch(() => { fill("mRows", el("p", "dim", "아직 아침 예측 자료가 없습니다. 첫 실행이 끝나면 표시됩니다.")); });
 fetch("../research/forecast.json", { cache: "no-store" }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
   .then((d) => { D = d; notes(); render(); })
   .catch(() => { fill("rows", el("p", "dim", "예측 자료를 불러오지 못했습니다. 첫 실행이 끝나면 표시됩니다.")); });
