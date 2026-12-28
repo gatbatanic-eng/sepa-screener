@@ -1,9 +1,13 @@
 name: Daily Forecast
 
-# 시장마다 장이 끝난 뒤 다음 장이 열리기 전에 5·20·60거래일 뒤 예상 범위를 기록하고, 만기가 된 예측을 채점한다.
+# 아침: 간밤 미국장으로 그날 한국장의 방향·시가·종가를 개장 전에 기록한다(forecast.morning).
+# 저녁·낮: 시장마다 장이 끝난 뒤 다음 장이 열리기 전에 5·20·60거래일 뒤 예상 범위를 기록하고, 만기가 된 예측을 채점한다.
 # 어느 시각에 돌아도 안전하다: 기록할 때가 아니거나 이미 기록한 날이면 채점과 화면만 갱신한다. 규칙은 FORECAST.md.
 on:
   schedule:
+    - cron: "47 21 * * 0-4"   # KST 06:47 아침 예측
+    - cron: "37 22 * * 0-4"   # KST 07:37 아침 예측 재시도
+    - cron: "17 23 * * 0-4"   # KST 08:17 아침 예측 마지막 시도
     - cron: "17 5 * * 2-6"    # KST 14:17 미국 전날 종가
     - cron: "47 10 * * 1-6"   # KST 19:47 한국 당일 종가, 미국 재시도
     - cron: "17 14 * * 1-5"   # KST 23:17 한국 재시도
@@ -30,14 +34,19 @@ jobs:
       - name: Install dependencies
         run: pip install pandas numpy pyyaml yfinance
       - name: Verify rules
-        run: python -m unittest tests.test_forecast
+        id: verify
+        run: python -m unittest tests.test_forecast tests.test_forecast_morning
+      - name: Morning forecast
+        run: python -m forecast.morning
       - name: Score, calibrate and record
+        if: ${{ !cancelled() && steps.verify.outcome == 'success' }}   # 아침 예측이 실패해도 진행
         run: python -m forecast.main
       - name: Save
+        if: ${{ !cancelled() && steps.verify.outcome == 'success' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add research/forecast docs/research/forecast.json
+          git add research/forecast docs/research/forecast*.json
           git diff --cached --quiet && exit 0
           git commit -m "주가·지수 예측 갱신 ($(date -u +%Y-%m-%dT%H:%M:%SZ))"
           for i in 1 2 3; do
