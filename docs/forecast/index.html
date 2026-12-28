@@ -39,7 +39,7 @@
 </head>
 <body><div class="wrap">
 <header><h1>주가·지수 예측</h1>
-<div class="dim">매주 마지막 종가로 앞으로의 80% 예상 범위를 기록하고, 만기가 되면 채점합니다. 참고용이며 매매 권유가 아닙니다.</div></header>
+<div class="dim">거래일마다 종가로 앞으로의 80% 예상 범위를 기록하고, 만기가 되면 채점합니다. 참고용이며 매매 권유가 아닙니다.</div></header>
 <nav id="gc-nav" data-page="forecast"></nav><script src="../nav.js"></script>
 <div id="notes"></div>
 <div class="tabs" id="tabs"></div>
@@ -51,7 +51,7 @@
   <p class="dim" id="direction"></p>
   <details><summary>크게 빗나간 예측</summary><div id="misses"></div></details>
   <details><summary>보정 이력</summary><div id="history"></div></details>
-  <details><summary>읽는 법</summary><p class="dim">목표 적중률은 80%입니다. 완료 30건 이상이고 겹치지 않는 구간이 5개 이상일 때만 판단합니다. 과거 재현은 지금 방식을 과거에 적용한 결과이며 실전 성적이 아닙니다. 단순 방식은 최근 변동성을 보지 않고 과거 수익률 분포만 쓴 범위입니다.</p></details>
+  <details><summary>읽는 법</summary><p class="dim">목표 적중률은 80%입니다. 매일 예측하면 기간이 서로 겹쳐 비슷한 결과가 반복됩니다. 그래서 건수보다 겹치지 않는 구간 수(독립)를 보고, 완료 30건 이상이면서 독립 5개 이상일 때만 판단합니다. 과거 재현은 지금 방식을 과거에 적용한 결과이며 실전 성적이 아닙니다. 단순 방식은 최근 변동성을 보지 않고 과거 수익률 분포만 쓴 범위입니다.</p></details>
 </section>
 </div>
 <script>
@@ -107,12 +107,12 @@ function render() {
   $("title").textContent = GROUP[state.group] + " · " + state.h + "거래일 뒤";
   if (!D) return;
   const key = state.group + ":" + state.h, items = D.items.filter((i) => i.group === state.group && i.h === state.h);
-  $("asof").textContent = Object.entries(D.basis).map(([m, b]) => MARKET[m] + " " + b.date + " 종가 기준" + (b.fridayMissing ? " (금요일 종가 없음)" : "")).join(" · ");
+  $("asof").textContent = Object.entries(D.basis).map(([m, b]) => MARKET[m] + " " + b + " 종가 기준").join(" · ");
   const rows = $("rows"); rows.replaceChildren();
   if (items.length) {
     const all = items.flatMap((i) => i.band.map(chg)).concat(0), a = Math.min(...all), b = Math.max(...all), pad = (b - a) * 0.03;
     items.forEach((i) => rows.appendChild(row(i, a - pad, b + pad)));
-  } else rows.appendChild(el("p", "dim", state.group === "stock" ? "아직 예측한 종목이 없습니다." : "첫 예측은 다음 토요일에 기록됩니다."));
+  } else rows.appendChild(el("p", "dim", state.group === "stock" ? "아직 예측한 종목이 없습니다." : "아직 기록된 예측이 없습니다. 장이 끝난 뒤 자동으로 기록됩니다."));
   $("checkDesc").textContent = GROUP[state.group] + " " + state.h + "거래일 예측이 80% 범위에 실제로 들어온 비율입니다.";
   $("check").replaceChildren(checkRow("실전", D.live[key], true), checkRow("과거 재현 (최근 5년)", (D.replayRecent || {})[key]), checkRow("과거 재현 (전체)", D.replay[key]));
   const s = D.live[key] && D.live[key].status === "ok" ? ["실전", D.live[key]] : ["과거 재현", D.replay[key]];
@@ -123,16 +123,16 @@ function render() {
   fill("history", add(el("div"), el("p", "dim", "현재 범위 폭 " + (D.multipliers[key] || 1).toFixed(2) + "배"), hist.length ? table(["날짜", "변경", "근거"], hist.map((r) => [r.date, r.from.toFixed(2) + " → " + r.to.toFixed(2) + "배", r.n + "건 (독립 " + r.windows + ")"])) : el("p", "dim", "아직 바꾼 적이 없습니다.")));
 }
 function notes() {
-  const out = [], old = Object.entries(D.basis).filter(([, b]) => Date.now() - Date.parse(b.date) > 10 * 864e5).map(([m, b]) => MARKET[m] + " " + b.date);
+  const out = [], old = Object.entries(D.basis).filter(([, b]) => Date.now() - Date.parse(b) > 6 * 864e5).map(([m, b]) => MARKET[m] + " " + b);
   if (old.length) out.push("오래된 예측입니다: " + old.join(", ") + " 종가 기준");
   if (D.skipped.length) out.push("예측하지 않은 대상: " + D.skipped.map((s) => s.name + " – " + s.reason).join(", "));
   if (D.unavailable) out.push("가격이 없어 채점하지 못한 예측 " + D.unavailable + "건");
-  const m = D.missed.slice(-1)[0]; if (m) out.push("최근 예측 없음: " + MARKET[m.market] + " " + m.week + " 주 – " + m.reason);
+  if (D.missed.length) out.push("예측을 기록하지 못한 날: " + D.missed.slice(-5).map((m) => MARKET[m.market] + " " + m.basis).join(", "));
   $("notes").replaceChildren(...out.map((t) => el("div", "note", t)));
 }
 render();
 fetch("../research/forecast.json", { cache: "no-store" }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
   .then((d) => { D = d; notes(); render(); })
-  .catch(() => { fill("rows", el("p", "dim", "예측 자료를 불러오지 못했습니다. 첫 주간 실행이 끝나면 표시됩니다.")); });
+  .catch(() => { fill("rows", el("p", "dim", "예측 자료를 불러오지 못했습니다. 첫 실행이 끝나면 표시됩니다.")); });
 </script>
 </body></html>

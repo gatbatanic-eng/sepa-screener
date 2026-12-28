@@ -1,18 +1,13 @@
-name: Weekly Forecast
+name: Daily Forecast
 
-# 매주 토요일 KST 11:17에 그 주 마지막 종가로 5·20·60거래일 뒤 예상 범위를 기록하고, 만기가 된 예측을 채점한다.
-# 금요일 종가가 없으면 첫 실행은 기록을 미루고, 23:17 실행(--final)이 휴장으로 보고 직전 종가로 기록한다.
-# 규칙은 FORECAST.md. 평일에 수동 실행하면 채점과 화면만 갱신하고 새 예측은 기록하지 않는다.
+# 시장마다 장이 끝난 뒤 다음 장이 열리기 전에 5·20·60거래일 뒤 예상 범위를 기록하고, 만기가 된 예측을 채점한다.
+# 어느 시각에 돌아도 안전하다: 기록할 때가 아니거나 이미 기록한 날이면 채점과 화면만 갱신한다. 규칙은 FORECAST.md.
 on:
   schedule:
-    - cron: "17 2 * * 6"
-    - cron: "17 14 * * 6"
+    - cron: "17 5 * * 2-6"    # KST 14:17 미국 전날 종가
+    - cron: "47 10 * * 1-6"   # KST 19:47 한국 당일 종가, 미국 재시도
+    - cron: "17 14 * * 1-5"   # KST 23:17 한국 재시도
   workflow_dispatch:
-    inputs:
-      final:
-        description: "그 주의 마지막 시도로 처리(금요일 휴장이면 직전 종가 사용)"
-        type: boolean
-        default: false
 
 permissions:
   contents: write
@@ -37,7 +32,7 @@ jobs:
       - name: Verify rules
         run: python -m unittest tests.test_forecast
       - name: Score, calibrate and record
-        run: python -m forecast.main ${{ (github.event.schedule == '17 14 * * 6' || inputs.final) && '--final' || '' }}
+        run: python -m forecast.main
       - name: Save
         run: |
           git config user.name "github-actions[bot]"

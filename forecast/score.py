@@ -28,7 +28,7 @@ def score_item(item: dict, actual: float) -> dict:
 
 def actual_return(item: dict, close: pd.Series | None, sessions: list[str], today: str) -> dict | None:
     """만기 수익률. 아직 만기 전이거나 자료가 늦으면 None(다음에 다시 시도)."""
-    after = [d for d in sessions if item["basis"] < d < today]
+    after = [d for d in sessions if d > item["basis"]]      # sessions에는 확정된 거래일만 있다
     if len(after) < item["h"]:
         return None
     target = after[item["h"] - 1]
