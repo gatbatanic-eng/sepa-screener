@@ -142,6 +142,16 @@ class ScoreTest(unittest.TestCase):
         self.assertEqual(score.windows(rows), 1)
 
 
+class ConfigTest(unittest.TestCase):
+    def test_targets_are_valid(self):
+        targets = config.load()["targets"]
+        self.assertEqual(len({t["symbol"] for t in targets}), len(targets))
+        self.assertEqual(sum(t["group"] == "index" for t in targets), 4)
+        for t in targets:
+            self.assertIn(t["group"], config.GROUPS)
+            self.assertEqual(t["market"] == "kr", t["symbol"].endswith((".KS", ".KQ")) or t["symbol"] in ("^KS11", "^KQ11"))
+
+
 class PriceTest(unittest.TestCase):
     def test_drops_halted_and_unfinished_days(self):
         f = pd.DataFrame({"Close": [10, 10, 11, 12], "Volume": [5, 0, 5, 5]},
