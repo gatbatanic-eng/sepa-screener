@@ -22,6 +22,9 @@
     { key: "leaders", label: "주도주", pages: [
       { key: "leaders", label: "주도주 지도", path: "leaders/" },
     ] },
+    { key: "forecast", label: "예측", pages: [
+      { key: "forecast", label: "주가·지수 예측", path: "forecast/" },
+    ] },
     { key: "screens", label: "종목 찾기", pages: [
       { key: "sepa", label: "SEPA 추세", path: "sepa/", board: ["sepa"] },
       { key: "technical", label: "기술적 신호", path: "technical/", board: ["technical"] },
