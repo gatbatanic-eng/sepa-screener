@@ -1,0 +1,8 @@
+# 예측 대상. 종목은 아래 형식으로 추가한다(명단에서 빼도 이미 낸 예측은 끝까지 채점한다).
+#   - {symbol: "005930.KS", name: 삼성전자, market: kr, group: stock}   # 코스닥은 .KQ
+#   - {symbol: "NVDA", name: 엔비디아, market: us, group: stock}
+targets:
+  - {symbol: "^KS11", name: 코스피, market: kr, group: index}
+  - {symbol: "^KQ11", name: 코스닥, market: kr, group: index}
+  - {symbol: "^GSPC", name: "S&P500", market: us, group: index}
+  - {symbol: "^NDX", name: 나스닥100, market: us, group: index}
