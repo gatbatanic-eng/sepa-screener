@@ -52,11 +52,17 @@ def build(kind: str, today: dt.date, root: Path | None = None, out_dir: Path | N
     inp = data.load(root)
     d_macro, macro = desks.macro_desk(inp, now)
     d_market, markets = desks.market_desk(inp)
-    decision = cio.decide(macro, markets, inp["regime_thresholds"])
+    quality = data.quality(inp["rows"])
+    bad = {m for m, q in quality.items() if q["degraded"]}
+    # 데이터 이상인 시장의 국면·breadth는 점수에 넣지 않는다(판단 보류). 데스크 표·경고는 그대로 둔다.
+    scored = {seg: (dict(s, regime=None, breadth=None) if data.SEG_MARKET.get(seg) in bad else s) for seg, s in markets.items()}
+    decision = cio.decide(macro, scored, inp["regime_thresholds"])
+    bad_segs = {seg for seg in markets if data.SEG_MARKET.get(seg) in bad}
+    decision["held"] = [h + " (데이터 이상)" if h.split(" ")[0] in bad_segs else h for h in decision["held"]]
     d_sector, sector = desks.sector_desk(inp)
     d_stock, stock = desks.stock_desk(inp, decision["stance"], today)
     d_risk, risk = desks.risk_desk(decision["stance"], inp, markets, macro)
-    rec = recommend.run(inp["root"], decision["stance"], macro.get("regime"))
+    rec = recommend.run(inp["root"], decision["stance"], macro.get("regime"), exclude_markets=bad, seed=today.isoformat())
     rec["track"] = _track_summary(out_dir)
     prev = _prior(kind, today, out_dir)
     stance = {**decision, "summary": cio.summary(decision, d_macro, d_market, d_risk),
@@ -69,6 +75,7 @@ def build(kind: str, today: dt.date, root: Path | None = None, out_dir: Path | N
             "generatedAt": now.isoformat(), "stance": stance, "picks": rec, "desks": sections, "macro": {k: macro.get(k) for k in ("regime", "score", "generated_at", "levels")},
             "markets": {m: {k: v for k, v in s.items() if k != "zones"} for m, s in markets.items()},
             "dataAsOf": {"macro": macro.get("generated_at"), "league": (inp.get("league") or {}).get("generatedAt")},
+            "dataQuality": {"markets": quality, "degraded": sorted(bad)},
             "disclaimer": DISCLAIMER}
     if hist:
         memo["history"] = hist
@@ -81,6 +88,10 @@ def to_markdown(m: dict) -> str:
          f"## 의장 종합 — 입장: **{s['label']}** (합계 {s['score']:+d})"]
     if m.get("staleNote"):
         o.insert(3, f"> ⚠ {m['staleNote']}")
+    dq = m.get("dataQuality") or {}
+    for mk in dq.get("degraded", []):
+        q = dq["markets"][mk]
+        o.insert(3, f"> ⚠ 데이터 이상: {data.MARKET_KO[mk]} 분석 가능 {q['ok']}/{q['n']}종목 — 이 시장은 입장 점수(판단 보류)와 추천·그림자 기록에서 뺐습니다")
     o += [f"- {x}" for x in s["summary"]]
     o += ["", "| 구성 | 값 | 점수 |", "|---|---|---|"] + [f"| {p['name']} | {p['value']} | {p['points']:+d} |" for p in s["parts"]]
     o += ["", "**지난 메모 대비**"] + [f"- {x}" for x in s["changes"]]
@@ -97,6 +108,8 @@ def to_markdown(m: dict) -> str:
             o.append("| " + " | ".join(str(x) for x in [f"{p['market']} {p['name']}", f"{p['grade']}({p['verdict']}, 경고 {p['warnCount']})", p["composite"],
                      "/".join(str(v) for v in p["lens"].values()), pl.get("entryPriceMax", "–"), pl.get("referenceStop", "–"),
                      f"{pl['plannedLossPct']:.1f}%" if pl.get("plannedLossPct") else "–", f"{p['weight']:.1%} (≈{p['amount']:,.0f})" if p.get("weight") else "0 (관찰)" if p["grade"] == "C" else "–", summ]) + " |")
+        if pk.get("shadow"):
+            o += ["", "그림자 비교(기록만, 추천 아님): " + " · ".join(f"{s['label']} {', '.join(x['name'] or x['code'] for x in s['entries']) or '–'}" for s in pk["shadow"])]
         if pk.get("track"):
             o += ["", f"사후 검증: 기록 {pk['track']['recordedDays']}일 — 표본 {pk['track']['minN']}건 전에는 성과를 근거로 쓰지 않습니다."]
         else:

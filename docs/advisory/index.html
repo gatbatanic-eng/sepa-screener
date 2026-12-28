@@ -191,7 +191,7 @@ function trackPanel() {
   const labels = s.labels, cell = (g, h) => { const x = s.groups[g][h]; return x.n ? `${pctf(x.meanReturn)}<br><span class="muted" style="font-size:11px">지수 대비 ${pctf(x.meanExcess)} · ${x.n}건${x.status === "OK" ? "" : " · 표본 부족"}</span>` : `<span class="muted">${x.recorded}건 대기</span>`; };
   return `<h2 style="margin-top:14px">사후 검증 <span class="muted">— 기록 ${s.recordedDays}일 (${esc(s.firstDay)}~${esc(s.lastDay)}), 표본 ${s.minN}건 전에는 근거로 쓰지 않음</span></h2>
     <div class="table-scroll"><table><thead><tr><th class="l">그룹</th>${s.horizons.map((h) => `<th>${h}거래일</th>`).join("")}</tr></thead><tbody>${Object.keys(labels).map((g) => `<tr><td class="l">${esc(labels[g])}</td>${s.horizons.map((h) => `<td>${cell(g, h)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
-    <p class="muted" style="font-size:12px">검증 통과(A)가 조건부(B)·관찰(C)보다, 추천이 대조군(같은 날 무작위 2종목)보다 일관되게 나은지가 핵심입니다. (그룹·종목)당 최초 추천만 셉니다.</p>`;
+    <p class="muted" style="font-size:12px">검증 통과(A)가 조건부(B)·관찰(C)보다, 추천이 대조군(같은 날 전체 종목에서 무작위 2종목)보다 일관되게 나은지가 핵심입니다. 그림자 그룹은 추천이 아니라 같은 후보 풀에서 다른 방식으로 고른 비교 기록입니다(2026-12-28~). (그룹·종목)당 최초 추천만 셉니다.</p>`;
 }
 
 function show(m) {

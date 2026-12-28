@@ -219,6 +219,27 @@ class RecommendTest(unittest.TestCase):
         self.assertIn("111111", [p["code"] for p in r["picks"]])                                # 점수가 낮아도 한국 대표 1개
         self.assertEqual(sum(1 for p in r["picks"] if p["market"] == "KOSDAQ"), 1)
 
+    def test_excluded_market_is_removed_from_the_pool(self):
+        pool = [row("U1"), row("U2", sector="B"), row("111111", market="KOSDAQ", sector="D")]
+        with tempfile.TemporaryDirectory() as t:
+            t = Path(t)
+            make_root(t, {c: screener_row(c) for c in ("U1", "U2")}, pool)
+            r = recommend.run(t, "neutral", "neutral", exclude_markets={"kr"}, seed="2026-12-22")
+        self.assertEqual(r["poolSize"], 2)
+        self.assertNotIn("111111", [p["code"] for p in r["picks"]])
+        self.assertFalse(any(e["code"] == "111111" for s in r["shadow"] for e in s["entries"]))
+        self.assertEqual(r["excludedMarkets"], ["kr"])
+
+    def test_shadow_series_are_deterministic_and_follow_their_own_rule(self):
+        ranked = picks.rank([row(f"S{i}", strengthScore=50 + i, sector=f"X{i}") for i in range(6)])
+        a, b = recommend.shadow(ranked, "2026-12-28"), recommend.shadow(ranked, "2026-12-28")
+        self.assertEqual(a, b)
+        by = {s["group"]: [e["code"] for e in s["entries"]] for s in a}
+        self.assertEqual(set(by), {"SH_POOL", "SH_STRENGTH", "SH_SAFETY"})
+        self.assertEqual(by["SH_STRENGTH"], ["S5", "S4"])
+        self.assertTrue(all(len(v) == config.TRACK_SHADOW_PER_DAY for v in by.values()))
+        self.assertEqual(recommend.shadow([], "2026-12-28")[0]["entries"], [])
+
     def test_empty_pool_is_reported_not_faked(self):
         r = self.run_reco([], {})
         self.assertEqual(r["picks"], [])
@@ -262,6 +283,24 @@ class TrackTest(unittest.TestCase):
             self.assertEqual(a5["status"], "INSUFFICIENT_SAMPLE")           # 30건 미만이면 표본 부족
             self.assertEqual(s["groups"]["PICK"]["5"]["n"], 1)
             self.assertEqual(s["groups"]["B"]["5"]["n"], 0)
+
+    def test_shadow_entries_are_recorded_and_counted_apart_from_picks(self):
+        with tempfile.TemporaryDirectory() as t:
+            t = Path(t)
+            make_root(t, {c: screener_row(c) for c in ("C1", "C2", "C3")}, [])
+            d = t / "picks"
+            rec = dict(self.rec(), shadow=[{"group": "SH_POOL", "label": "x", "entries": [{"market": "US", "code": "ZZZ", "name": "Z", "price": 10.0}]}],
+                       excludedMarkets=["kr"])
+            picks_track.record("2026-12-28", rec, t, d)
+            f = json.loads((d / "2026-12-28.json").read_text())
+        self.assertEqual(f["excludedMarkets"], ["kr"])
+        self.assertIn({"group": "SH_POOL", "grade": None, "market": "us", "code": "ZZZ", "name": "Z", "price": 10.0, "exchange": "US"}, f["entries"])
+        ent = [dict(e, session="2026-12-28", id=f"2026-12-28:{e['market']}:{e['code']}:{e['group']}") for e in f["entries"]]
+        out = {e["id"]: {"5": {"status": "complete", "returnPct": 1.0, "excessPct": 0.5}} for e in ent}
+        s = picks_track.summarize(ent, out)
+        self.assertEqual(s["groups"]["SH_POOL"]["5"]["n"], 1)
+        self.assertEqual(s["groups"]["PICK"]["5"]["n"], 2)                 # 그림자는 추천 집계에 섞이지 않는다
+        self.assertEqual(s["groups"]["CONTROL"]["5"]["n"], 2)
 
     def test_summarize_counts_only_first_recommendation_per_symbol(self):
         ent = [{"id": f"2026-10-0{i}:us:AAA:PICK", "session": f"2026-10-0{i}", "market": "us", "code": "AAA", "group": "PICK", "grade": "A"} for i in (5, 6, 7)]
