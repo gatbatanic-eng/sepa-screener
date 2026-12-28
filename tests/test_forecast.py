@@ -11,8 +11,10 @@ import pandas as pd
 from forecast import calibrate, config, main, model, prices, record, score
 
 UTC = dt.timezone.utc
-SAT1 = dt.datetime(2026, 12, 19, 2, 17, tzinfo=UTC)
-SAT2 = dt.datetime(2026, 12, 19, 14, 17, tzinfo=UTC)
+
+
+def at(text):
+    return dt.datetime.fromisoformat(text).replace(tzinfo=UTC)
 
 
 def series(end="2026-12-18", n=1200, seed=1, drop=()):
@@ -30,7 +32,11 @@ CFG = {"targets": [
 
 def fetcher(data):
     def fetch(symbols, now):
-        return {s: data[s][data[s].index < now.date().isoformat()] for s in symbols if s in data}
+        out = {}
+        for s, market in symbols.items():
+            if s in data:
+                out[s] = data[s][data[s].index <= record.last_close(market, now)]
+        return out
     return fetch
 
 
@@ -78,14 +84,25 @@ class RecordTest(unittest.TestCase):
             self.assertFalse(record.write_once(p, {"v": 2}))
             self.assertEqual(json.loads(p.read_text(encoding="utf-8")), {"v": 1})
 
-    def test_friday_holiday_waits_then_uses_thursday(self):
-        self.assertIsNone(record.choose_basis("2026-12-17", SAT1, final=False))
-        self.assertEqual(record.choose_basis("2026-12-17", SAT2, final=True), "2026-12-17")
-        self.assertEqual(record.choose_basis("2026-12-18", SAT1, final=False), "2026-12-18")
+    def test_last_close_waits_for_settled_price(self):
+        self.assertEqual(record.last_close("kr", at("2026-12-22T08:59")), "2026-12-21")
+        self.assertEqual(record.last_close("kr", at("2026-12-22T10:47")), "2026-12-22")
+        self.assertEqual(record.last_close("us", at("2026-12-22T22:00")), "2026-12-21")
+        self.assertEqual(record.last_close("us", at("2026-12-23T05:17")), "2026-12-22")
+        self.assertEqual(record.last_close("us", at("2026-12-26T05:17")), "2026-12-25")
+        self.assertEqual(record.last_close("kr", at("2026-12-27T12:00")), "2026-12-25")
 
-    def test_stale_week_and_weekday_are_refused(self):
-        self.assertIsNone(record.choose_basis("2026-12-11", SAT2, final=True))
-        self.assertIsNone(record.choose_basis("2026-12-22", dt.datetime(2026, 12, 23, 3, tzinfo=UTC), final=True))
+    def test_records_only_between_close_and_next_open(self):
+        self.assertEqual(record.choose_basis("kr", "2026-12-22", at("2026-12-22T14:17")), "2026-12-22")
+        self.assertIsNone(record.choose_basis("kr", "2026-12-22", at("2026-12-23T00:30")))     # 다음 날 개장 뒤
+        self.assertEqual(record.choose_basis("us", "2026-12-22", at("2026-12-23T10:47")), "2026-12-22")
+        self.assertIsNone(record.choose_basis("us", "2026-12-22", at("2026-12-23T13:30")))
+        self.assertEqual(record.choose_basis("kr", "2026-12-18", at("2026-12-20T12:00")), "2026-12-18")   # 주말
+        self.assertIsNone(record.choose_basis("kr", "2026-12-18", at("2026-12-21T00:30")))
+
+    def test_holiday_or_late_price_is_not_recorded(self):
+        self.assertIsNone(record.choose_basis("us", "2026-12-24", at("2026-12-26T05:17")))
+        self.assertIsNone(record.choose_basis("us", None, at("2026-12-26T05:17")))
 
 
 class ScoreTest(unittest.TestCase):
@@ -156,8 +173,8 @@ class PriceTest(unittest.TestCase):
     def test_drops_halted_and_unfinished_days(self):
         f = pd.DataFrame({"Close": [10, 10, 11, 12], "Volume": [5, 0, 5, 5]},
                          index=pd.to_datetime(["2026-12-15", "2026-12-16", "2026-12-17", "2026-12-18"]))
-        self.assertEqual(list(prices.clean(f, "AAA", "2026-12-18").index), ["2026-12-15", "2026-12-17"])
-        self.assertEqual(len(prices.clean(f, "^KS11", "2026-12-19")), 4)
+        self.assertEqual(list(prices.clean(f, "AAA", "2026-12-17").index), ["2026-12-15", "2026-12-17"])
+        self.assertEqual(len(prices.clean(f, "^KS11", "2026-12-18")), 4)
 
 
 class CalibrateTest(unittest.TestCase):
@@ -185,41 +202,58 @@ class RunTest(unittest.TestCase):
         self.root = Path(self.tmp.name)
         self.addCleanup(self.tmp.cleanup)
 
-    def go(self, now, data, final=False):
-        return main.run(now, final=final, root=self.root, fetch=fetcher(data), cfg=CFG)
+    def go(self, now, data):
+        return main.run(at(now), root=self.root, fetch=fetcher(data), cfg=CFG)
 
     def records(self):
         return sorted(p.name for p in (self.root / "research/forecast/records").glob("*.json"))
 
-    def test_records_then_scores_without_touching_original(self):
-        full = {"^KS11": series("2027-01-29", seed=1), "^GSPC": series("2027-01-29", seed=2), "AAA": series("2027-01-29", seed=3)}
-        view = self.go(SAT1, full)
-        self.assertEqual(self.records(), ["2026-12-18_kr.json", "2026-12-18_us.json"])
-        self.assertEqual(len(view["items"]), 9)
-        path = self.root / "research/forecast/records/2026-12-18_us.json"
+    def full(self, **drop):
+        return {"^KS11": series("2027-01-29", seed=1, drop=drop.get("kr", ())),
+                "^GSPC": series("2027-01-29", seed=2, drop=drop.get("us", ())),
+                "AAA": series("2027-01-29", seed=3, drop=drop.get("us", ()))}
+
+    def test_each_market_is_recorded_once_a_day(self):
+        data = self.full()
+        self.go("2026-12-21T10:47", data)
+        self.assertEqual(self.records(), ["2026-12-18_us.json", "2026-12-21_kr.json"])
+        self.go("2026-12-22T05:17", data)
+        self.go("2026-12-22T10:47", data)
+        self.go("2026-12-22T14:17", data)
+        self.assertEqual(self.records(), ["2026-12-18_us.json", "2026-12-21_kr.json", "2026-12-21_us.json", "2026-12-22_kr.json"])
+
+    def test_scores_daily_without_touching_original(self):
+        data = self.full()
+        for day in (22, 23, 24, 25, 26):
+            self.go(f"2026-12-{day}T05:17", data)
+        path = self.root / "research/forecast/records/2026-12-21_us.json"
         before = path.read_bytes()
-        self.go(SAT2, full, final=True)
-        self.assertEqual(len(self.records()), 2)
-        view = self.go(dt.datetime(2026, 12, 26, 2, 17, tzinfo=UTC), full)
+        self.assertEqual(self.go("2026-12-26T10:47", data)["live"]["index:5"]["n"], 0)
+        view = self.go("2026-12-29T05:17", data)                       # 12/21 + 5거래일 = 12/28
+        self.assertEqual((view["live"]["index:5"]["n"], view["live"]["stock:5"]["n"]), (1, 1))
+        view = self.go("2026-12-30T05:17", data)
+        self.assertEqual((view["live"]["index:5"]["n"], view["live"]["index:5"]["windows"]), (2, 1))   # 겹치면 독립 1개
         self.assertEqual(path.read_bytes(), before)
-        self.assertEqual(view["live"]["index:5"]["n"], 2)
-        self.assertEqual(view["live"]["stock:5"]["n"], 1)
-        self.assertEqual(view["live"]["index:20"]["n"], 0)
-        self.assertGreater(view["replay"]["index:5"]["n"], 50)
+        self.assertEqual([p.name for p in (self.root / "research/forecast/outcomes").glob("*.json")], ["2026-12.json"])
+
+    def test_holiday_is_not_a_miss_but_a_lost_day_is(self):
+        data = self.full(us=("2026-12-25",))
+        for now in ("2026-12-24T05:17", "2026-12-25T05:17", "2026-12-26T05:17"):
+            view = self.go(now, data)
+        self.assertEqual([r for r in self.records() if "us" in r], ["2026-12-23_us.json", "2026-12-24_us.json"])
+        self.assertEqual(view["missed"], [])
+        view = self.go("2026-12-30T05:17", data)                       # 12/28 종가는 기록하지 못했다
+        self.assertEqual([m for m in view["missed"] if m["market"] == "us"], [{"market": "us", "basis": "2026-12-28"}])
 
     def test_one_failed_symbol_does_not_block_others(self):
-        view = self.go(SAT1, {"^KS11": series(seed=1), "^GSPC": series(seed=2)})
-        self.assertEqual({i["symbol"] for i in view["items"]}, {"^KS11", "^GSPC"})
+        data = self.full()
+        del data["AAA"]
+        view = self.go("2026-12-22T05:17", data)
+        self.assertEqual({i["symbol"] for i in view["items"]}, {"^GSPC"})
         self.assertEqual(view["skipped"][0]["symbol"], "AAA")
 
-    def test_weekday_run_records_nothing(self):
-        view = self.go(dt.datetime(2026, 12, 23, 3, tzinfo=UTC), {"^KS11": series("2026-12-22"), "^GSPC": series("2026-12-22")})
-        self.assertEqual(self.records(), [])
-        self.assertEqual(view["items"], [])
-
-    def test_total_fetch_failure_records_miss_only_on_final(self):
-        self.assertEqual(self.go(SAT1, {})["missed"], [])
-        self.assertEqual(len(self.go(SAT2, {}, final=True)["missed"]), 2)
+    def test_total_fetch_failure_keeps_going(self):
+        self.assertEqual(self.go("2026-12-22T05:17", {})["items"], [])
 
 
 if __name__ == "__main__":

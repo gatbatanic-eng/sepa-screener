@@ -23,8 +23,12 @@ MIN_WINDOWS = 5
 CALIBRATE_DAYS = 28
 STEP_LIMIT = 0.10
 MULTIPLIER_RANGE = (0.7, 1.5)
-REPLAY_STEP = 5            # 과거 재현 간격. 실제 운영(주 1회)과 같게 둔다
+REPLAY_STEP = 5            # 과거 재현 간격(거래일). 매일 뽑아도 겹침만 늘고 독립 구간 수는 같다
 REPLAY_RECENT_YEARS = 5
+# 거래일 d의 종가가 확정됐다고 보는 시각과 다음 거래일 장이 열려 기록을 막는 시각: (d로부터 며칠 뒤, UTC 시)
+# 미국은 장 마감 직후 Yahoo 일봉이 확정 전일 수 있어 다음 날 04시부터 쓴다. 개장은 서머타임(13:30 UTC)보다 이르게 둔다.
+CLOSE_FINAL = {"kr": (0, 9), "us": (1, 4)}
+NEXT_OPEN = {"kr": (0, 0), "us": (0, 13)}      # 다음 평일 기준
 GIVE_UP_DAYS = 56          # 만기 뒤 이만큼 지나도 가격이 없으면 채점 불가
 
 

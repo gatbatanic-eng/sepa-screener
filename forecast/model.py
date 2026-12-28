@@ -48,7 +48,7 @@ def forecast_at(close: pd.Series, h: int, pos: int = -1) -> dict | None:
 
 
 def replay(close: pd.Series, h: int) -> list[dict]:
-    """과거에도 매주(5거래일마다) 예측했다고 보고 실제 값을 붙인다. 보정 전 범위 기준."""
+    """과거에 5거래일마다 예측했다고 보고 실제 값을 붙인다. 보정 전 범위 기준."""
     p, out = _prepare(close), []
     for pos in range(config.MIN_HISTORY - 1, len(close) - h, config.REPLAY_STEP):
         f = _at(p, h, pos)
