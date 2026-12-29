@@ -194,7 +194,8 @@ jobs:
                       if rows and rows[0].get('stck_bsop_date')==latest and all(re.fullmatch('-?[0-9]+',str(rows[0].get(k))) for k in ('frgn_ntby_qty','orgn_ntby_qty')):flows+=1
                   print('KIS investor',flows,flush=True)
               phase='summary'
-              result=dict(session=latest,slot=slot,start=started.isoformat(timespec='seconds'),end=ended.isoformat(timespec='seconds'),universe=len(codes),valid=len(data),up=len(rising),core=len(core),outside=len(outside),checked=checked,extra=len(extra),priority=min(300,len(picks)),pending=max(0,len(picks)-300),nx=nxcount,changed=diff,flows=flows,run=int(os.environ['GITHUB_RUN_ID']))
+              assert all(re.fullmatch('[0-9A-Z]{6}',c) for c in picks)
+              result=dict(ranking=picks,session=latest,slot=slot,start=started.isoformat(timespec='seconds'),end=ended.isoformat(timespec='seconds'),universe=len(codes),valid=len(data),up=len(rising),core=len(core),outside=len(outside),checked=checked,extra=len(extra),priority=min(300,len(picks)),pending=max(0,len(picks)-300),nx=nxcount,changed=diff,flows=flows,run=int(os.environ['GITHUB_RUN_ID']))
               with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:
                   print('### 한국투자증권 국내시장 수집 현황\n\n```json\n'+json.dumps(result,indent=2)+'\n```',file=f)
               pathlib.Path('status.json').write_text(json.dumps(result))
@@ -259,7 +260,7 @@ jobs:
           s.update(newsChecked=good,newsMatched=hits)
           print('KIS evidence',s['filings'],good,hits)
           path.write_text(json.dumps(s))
-      - name: Save aggregate health only
+      - name: Save coverage and ranked codes only
         env:
           GH_TOKEN: ${{ github.token }}
         shell: python
