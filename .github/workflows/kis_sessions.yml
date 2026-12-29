@@ -1,0 +1,289 @@
+name: KIS market sessions
+on:
+  schedule:
+    - cron: '49 5 * * 1-5'
+    - cron: '50 6 * * 1-5'
+    - cron: '50 8 * * 1-5'
+    - cron: '20 11 * * 1-5'
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths: ['.github/workflows/kis_sessions.yml']
+permissions:
+  contents: write
+concurrency: kis-quote-check
+jobs:
+  validate:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate embedded Python without fetching quotes
+        shell: python
+        run: |
+          import pathlib,textwrap
+          source=pathlib.Path('.github/workflows/kis_sessions.yml').read_text()
+          sections=source.split('run: |'+chr(10))[1:]
+          assert len(sections)==4
+          for section in sections[1:]:
+              compile(textwrap.dedent(section.split(chr(10)+'      - name:')[0]), 'step', 'exec')
+  quotes:
+    if: (github.event_name != 'push' || github.event.head_commit.message == 'Initialize KIS observation view from saved ranking') && github.repository == 'gatbatanic-eng/sepa-screener' && github.ref == 'refs/heads/master'
+    environment: kis-market-data
+    runs-on: ubuntu-latest
+    timeout-minutes: 56
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            docs/kis
+      - name: Verify market data without orders or account access
+        env:
+          SLOT: ${{ github.event.schedule == '49 5 * * 1-5' && '1510' || github.event.schedule == '50 6 * * 1-5' && '1600' || github.event.schedule == '50 8 * * 1-5' && '1800' || github.event.schedule == '20 11 * * 1-5' && '2030' || 'test' }}
+          KIS_APP_KEY: ${{ secrets.KIS_APP_KEY }}
+          KIS_APP_SECRET: ${{ secrets.KIS_APP_SECRET }}
+        shell: python
+        run: |
+          import os, time, json, http.client, re, sys
+          from urllib.parse import urlencode
+          import datetime as dt
+          KST=dt.timezone(dt.timedelta(hours=9))
+          def now(): return dt.datetime.now(KST)
+          slot=os.environ.get('SLOT') or 'test'
+          day=now().strftime('%Y%m%d')
+          if slot!='test':
+              target=now().replace(hour=int(slot[:2]),minute=int(slot[2:]),second=0,microsecond=0)
+              if now().weekday()>=5 or (target-now()).total_seconds()>1800: sys.exit('KIS wrong window')
+              wait=(target-now()).total_seconds()-(170 if slot=='1510' else 0)
+              if wait>0: time.sleep(wait)
+              if (now()-target).total_seconds()>(-115 if slot=='1510' else 3600): sys.exit('KIS outside window')
+          import pathlib
+          sys.path.insert(0,os.getcwd())
+          from scripts.kis_observe import collect
+          key=os.environ.pop('KIS_APP_KEY','').strip()
+          secret=os.environ.pop('KIS_APP_SECRET','').strip()
+          if not key or not secret: sys.exit('KIS missing configuration')
+          host='openapi.koreainvestment.com'
+          conn=http.client.HTTPSConnection(host,9443,timeout=15)
+          phase='auth'
+          def send(method,path,body,headers,retries=2):
+              try:
+                  conn.request(method,path,body,headers)
+                  res=conn.getresponse()
+                  raw=res.read()
+              except (http.client.RemoteDisconnected,ConnectionResetError,TimeoutError):
+                  conn.close()
+                  if retries and method=='GET':
+                      time.sleep(2)
+                      return send(method,path,body,headers,retries-1)
+                  raise
+              try: data=json.loads(raw)
+              except ValueError: sys.exit(f'KIS {phase} http={res.status} non-json')
+              if res.status!=200 or data.get('rt_cd','0')!='0':
+                  err=data.get('msg_cd') or data.get('error_code') or ''
+                  if retries and err in ('EGW00201','EGW00133'):
+                      conn.close()
+                      print('KIS backoff',phase,err,flush=True)
+                      time.sleep(65 if phase=='auth' else 3*(3-retries))
+                      return send(method,path,body,headers,retries-1)
+                  safe=err if re.fullmatch('[A-Z]{2,6}[0-9]{3,6}',str(err)) else 'unknown'
+                  sys.exit(f'KIS {phase} http={res.status} error={safe}')
+              return data
+          try:
+              start=time.monotonic()
+              auth=send('POST','/oauth2/tokenP',json.dumps(dict(grant_type='client_credentials',appkey=key,appsecret=secret)),{'Content-Type':'application/json'})
+              token=auth.get('access_token')
+              if not token: sys.exit('KIS no token')
+              print('KIS auth OK seconds=%.2f'%(time.monotonic()-start))
+              headers={'authorization':'Bearer '+token,'appkey':key,'appsecret':secret,'custtype':'P','Content-Type':'application/json; charset=utf-8'}
+              def quote(endpoint,tr,params,field='output'):
+                  time.sleep(1.1)
+                  return send('GET','/uapi/domestic-stock/v1/quotations/'+endpoint+'?'+urlencode(params),None,dict(headers,tr_id=tr))[field]
+              import datetime as dt, pathlib, zipfile, io, collections
+              KST=dt.timezone(dt.timedelta(hours=9))
+              def now(): return dt.datetime.now(KST)
+              day=now().strftime('%Y%m%d')
+              slot=os.environ.get('SLOT') or 'test'
+              def daycheck():
+                  bars=quote('inquire-daily-price','FHKST01010400',dict(FID_COND_MRKT_DIV_CODE='J',FID_INPUT_ISCD='005930',FID_PERIOD_DIV_CODE='D',FID_ORG_ADJ_PRC='1'))
+                  dates.extend(x['stck_bsop_date'] for x in bars[:5])
+                  return bars[0]['stck_bsop_date']
+              phase='session'
+              dates=[]
+              latest=daycheck()
+              print('KIS session',latest,'KST',day,slot,flush=True)
+              if latest!=day and slot!='test': sys.exit('KIS not current or closed')
+              if os.environ.get('GITHUB_EVENT_NAME')=='push':
+                  old=json.loads(pathlib.Path('docs/kis/test.json').read_bytes())
+                  if old['session']!=latest or old['run']!=52543234331:sys.exit('Expected bootstrap snapshot unavailable')
+                  result={k:old[k] for k in ('ranking','session','slot','names','relative','leaders','start','end','universe','valid','up')}
+                  result['legacyList']=True
+                  picks=result['ranking']
+              else:
+                  universe={}
+                  caps,industries={},{}
+                  phase='masters'
+                  for market,width,pref in [('kospi',227,158),('kosdaq',221,153)]:
+                      file=market+'_code.mst'
+                      src=http.client.HTTPSConnection('new.real.download.dws.co.kr',timeout=15)
+                      src.request('GET','/common/master/'+file+'.zip')
+                      response=src.getresponse()
+                      print('KIS master',market,response.status,flush=True)
+                      if response.status!=200: sys.exit('KIS missing master')
+                      body=zipfile.ZipFile(io.BytesIO(response.read(5000000))).read(file)
+                      src.close()
+                      stats=collections.Counter()
+                      for line in body.splitlines():
+                          code=line[:9].decode('ascii',errors='ignore').strip()
+                          name=line[21:-width].decode('cp949',errors='replace').strip()
+                          fields=line[-width:]
+                          if not re.fullmatch('[0-9A-Z]{6}',code) or fields[:2]!=b'ST':continue
+                          flag=fields[pref:pref+1]
+                          stats[str(flag)]+=1
+                          if flag not in (b'0',b' ',b'N') or '스팩' in name or (market=='kosdaq' and fields[24:25]==b'Y'):continue
+                          universe[code]=name
+                          cap=fields[-15:-6].strip()
+                          if cap.isdigit() and int(cap)>0:caps[code]=int(cap)
+                          group=fields[7:11].strip()
+                          if group.isdigit() and int(group):industries[code]=(market,group)
+                      print('KIS master ST',market,stats.most_common(5),len(universe),flush=True)
+                  if len(universe)<1800 or not {'005930','000660'}<=universe.keys():sys.exit('KIS master schema check failed')
+                  codes=list(dict.fromkeys(['005930','000660']+list(universe)))
+                  def num(x):
+                      try: return int(x)
+                      except (ValueError,TypeError):return 0
+                  def scan(codes,market='J'):
+                      data={}
+                      seen=set()
+                      zero=set()
+                      t=time.monotonic()
+                      for i in range(0,len(codes),30):
+                          batch=codes[i:i+30]
+                          params={}
+                          for n,c in enumerate(batch,1):
+                              params[f'FID_COND_MRKT_DIV_CODE_{n}']=market
+                              params[f'FID_INPUT_ISCD_{n}']=c
+                          rows=quote('intstock-multprice','FHKST11300006',params)
+                          for x in rows:
+                              c=x.get('inter_shrn_iscd')
+                              if c not in batch:continue
+                              seen.add(c)
+                              price=num(x.get('inter2_prpr'))
+                              prev=num(x.get('inter2_prdy_clpr'))
+                              value=num(x.get('acml_tr_pbmn'))
+                              vol=num(x.get('acml_vol'))
+                              low,high=num(x.get('inter2_llam')),num(x.get('inter2_hgpr'))
+                              if not vol and not value:zero.add(c)
+                              if min(price,prev,value,vol,low,high)<=0:continue
+                              if not low<=price<=high:continue
+                              data[c]=(value,round(100*(price/prev-1),4),price,vol,low,high)
+                      units={m:sum(l*.999<=a*m/v<=h*1.001 for a,_,_,v,l,h in data.values()) for m in (1,1000,1000000)}
+                      mult=max(units,key=units.get)
+                      verified={c:(a*mult,r,p) for c,(a,r,p,v,l,h) in data.items() if l*.999<=a*mult/v<=h*1.001}
+                      print('KIS scan',market,len(codes),len(data),units,'verified',len(verified),'seconds',round(time.monotonic()-t,2),flush=True)
+                      print('KIS missing',market,len(codes)-len(seen),'zero',len(zero),'invalid',len(seen)-len(zero)-len(verified),flush=True)
+                      return verified
+                  phase='main'
+                  started=now()
+                  data=scan(codes)
+                  if len(data)<.8*len(codes):sys.exit('KIS inadequate verified quotes')
+                  ended=now()
+                  if slot=='1510' and ended>target:sys.exit('KIS intraday missed cutoff')
+                  picks=sorted(data,key=lambda c:-data[c][0])
+                  relative=sorted((c for c in picks if c in caps),key=lambda c:-data[c][0]/caps[c])
+                  groups=collections.defaultdict(list)
+                  for c in data:
+                      if c in industries:groups[industries[c]].append(c)
+                  strength={}
+                  for g,members in groups.items():
+                      if len(members)<5:continue
+                      gainers=[c for c in members if data[c][1]>0]
+                      if len(gainers)*2<=len(members):continue
+                      strength[g]=sum(data[c][0] for c in gainers)
+                  leaders=[]
+                  for g in sorted(strength,key=strength.get,reverse=True):
+                      lead=next((c for c in picks if industries.get(c)==g and data[c][1]>0),None)
+                      if lead:leaders.append(lead)
+                      if len(leaders)==5:break
+                  result=dict(ranking=picks,session=latest,slot=slot,start=started.isoformat(timespec='seconds'),end=ended.isoformat(timespec='seconds'),universe=len(codes),valid=len(data),up=sum(v[1]>0 for v in data.values()),names={c:universe[c] for c in picks},relative=relative,leaders=leaders)
+              assert len(picks)==len(set(picks)) and all(re.fullmatch('[0-9A-Z]{6}',c) for c in picks)
+              result.update(run=int(os.environ['GITHUB_RUN_ID']),metrics={},version=2)
+              phase='observation'
+              limit=12 if result.get('legacyList') else 0 if slot=='1510' else 300
+              targets=list(dict.fromkeys(picks[:limit]+result['leaders'])) if limit else []
+              result['target']=len(targets)
+              prior=pathlib.Path('docs/kis/1600.json')
+              cache={}
+              if slot in ('1800','2030') and prior.exists():
+                  old=json.loads(prior.read_bytes())
+                  if old.get('session')==latest:cache=old.get('metrics',{})
+              stop=time.monotonic()+ (1380 if slot in ('1800','2030') else 2100)
+              for c in targets:
+                  if time.monotonic()>stop:break
+                  saved=cache.get(c,{})
+                  reuse=bool(saved.get('ma') and saved.get('a') and saved.get('v'))
+                  m=collect(quote,c,latest,dates,'reuse' if reuse else 'full')
+                  if reuse:m.update({k:saved[k] for k in ('ma','a','v')})
+                  result['metrics'][c]=m
+              result['measured']=now().isoformat(timespec='seconds')
+              print('Observed',len(result['metrics']),'of',len(targets))
+              if targets and not any(m.get('ma') for m in result['metrics'].values()):sys.exit('No daily series verified')
+              pathlib.Path('status.json').write_text(json.dumps(result,ensure_ascii=False),encoding='utf8')
+              pathlib.Path('targets.json').write_text(json.dumps(targets))
+          except Exception as e:
+              sys.exit('KIS '+phase+' '+type(e).__name__)
+          finally:
+              conn.close()
+      - name: Check same-day disclosure and news coverage
+        if: github.event.schedule != '49 5 * * 1-5'
+        shell: python
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+        run: |
+          import json,pathlib,sys,os
+          sys.path.insert(0,os.getcwd())
+          from scripts.kis_observe import evidence
+          path=pathlib.Path('status.json')
+          s=json.loads(path.read_bytes())
+          codes=json.loads(pathlib.Path('targets.json').read_bytes())
+          evidence(s,codes,420)
+          path.write_text(json.dumps(s,ensure_ascii=False),encoding='utf8')
+      - name: Save names, ranks and derived observations
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: python
+        run: |
+          import sys,base64,json,os,pathlib,urllib.request,urllib.error,time
+          b=pathlib.Path('status.json').read_bytes()
+          slot=json.loads(b)['slot']
+          assert slot in ('1510','1600','1800','2030','test')
+          url='https://api.github.com/repos/gatbatanic-eng/sepa-screener/contents/docs/kis/'+slot+'.json'
+          def call(payload=None):
+              req=urllib.request.Request(url,headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Content-Type':'application/json'},data=json.dumps(payload).encode() if payload else None,method='PUT' if payload else 'GET')
+              return json.load(urllib.request.urlopen(req,timeout=20))
+          for i in range(3):
+              p=dict(message='Record KIS session health '+slot,branch='master',content=base64.b64encode(b).decode())
+              try:
+                  current=call()
+                  p['sha']=current['sha']
+                  if slot!='test':
+                      old=json.loads(base64.b64decode(current['content']))
+                      fresh=json.loads(b)
+                      if old['slot']!=slot or old['session']>fresh['session']:sys.exit('Invalid previous session')
+                      history=old.get('history',[])
+                      if old['session']<fresh['session'] and old.get('ranking'):
+                          history.append({k:old[k] for k in ('session','ranking','run','start','end','version') if k in old})
+                      fresh['history']=history[-20:]
+                      p['content']=base64.b64encode(json.dumps(fresh,ensure_ascii=False,separators=(',',':')).encode()).decode()
+              except urllib.error.HTTPError as e:
+                  if e.code!=404:raise
+              try:call(p);break
+              except urllib.error.HTTPError as e:
+                  if e.code!=409 or i==2:raise
+                  time.sleep(3)
