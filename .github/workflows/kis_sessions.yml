@@ -85,12 +85,15 @@ jobs:
               slot=os.environ.get('SLOT') or 'test'
               def daycheck():
                   bars=quote('inquire-daily-price','FHKST01010400',dict(FID_COND_MRKT_DIV_CODE='J',FID_INPUT_ISCD='005930',FID_PERIOD_DIV_CODE='D',FID_ORG_ADJ_PRC='1'))
+                  dates.extend(x['stck_bsop_date'] for x in bars[:3])
                   return bars[0]['stck_bsop_date']
               phase='session'
+              dates=[]
               latest=daycheck()
               print('KIS session',latest,'KST',day,slot,flush=True)
               if latest!=day and slot!='test': sys.exit('KIS not current or closed')
               universe={}
+              caps,industries,upper={},{},set()
               phase='masters'
               for market,width,pref in [('kospi',227,158),('kosdaq',221,153)]:
                   file=market+'_code.mst'
@@ -111,6 +114,10 @@ jobs:
                       stats[str(flag)]+=1
                       if flag not in (b'0',b' ',b'N') or '스팩' in name or (market=='kosdaq' and fields[24:25]==b'Y'):continue
                       universe[code]=name
+                      cap=fields[-15:-6].strip()
+                      if cap.isdigit() and int(cap)>0:caps[code]=int(cap)
+                      group=fields[7:11].strip()
+                      if group.isdigit() and int(group):industries[code]=(market,group)
                   print('KIS master ST',market,stats.most_common(5),len(universe),flush=True)
               if len(universe)<1800 or not {'005930','000660'}<=universe.keys():sys.exit('KIS master schema check failed')
               codes=list(dict.fromkeys(['005930','000660']+list(universe)))
@@ -147,6 +154,8 @@ jobs:
                   verified={c:(a*mult,r,p) for c,(a,r,p,v,l,h) in data.items() if l*.999<=a*mult/v<=h*1.001}
                   print('KIS scan',market,len(codes),len(data),units,'verified',len(verified),'seconds',round(time.monotonic()-t,2),flush=True)
                   print('KIS missing',market,len(codes)-len(seen),'zero',len(zero),'invalid',len(seen)-len(zero)-len(verified),flush=True)
+                  if market=='J':
+                      upper.update(c for c in verified if (q:=data[c])[5]>q[4] and 4*(q[2]-q[4])>=3*(q[5]-q[4]))
                   return verified
               phase='main'
               started=now()
@@ -180,7 +189,24 @@ jobs:
                   if data[c][0]*10>=sum(prior):extra.append(c)
               picks=sorted(core+extra,key=lambda c:-data[c][0])
               print('KIS daily',len(outside),checked,len(extra),flush=True)
+              relative=sorted((c for c in picks if c in caps),key=lambda c:-data[c][0]/caps[c])
+              groups=collections.defaultdict(list)
+              for c in data:
+                  if c in industries:groups[industries[c]].append(c)
+              strength={}
+              for g,members in groups.items():
+                  if len(members)<5:continue
+                  gainers=[c for c in members if data[c][1]>0]
+                  if len(gainers)*2<=len(members):continue
+                  strength[g]=sum(data[c][0] for c in gainers)
+              leaders=[]
+              for g in sorted(strength,key=strength.get,reverse=True):
+                  lead=next((c for c in picks if industries.get(c)==g),None)
+                  if lead:leaders.append(lead)
+                  if len(leaders)==5:break
               flows=nxcount=diff=None
+              persistent=set()
+              valid3=0
               flowTarget=flowTried=nxTarget=None
               if slot in ('2030','test'):
                   nxTarget=min(len(picks),300 if slot=='2030' else 30)
@@ -196,13 +222,21 @@ jobs:
                   for c in picks[:flowTarget]:
                       flowTried+=1
                       rows=quote('inquire-investor','FHKST01010900',dict(FID_COND_MRKT_DIV_CODE='J',FID_INPUT_ISCD=c))
-                      if rows and rows[0].get('stck_bsop_date')==latest and all(re.fullmatch('-?[0-9]+',str(rows[0].get(k))) for k in ('frgn_ntby_qty','orgn_ntby_qty')):flows+=1
+                      if rows and rows[0].get('stck_bsop_date')==latest and all(re.fullmatch('-?[0-9]+',str(rows[0].get(k))) for k in ('frgn_ntby_qty','orgn_ntby_qty')):
+                          flows+=1
+                          if len(set(dates))==3 and [r.get('stck_bsop_date') for r in rows[:3]]==dates and all(re.fullmatch('-?[0-9]+',str(r.get(k))) for r in rows[:3] for k in ('frgn_ntby_qty','orgn_ntby_qty')):
+                              valid3+=1
+                              joint=[int(r['frgn_ntby_qty'])>0 and int(r['orgn_ntby_qty'])>0 for r in rows[:3]]
+                              if joint[0] and sum(joint)>=2:persistent.add(c)
                   print('KIS investor',flows,flush=True)
               phase='summary'
               assert len(picks)==len(set(picks)) and all(re.fullmatch('[0-9A-Z]{6}',c) for c in picks)
               result=dict(ranking=picks,session=latest,slot=slot,start=started.isoformat(timespec='seconds'),end=ended.isoformat(timespec='seconds'),universe=len(codes),valid=len(data),up=len(rising),core=len(core),outside=len(outside),checked=checked,extra=len(extra),priority=min(300,len(picks)),pending=max(0,len(picks)-300),nx=nxcount,changed=diff,flows=flows,flowTarget=flowTarget,flowTried=flowTried,nxTarget=nxTarget,run=int(os.environ['GITHUB_RUN_ID']))
               with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:
                   print('### 한국투자증권 국내시장 수집 현황\n\n```json\n'+json.dumps(result,indent=2)+'\n```',file=f)
+              result.update(names={c:universe[c] for c in picks},relative=relative,leaders=leaders,flowDaysChecked=valid3)
+              pool=set(relative[:(len(relative)+3)//4]) & upper & persistent
+              result['research']=[c for c in picks if c in pool]
               pathlib.Path('status.json').write_text(json.dumps(result))
               pathlib.Path('targets.json').write_text(json.dumps({c:universe[c] for c in picks[:300]}))
           except Exception as e:
@@ -231,6 +265,8 @@ jobs:
                   return json.loads(resp.read(5000000))
               finally:conn.close()
           filings=set()
+          contracts=set()
+          cautions=set()
           s['filings']=None
           if key:
               try:
@@ -239,6 +275,12 @@ jobs:
                       if p.get('status')=='013' and i==1:s['filings']=0;break
                       if p.get('status')!='000':break
                       filings.update(x['stock_code'] for x in p['list'] if x.get('rcept_dt')==day and x.get('stock_code') in names and x.get('rcept_no'))
+                      for item in p['list']:
+                          c=item.get('stock_code')
+                          title=item.get('report_nm') or ''
+                          if c not in filings or item.get('rcept_dt')!=day:continue
+                          if re.search('해지|정정|철회|유상증자|전환사채|신주인수권|불성실|거래정지',title):cautions.add(c)
+                          elif '공급계약체결' in title:contracts.add(c)
                       if i>=int(p['total_page']):s['filings']=len(filings);break
                       time.sleep(.4)
               except Exception:pass
@@ -262,6 +304,12 @@ jobs:
                   errors=0
               except Exception:errors+=1
               time.sleep(1.1)
+          if s['filings'] is not None:
+              s['contracts']=[c for c in names if c in contracts-cautions]
+              s['review']=[c for c in names if c in cautions]
+              s['research']=[c for c in s['research'] if c not in cautions]
+              s['research'].sort(key=lambda c:(c not in contracts,c not in s['leaders']))
+          else:s['research']=[]
           s.update(newsChecked=good,newsMatched=hits,newsTarget=min(limit,len(names)),filingTarget=len(names))
           print('KIS evidence',s['filings'],good,hits)
           path.write_text(json.dumps(s))
@@ -289,7 +337,7 @@ jobs:
                       if old['slot']!=slot or old['session']>fresh['session']:sys.exit('Invalid previous session')
                       history=old.get('history',[])
                       if old['session']<fresh['session'] and old.get('ranking'):
-                          history.append({k:old[k] for k in ('session','ranking','run','start','end','checked','outside')})
+                          history.append({k:old[k] for k in ('session','ranking','run','start','end','checked','outside','research') if k in old})
                       fresh['history']=history[-30:]
                       p['content']=base64.b64encode(json.dumps(fresh).encode()).decode()
               except urllib.error.HTTPError as e:
