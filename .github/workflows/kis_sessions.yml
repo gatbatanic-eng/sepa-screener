@@ -76,7 +76,7 @@ jobs:
               print('KIS auth OK seconds=%.2f'%(time.monotonic()-start))
               headers={'authorization':'Bearer '+token,'appkey':key,'appsecret':secret,'custtype':'P','Content-Type':'application/json; charset=utf-8'}
               def quote(endpoint,tr,params,field='output'):
-                  time.sleep(1.1)
+                  time.sleep(0.15 if slot in ('test','2030') else 1.1)
                   return send('GET','/uapi/domestic-stock/v1/quotations/'+endpoint+'?'+urlencode(params),None,dict(headers,tr_id=tr))[field]
               import datetime as dt, pathlib, zipfile, io, collections
               KST=dt.timezone(dt.timedelta(hours=9))
@@ -176,9 +176,11 @@ jobs:
               checked=0
               extra=[]
               outside=[c for c in rising[len(core):] if data[c][1]>=3]
-              deadline=time.monotonic()+(25 if slot=='test' else 1050 if slot=='2030' else 510)
+              deadline=time.monotonic()+(1050 if slot in ('test','2030') else 510)
+              attempts=0
               for c in outside:
                   if time.monotonic()>deadline or (slot=='1510' and (target-now()).total_seconds()<10):break
+                  attempts+=1
                   bars=quote('inquire-daily-itemchartprice','FHKST03010100',dict(FID_COND_MRKT_DIV_CODE='J',FID_INPUT_ISCD=c,FID_INPUT_DATE_1=(started-dt.timedelta(days=70)).strftime('%Y%m%d'),FID_INPUT_DATE_2=latest,FID_PERIOD_DIV_CODE='D',FID_ORG_ADJ_PRC='1'),'output2')
                   vals={x['stck_bsop_date']:num(x.get('acml_tr_pbmn')) for x in bars if x.get('stck_bsop_date') and x['stck_bsop_date']<=latest}
                   today=vals.pop(latest,None)
@@ -217,7 +219,7 @@ jobs:
                   print('KIS NX',nxcount,'different',diff,flush=True)
                   phase='investor'
                   flows=0
-                  flowTarget=min(len(picks),300 if slot=='2030' else 20)
+                  flowTarget=min(len(picks),300)
                   flowTried=0
                   for c in picks[:flowTarget]:
                       flowTried+=1
@@ -237,6 +239,29 @@ jobs:
               result.update(names={c:universe[c] for c in picks},relative=relative,leaders=leaders,flowDaysChecked=valid3)
               pool=set(relative[:(len(relative)+3)//4]) & upper & persistent
               result['research']=[c for c in picks if c in pool]
+              result['attempts']=attempts
+              if slot in ('2030','test'):
+                  phase='chart'
+                  result.update(chartOK=[],breakout=[],volumePass=[],riskPass=[],nearHigh=[])
+                  def classify(c,bars):
+                      if len(bars)<21 or [x.get('stck_bsop_date') for x in bars[:3]]!=dates:return
+                      ds=[x.get('stck_bsop_date','') for x in bars[:21]]
+                      if len(set(ds))!=21 or sorted(ds,reverse=True)!=ds or not all(ds):return
+                      close=num(bars[0].get('stck_clpr'))
+                      low=num(bars[0].get('stck_lwpr'))
+                      highs=[num(x.get('stck_hgpr')) for x in bars[1:21]]
+                      amounts=[num(x.get('acml_tr_pbmn')) for x in bars[1:21]]
+                      if close!=data[c][2] or num(bars[0].get('acml_tr_pbmn'))!=data[c][0]:return
+                      if not 0<low<=close or min(highs+amounts)<=0:return
+                      peak=max(highs)
+                      result['chartOK'].append(c)
+                      if close>peak:result['breakout'].append(c)
+                      elif close*100>=peak*97:result['nearHigh'].append(c)
+                      if data[c][0]*40>=sum(amounts)*3:result['volumePass'].append(c)
+                      if 0<close-low and (close-low)*100<=close*5 and close*100<=peak*103:result['riskPass'].append(c)
+                  for c in result['research']:
+                      bars=quote('inquire-daily-itemchartprice','FHKST03010100',dict(FID_COND_MRKT_DIV_CODE='J',FID_INPUT_ISCD=c,FID_INPUT_DATE_1=(started-dt.timedelta(days=80)).strftime('%Y%m%d'),FID_INPUT_DATE_2=latest,FID_PERIOD_DIV_CODE='D',FID_ORG_ADJ_PRC='0'),'output2')
+                      classify(c,[x for x in bars if x.get('stck_bsop_date')])
               pathlib.Path('status.json').write_text(json.dumps(result))
               pathlib.Path('targets.json').write_text(json.dumps({c:universe[c] for c in picks[:300]}))
           except Exception as e:
@@ -291,15 +316,38 @@ jobs:
               title=str(x.get('titleFull') or x.get('title') or '')
               if len(stamp)>=12 and stamp[:8]==day and int(stamp[8:10])<24 and int(stamp[10:12])<60 and x.get('officeId') and x.get('articleId') and len(name)>=2 and name in re.sub(r'\s+','',title):return True
               return any(matches(i,name) for i in x.values() if isinstance(i,(dict,list)))
+          import datetime as dt
+          def topics(x,name,found):
+              if isinstance(x,list):
+                  for item in x:topics(item,name,found)
+              if not isinstance(x,dict):return
+              stamp=re.sub(r'\D','',str(x.get('datetime') or x.get('dateTime') or x.get('publishedAt') or x.get('publishDate') or ''))
+              title=re.sub(r'\s+','',str(x.get('titleFull') or x.get('title') or ''))
+              if len(stamp)>=12 and x.get('officeId') and x.get('articleId') and len(name)>=2 and name in title:
+                  try:age=(dt.datetime.strptime(day,'%Y%m%d')-dt.datetime.strptime(stamp[:12],'%Y%m%d%H%M').replace(hour=0,minute=0)).days
+                  except ValueError:age=-1
+                  if 0<=age<7:
+                      for pattern in ('수주|공급계약','영업이익|실적','증설|신공장','승인|허가','특허|기술이전','자사주|배당'):
+                          if re.search(pattern,title):found.setdefault(pattern,set()).add(stamp[:8])
+              for v in x.values():
+                  if isinstance(v,(dict,list)):topics(v,name,found)
+          seenNews=set()
+          recurring=set()
           good=hits=errors=0
           stop=time.monotonic()+430
-          limit=5 if s['slot']=='test' else 300
-          for c,name in list(names.items())[:limit]:
+          ordered=list(dict.fromkeys(s.get('research',[])+list(names)))
+          limit=max(5,len(s.get('research',[]))) if s['slot']=='test' else 300
+          for c in ordered[:limit]:
+              name=names[c]
               if time.monotonic()>stop or errors>=3:break
               try:
                   r=get('m.stock.naver.com',f'/api/news/stock/{c}?pageSize=30&page=1')
                   if not isinstance(r,list):break
                   hits+=matches(r,re.sub(r'\s+','',name))
+                  found={}
+                  topics(r,re.sub(r'\s+','',name),found)
+                  if any(day in days and len(days)>=2 for days in found.values()):recurring.add(c)
+                  seenNews.add(c)
                   good+=1
                   errors=0
               except Exception:errors+=1
@@ -310,6 +358,14 @@ jobs:
               s['research']=[c for c in s['research'] if c not in cautions]
               s['research'].sort(key=lambda c:(c not in contracts,c not in s['leaders']))
           else:s['research']=[]
+          if 'chartOK' in s:
+              pool=s['research']
+              s['newsCoverage']=sum(c in seenNews for c in pool)
+              s['recurring']=[c for c in pool if c in recurring]
+              for k in ('chartOK','breakout','volumePass','riskPass','nearHigh'):
+                  s[k]=[c for c in pool if c in s[k]]
+              s['setup']=[c for c in pool if all(c in s[k] for k in ('breakout','volumePass','riskPass'))]
+              s['confirmedSetup']=[c for c in s['setup'] if c in s.get('contracts',[]) or c in recurring]
           s.update(newsChecked=good,newsMatched=hits,newsTarget=min(limit,len(names)),filingTarget=len(names))
           print('KIS evidence',s['filings'],good,hits)
           path.write_text(json.dumps(s))
@@ -337,7 +393,7 @@ jobs:
                       if old['slot']!=slot or old['session']>fresh['session']:sys.exit('Invalid previous session')
                       history=old.get('history',[])
                       if old['session']<fresh['session'] and old.get('ranking'):
-                          history.append({k:old[k] for k in ('session','ranking','run','start','end','checked','outside','research') if k in old})
+                          history.append({k:old[k] for k in ('session','ranking','run','start','end','checked','outside','research','setup','confirmedSetup') if k in old})
                       fresh['history']=history[-30:]
                       p['content']=base64.b64encode(json.dumps(fresh).encode()).decode()
               except urllib.error.HTTPError as e:
