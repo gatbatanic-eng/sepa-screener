@@ -1,0 +1,27 @@
+<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>국내 시세 수집 현황 · Golden Code</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f8;color:#162d42;font:15px/1.6 system-ui,sans-serif;word-break:keep-all}main{max-width:990px;margin:auto;padding:5vw 20px}header,article>div,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}strong{letter-spacing:2px;color:#006753;font-size:13px}a{color:#136855;text-underline-offset:4px}h1{font-size:clamp(26px,5vw,38px);letter-spacing:-.05em;margin:25px 0 0}p{color:#516577;margin:6px 0 20px}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(385px,100%),1fr));gap:14px}article{background:white;border:1px solid #dbe3ea;border-radius:15px;padding:19px 22px}h2{font-size:18px;margin:0}small{color:#647487;font-size:13px}b{font-size:26px;letter-spacing:-.03em}progress{accent-color:#087b65;width:100%;height:12px;margin:6px 0 13px}footer{margin:20px 0}aside article{margin-top:15px;background:#e9eff4}article p{margin:10px 0}span{font-variant-numeric:tabular-nums}hr{border:0;border-top:1px solid #dee7ed;margin:15px 0}
+</style><main><header><strong>GOLDEN CODE　 /　 KIS</strong><a href="https://github.com/gatbatanic-eng/sepa-screener/actions/workflows/kis_sessions.yml">실행 이력 ↗</a></header><h1>국내 시세 수집 현황</h1><p>한국투자증권 · 한국 시간 기준 · 회차별 마지막 저장 결과</p><section></section><aside></aside><footer>검증률은 조회 대상 중 가격과 거래대금 검사를 통과한 종목 비율입니다.</footer><p>95%는 검증된 상승주의 거래대금 기준입니다. 추가 검사는 이 범위 밖에서 3% 이상 오른 종목의 거래대금을 직전 20일 평균과 비교합니다. 공시·기사 건수는 관련 자료가 발견된 종목 수이며 상승 원인을 확정하지 않습니다. 휴장일과 수집 실패 시 이전 기록을 유지합니다.</p></main>
+<script>
+const base='https://raw.githubusercontent.com/gatbatanic-eng/sepa-screener/master/docs/kis/';
+const today=new Date(Date.now()+9*3600000).toISOString().slice(0,10).replaceAll('-','');
+for(const [slot,label] of [['1510','15:10　장중'],['1600','16:00　정규장 마감'],['1800','18:00　공시와 뉴스'],['2030','20:30　대체거래소와 수급'],['test','별도 연결 시험']]){
+const el=document.createElement('article');document.querySelector(slot==='test'?'aside':'section').append(el);
+function row(k,v,tag='span'){const d=document.createElement('div');for(const [x,t] of [[k,tag],[v,'span']]){const a=document.createElement(t);a.textContent=x;d.append(a)}el.append(d)}
+row(label,'조회 중','h2');
+fetch(base+slot+'.json',{cache:'no-store'}).then(async res=>{
+if(!res.ok)throw Error(res.status===404?'저장 기록 없음':'조회 실패');
+const s=await res.json();if(s.slot!==slot||!s.universe||!s.end)throw Error('형식 확인 필요');
+el.replaceChildren();row(label,(today===s.session?'오늘 ':'이전 ')+s.session,'h2');
+row(s.start.slice(11,19)+' ~ '+s.end.slice(11,19),'시세 조회','small');
+el.append(document.createElement('hr'));
+const rate=s.valid/s.universe;row((100*rate).toFixed(1)+'%',s.valid+' / '+s.universe+' 종목 검증','b');
+const bar=document.createElement('progress');bar.value=rate;el.append(bar);
+row('상승주 · 누적 95% 대상',s.up+' · '+s.core);
+row('추가 검사 완료 / 대상',s.checked+' / '+s.outside);
+row('2배 이상 추가 · 총 선별',s.extra+' · '+(s.extra+s.core));
+if(s.nx!=null)row('NXT 유효 · 당일 수급 확인',s.nx+' · '+s.flows);
+if(s.newsChecked!=null)row('공시 · 기사 일치 / 기사 조회', (s.filings??'미확인')+' · '+s.newsMatched+' / '+s.newsChecked);
+if(slot==='test')row('연결 시험은 일부 종목만 추가 조회합니다.','','small');
+}).catch(e=>{el.replaceChildren();row(label,e.message,'h2')})}
+</script></html>
