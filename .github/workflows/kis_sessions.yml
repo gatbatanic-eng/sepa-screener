@@ -13,8 +13,26 @@ permissions:
   contents: write
 concurrency: kis-quote-check
 jobs:
+  validate:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate embedded Python without fetching quotes
+        shell: python
+        run: |
+          import pathlib,textwrap
+          source=pathlib.Path('.github/workflows/kis_sessions.yml').read_text()
+          sections=source.split('run: |'+chr(10))[1:]
+          assert len(sections)==4
+          for section in sections[1:]:
+              compile(textwrap.dedent(section.split(chr(10)+'      - name:')[0]), 'step', 'exec')
   quotes:
-    if: github.repository == 'gatbatanic-eng/sepa-screener' && github.ref == 'refs/heads/master'
+    if: github.event_name != 'push' && github.repository == 'gatbatanic-eng/sepa-screener' && github.ref == 'refs/heads/master'
     environment: kis-market-data
     runs-on: ubuntu-latest
     timeout-minutes: 56
@@ -76,7 +94,7 @@ jobs:
               print('KIS auth OK seconds=%.2f'%(time.monotonic()-start))
               headers={'authorization':'Bearer '+token,'appkey':key,'appsecret':secret,'custtype':'P','Content-Type':'application/json; charset=utf-8'}
               def quote(endpoint,tr,params,field='output'):
-                  time.sleep(0.15 if slot in ('test','2030') else 1.1)
+                  time.sleep(1.1)
                   return send('GET','/uapi/domestic-stock/v1/quotations/'+endpoint+'?'+urlencode(params),None,dict(headers,tr_id=tr))[field]
               import datetime as dt, pathlib, zipfile, io, collections
               KST=dt.timezone(dt.timedelta(hours=9))
@@ -242,7 +260,7 @@ jobs:
               result['attempts']=attempts
               if slot in ('2030','test'):
                   phase='chart'
-                  result.update(chartOK=[],breakout=[],volumePass=[],riskPass=[],nearHigh=[])
+                  result.update(chartOK=[],breakout=[],volumePass=[],riskPass=[],nearHigh=[],extended=[],wideStop=[])
                   def classify(c,bars):
                       if len(bars)<21 or [x.get('stck_bsop_date') for x in bars[:3]]!=dates:return
                       ds=[x.get('stck_bsop_date','') for x in bars[:21]]
@@ -258,6 +276,8 @@ jobs:
                       if close>peak:result['breakout'].append(c)
                       elif close*100>=peak*97:result['nearHigh'].append(c)
                       if data[c][0]*40>=sum(amounts)*3:result['volumePass'].append(c)
+                      if close*100>peak*103:result['extended'].append(c)
+                      if (close-low)*100>close*5:result['wideStop'].append(c)
                       if 0<close-low and (close-low)*100<=close*5 and close*100<=peak*103:result['riskPass'].append(c)
                   for c in result['research']:
                       bars=quote('inquire-daily-itemchartprice','FHKST03010100',dict(FID_COND_MRKT_DIV_CODE='J',FID_INPUT_ISCD=c,FID_INPUT_DATE_1=(started-dt.timedelta(days=80)).strftime('%Y%m%d'),FID_INPUT_DATE_2=latest,FID_PERIOD_DIV_CODE='D',FID_ORG_ADJ_PRC='0'),'output2')
@@ -362,7 +382,7 @@ jobs:
               pool=s['research']
               s['newsCoverage']=sum(c in seenNews for c in pool)
               s['recurring']=[c for c in pool if c in recurring]
-              for k in ('chartOK','breakout','volumePass','riskPass','nearHigh'):
+              for k in ('chartOK','breakout','volumePass','riskPass','nearHigh','extended','wideStop'):
                   s[k]=[c for c in pool if c in s[k]]
               s['setup']=[c for c in pool if all(c in s[k] for k in ('breakout','volumePass','riskPass'))]
               s['confirmedSetup']=[c for c in s['setup'] if c in s.get('contracts',[]) or c in recurring]
@@ -393,7 +413,7 @@ jobs:
                       if old['slot']!=slot or old['session']>fresh['session']:sys.exit('Invalid previous session')
                       history=old.get('history',[])
                       if old['session']<fresh['session'] and old.get('ranking'):
-                          history.append({k:old[k] for k in ('session','ranking','run','start','end','checked','outside','research','setup','confirmedSetup') if k in old})
+                          history.append({k:old[k] for k in ('session','ranking','run','start','end','checked','outside','research','setup','confirmedSetup','chartOK') if k in old})
                       fresh['history']=history[-30:]
                       p['content']=base64.b64encode(json.dumps(fresh).encode()).decode()
               except urllib.error.HTTPError as e:
