@@ -181,7 +181,9 @@ jobs:
               picks=sorted(core+extra,key=lambda c:-data[c][0])
               print('KIS daily',len(outside),checked,len(extra),flush=True)
               flows=nxcount=diff=None
+              flowTarget=flowTried=nxTarget=None
               if slot in ('2030','test'):
+                  nxTarget=min(len(picks),300 if slot=='2030' else 30)
                   phase='NXT'
                   nx=scan(picks[:300 if slot=='2030' else 30],'NX')
                   nxcount=len(nx)
@@ -189,13 +191,16 @@ jobs:
                   print('KIS NX',nxcount,'different',diff,flush=True)
                   phase='investor'
                   flows=0
-                  for c in picks[:300 if slot=='2030' else 3]:
+                  flowTarget=min(len(picks),300 if slot=='2030' else 20)
+                  flowTried=0
+                  for c in picks[:flowTarget]:
+                      flowTried+=1
                       rows=quote('inquire-investor','FHKST01010900',dict(FID_COND_MRKT_DIV_CODE='J',FID_INPUT_ISCD=c))
                       if rows and rows[0].get('stck_bsop_date')==latest and all(re.fullmatch('-?[0-9]+',str(rows[0].get(k))) for k in ('frgn_ntby_qty','orgn_ntby_qty')):flows+=1
                   print('KIS investor',flows,flush=True)
               phase='summary'
-              assert all(re.fullmatch('[0-9A-Z]{6}',c) for c in picks)
-              result=dict(ranking=picks,session=latest,slot=slot,start=started.isoformat(timespec='seconds'),end=ended.isoformat(timespec='seconds'),universe=len(codes),valid=len(data),up=len(rising),core=len(core),outside=len(outside),checked=checked,extra=len(extra),priority=min(300,len(picks)),pending=max(0,len(picks)-300),nx=nxcount,changed=diff,flows=flows,run=int(os.environ['GITHUB_RUN_ID']))
+              assert len(picks)==len(set(picks)) and all(re.fullmatch('[0-9A-Z]{6}',c) for c in picks)
+              result=dict(ranking=picks,session=latest,slot=slot,start=started.isoformat(timespec='seconds'),end=ended.isoformat(timespec='seconds'),universe=len(codes),valid=len(data),up=len(rising),core=len(core),outside=len(outside),checked=checked,extra=len(extra),priority=min(300,len(picks)),pending=max(0,len(picks)-300),nx=nxcount,changed=diff,flows=flows,flowTarget=flowTarget,flowTried=flowTried,nxTarget=nxTarget,run=int(os.environ['GITHUB_RUN_ID']))
               with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:
                   print('### 한국투자증권 국내시장 수집 현황\n\n```json\n'+json.dumps(result,indent=2)+'\n```',file=f)
               pathlib.Path('status.json').write_text(json.dumps(result))
@@ -242,7 +247,7 @@ jobs:
               if not isinstance(x,dict):return False
               stamp=re.sub(r'\D','',''+str(x.get('datetime') or x.get('dateTime') or x.get('publishedAt') or x.get('publishDate') or ''))
               title=str(x.get('titleFull') or x.get('title') or '')
-              if len(stamp)>=12 and stamp[:8]==day and x.get('officeId') and x.get('articleId') and len(name)>=2 and name in re.sub(r'\s+','',title):return True
+              if len(stamp)>=12 and stamp[:8]==day and int(stamp[8:10])<24 and int(stamp[10:12])<60 and x.get('officeId') and x.get('articleId') and len(name)>=2 and name in re.sub(r'\s+','',title):return True
               return any(matches(i,name) for i in x.values() if isinstance(i,(dict,list)))
           good=hits=errors=0
           stop=time.monotonic()+430
@@ -257,7 +262,7 @@ jobs:
                   errors=0
               except Exception:errors+=1
               time.sleep(1.1)
-          s.update(newsChecked=good,newsMatched=hits)
+          s.update(newsChecked=good,newsMatched=hits,newsTarget=min(limit,len(names)),filingTarget=len(names))
           print('KIS evidence',s['filings'],good,hits)
           path.write_text(json.dumps(s))
       - name: Save coverage and ranked codes only
@@ -265,7 +270,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         shell: python
         run: |
-          import base64,json,os,pathlib,urllib.request,urllib.error,time
+          import sys,base64,json,os,pathlib,urllib.request,urllib.error,time
           b=pathlib.Path('status.json').read_bytes()
           slot=json.loads(b)['slot']
           assert slot in ('1510','1600','1800','2030','test')
@@ -275,7 +280,18 @@ jobs:
               return json.load(urllib.request.urlopen(req,timeout=20))
           for i in range(3):
               p=dict(message='Record KIS session health '+slot,branch='master',content=base64.b64encode(b).decode())
-              try:p['sha']=call()['sha']
+              try:
+                  current=call()
+                  p['sha']=current['sha']
+                  if slot!='test':
+                      old=json.loads(base64.b64decode(current['content']))
+                      fresh=json.loads(b)
+                      if old['slot']!=slot or old['session']>fresh['session']:sys.exit('Invalid previous session')
+                      history=old.get('history',[])
+                      if old['session']<fresh['session'] and old.get('ranking'):
+                          history.append({k:old[k] for k in ('session','ranking','run','start','end','checked','outside')})
+                      fresh['history']=history[-30:]
+                      p['content']=base64.b64encode(json.dumps(fresh).encode()).decode()
               except urllib.error.HTTPError as e:
                   if e.code!=404:raise
               try:call(p);break
