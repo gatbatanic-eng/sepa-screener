@@ -41,15 +41,17 @@ row('3거래일 수급 확인 / 대상',s.flowDaysChecked+' / '+s.flowTarget);
 row('연구 후보',s.filings==null?'공시 확인 대기':s.research.length+'종목');
 }
 if(s.chartOK&&s.filings!=null){
+row('가격 조건 통과 / 일봉 검증',s.riskPass.length+' / '+s.chartOK.length);
 row('후보 중 일봉 검증 · 기사 조회',s.chartOK.length+' · '+s.newsCoverage+'종목');
 row('20일 고점 돌파 · 근접',s.breakout.length+' · '+s.nearHigh.length+'종목');
 row('차트 통과 · 차트와 재료 일치',s.setup.length+' · '+s.confirmedSetup.length+'종목');
 }
+if(s.chartOK)s.unverified=s.research.filter(c=>!s.chartOK.includes(c));
 if(s.ranking.length){
 const det=document.createElement('details'),sum=document.createElement('summary'),input=document.createElement('input'),ol=document.createElement('ol');
 sum.textContent='거래대금 순위 '+s.ranking.length+'종목 보기';input.placeholder='종목명 또는 코드 검색';input.setAttribute('aria-label',input.placeholder);
 const menu=document.createElement('select');menu.setAttribute('aria-label','순위 선택');
-for(const [key,title] of [['ranking','거래대금'],['relative','시총 대비 거래대금'],['leaders','업종별 선두'],['contracts','공급계약 공시'],['review','공시 재검토'],['research','연구 후보'],['breakout','20일 고점 돌파'],['nearHigh','고점 근접'],['recurring','기사 주제 반복'],['setup','차트 통과'],['confirmedSetup','차트와 재료 일치']]){
+for(const [key,title] of [['ranking','거래대금'],['relative','시총 대비 거래대금'],['leaders','업종별 선두'],['contracts','공급계약 공시'],['review','공시 재검토'],['research','연구 후보'],['breakout','20일 고점 돌파'],['nearHigh','고점 근접'],['unverified','일봉 미확인'],['recurring','기사 주제 반복'],['setup','차트 통과'],['confirmedSetup','차트와 재료 일치']]){
 if(!Array.isArray(s[key])||(key==='research'&&(s.flowTarget==null||s.filings==null)))continue;
 const opt=document.createElement('option');opt.value=key;opt.textContent=title+' · '+s[key].length+'종목';menu.append(opt)
 }
@@ -68,7 +70,9 @@ if(!s.chartOK.includes(c))flags.push('일봉 미확인');
 else{
 flags.push(s.breakout.includes(c)?'돌파':s.nearHigh.includes(c)?'고점 근접':'고점 미달');
 flags.push(s.volumePass.includes(c)?'거래대금 충족':'거래대금 미달');
-flags.push(s.riskPass.includes(c)?'가격 조건 충족':'가격 조건 미달');
+if(s.extended?.includes(c))flags.push('고점 대비 3% 초과');
+if(s.wideStop?.includes(c))flags.push('저가까지 5% 초과');
+if(!s.extended?.includes(c)&&!s.wideStop?.includes(c))flags.push(s.riskPass.includes(c)?'가격 조건 충족':'가격 조건 미달');
 }
 if(s.contracts?.includes(c))flags.push('공급계약');
 if(s.recurring.includes(c))flags.push('기사 반복');
