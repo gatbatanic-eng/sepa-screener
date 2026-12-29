@@ -1,26 +1,44 @@
 name: KIS market sessions
 on:
+  schedule:
+    - cron: '4 6 * * 1-5'
+    - cron: '50 6 * * 1-5'
+    - cron: '50 8 * * 1-5'
+    - cron: '20 11 * * 1-5'
   workflow_dispatch:
   push:
     branches: [master]
     paths: ['.github/workflows/kis_sessions.yml']
-permissions: {}
+permissions:
+  contents: write
 concurrency: kis-quote-check
 jobs:
   quotes:
     if: github.repository == 'gatbatanic-eng/sepa-screener' && github.ref == 'refs/heads/master'
     environment: kis-market-data
     runs-on: ubuntu-latest
-    timeout-minutes: 11
+    timeout-minutes: 36
     steps:
       - name: Verify market data without orders or account access
         env:
+          SLOT: ${{ github.event.schedule == '4 6 * * 1-5' && '1510' || github.event.schedule == '50 6 * * 1-5' && '1600' || github.event.schedule == '50 8 * * 1-5' && '1800' || github.event.schedule == '20 11 * * 1-5' && '2030' || 'test' }}
           KIS_APP_KEY: ${{ secrets.KIS_APP_KEY }}
           KIS_APP_SECRET: ${{ secrets.KIS_APP_SECRET }}
         shell: python
         run: |
           import os, time, json, http.client, re, sys
           from urllib.parse import urlencode
+          import datetime as dt
+          KST=dt.timezone(dt.timedelta(hours=9))
+          def now(): return dt.datetime.now(KST)
+          slot=os.environ.get('SLOT') or 'test'
+          day=now().strftime('%Y%m%d')
+          if slot!='test':
+              target=now().replace(hour=int(slot[:2]),minute=int(slot[2:]),second=0,microsecond=0)
+              if now().weekday()>=5 or (target-now()).total_seconds()>1800: sys.exit('KIS wrong window')
+              wait=(target-now()).total_seconds()-(170 if slot=='1510' else 0)
+              if wait>0: time.sleep(wait)
+              if (now()-target).total_seconds()>(-115 if slot=='1510' else 3600): sys.exit('KIS outside window')
           key=os.environ.pop('KIS_APP_KEY','').strip()
           secret=os.environ.pop('KIS_APP_SECRET','').strip()
           if not key or not secret: sys.exit('KIS missing configuration')
@@ -138,10 +156,66 @@ jobs:
                   cum+=data[c][0]
                   if cum>=total*.95:break
               print('KIS turnover95',len(core),'rising',len(rising),'of',len(data),flush=True)
-              phase='NXT'
-              nx=scan(list(dict.fromkeys(['005930','000660']+rising[:28])),'NX')
-              print('KIS NX',len(nx),'different',sum(v[2]!=data[c][2] for c,v in nx.items() if c in data))
+              ended=now()
+              if slot=='1510' and ended>target:sys.exit('KIS intraday missed cutoff')
+              phase='daily'
+              checked=0
+              extra=[]
+              outside=[c for c in rising[len(core):] if data[c][1]>=3]
+              deadline=time.monotonic()+(25 if slot=='test' else 450)
+              for c in outside:
+                  if time.monotonic()>deadline:break
+                  bars=quote('inquire-daily-itemchartprice','FHKST03010100',dict(FID_COND_MRKT_DIV_CODE='J',FID_INPUT_ISCD=c,FID_INPUT_DATE_1=(started-dt.timedelta(days=70)).strftime('%Y%m%d'),FID_INPUT_DATE_2=latest,FID_PERIOD_DIV_CODE='D',FID_ORG_ADJ_PRC='1'),'output2')
+                  vals={x['stck_bsop_date']:num(x.get('acml_tr_pbmn')) for x in bars if x.get('stck_bsop_date') and x['stck_bsop_date']<=latest}
+                  today=vals.pop(latest,None)
+                  if slot!='1510' and today!=data[c][0]:continue
+                  prior=[vals[d] for d in sorted(vals,reverse=True)[:20]]
+                  if len(prior)!=20 or min(prior)<=0:continue
+                  checked+=1
+                  if data[c][0]*10>=sum(prior):extra.append(c)
+              picks=sorted(core+extra,key=lambda c:-data[c][0])
+              print('KIS daily',len(outside),checked,len(extra),flush=True)
+              flows=nxcount=diff=None
+              if slot in ('2030','test'):
+                  phase='NXT'
+                  nx=scan(picks[:300 if slot=='2030' else 30],'NX')
+                  nxcount=len(nx)
+                  diff=sum(v[2]!=data[c][2] for c,v in nx.items())
+                  print('KIS NX',nxcount,'different',diff,flush=True)
+                  phase='investor'
+                  flows=0
+                  for c in picks[:300 if slot=='2030' else 3]:
+                      rows=quote('inquire-investor','FHKST01010900',dict(FID_COND_MRKT_DIV_CODE='J',FID_INPUT_ISCD=c))
+                      if rows and rows[0].get('stck_bsop_date')==latest and all(re.fullmatch('-?[0-9]+',str(rows[0].get(k))) for k in ('frgn_ntby_qty','orgn_ntby_qty')):flows+=1
+                  print('KIS investor',flows,flush=True)
+              phase='summary'
+              result=dict(session=latest,slot=slot,start=started.isoformat(timespec='seconds'),end=ended.isoformat(timespec='seconds'),universe=len(codes),valid=len(data),up=len(rising),core=len(core),outside=len(outside),checked=checked,extra=len(extra),priority=min(300,len(picks)),pending=max(0,len(picks)-300),nx=nxcount,changed=diff,flows=flows,run=int(os.environ['GITHUB_RUN_ID']))
+              with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:
+                  print('### 한국투자증권 국내시장 수집 현황\n\n```json\n'+json.dumps(result,indent=2)+'\n```',file=f)
+              pathlib.Path('status.json').write_text(json.dumps(result))
           except Exception as e:
               sys.exit('KIS '+phase+' '+type(e).__name__)
           finally:
               conn.close()
+      - name: Save aggregate health only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: python
+        run: |
+          import base64,json,os,pathlib,urllib.request,urllib.error,time
+          b=pathlib.Path('status.json').read_bytes()
+          slot=json.loads(b)['slot']
+          assert slot in ('1510','1600','1800','2030','test')
+          url='https://api.github.com/repos/gatbatanic-eng/sepa-screener/contents/docs/kis/'+slot+'.json'
+          def call(payload=None):
+              req=urllib.request.Request(url,headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Content-Type':'application/json'},data=json.dumps(payload).encode() if payload else None,method='PUT' if payload else 'GET')
+              return json.load(urllib.request.urlopen(req,timeout=20))
+          for i in range(3):
+              p=dict(message='Record KIS session health '+slot,branch='master',content=base64.b64encode(b).decode())
+              try:p['sha']=call()['sha']
+              except urllib.error.HTTPError as e:
+                  if e.code!=404:raise
+              try:call(p);break
+              except urllib.error.HTTPError as e:
+                  if e.code!=409 or i==2:raise
+                  time.sleep(3)
