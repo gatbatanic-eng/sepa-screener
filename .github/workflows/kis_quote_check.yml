@@ -1,0 +1,82 @@
+name: KIS quote-only check
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths: ['.github/workflows/kis_quote_check.yml']
+permissions: {}
+concurrency: kis-quote-check
+jobs:
+  quotes:
+    if: github.repository == 'gatbatanic-eng/sepa-screener' && github.ref == 'refs/heads/master'
+    environment: kis-market-data
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Verify market data without orders or account access
+        env:
+          KIS_APP_KEY: ${{ secrets.KIS_APP_KEY }}
+          KIS_APP_SECRET: ${{ secrets.KIS_APP_SECRET }}
+        shell: python
+        run: |
+          import os, time, json, http.client, re, sys
+          from urllib.parse import urlencode
+          key=os.environ.pop('KIS_APP_KEY','').strip()
+          secret=os.environ.pop('KIS_APP_SECRET','').strip()
+          if not key or not secret: sys.exit('KIS missing configuration')
+          host='openapi.koreainvestment.com'
+          conn=http.client.HTTPSConnection(host,9443,timeout=15)
+          phase='auth'
+          def send(method,path,body,headers):
+              conn.request(method,path,body,headers)
+              res=conn.getresponse()
+              raw=res.read()
+              try: data=json.loads(raw)
+              except ValueError: sys.exit(f'KIS {phase} http={res.status} non-json')
+              if res.status!=200 or data.get('rt_cd','0')!='0':
+                  err=data.get('msg_cd') or data.get('error_code') or ''
+                  safe=err if re.fullmatch('[A-Z]{2,6}[0-9]{3,6}',str(err)) else 'unknown'
+                  sys.exit(f'KIS {phase} http={res.status} error={safe}')
+              return data
+          try:
+              start=time.monotonic()
+              auth=send('POST','/oauth2/tokenP',json.dumps(dict(grant_type='client_credentials',appkey=key,appsecret=secret)),{'Content-Type':'application/json'})
+              token=auth.get('access_token')
+              if not token: sys.exit('KIS no token')
+              print('KIS auth OK seconds=%.2f'%(time.monotonic()-start))
+              headers={'authorization':'Bearer '+token,'appkey':key,'appsecret':secret,'custtype':'P','Content-Type':'application/json; charset=utf-8'}
+              def quote(endpoint,tr,params):
+                  time.sleep(.55)
+                  return send('GET','/uapi/domestic-stock/v1/quotations/'+endpoint+'?'+urlencode(params),None,dict(headers,tr_id=tr))['output']
+              codes=list(dict.fromkeys(('005930 000660 '+'263860 028050 122350 051160 181710 092870 036710 077500 192820 212560 053800 029460 170790 150900 281820 051630 290550 356680 042510 089590 203650 018260 129920 054920 462860 058970 009970 088980 950200 038290 060720 010060 009830 450080 322000 273060 103140 294870 271560 272210 006340 138040 001510 120110 290270 119850 034220 086040 468530 347700 032620 006110 112610 065450 121600 389260 077360 027410 006260 008930 042660 051910 443060 475150 141000 002990 001210 464080 024840 004100 069540 068270 051600 004800 077970 018880 451760 189300 456040 011200 100090 356890 010820 213420 005180 382800 017900 006360 079650 452280 047040 004020 067920 267250 092300 161390 321370 011780 013580 445680 190510 282330 267270 317400 298040 375500 489790 001740 208350 310210 000640 047400 010120 019210 011790 042000 437730 086520 033640 204320 327260 028260 417200 099320 373220 295310 086280 006800 354320 017670 082920 294570 005690 073240 358570 003010 078600 204270 368770 020120 003780 053580 044490 012330 158430 139480 336260 204620 192080 007810 232680 028300 430690 264850 002380 027360 298830 145720 196170 020150 003530 082740 033160 072950 071970 035900 452190 025560 001820 062040 214370 006120 115500 001440 108860 160980 251970 097950 030520 007340 000250 032940 023590 039980 361610 101490 053300 091580 440110 050890 145020 353200 237690 211270 004170 066970 064350 272290 448900 138080 068760 219130 030200 005490 195870 475400 000270 486990 021240 007660 001430 033780 011070 039860 036460 383310 170920 280360 302440 039440 014620 466100 051900 247540 329180 038680 282720 001450 038500 014680 459510 004370 103590 304100 006400 041460 000880 394800 115440 125490 101730 298380 092790 000990 173130 085620 003550 136540 073490 122870 138930 003160 098120 042370 003280 441270 086450 000500 010140 417840 012750 035510 001800 006280 007390 229640 058470 000150 126340 230240 041190 004560 144960 000720 457600 278470 298050 079550 494120 128940 078350 131290 080220 092200 028670 326030 0015G0 475830 251270 454910 009420 064550 090460 011170 012450 131970 357780 094170 340450 000100 352820 026960 253450 030530 159010 259630 048410 166090 059120 356860 340570 178320 036570 017960 223250 006040 012860 011210 010170 005290 137400 389500 187660 253590 036810 041510 241560 098460 006730 425420 064760 011930 014950 036830 003540 171090 032190 298020 041920 042700 140410 079900 003670 488280 056190 259960 174900 002710 008770 161580 100790 047050 323410 399720 005830 107640 034020 457190 058610 000370 199430 200470 067310 180640 003690 420770 323280 319400 402340 218410 300080 015760 274090 049070 012210 090430 041830 005850 032640 033100 396300 033240 009540 032350 289080 022100 005940 104620 124500 419050 025980 012030 046970 047810 090360 240810 389030 161890 285490 074600 006910 060370 465480 307950 035720 009150 096530 096770 031330 032500 052400 207940 402490 261780 402030 114190 052690 036930 134580 088350 222080 046120 098070 108490 067290 319660 064400 001120 267260 097230 141080 192250 376900 462350 000910 139130 069620 089970 010280 000080 010130 005070 034730 0009K0 348210 0120G0 032830 285130 047560 241710 036540 451250 474170 064290 397030 241520 056360 0126Z0 005440 332570 005380 034230 000810 005930 089030 484870 024060 138360 083450 069960 049480 443670 411080 039030 126640 016360 033790 475960 004310 003230 017800 084370 059090 348340 338220 209640 080580 008970 456160 025770 025540 403870 066570 002020 232140 043260 042500 003490 112040 117730 089890 071050 105740 029780 476060 950160 030000 004990 095340 281740 035760 111770 060250 079370 085660 064260 041020 055550 000120 018670 035250 200710 035420 214150 214450 456010 214430 000660 082270 277810 052710 183300 078930 060280 000210 388050 000650 090710 095610 293490 062970 010950 458870 127120 093370 081150 160190 011330 003380 483650 009520 290690 195940 039490 070300 094480 102710 032820 000240 053610 388720 086790 054450 087010 290650 105560 083650 001040 222800 328130 024110 031210 056080 316140 023530 382900 031980 257720 252990 035600 377300 140860 452430 226950 175330 234340 039200 446840 065350 067160 122640 347850 024850 025320 115180 081660 393890 383220 263750 008830 208640 072870 003570 053030 093520 092190 001080 054210 240550 086900 161000 372320 088280 004490 359090 380550 460470 089230 499790 082800 001060 075130 456070 016380 376270 388870 011150 439580 020000 125210 041910 095500 002630 123840 037440 317330 091700 004090 300720 481070 045510 011230 267320 353190 034830 290560 192410 357430 223310 278280 307870 377030 0091L0 0158J0 480200 273940 0012G0 0035S0 0015S0 471800 493410 0039P0 490470 271160 491000 0159M0 0053F0 498150 0088M0 950260 0158S0 476830 179880 0013Y0 468670 345290 0147B0 478340 477850 417030 0015M0 0161M0 0162D0 439960 493280 420610 0007C0 493330 266690 279570 475040 386380 359410 493260 282620 217590 408470 0220W0 387690 0175C0 0011A0').split()))
+              phase='single'
+              singles={c:quote('inquire-price','FHKST01010100',dict(FID_COND_MRKT_DIV_CODE='J',FID_INPUT_ISCD=c)) for c in codes[:2]}
+              print('KIS single positive=',sum(int(x['stck_prpr'])>0 for x in singles.values()))
+              phase='multi'
+              seen={}
+              start=time.monotonic()
+              for i in range(0,len(codes),30):
+                  batch=codes[i:i+30]
+                  params={}
+                  for n,c in enumerate(batch,1):
+                      params[f'FID_COND_MRKT_DIV_CODE_{n}']='J'
+                      params[f'FID_INPUT_ISCD_{n}']=c
+                  rows=quote('intstock-multprice','FHKST11300006',params)
+                  for x in rows:
+                      c=x.get('inter_shrn_iscd') or x.get('stck_shrn_iscd') or x.get('mksc_shrn_iscd')
+                      if c in batch: seen[c]=x
+                  n=i+len(batch)
+                  if n==30 and not seen:
+                      print('KIS unmatched fields',sorted(k for k in rows[0] if re.fullmatch('[a-z_]{2,40}',k)) if rows else 'none')
+                      sys.exit(1)
+                  if n in (30,300,len(codes)):
+                      def count(*keys):
+                          return sum(any(str(x.get(k,'')).isdigit() and int(x[k])>0 for k in keys) for x in seen.values())
+                      print('KIS requested=%d unique=%d price=%d turnover=%d volume=%d time=%d date=%d seconds=%.2f'%(n,len(seen),count('inter2_prpr','stck_prpr'),count('acml_tr_pbmn','inter2_acml_tr_pbmn'),count('acml_vol','inter2_acml_vol'),count('stck_cntg_hour','inter2_cntg_hour'),count('stck_bsop_date','bsop_date'),time.monotonic()-start))
+                      if n==30: print('KIS schema',sorted(k for k in rows[0] if re.fullmatch('[a-z0-9_]{2,40}',k)))
+              print('KIS matching prices',sum((seen.get(c,{}).get('inter2_prpr') or seen.get(c,{}).get('stck_prpr'))==x['stck_prpr'] for c,x in singles.items()))
+              if len(seen)<.98*len(codes): sys.exit('KIS low coverage')
+          except Exception as e:
+              sys.exit('KIS '+phase+' '+type(e).__name__)
+          finally:
+              conn.close()
