@@ -1,6 +1,7 @@
 <!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>국내 시세 수집 현황 · Golden Code</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f6f8;color:#162d42;font:15px/1.6 system-ui,sans-serif;word-break:keep-all}main{max-width:990px;margin:auto;padding:5vw 20px}header,article>div,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}strong{letter-spacing:2px;color:#006753;font-size:13px}a{color:#136855;text-underline-offset:4px}h1{font-size:clamp(26px,5vw,38px);letter-spacing:-.05em;margin:25px 0 0}p{color:#516577;margin:6px 0 20px}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(385px,100%),1fr));gap:14px}article{background:white;border:1px solid #dbe3ea;border-radius:15px;padding:19px 22px}h2{font-size:18px;margin:0}small{color:#647487;font-size:13px}b{font-size:26px;letter-spacing:-.03em}progress{accent-color:#087b65;width:100%;height:12px;margin:6px 0 13px}footer{margin:20px 0}aside article{margin-top:15px;background:#e9eff4}article p{margin:10px 0}span{font-variant-numeric:tabular-nums}hr{border:0;border-top:1px solid #dee7ed;margin:15px 0}
+details{margin-top:16px;border-top:1px solid #dce3e8;padding-top:12px}summary{color:#006753;cursor:pointer;font-weight:bold}input{border:1px solid #c0cfd9;border-radius:7px;padding:10px;font:inherit;width:100%;margin:10px 0}ol{margin:0;padding:0;max-height:355px;overflow:auto}li{display:flex;align-items:center;gap:15px;border-bottom:1px solid #dee6ec;padding:8px 2px;font-variant-numeric:tabular-nums}li span{width:54px;color:#5e7182}li small{margin-left:auto}li a{font-weight:650}li a:hover{color:#134caa}li em{font-size:13px;font-style:normal;color:#53677a}
 </style><main><header><strong>GOLDEN CODE　 /　 KIS</strong><a href="https://github.com/gatbatanic-eng/sepa-screener/actions/workflows/kis_sessions.yml">실행 이력 ↗</a></header><h1>국내 시세 수집 현황</h1><p>한국투자증권 · 한국 시간 기준 · 회차별 마지막 저장 결과</p><section></section><aside></aside><footer>검증률은 조회 대상 중 가격과 거래대금 검사를 통과한 종목 비율입니다.</footer><p>95%는 검증된 상승주의 거래대금 기준입니다. 추가 검사는 이 범위 밖에서 3% 이상 오른 종목의 거래대금을 직전 20일 평균과 비교합니다. 공시·기사 건수는 관련 자료가 발견된 종목 수이며 상승 원인을 확정하지 않습니다. 휴장일과 수집 실패 시 이전 기록을 유지합니다.</p></main>
 <script>
 const base='https://raw.githubusercontent.com/gatbatanic-eng/sepa-screener/master/docs/kis/';
@@ -20,8 +21,20 @@ const bar=document.createElement('progress');bar.value=rate;el.append(bar);
 row('상승주 · 누적 95% 대상',s.up+' · '+s.core);
 row('추가 검사 완료 / 대상',s.checked+' / '+s.outside);
 row('2배 이상 추가 · 총 선별',s.extra+' · '+(s.extra+s.core));
+if(s.checked<s.outside)row('추가 검사 미완료', (s.outside-s.checked)+'종목','small');
 if(s.nx!=null)row('NXT 유효 · 당일 수급 확인',s.nx+' · '+s.flows);
 if(s.newsChecked!=null)row('공시 · 기사 일치 / 기사 조회', (s.filings??'미확인')+' · '+s.newsMatched+' / '+s.newsChecked);
-if(slot==='test')row('연결 시험은 일부 종목만 추가 조회합니다.','','small');
+if(Array.isArray(s.ranking)&&s.ranking.length){
+const det=document.createElement('details'),sum=document.createElement('summary'),input=document.createElement('input'),ol=document.createElement('ol');
+sum.textContent='거래대금 순위 '+s.ranking.length+'종목 보기';input.placeholder='종목 코드 검색';input.setAttribute('aria-label',input.placeholder);
+det.append(sum,input,ol);el.append(det);
+function draw(){ol.replaceChildren();s.ranking.forEach((c,i)=>{
+if(!/^[0-9A-Z]{6}$/.test(c)||!c.includes(input.value.trim().toUpperCase()))return;
+const li=document.createElement('li'),n=document.createElement('span'),a=document.createElement('a'),hint=document.createElement('small');
+n.textContent=(i+1)+'위';a.href='https://finance.naver.com/item/main.naver?code='+c;a.textContent=c+' ↗';a.rel='noopener noreferrer';a.target='_blank';hint.textContent=i<300?'우선 조사':'대기';li.append(n,a,hint);ol.append(li)
+});if(!ol.childElementCount)ol.textContent='일치하는 코드가 없습니다.'}
+input.oninput=draw;det.ontoggle=()=>{if(det.open)draw()};
+}
+if(slot==='test')row('시험 순위는 일부 종목만 추가 검사한 잠정 결과입니다.','','small');
 }).catch(e=>{el.replaceChildren();row(label,e.message,'h2')})}
 </script></html>
