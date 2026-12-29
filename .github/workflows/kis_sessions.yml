@@ -17,7 +17,7 @@ jobs:
     if: github.repository == 'gatbatanic-eng/sepa-screener' && github.ref == 'refs/heads/master'
     environment: kis-market-data
     runs-on: ubuntu-latest
-    timeout-minutes: 36
+    timeout-minutes: 46
     steps:
       - name: Verify market data without orders or account access
         env:
@@ -110,7 +110,7 @@ jobs:
                       flag=fields[pref:pref+1]
                       stats[str(flag)]+=1
                       if flag not in (b'0',b' ',b'N') or '스팩' in name or (market=='kosdaq' and fields[24:25]==b'Y'):continue
-                      universe[code]=market
+                      universe[code]=name
                   print('KIS master ST',market,stats.most_common(5),len(universe),flush=True)
               if len(universe)<1800 or not {'005930','000660'}<=universe.keys():sys.exit('KIS master schema check failed')
               codes=list(dict.fromkeys(['005930','000660']+list(universe)))
@@ -119,6 +119,8 @@ jobs:
                   except (ValueError,TypeError):return 0
               def scan(codes,market='J'):
                   data={}
+                  seen=set()
+                  zero=set()
                   t=time.monotonic()
                   for i in range(0,len(codes),30):
                       batch=codes[i:i+30]
@@ -130,11 +132,13 @@ jobs:
                       for x in rows:
                           c=x.get('inter_shrn_iscd')
                           if c not in batch:continue
+                          seen.add(c)
                           price=num(x.get('inter2_prpr'))
                           prev=num(x.get('inter2_prdy_clpr'))
                           value=num(x.get('acml_tr_pbmn'))
                           vol=num(x.get('acml_vol'))
                           low,high=num(x.get('inter2_llam')),num(x.get('inter2_hgpr'))
+                          if not vol and not value:zero.add(c)
                           if min(price,prev,value,vol,low,high)<=0:continue
                           if not low<=price<=high:continue
                           data[c]=(value,round(100*(price/prev-1),4),price,vol,low,high)
@@ -142,6 +146,7 @@ jobs:
                   mult=max(units,key=units.get)
                   verified={c:(a*mult,r,p) for c,(a,r,p,v,l,h) in data.items() if l*.999<=a*mult/v<=h*1.001}
                   print('KIS scan',market,len(codes),len(data),units,'verified',len(verified),'seconds',round(time.monotonic()-t,2),flush=True)
+                  print('KIS missing',market,len(codes)-len(seen),'zero',len(zero),'invalid',len(seen)-len(zero)-len(verified),flush=True)
                   return verified
               phase='main'
               started=now()
@@ -193,10 +198,67 @@ jobs:
               with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:
                   print('### 한국투자증권 국내시장 수집 현황\n\n```json\n'+json.dumps(result,indent=2)+'\n```',file=f)
               pathlib.Path('status.json').write_text(json.dumps(result))
+              pathlib.Path('targets.json').write_text(json.dumps({c:universe[c] for c in picks[:300]}))
           except Exception as e:
               sys.exit('KIS '+phase+' '+type(e).__name__)
           finally:
               conn.close()
+      - name: Check same-day disclosure and news coverage
+        if: github.event_name != 'schedule' || github.event.schedule == '50 8 * * 1-5' || github.event.schedule == '20 11 * * 1-5'
+        shell: python
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+        run: |
+          import os,time,json,http.client,re,pathlib
+          from urllib.parse import urlencode
+          path=pathlib.Path('status.json')
+          s=json.loads(path.read_bytes())
+          day=s['session']
+          names=json.loads(pathlib.Path('targets.json').read_bytes())
+          key=os.environ.pop('DART_API_KEY','').strip()
+          def get(host,path):
+              conn=http.client.HTTPSConnection(host,timeout=10)
+              try:
+                  conn.request('GET',path,headers={'User-Agent':'GoldenCode/1.0'})
+                  resp=conn.getresponse()
+                  if resp.status!=200:raise ValueError()
+                  return json.loads(resp.read(5000000))
+              finally:conn.close()
+          filings=set()
+          s['filings']=None
+          if key:
+              try:
+                  for i in range(1,51):
+                      p=get('opendart.fss.or.kr','/api/list.json?'+urlencode(dict(crtfc_key=key,bgn_de=day,end_de=day,page_count=100,page_no=i)))
+                      if p.get('status')=='013' and i==1:s['filings']=0;break
+                      if p.get('status')!='000':break
+                      filings.update(x['stock_code'] for x in p['list'] if x.get('rcept_dt')==day and x.get('stock_code') in names and x.get('rcept_no'))
+                      if i>=int(p['total_page']):s['filings']=len(filings);break
+                      time.sleep(.4)
+              except Exception:pass
+          def matches(x,name):
+              if isinstance(x,list):return any(matches(i,name) for i in x)
+              if not isinstance(x,dict):return False
+              stamp=re.sub(r'\D','',''+str(x.get('datetime') or x.get('dateTime') or x.get('publishedAt') or x.get('publishDate') or ''))
+              title=str(x.get('titleFull') or x.get('title') or '')
+              if len(stamp)>=12 and stamp[:8]==day and x.get('officeId') and x.get('articleId') and len(name)>=2 and name in re.sub(r'\s+','',title):return True
+              return any(matches(i,name) for i in x.values() if isinstance(i,(dict,list)))
+          good=hits=errors=0
+          stop=time.monotonic()+430
+          limit=5 if s['slot']=='test' else 300
+          for c,name in list(names.items())[:limit]:
+              if time.monotonic()>stop or errors>=3:break
+              try:
+                  r=get('m.stock.naver.com',f'/api/news/stock/{c}?pageSize=30&page=1')
+                  if not isinstance(r,list):break
+                  hits+=matches(r,re.sub(r'\s+','',name))
+                  good+=1
+                  errors=0
+              except Exception:errors+=1
+              time.sleep(1.1)
+          s.update(newsChecked=good,newsMatched=hits)
+          print('KIS evidence',s['filings'],good,hits)
+          path.write_text(json.dumps(s))
       - name: Save aggregate health only
         env:
           GH_TOKEN: ${{ github.token }}
