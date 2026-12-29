@@ -1,7 +1,7 @@
 """Offline validation: python scripts/kis_forward.py private_bars.csv docs/kis
 CSV fields date (YYYYMMDD),code,open,close. Use consistent adjusted prices
 and a complete KRX calendar via KOSPI rows. Include finalized sessions only.
-Gross event returns, not portfolio returns. Keep inputs and output private.
+Optional high/low columns provide path diagnostics. Gross event returns, not portfolio returns. Keep inputs and output private.
 """
 import csv
 import json
@@ -30,6 +30,10 @@ def evaluate(snapshot, bars, calendar):
         codes = batch['ranking']
         if day in seen or day not in calendar or len(set(codes)) != len(codes):
             raise ValueError('duplicate or missing signal date, or duplicate code')
+        research = batch.get('research', []) if slot == '2030' else []
+        if len(set(research)) != len(research) or not set(research) <= set(codes):
+            raise ValueError('invalid research order')
+        ranks = {code: i for i, code in enumerate(research, 1)}
         seen.add(day)
         pos = calendar.index(day)
         for horizon in (1, 5, 20):
@@ -48,7 +52,18 @@ def evaluate(snapshot, bars, calendar):
                 raise ValueError('missing benchmark')
             for rank, code in enumerate(codes, 1):
                 ret = change(code)
+                path = [bars.get((d, code)) for d in calendar[pos+1:pos+horizon+1]]
+                start = price(path[0], 'open')
+                lows = [price(bar, 'low') for bar in path]
+                highs = [price(bar, 'high') for bar in path]
+                complete = (ret is not None and all(lows) and all(highs)
+                            and all(l <= h for l, h in zip(lows, highs))
+                            and lows[0] <= start <= highs[0]
+                            and lows[-1] <= price(path[-1], 'close') <= highs[-1])
                 yield dict(slot=slot, date=day, horizon=horizon, entry=entry,
+                           research_rank=ranks.get(code),
+                           worst=min(lows)/start-1 if complete else None,
+                           best=max(highs)/start-1 if complete else None,
                            exit=exit_day, code=code, rank=rank,
                            partial=batch['checked'] < batch['outside'],
                            status='missing' if ret is None else 'ok',
