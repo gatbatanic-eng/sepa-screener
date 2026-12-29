@@ -1,7 +1,7 @@
 name: KIS market sessions
 on:
   schedule:
-    - cron: '4 6 * * 1-5'
+    - cron: '49 5 * * 1-5'
     - cron: '50 6 * * 1-5'
     - cron: '50 8 * * 1-5'
     - cron: '20 11 * * 1-5'
@@ -17,11 +17,11 @@ jobs:
     if: github.repository == 'gatbatanic-eng/sepa-screener' && github.ref == 'refs/heads/master'
     environment: kis-market-data
     runs-on: ubuntu-latest
-    timeout-minutes: 46
+    timeout-minutes: 56
     steps:
       - name: Verify market data without orders or account access
         env:
-          SLOT: ${{ github.event.schedule == '4 6 * * 1-5' && '1510' || github.event.schedule == '50 6 * * 1-5' && '1600' || github.event.schedule == '50 8 * * 1-5' && '1800' || github.event.schedule == '20 11 * * 1-5' && '2030' || 'test' }}
+          SLOT: ${{ github.event.schedule == '49 5 * * 1-5' && '1510' || github.event.schedule == '50 6 * * 1-5' && '1600' || github.event.schedule == '50 8 * * 1-5' && '1800' || github.event.schedule == '20 11 * * 1-5' && '2030' || 'test' }}
           KIS_APP_KEY: ${{ secrets.KIS_APP_KEY }}
           KIS_APP_SECRET: ${{ secrets.KIS_APP_SECRET }}
         shell: python
@@ -167,9 +167,9 @@ jobs:
               checked=0
               extra=[]
               outside=[c for c in rising[len(core):] if data[c][1]>=3]
-              deadline=time.monotonic()+(25 if slot=='test' else 450)
+              deadline=time.monotonic()+(25 if slot=='test' else 1050 if slot=='2030' else 510)
               for c in outside:
-                  if time.monotonic()>deadline:break
+                  if time.monotonic()>deadline or (slot=='1510' and (target-now()).total_seconds()<10):break
                   bars=quote('inquire-daily-itemchartprice','FHKST03010100',dict(FID_COND_MRKT_DIV_CODE='J',FID_INPUT_ISCD=c,FID_INPUT_DATE_1=(started-dt.timedelta(days=70)).strftime('%Y%m%d'),FID_INPUT_DATE_2=latest,FID_PERIOD_DIV_CODE='D',FID_ORG_ADJ_PRC='1'),'output2')
                   vals={x['stck_bsop_date']:num(x.get('acml_tr_pbmn')) for x in bars if x.get('stck_bsop_date') and x['stck_bsop_date']<=latest}
                   today=vals.pop(latest,None)
