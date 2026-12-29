@@ -2,7 +2,7 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f6f8;color:#162d42;font:15px/1.6 system-ui,sans-serif;word-break:keep-all}main{max-width:990px;margin:auto;padding:5vw 20px}header,article>div,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}strong{letter-spacing:2px;color:#006753;font-size:13px}a{color:#136855;text-underline-offset:4px}h1{font-size:clamp(26px,5vw,38px);letter-spacing:-.05em;margin:25px 0 0}p{color:#516577;margin:6px 0 20px}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(385px,100%),1fr));gap:14px}article{background:white;border:1px solid #dbe3ea;border-radius:15px;padding:19px 22px}h2{font-size:18px;margin:0}small{color:#647487;font-size:13px}b{font-size:26px;letter-spacing:-.03em}progress{accent-color:#087b65;width:100%;height:12px;margin:6px 0 13px}footer{margin:20px 0}aside article{margin-top:15px;background:#e9eff4}article p{margin:10px 0}span{font-variant-numeric:tabular-nums}hr{border:0;border-top:1px solid #dee7ed;margin:15px 0}
 details{margin-top:16px;border-top:1px solid #dce3e8;padding-top:12px}summary{color:#006753;cursor:pointer;font-weight:bold}input{border:1px solid #c0cfd9;border-radius:7px;padding:10px;font:inherit;width:100%;margin:10px 0}ol{margin:0;padding:0;max-height:355px;overflow:auto}li{display:flex;align-items:center;gap:15px;border-bottom:1px solid #dee6ec;padding:8px 2px;font-variant-numeric:tabular-nums}li span{width:54px;color:#5e7182}li small{margin-left:auto}li a{font-weight:650}li a:hover{color:#134caa}li em{font-size:13px;font-style:normal;color:#53677a}
-</style><main><header><strong>GOLDEN CODE　 /　 KIS</strong><a href="https://github.com/gatbatanic-eng/sepa-screener/actions/workflows/kis_sessions.yml">실행 이력 ↗</a></header><h1>국내 주도주 순위와 수집 현황</h1><p>한국투자증권 · 한국 시간 기준 · 마지막 저장 결과 · 종목 코드를 누르면 네이버 증권으로 이동합니다.</p><section></section><aside></aside><footer>순위는 선별 목록 내 거래대금 순서입니다. 검증률은 조회 대상 중 가격과 거래대금 검사를 통과한 종목 비율입니다.</footer><p>95%는 검증된 상승주의 거래대금 기준입니다. 추가 검사는 이 범위 밖에서 3% 이상 오른 종목의 거래대금을 직전 20일 평균과 비교합니다. 공시·기사 건수는 관련 자료가 발견된 종목 수이며 상승 원인을 확정하지 않습니다. 300위까지는 조사 우선 대상입니다. 실제 조사 범위는 항목별 건수로 확인하세요. 휴장일과 수집 실패 시 이전 기록을 유지합니다.</p></main>
+</style><main><header><strong>GOLDEN CODE　 /　 KIS</strong><a href="https://github.com/gatbatanic-eng/sepa-screener/actions/workflows/kis_sessions.yml">실행 이력 ↗</a></header><h1>국내 주도주 순위와 수집 현황</h1><p>한국투자증권 · 한국 시간 기준 · 마지막 저장 결과 · 종목 코드를 누르면 네이버 증권으로 이동합니다.</p><section></section><aside></aside><footer>순위는 선별 목록 내 거래대금 순서입니다. 검증률은 조회 대상 중 가격과 거래대금 검사를 통과한 종목 비율입니다.</footer><p>95%는 검증된 상승주의 거래대금 기준입니다. 추가 검사는 이 범위 밖에서 3% 이상 오른 종목의 거래대금을 직전 20일 평균과 비교합니다. 공시는 당일 공시가 있는 종목, 기사는 당일 제목에 종목명이 포함된 종목을 셉니다. 상승 원인이나 수급 방향을 판정하지 않습니다. 300위까지는 조사 우선 대상입니다. 실제 조사 범위는 항목별 건수로 확인하세요. 휴장일과 수집 실패 시 이전 기록을 유지합니다.</p></main>
 <script>
 const base='https://raw.githubusercontent.com/gatbatanic-eng/sepa-screener/master/docs/kis/';
 const today=new Date(Date.now()+9*3600000).toISOString().slice(0,10).replaceAll('-','');
@@ -22,9 +22,17 @@ row('상승주 · 누적 95% 대상',s.up+' · '+s.core);
 row('추가 검사 완료 / 대상',s.checked+' / '+s.outside);
 row('2배 이상 추가 · 총 선별',s.extra+' · '+(s.extra+s.core));
 if(s.checked<s.outside)row('추가 검사 미완료', (s.outside-s.checked)+'종목','small');
-if(s.nx!=null)row('NXT 유효 · 당일 수급 확인',s.nx+' · '+s.flows);
-if(s.newsChecked!=null)row('공시 일치 · 기사 일치 / 조회', (s.filings??'미확인')+' · '+s.newsMatched+' / '+s.newsChecked);
-if(Array.isArray(s.ranking)&&s.ranking.length){
+if(s.nx!=null){
+row('NXT 유효 / 대상',s.nx+' / '+(s.nxTarget??'미기록'));
+row('당일 수급 확인 / 대상',s.flows+' / '+(s.flowTarget??'미기록'));
+}
+if(s.newsChecked!=null){
+row('공시 확인 종목 / 대상',(s.filings??'미확인')+' / '+(s.filingTarget??s.priority));
+row('기사 일치 / 조회 / 대상',s.newsMatched+' / '+s.newsChecked+' / '+(s.newsTarget??'미기록'));
+}
+if(slot!=='test')row('이전 순위 보관', (s.history||[]).length+'회');
+if(!Array.isArray(s.ranking)||s.ranking.length!==s.core+s.extra||new Set(s.ranking).size!==s.ranking.length||s.ranking.some(c=>!/^[0-9A-Z]{6}$/.test(c)))throw Error('순위 데이터 불일치');
+if(s.ranking.length){
 const det=document.createElement('details'),sum=document.createElement('summary'),input=document.createElement('input'),ol=document.createElement('ol');
 sum.textContent='거래대금 순위 '+s.ranking.length+'종목 보기';input.placeholder='종목 코드 검색';input.setAttribute('aria-label',input.placeholder);
 det.append(sum,input,ol);el.append(det);
