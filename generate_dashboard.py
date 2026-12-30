@@ -289,6 +289,19 @@ def load_rebound(prefix: str) -> dict:
     return {"asOf": state.get("latestSession"), "members": members, "track": track}
 
 
+def load_risk(prefix: str) -> dict:
+    """risk_screen.py 가 쓴 docs/data/risk_kr.json (시총 301~1000위의 위험 신호 개수). 표시 전용이며 한국만.
+    파일이 없거나 계산에 실패한 날은 빈 dict(=열 숨김)."""
+    path = DATA_DIR / f"risk_{prefix}.json"
+    if prefix != "kr" or not path.exists():
+        return {}
+    try:
+        doc = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    return doc if doc.get("status") == "ok" else {}
+
+
 def load_personas_index(prefix: str) -> dict:
     """personas/generate.py 가 커밋해 둔 docs/data/personas/{prefix}/index.json.
     code -> {name, generatedAt, usedLLM}. 버튼 노출 여부만 알면 되므로 종목별 본문은
@@ -332,10 +345,13 @@ def build() -> None:
 
         personas_index = load_personas_index(prefix)
         rebound = load_rebound(prefix)
+        risk = load_risk(prefix)
+        for r in rows:  # 스냅샷(latest_kr.json) 저장 뒤에 붙이므로 화면에만 쓰인다
+            r["riskCount"] = (risk.get("members", {}).get(str(r.get("code"))) or {}).get("count")
 
         payload[prefix] = {"label": label, "rows": rows, "history": history, "asOf": as_of,
                             "charts": charts, "fundamentals": fundamentals, "personas": personas_index,
-                            "rebound": rebound}
+                            "rebound": rebound, "risk": risk}
 
     if not payload:
         print("생성할 데이터가 없습니다 (output/latest_*_full.csv를 먼저 만들어야 함: screening.py를 먼저 실행하세요)")
@@ -461,6 +477,8 @@ HTML_TEMPLATE = r"""<!doctype html>
   .badge.na { background: var(--na-bg); color: var(--na-text); }
   .badge.watch { background: var(--watch-bg); color: var(--watch-text); border: 1px solid var(--watch-border); }
   .badge.breakout { background: var(--breakout-bg); color: var(--breakout-text); border: 1px solid var(--breakout-border); }
+  .badge.riskhigh { background: var(--na-bg); color: var(--na-text); border: 1px solid var(--na-text); }
+  .badge.risklow { background: transparent; color: var(--text-dim); border: 1px solid var(--border); }
   .badge.hold { background: var(--na-bg); color: var(--na-text); border: 1px solid var(--na-text); margin-left: 4px; }
   .hold-note { margin: 0 0 14px; padding: 9px 12px; border-radius: 8px; font-size: 12px; font-weight: 600;
                background: var(--na-bg); color: var(--na-text); border: 1px solid var(--na-text); line-height: 1.5; }
@@ -572,6 +590,7 @@ HTML_TEMPLATE = r"""<!doctype html>
         <option value="metCount">충족조건수순</option>
         <option value="high52wPosition">52주고점대비순</option>
         <option value="marcap">시가총액순</option>
+        <option value="riskCount">위험 신호 많은 순</option>
         <option value="valueScore">밸류점수순</option>
         <option value="code">종목코드순</option>
       </select>
@@ -597,6 +616,7 @@ HTML_TEMPLATE = r"""<!doctype html>
     ※ "↗" 는 외부 차트 사이트 링크, "📈" 미니차트는 8/8 전체통과 + v2 진입 후보(GO/READY)에 제공됩니다. 종가/SMA/거래량/RSI(14)·매물대·변곡점 전부 참고용입니다.<br>
     ※ "📊" 재무정보는 <b>8/8 전체통과 종목</b>에 한해 한국은 OpenDART, 미국은 SEC EDGAR 공시 원문을 그대로 보여줍니다(가공·추정치 없음). 수집 시점의 공시값이며, 과거 매수 시점에 알려졌던 값이 아닐 수 있고 정정공시가 있으면 갱신됩니다 — 투자 판단은 원문 공시를 직접 확인하세요.<br>
     ※ <b>반등관찰</b>(한국 전용)은 시가총액 3,000억 미만 · 60일 변동성 100% 이상 · 52주 고점 대비 -50% 이하인 종목입니다. 2026-08 이후 +50% 이상 반등한 종목들의 공통 프로파일이지만 하락 위험도 함께 키우는 요인이라 <b>매수 신호가 아니고</b>, 기준(<code>rebound_screen.py</code>)을 고정한 채 이후 5·20·60거래일 성과를 <code>research/rebound_kr.json</code>에 기록해 검증하는 연구용 관찰 그룹입니다.<br>
+    ※ <b>위험신호(중소형)</b>는 한국 시가총액 301~1000위 종목에만 표시하는 경고입니다. 60일 변동성 · 최근 한 달 급등일 상승폭 · 시총 대비 거래대금 · 1년 주식 수 증가 · 1개월 상승률 중 같은 시총 구간에서 <b>상위 약 20%</b>에 드는 개수이며, 3개 이상이면 ⚠ 로 표시합니다. 2016~2026년에 3개 이상이던 종목은 다음 달 수익이 구간 평균보다 1.9%p 낮았고 1년 뒤 30% 이상 하락한 비율이 48%였습니다(0개는 22%). 과거 통계이며 개별 종목의 하락을 뜻하지 않습니다. <b>Entry State·8/8 판정·정렬에는 반영하지 않습니다.</b> 시총 300위 안에서는 같은 효과가 확인되지 않았고 1000위 밖은 검증하지 않아 "-"로 둡니다. <b>"-"는 안전하다는 뜻이 아닙니다.</b><br>
     ※ "💭 매수 고민"은 <b>현재 v2 추세통과(TREND_OK 이상) 종목</b>에 한해, 추세추종·기술적·퀀트·가치·성장주·리스크관리·반론가 7개 관점에서 이 화면의 다른 수치(재무, PER, 시장 성과 기록 등)를 규칙으로 먼저 계산한 뒤 문장으로 정리한 것입니다. AI(Claude)가 그 계산된 사실만 가지고 문장을 다듬을 수 있으며("AI 코멘트" 표시), 실패 시 계산된 근거·우려·체크포인트를 그대로 보여줍니다("규칙 텍스트" 표시). <b>어느 쪽도 매수·매도 신호나 목표가를 제시하지 않으며, 판단과 책임은 본인에게 있습니다.</b><br>
     ※ <b>밸류점수</b>(0~100, 랭킹용)는 최근 분기 영업이익(없으면 순이익·매출) YoY + 직전 2분기 대비 가속 여부 + (한국만) trailing PER(시총/최근4분기 순이익합) 낮음 + 52주고점 대비 여유(아직 안 오름)를 <code>generate_dashboard.py</code>에서 가중평균한 것입니다. <b>애널리스트 컨센서스(추정치)가 아니라 DART/SEC에 이미 공시된 과거 실적</b>이며, PER은 일회성 손익이 낀 분기가 있으면 왜곡될 수 있고 미국은 EPS·시가총액 결측이 많아 PER 서브지표 자체를 뺍니다. 매수 신호가 아니라 "실적은 개선되는데 아직 안 오른 후보" 1차 스크리닝용 참고 지표입니다.
   </footer>
@@ -703,7 +723,7 @@ function renderTabs() {
   el.querySelectorAll(".tab-btn").forEach(btn => {
     btn.addEventListener("click", () => {
       currentMarket = btn.dataset.market;
-      if (sortKey === "marcap" && !hasMarcap()) { sortKey = "entryState"; document.getElementById("sortSelect").value = "entryState"; }
+      if ((sortKey === "marcap" && !hasMarcap()) || (sortKey === "riskCount" && !hasRisk())) { sortKey = "entryState"; document.getElementById("sortSelect").value = "entryState"; }
       renderAll();
     });
   });
@@ -805,6 +825,23 @@ function hasMarcap() {
   return DATA[currentMarket].rows.some(r => r.marcap !== null && r.marcap !== undefined);
 }
 
+function hasRisk() { return !!(DATA[currentMarket].risk || {}).members; }
+
+const RISK_LABEL = {
+  vol60: ["변동성(60일, 하루)", v => v + "%"], max5: ["한 달 급등일 평균", v => "+" + v + "%"], turn: ["시총 대비 하루 거래대금", v => v + "%"],
+  issue: ["1년 주식 수 증가", v => (v > 0 ? "+" : "") + v + "%"], ret1m: ["1개월 상승률", v => (v > 0 ? "+" : "") + v + "%"],
+};
+function riskBadge(r) {
+  const R = DATA[currentMarket].risk || {}, m = (R.members || {})[r.code];
+  if (!m) return `<span title="시총 301~1000위 밖이라 검사하지 않음 (안전하다는 뜻이 아님)">-</span>`;
+  if (m.count === null) return `<span class="badge fail" title="${escHtml("계산 불가: " + (m.reason || "자료 부족"))}">?</span>`;
+  const lines = m.flags.map(k => RISK_LABEL[k][0] + " " + RISK_LABEL[k][1](m.values[k]));
+  const missing = m.known < 5 ? " · 자료 없는 신호 " + (5 - m.known) + "개" : "";
+  const tip = `시총 ${m.capRank}위 · ${lines.length ? "해당: " + lines.join(", ") : "해당 신호 없음"}${missing} · ${R.asOf} 기준. 참고용, 선정 규칙과 무관`;
+  const cls = m.count >= R.warnCount ? "riskhigh" : (m.count > 0 ? "risklow" : "fail");
+  return `<span class="badge ${cls}" title="${escHtml(tip)}">${m.count >= R.warnCount ? "⚠ " : ""}${m.count}/${m.known}</span>`;
+}
+
 function hasV2() {
   return DATA[currentMarket].rows.some(r => r.entryState);
 }
@@ -823,6 +860,7 @@ function getCols() {
     { key: "close", label: "종가", fmt: v => fmtNum(v) },
     { key: "changePct", label: "등락률", fmt: v => changeBadge(v) },
   ];
+  if (hasRisk()) cols.push({ key: "riskCount", label: "위험신호(중소형)", fmt: (v, r) => riskBadge(r) });
   if (hasV2()) {
     cols.push(
       { key: "entryState", label: "Entry State", left: true, fmt: (v, r) => entryStateBadge(v, r) },
@@ -1074,6 +1112,8 @@ function renderTable() {
 
   const marcapOpt = document.querySelector('#sortSelect option[value="marcap"]');
   if (marcapOpt) marcapOpt.hidden = !hasMarcap();
+  const riskOpt = document.querySelector('#sortSelect option[value="riskCount"]');
+  if (riskOpt) riskOpt.hidden = !hasRisk();
 
   const tbody = document.getElementById("tbody");
   document.getElementById("emptyMsg").style.display = rows.length ? "none" : "block";
