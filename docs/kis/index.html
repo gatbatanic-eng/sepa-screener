@@ -13,7 +13,7 @@ const el=document.createElement('article');document.querySelector(slot==='test'?
 function row(k,v,tag='span'){const d=document.createElement('div');for(const [x,t] of [[k,tag],[v,'span']]){const a=document.createElement(t);a.textContent=x;d.append(a)}el.append(d)}
 const now=new Date(Date.now()+9*3600000);
 const minutes=now.getUTCHours()*60+now.getUTCMinutes()-Number(slot.slice(0,2))*60-Number(slot.slice(2));
-const status=slot==='test'?'저장 기록 없음':today==='20261231'||[0,6].includes(now.getUTCDay())?'휴장':minutes<0?'예정':minutes<45?'당일 결과 대기':'당일 기록 없음 · 실행 이력 확인';
+const status=slot==='test'?'저장 기록 없음':today==='20261231'||today.endsWith('0101')||[0,6].includes(now.getUTCDay())?'휴장':minutes<0?'예정':minutes<45?'당일 결과 대기':'당일 기록 없음 · 실행 이력 확인';
 row(label,'조회 중','h2');
 fetch(base+slot+'.json?v='+Math.floor(Date.now()/60000),{cache:'no-store'}).then(async res=>{
 if(!res.ok)throw Error(res.status===404?status:'조회 실패');
