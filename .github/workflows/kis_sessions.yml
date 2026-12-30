@@ -74,7 +74,7 @@ jobs:
                   if old.get('session')==day and old.get('slot')==slot and old.get('ranking'):
                       print('KIS already saved',slot)
                       sys.exit(0)
-              if day=='20261231' or now().weekday()>=5:
+              if day=='20261231' or day.endswith('0101') or now().weekday()>=5:
                   print('KIS market closed',day)
                   sys.exit(0)
           if slot!='test':
