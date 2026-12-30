@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-30T03:32:31.964469+00:00",
+ "generatedAt": "2026-12-30T03:50:11.938918+00:00",
  "latest": {
   "kr": {
    "market": "kr",
@@ -740,10 +740,10 @@
   },
   "us": {
    "market": "us",
-   "regime": "RECOVERY",
+   "regime": "RED",
    "gate": "중립",
-   "candidates": 82,
-   "suitable": 14,
+   "candidates": 80,
+   "suitable": 15,
    "picks": [
     {
      "code": "CRON",
@@ -807,38 +807,20 @@
     }
    ],
    "rejectSummary": {
-    "손절폭 8% 초과": 53,
-    "SEPA 진입 NO-GO": 15
+    "손절폭 8% 초과": 55,
+    "SEPA 진입 NO-GO": 10
    },
    "shortfall": null,
    "session": "2026-12-29",
    "poolPrices": {
     "NUE": 283.8500061035156,
-    "PTC": 196.9499969482422,
-    "BIIB": 303.6199951171875,
-    "CAH": 279.7699890136719,
-    "ADP": 319.25,
-    "CDW": 188.67999267578125,
-    "LH": 382.6099853515625,
-    "DGX": 271.4200134277344,
-    "REGN": 1040.0,
-    "LNG": 314.1600036621094,
-    "MRSH": 214.7400054931641,
-    "NDAQ": 114.51000213623048,
-    "BDX": 213.0500030517578,
-    "MSI": 569.7999877929688,
-    "IDXX": 730.0999755859375,
-    "VRSN": 343.3699951171875,
-    "MA": 682.010009765625,
-    "V": 447.0799865722656,
-    "GEN": 32.560001373291016,
-    "DIS": 135.3000030517578,
-    "CPAY": 470.1400146484375,
-    "DLTR": 153.5800018310547,
-    "DRI": 245.97999572753903,
-    "CRL": 361.3999938964844,
-    "PANW": 500.1099853515625,
-    "ANET": 234.69000244140625,
+    "PTC": 197.19000244140625,
+    "BIIB": 305.8699951171875,
+    "LNG": 318.1199951171875,
+    "BDX": 214.38999938964844,
+    "CAH": 282.1000061035156,
+    "ADP": 321.3599853515625,
+    "CDW": 188.5,
     "CRON": 2.9149999618530273,
     "NMAX": 6.449999809265137,
     "AIN": 61.439998626708984,
@@ -888,13 +870,29 @@
     "AGX": 362.4100036621094,
     "LSTR": 150.83999633789062,
     "AKTS": 16.469999313354492,
-    "ABNB": 182.44000244140625,
-    "ROIV": 43.84999847412109,
-    "MCK": 1098.5,
-    "SN": 248.52999877929688,
-    "MRNA": 234.82000732421875,
-    "OKTA": 230.97000122070312,
-    "P": 137.75999450683594
+    "LH": 384.0400085449219,
+    "DGX": 273.3099975585937,
+    "REGN": 1048.050048828125,
+    "MRSH": 215.52999877929688,
+    "IDXX": 729.25,
+    "NDAQ": 115.51000213623048,
+    "MSI": 573.72998046875,
+    "MA": 683.1799926757812,
+    "V": 446.8900146484375,
+    "DLTR": 151.13999938964844,
+    "SN": 247.05999755859372,
+    "MCK": 1106.8199462890625,
+    "VRSN": 349.1499938964844,
+    "DIS": 135.5,
+    "CPAY": 468.9299926757813,
+    "DRI": 247.3800048828125,
+    "TRGP": 320.1400146484375,
+    "GEN": 33.33000183105469,
+    "CRL": 361.5799865722656,
+    "PANW": 507.7099914550781,
+    "MRNA": 251.0,
+    "ANET": 232.72000122070312,
+    "OKTA": 242.5
    },
    "directComputed": [
     "AGX",
@@ -964,10 +962,10 @@
       "zone": null
      },
      "v2": {
-      "score": 3,
+      "score": 2,
       "sector": "Healthcare",
       "sectorAdj": 1,
-      "marketAdj": 0
+      "marketAdj": -1
      },
      "why": [
       {
@@ -980,11 +978,11 @@
       },
       {
        "kind": "sector",
-       "text": "업종 Healthcare 강세: 50일선 위 63%, 평균 RS 66, 11개 업종 중 2위 (점수 +1)"
+       "text": "업종 Healthcare 강세: 50일선 위 58%, 평균 RS 67, 11개 업종 중 2위 (점수 +1)"
       },
       {
        "kind": "market",
-       "text": "시장 미국 RECOVERY"
+       "text": "시장 미국 RED (점수 -1)"
       },
       {
        "kind": "consensus",
@@ -1007,7 +1005,7 @@
      },
      "funnelRank": 15,
      "entry": {
-      "riskPct": 7.38,
+      "riskPct": 6.61,
       "riskSource": "SEPA",
       "verdict": null,
       "chase": [],
@@ -1015,10 +1013,10 @@
       "zone": "BREAKOUT_ZONE"
      },
      "v2": {
-      "score": 3,
+      "score": 2,
       "sector": "Real Estate",
       "sectorAdj": 1,
-      "marketAdj": 0
+      "marketAdj": -1
      },
      "why": [
       {
@@ -1027,15 +1025,15 @@
       },
       {
        "kind": "entry",
-       "text": "손절폭 7.38%(SEPA), 추격·NO-GO·유동성 조건 통과"
+       "text": "손절폭 6.61%(SEPA), 추격·NO-GO·유동성 조건 통과"
       },
       {
        "kind": "sector",
-       "text": "업종 Real Estate 강세: 50일선 위 79%, 평균 RS 49, 11개 업종 중 3위 (점수 +1)"
+       "text": "업종 Real Estate 강세: 50일선 위 76%, 평균 RS 49, 11개 업종 중 3위 (점수 +1)"
       },
       {
        "kind": "market",
-       "text": "시장 미국 RECOVERY"
+       "text": "시장 미국 RED (점수 -1)"
       },
       {
        "kind": "consensus",
@@ -1058,18 +1056,18 @@
      },
      "funnelRank": 19,
      "entry": {
-      "riskPct": 7.74,
+      "riskPct": 7.0,
       "riskSource": "SEPA",
       "verdict": null,
       "chase": [],
       "liquidityOk": true,
-      "zone": "BREAKOUT_ZONE"
+      "zone": "READY"
      },
      "v2": {
-      "score": 3,
+      "score": 2,
       "sector": "Real Estate",
       "sectorAdj": 1,
-      "marketAdj": 0
+      "marketAdj": -1
      },
      "why": [
       {
@@ -1078,15 +1076,15 @@
       },
       {
        "kind": "entry",
-       "text": "손절폭 7.74%(SEPA), 추격·NO-GO·유동성 조건 통과"
+       "text": "손절폭 7.00%(SEPA), 추격·NO-GO·유동성 조건 통과"
       },
       {
        "kind": "sector",
-       "text": "업종 Real Estate 강세: 50일선 위 79%, 평균 RS 49, 11개 업종 중 3위 (점수 +1)"
+       "text": "업종 Real Estate 강세: 50일선 위 76%, 평균 RS 49, 11개 업종 중 3위 (점수 +1)"
       },
       {
        "kind": "market",
-       "text": "시장 미국 RECOVERY"
+       "text": "시장 미국 RED (점수 -1)"
       },
       {
        "kind": "consensus",
@@ -1104,8 +1102,8 @@
      "code": "BIIB",
      "name": "Biogen",
      "market": "US",
-     "price": 303.6199951171875,
-     "score": 4,
+     "price": 305.8699951171875,
+     "score": 3,
      "strategies": {
       "sepa": [
        "TREND"
@@ -1113,14 +1111,11 @@
       "multifactor": [
        "WATCH",
        "CONTROL"
-      ],
-      "aggressive": [
-       "AGGR_WATCH"
       ]
      },
      "funnelRank": null,
      "entry": {
-      "riskPct": 6.46,
+      "riskPct": 7.13,
       "riskSource": "SEPA",
       "verdict": "NO-GO",
       "chase": [],
@@ -1128,19 +1123,19 @@
       "zone": "READY"
      },
      "v2": {
-      "score": 5,
+      "score": 3,
       "sector": "Healthcare",
       "sectorAdj": 1,
-      "marketAdj": 0
+      "marketAdj": -1
      },
      "why": [
       {
        "kind": "strategy",
-       "text": "SEPA, 멀티팩터, 계좌복구 선정 (v1 점수 4)"
+       "text": "SEPA, 멀티팩터 선정 (v1 점수 3)"
       },
       {
        "kind": "entry",
-       "text": "손절폭 6.46%(SEPA) → 권고 비중 100%"
+       "text": "손절폭 7.13%(SEPA) → 권고 비중 100%"
       },
       {
        "kind": "entry",
@@ -1148,15 +1143,77 @@
       },
       {
        "kind": "sector",
-       "text": "업종 Healthcare 강세: 50일선 위 63%, 평균 RS 66, 11개 업종 중 2위 (점수 +1)"
+       "text": "업종 Healthcare 강세: 50일선 위 58%, 평균 RS 67, 11개 업종 중 2위 (점수 +1)"
       },
       {
        "kind": "market",
-       "text": "시장 미국 RECOVERY"
+       "text": "시장 미국 RED (점수 -1)"
       },
       {
        "kind": "consensus",
-       "text": "컨센서스(야후, 12/30): 애널리스트 32명 · 평균 목표가 $299 (현재가 대비 -1%) · 투자의견 매수 · 다음 실적 발표 02/04 (D-36) (참고, 점수 아님)"
+       "text": "컨센서스(야후, 12/30): 애널리스트 32명 · 평균 목표가 $299 (현재가 대비 -2%) · 투자의견 매수 · 다음 실적 발표 02/04 (D-36) (참고, 점수 아님)"
+      },
+      {
+       "kind": "macro",
+       "text": "매크로 리스크오프 (VIX 15.6, 달러지수 106.8, 미 10년 5.04%) — 참고, 점수 아님"
+      }
+     ],
+     "weight": 1.0
+    },
+    {
+     "code": "BDX",
+     "name": "Becton Dickinson",
+     "market": "US",
+     "price": 214.38999938964844,
+     "score": 3,
+     "strategies": {
+      "sepa": [
+       "TREND"
+      ],
+      "multifactor": [
+       "WATCH",
+       "CONTROL"
+      ]
+     },
+     "funnelRank": null,
+     "entry": {
+      "riskPct": 7.46,
+      "riskSource": "SEPA",
+      "verdict": "NO-GO",
+      "chase": [],
+      "liquidityOk": true,
+      "zone": "WATCH"
+     },
+     "v2": {
+      "score": 3,
+      "sector": "Healthcare",
+      "sectorAdj": 1,
+      "marketAdj": -1
+     },
+     "why": [
+      {
+       "kind": "strategy",
+       "text": "SEPA, 멀티팩터 선정 (v1 점수 3)"
+      },
+      {
+       "kind": "entry",
+       "text": "손절폭 7.46%(SEPA) → 권고 비중 100%"
+      },
+      {
+       "kind": "entry",
+       "text": "참고: SEPA NO-GO — 백테스트에서 이 필터는 성과를 개선하지 않았음(v3는 거르지 않고 비중으로 조절)"
+      },
+      {
+       "kind": "sector",
+       "text": "업종 Healthcare 강세: 50일선 위 58%, 평균 RS 67, 11개 업종 중 2위 (점수 +1)"
+      },
+      {
+       "kind": "market",
+       "text": "시장 미국 RED (점수 -1)"
+      },
+      {
+       "kind": "consensus",
+       "text": "컨센서스(야후, 12/30): 애널리스트 16명 · 평균 목표가 $228 (현재가 대비 +6%) · 투자의견 매수 · 다음 실적 발표 02/09 (D-41) (참고, 점수 아님)"
       },
       {
        "kind": "macro",
@@ -1169,8 +1226,8 @@
      "code": "CAH",
      "name": "Cardinal Health",
      "market": "US",
-     "price": 279.7699890136719,
-     "score": 4,
+     "price": 282.1000061035156,
+     "score": 3,
      "strategies": {
       "sepa": [
        "TREND"
@@ -1178,14 +1235,11 @@
       "multifactor": [
        "WATCH",
        "CONTROL"
-      ],
-      "aggressive": [
-       "AGGR_WATCH"
       ]
      },
      "funnelRank": null,
      "entry": {
-      "riskPct": 7.92,
+      "riskPct": 8.67,
       "riskSource": "SEPA",
       "verdict": "NO-GO",
       "chase": [],
@@ -1193,19 +1247,19 @@
       "zone": "READY"
      },
      "v2": {
-      "score": 5,
+      "score": 3,
       "sector": "Healthcare",
       "sectorAdj": 1,
-      "marketAdj": 0
+      "marketAdj": -1
      },
      "why": [
       {
        "kind": "strategy",
-       "text": "SEPA, 멀티팩터, 계좌복구 선정 (v1 점수 4)"
+       "text": "SEPA, 멀티팩터 선정 (v1 점수 3)"
       },
       {
        "kind": "entry",
-       "text": "손절폭 7.92%(SEPA) → 권고 비중 100%"
+       "text": "손절폭 8.67%(SEPA) → 권고 비중 92% (8% 초과분은 8%÷손절폭으로 축소)"
       },
       {
        "kind": "entry",
@@ -1213,83 +1267,26 @@
       },
       {
        "kind": "sector",
-       "text": "업종 Healthcare 강세: 50일선 위 63%, 평균 RS 66, 11개 업종 중 2위 (점수 +1)"
+       "text": "업종 Healthcare 강세: 50일선 위 58%, 평균 RS 67, 11개 업종 중 2위 (점수 +1)"
       },
       {
        "kind": "market",
-       "text": "시장 미국 RECOVERY"
+       "text": "시장 미국 RED (점수 -1)"
       },
       {
        "kind": "consensus",
-       "text": "컨센서스(야후, 12/30): 애널리스트 15명 · 평균 목표가 $301 (현재가 대비 +8%) · 투자의견 매수 · 다음 실적 발표 02/04 (D-36) (참고, 점수 아님)"
+       "text": "컨센서스(야후, 12/30): 애널리스트 15명 · 평균 목표가 $301 (현재가 대비 +7%) · 투자의견 매수 · 다음 실적 발표 02/04 (D-36) (참고, 점수 아님)"
       },
       {
        "kind": "macro",
        "text": "매크로 리스크오프 (VIX 15.6, 달러지수 106.8, 미 10년 5.04%) — 참고, 점수 아님"
       }
      ],
-     "weight": 1.0
-    },
-    {
-     "code": "CRL",
-     "name": "Charles River Laboratories",
-     "market": "US",
-     "price": 361.3999938964844,
-     "score": 3,
-     "strategies": {
-      "sepa": [
-       "TREND"
-      ],
-      "aggressive": [
-       "AGGR_WATCH"
-      ]
-     },
-     "funnelRank": null,
-     "entry": {
-      "riskPct": 13.85,
-      "riskSource": "SEPA",
-      "verdict": "WATCH",
-      "chase": [],
-      "liquidityOk": true,
-      "zone": "WATCH"
-     },
-     "v2": {
-      "score": 4,
-      "sector": "Healthcare",
-      "sectorAdj": 1,
-      "marketAdj": 0
-     },
-     "why": [
-      {
-       "kind": "strategy",
-       "text": "SEPA, 계좌복구 선정 (v1 점수 3)"
-      },
-      {
-       "kind": "entry",
-       "text": "손절폭 13.85%(SEPA) → 권고 비중 58% (8% 초과분은 8%÷손절폭으로 축소)"
-      },
-      {
-       "kind": "sector",
-       "text": "업종 Healthcare 강세: 50일선 위 63%, 평균 RS 66, 11개 업종 중 2위 (점수 +1)"
-      },
-      {
-       "kind": "market",
-       "text": "시장 미국 RECOVERY"
-      },
-      {
-       "kind": "consensus",
-       "text": "컨센서스(야후, 12/30): 애널리스트 15명 · 평균 목표가 $360 (현재가 대비 -0%) · 투자의견 매수 · 다음 실적 발표 02/17 (D-49) (참고, 점수 아님)"
-      },
-      {
-       "kind": "macro",
-       "text": "매크로 리스크오프 (VIX 15.6, 달러지수 106.8, 미 10년 5.04%) — 참고, 점수 아님"
-      }
-     ],
-     "weight": 0.58
+     "weight": 0.92
     }
    ],
    "v3": {
-    "candidates": 33,
+    "candidates": 31,
     "skipped": {
      "유동성 부족": 0,
      "손절폭 미확인": 0
@@ -1297,54 +1294,107 @@
    },
    "picksV4": [
     {
-     "code": "CRL",
-     "name": "Charles River Laboratories",
+     "code": "MRNA",
+     "name": "Moderna",
      "market": "US",
-     "price": 361.3999938964844,
-     "score": 3,
+     "price": 251.0,
+     "score": 2,
      "strategies": {
       "sepa": [
        "TREND"
-      ],
-      "aggressive": [
-       "AGGR_WATCH"
       ]
      },
      "funnelRank": null,
      "entry": {
-      "riskPct": 13.85,
+      "riskPct": 20.64,
       "riskSource": "SEPA",
-      "verdict": "WATCH",
+      "verdict": "NO-GO",
       "chase": [],
       "liquidityOk": true,
-      "zone": "WATCH"
+      "zone": "SETUP"
      },
      "v2": {
-      "score": 4,
+      "score": 2,
       "sector": "Healthcare",
       "sectorAdj": 1,
-      "marketAdj": 0
+      "marketAdj": -1
      },
      "why": [
       {
        "kind": "strategy",
-       "text": "SEPA, 계좌복구 선정 (v1 점수 3)"
+       "text": "SEPA 선정 (v1 점수 2)"
       },
       {
        "kind": "entry",
-       "text": "추세 통과(RS 99) · 변동성 ATR 3.4% ≥ 3% (v4 조건), 손절폭 13.85% → 권고 비중 58%"
+       "text": "추세 통과(RS 100) · 변동성 ATR 7.5% ≥ 3% (v4 조건), 손절폭 20.64% → 권고 비중 39%"
       },
       {
        "kind": "sector",
-       "text": "업종 Healthcare 강세: 50일선 위 63%, 평균 RS 66, 11개 업종 중 2위 (점수 +1)"
+       "text": "업종 Healthcare 강세: 50일선 위 58%, 평균 RS 67, 11개 업종 중 2위 (점수 +1)"
       },
       {
        "kind": "market",
-       "text": "시장 미국 RECOVERY"
+       "text": "시장 미국 RED (점수 -1)"
       },
       {
        "kind": "consensus",
-       "text": "컨센서스(야후, 12/30): 애널리스트 15명 · 평균 목표가 $360 (현재가 대비 -0%) · 투자의견 매수 · 다음 실적 발표 02/17 (D-49) (참고, 점수 아님)"
+       "text": "컨센서스(야후, 12/30): 애널리스트 19명 · 평균 목표가 $170 (현재가 대비 -32%) · 투자의견 중립 · 다음 실적 발표 02/12 (D-44) (참고, 점수 아님)"
+      },
+      {
+       "kind": "macro",
+       "text": "매크로 리스크오프 (VIX 15.6, 달러지수 106.8, 미 10년 5.04%) — 참고, 점수 아님"
+      }
+     ],
+     "weight": 0.39,
+     "atrPct": 7.48,
+     "rs": 100.0
+    },
+    {
+     "code": "CRL",
+     "name": "Charles River Laboratories",
+     "market": "US",
+     "price": 361.5799865722656,
+     "score": 2,
+     "strategies": {
+      "sepa": [
+       "TREND"
+      ]
+     },
+     "funnelRank": null,
+     "entry": {
+      "riskPct": 13.84,
+      "riskSource": "SEPA",
+      "verdict": "WATCH",
+      "chase": [],
+      "liquidityOk": true,
+      "zone": "READY"
+     },
+     "v2": {
+      "score": 2,
+      "sector": "Healthcare",
+      "sectorAdj": 1,
+      "marketAdj": -1
+     },
+     "why": [
+      {
+       "kind": "strategy",
+       "text": "SEPA 선정 (v1 점수 2)"
+      },
+      {
+       "kind": "entry",
+       "text": "추세 통과(RS 98) · 변동성 ATR 3.2% ≥ 3% (v4 조건), 손절폭 13.84% → 권고 비중 58%"
+      },
+      {
+       "kind": "sector",
+       "text": "업종 Healthcare 강세: 50일선 위 58%, 평균 RS 67, 11개 업종 중 2위 (점수 +1)"
+      },
+      {
+       "kind": "market",
+       "text": "시장 미국 RED (점수 -1)"
+      },
+      {
+       "kind": "consensus",
+       "text": "컨센서스(야후, 12/30): 애널리스트 15명 · 평균 목표가 $360 (현재가 대비 -1%) · 투자의견 매수 · 다음 실적 발표 02/17 (D-49) (참고, 점수 아님)"
       },
       {
        "kind": "macro",
@@ -1352,15 +1402,15 @@
       }
      ],
      "weight": 0.58,
-     "atrPct": 3.39,
-     "rs": 98.8
+     "atrPct": 3.23,
+     "rs": 98.2
     },
     {
      "code": "CDW",
      "name": "CDW Corporation",
      "market": "US",
-     "price": 188.67999267578125,
-     "score": 4,
+     "price": 188.5,
+     "score": 3,
      "strategies": {
       "sepa": [
        "TREND"
@@ -1368,14 +1418,11 @@
       "multifactor": [
        "WATCH",
        "CONTROL"
-      ],
-      "aggressive": [
-       "AGGR_WATCH"
       ]
      },
      "funnelRank": null,
      "entry": {
-      "riskPct": 14.39,
+      "riskPct": 14.25,
       "riskSource": "SEPA",
       "verdict": "NO-GO",
       "chase": [],
@@ -1383,27 +1430,27 @@
       "zone": "READY"
      },
      "v2": {
-      "score": 4,
+      "score": 2,
       "sector": "Technology",
       "sectorAdj": 0,
-      "marketAdj": 0
+      "marketAdj": -1
      },
      "why": [
       {
        "kind": "strategy",
-       "text": "SEPA, 멀티팩터, 계좌복구 선정 (v1 점수 4)"
+       "text": "SEPA, 멀티팩터 선정 (v1 점수 3)"
       },
       {
        "kind": "entry",
-       "text": "추세 통과(RS 96) · 변동성 ATR 3.6% ≥ 3% (v4 조건), 손절폭 14.39% → 권고 비중 56%"
+       "text": "추세 통과(RS 96) · 변동성 ATR 3.4% ≥ 3% (v4 조건), 손절폭 14.25% → 권고 비중 56%"
       },
       {
        "kind": "sector",
-       "text": "업종 Technology 중간: 50일선 위 53%, 평균 RS 51, 11개 업종 중 5위 (점수 +0)"
+       "text": "업종 Technology 중간: 50일선 위 49%, 평균 RS 50, 11개 업종 중 7위 (점수 +0)"
       },
       {
        "kind": "market",
-       "text": "시장 미국 RECOVERY"
+       "text": "시장 미국 RED (점수 -1)"
       },
       {
        "kind": "consensus",
@@ -1415,73 +1462,17 @@
       }
      ],
      "weight": 0.56,
-     "atrPct": 3.56,
-     "rs": 96.1
-    },
-    {
-     "code": "MRNA",
-     "name": "Moderna",
-     "market": "US",
-     "price": 234.82000732421875,
-     "score": 2,
-     "strategies": {
-      "sepa": [
-       "TREND"
-      ]
-     },
-     "funnelRank": null,
-     "entry": {
-      "riskPct": 15.16,
-      "riskSource": "SEPA",
-      "verdict": "NO-GO",
-      "chase": [],
-      "liquidityOk": true,
-      "zone": "SETUP"
-     },
-     "v2": {
-      "score": 3,
-      "sector": "Healthcare",
-      "sectorAdj": 1,
-      "marketAdj": 0
-     },
-     "why": [
-      {
-       "kind": "strategy",
-       "text": "SEPA 선정 (v1 점수 2)"
-      },
-      {
-       "kind": "entry",
-       "text": "추세 통과(RS 100) · 변동성 ATR 8.0% ≥ 3% (v4 조건), 손절폭 15.16% → 권고 비중 53%"
-      },
-      {
-       "kind": "sector",
-       "text": "업종 Healthcare 강세: 50일선 위 63%, 평균 RS 66, 11개 업종 중 2위 (점수 +1)"
-      },
-      {
-       "kind": "market",
-       "text": "시장 미국 RECOVERY"
-      },
-      {
-       "kind": "consensus",
-       "text": "컨센서스(야후, 12/30): 애널리스트 19명 · 평균 목표가 $170 (현재가 대비 -28%) · 투자의견 중립 · 다음 실적 발표 02/12 (D-44) (참고, 점수 아님)"
-      },
-      {
-       "kind": "macro",
-       "text": "매크로 리스크오프 (VIX 15.6, 달러지수 106.8, 미 10년 5.04%) — 참고, 점수 아님"
-      }
-     ],
-     "weight": 0.53,
-     "atrPct": 7.97,
-     "rs": 100.0
+     "atrPct": 3.41,
+     "rs": 95.7
     }
    ],
    "v4": {
-    "candidates": 10,
+    "candidates": 8,
     "missingAtr": 0
    },
    "context": {
     "regimes": {
-     "US": "RECOVERY"
+     "US": "RED"
     },
     "macro": {
      "label": "리스크오프",
@@ -1497,19 +1488,19 @@
     },
     "consensus": {
      "known": 82,
-     "candidates": 82
+     "candidates": 80
     },
     "sectorCoverage": {
-     "known": 82,
-     "candidates": 82
+     "known": 80,
+     "candidates": 80
     },
     "sectors": [
      {
       "sector": "Communication Services",
       "n": 22,
-      "above50Pct": 81.8,
-      "avgRs": 49.3,
-      "strength": 65.6,
+      "above50Pct": 77.3,
+      "avgRs": 49.6,
+      "strength": 63.4,
       "rank": 1,
       "of": 11,
       "adj": 1
@@ -1517,9 +1508,9 @@
      {
       "sector": "Healthcare",
       "n": 60,
-      "above50Pct": 63.3,
-      "avgRs": 66.3,
-      "strength": 64.8,
+      "above50Pct": 58.3,
+      "avgRs": 66.7,
+      "strength": 62.5,
       "rank": 2,
       "of": 11,
       "adj": 1
@@ -1527,9 +1518,9 @@
      {
       "sector": "Real Estate",
       "n": 29,
-      "above50Pct": 79.3,
-      "avgRs": 48.8,
-      "strength": 64.0,
+      "above50Pct": 75.9,
+      "avgRs": 48.6,
+      "strength": 62.2,
       "rank": 3,
       "of": 11,
       "adj": 1
@@ -1537,19 +1528,19 @@
      {
       "sector": "Industrials",
       "n": 76,
-      "above50Pct": 64.5,
-      "avgRs": 47.4,
-      "strength": 55.9,
+      "above50Pct": 63.2,
+      "avgRs": 46.9,
+      "strength": 55.0,
       "rank": 4,
       "of": 11,
       "adj": 0
      },
      {
-      "sector": "Technology",
-      "n": 92,
-      "above50Pct": 53.3,
-      "avgRs": 51.4,
-      "strength": 52.3,
+      "sector": "Energy",
+      "n": 22,
+      "above50Pct": 40.9,
+      "avgRs": 66.7,
+      "strength": 53.8,
       "rank": 5,
       "of": 11,
       "adj": 0
@@ -1558,18 +1549,18 @@
       "sector": "Utilities",
       "n": 30,
       "above50Pct": 60.0,
-      "avgRs": 44.2,
-      "strength": 52.1,
+      "avgRs": 43.7,
+      "strength": 51.8,
       "rank": 6,
       "of": 11,
       "adj": 0
      },
      {
-      "sector": "Energy",
-      "n": 22,
-      "above50Pct": 27.3,
-      "avgRs": 65.1,
-      "strength": 46.2,
+      "sector": "Technology",
+      "n": 92,
+      "above50Pct": 48.9,
+      "avgRs": 50.4,
+      "strength": 49.7,
       "rank": 7,
       "of": 11,
       "adj": 0
@@ -1577,9 +1568,9 @@
      {
       "sector": "Consumer Defensive",
       "n": 31,
-      "above50Pct": 35.5,
-      "avgRs": 53.9,
-      "strength": 44.7,
+      "above50Pct": 32.3,
+      "avgRs": 55.4,
+      "strength": 43.9,
       "rank": 8,
       "of": 11,
       "adj": 0
@@ -1588,7 +1579,7 @@
       "sector": "Consumer Cyclical",
       "n": 56,
       "above50Pct": 44.6,
-      "avgRs": 41.3,
+      "avgRs": 41.4,
       "strength": 43.0,
       "rank": 9,
       "of": 11,
@@ -1597,9 +1588,9 @@
      {
       "sector": "Basic Materials",
       "n": 18,
-      "above50Pct": 27.8,
-      "avgRs": 46.5,
-      "strength": 37.1,
+      "above50Pct": 33.3,
+      "avgRs": 47.9,
+      "strength": 40.6,
       "rank": 10,
       "of": 11,
       "adj": -1
@@ -1607,9 +1598,9 @@
      {
       "sector": "Financial Services",
       "n": 71,
-      "above50Pct": 31.0,
-      "avgRs": 42.7,
-      "strength": 36.8,
+      "above50Pct": 28.2,
+      "avgRs": 42.8,
+      "strength": 35.5,
       "rank": 11,
       "of": 11,
       "adj": -1
