@@ -2,19 +2,19 @@
 
 규칙에 따른 계산이며 투자 권유가 아닙니다. 검증 등급과 한계는 [README](../README.md)를 보세요.
 
-## 미국 (2026-12-29 종가)
+## 미국 (2026-12-30 종가)
 
 | 기간 | 섹터 | 산업 | 종목 |
 |---|---|---|---|
-| 일 | 에너지 +1.2%, 경기소비재 -0.1% | 정유 +2.7%, 석유·가스 운송 +1.4%, 석유·가스 개발 +1.2% | Moderna +6.9%, Universal Technical Institute +6.6%, International Seaways, Inc. +6.1%, PBF Energy +5.8%, Brink's +5.0% |
-| 주 | 에너지 +3.5%, 부동산 +2.1% | 철강 +5.6%, 케이블·위성방송 +5.5%, 철도 +4.1% | MP Materials +19.4%, International Seaways, Inc. +13.6%, Flowers Foods +12.7%, Cleveland-Cliffs +10.5%, Universal Technical Institute +10.2% |
-| 월 | 커뮤니케이션 +5.9%, 정보기술 +3.4% | 통신장비 +17.1%, 케이블·위성방송 +14.4%, 컴퓨터·저장장치 +11.2% | Lattice Semiconductor +74.4%, Universal Technical Institute +50.5%, Fortinet +49.1%, A10 Networks, Inc. +46.0%, F5, Inc. +41.5% |
-| 분기 | 유틸리티 +8.2%, 커뮤니케이션 +7.8% | 케이블·위성방송 +42.7%, 데이터처리 +29.5%, 전자제품 소매 +28.0% | Upbound Group, Inc. +105.7%, A10 Networks, Inc. +83.6%, Glaukos +74.1%, Tenable, Inc. +70.1%, Trupanion +67.0% |
-| 연 | 에너지 +32.3%, 정보기술 +31.8% | 컴퓨터·저장장치 +116.3%, 정유 +91.2%, 통신장비 +63.3% | Moderna +704.5%, International Seaways, Inc. +192.5%, Dell Technologies +179.3%, Sandisk +176.8%, Okta, Inc. +173.7% |
+| 일 | 정보기술 -0.4%, 헬스케어 -0.9% | 시스템 소프트웨어 +3.3%, 항공사 +1.8%, IT 유통 +0.3% | AvePoint +13.5%, CommVault Systems +5.3%, Okta, Inc. +4.8%, Tenable, Inc. +4.7%, Gen Digital +4.6% |
+| 주 | 에너지 +0.8%, 필수소비재 -0.1% | 시스템 소프트웨어 +5.7%, 항공사 +3.1%, 의료보험 +3.1% | AvePoint +15.0%, Tenable, Inc. +14.0%, Okta, Inc. +12.4%, Brighthouse Financial +11.4%, Qualys +10.5% |
+| 월 | 커뮤니케이션 +4.1%, 정보기술 +1.6% | 케이블·위성방송 +14.5%, 통신장비 +13.2%, 시스템 소프트웨어 +10.0% | Lattice Semiconductor +57.2%, Fortinet +48.7%, Universal Technical Institute +48.6%, A10 Networks, Inc. +47.4%, F5, Inc. +41.7% |
+| 분기 | 헬스케어 +7.6%, 유틸리티 +7.2% | 케이블·위성방송 +41.2%, 데이터처리 +29.2%, 리서치·컨설팅 +25.6% | Liquidia Corporation +102.5%, Upbound Group, Inc. +100.9%, A10 Networks, Inc. +81.7%, Tenable, Inc. +71.1%, AppLovin +70.5% |
+| 연 | 정보기술 +32.0%, 에너지 +29.2% | 컴퓨터·저장장치 +119.2%, 정유 +87.8%, 통신장비 +64.7% | Moderna +734.3%, Okta, Inc. +188.4%, International Seaways, Inc. +185.0%, Dell Technologies +184.9%, Sandisk +180.2% |
 
-여러 기간을 함께 이끄는 종목: Targa Resources(5/5), A10 Networks, Inc.(5/5), Palo Alto Networks(5/5), Fortinet(5/5), Nucor(5/5), Biogen(5/5), Extreme Networks, Inc.(5/5), Qualys(5/5), Healthcare Services Group, Inc.(5/5), CommVault Systems(5/5)
+여러 기간을 함께 이끄는 종목: Palo Alto Networks(5/5), A10 Networks, Inc.(5/5), Fortinet(5/5), Moderna(5/5), Quest Diagnostics(5/5), Charles River Laboratories(5/5), Concentra Group Holdings Parent, Inc.(5/5), Qualys(5/5), Extreme Networks, Inc.(5/5), AvePoint(5/5)
 
-실전 기록: 3일 저장(2026-12-24부터)
+실전 기록: 4일 저장(2026-12-24부터)
 
 ## 한국 (2026-12-30 종가)
 
