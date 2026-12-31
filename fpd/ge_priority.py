@@ -9,6 +9,7 @@ from collections import Counter
 from urllib.parse import quote
 
 import requests
+from fpd.annual_candidates import enrich, check_us
 from fpd.provider_naver import fetch_annual
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -194,6 +195,7 @@ def run():
     lists=targets(download(SITE),json.loads(download(SITE+'gc15-live.json')),stocks,meta)
     old=load(OUT) if OUT.exists() else {}
     started=now()
+    timer=time.monotonic()
     today=(started+timedelta(hours=9)).date()
     batch=today.isoformat()
     session=max(day(meta['markets']['KR']['priceAsOf']),max(g.get('regular','') for g in lists['kr'].values()))
@@ -203,7 +205,7 @@ def run():
         hist.update(load(path))
     dates=sorted((k for k in hist if k<=ds),reverse=True)[:20]
     if not dates or dates[0]!=ds: dates=[ds]
-    out={'version':2,'schema':1,'orders':False,'asOf':batch,'session':session,'markets':{},'stats':{}}
+    out={'version':3,'schema':1,'orders':False,'asOf':batch,'session':session,'markets':{},'stats':{}}
     kis=Kis()
     # Priority is regular candidates, GC15, then non-overlapping trend qualifiers.
     for m in ('kr','us'):
@@ -220,7 +222,7 @@ def run():
                 nh=flow({k:hist[k][c][:2] for k in dates if k in hist and c in hist[k]},ds,'NH',dates)
                 if nh:rec['flow']=nh
                 rec['flowStatus']='ok' if rec.get('flow') else 'pending'
-    if old.get('version')==2 and old.get('asOf')==batch and old.get('session')==session and old.get('markets')==out['markets']:
+    if old.get('version')==3 and old.get('asOf')==batch and old.get('session')==session and old.get('markets')==out['markets']:
         if started-datetime.fromisoformat(old['checked'])<timedelta(hours=6):
             print('Candidate feed already checked this window')
             return
@@ -266,6 +268,9 @@ def run():
                 continue
             time.sleep(.45)
             est,es,inst,ins=us_data(c,today,not rec.get('estimate'),not rec.get('institutions'))
+            if not est and not rec.get('estimate'):
+                est,rec['recheck']=check_us(c,today)
+                if not est and es=='error':rec['otherSourceError']=True
             if not est and not rec.get('estimate') and os.getenv('FMP_API_KEY') and out['fmpSupplement']<20:
                 out['fmpSupplement']+=1
                 try:
@@ -283,9 +288,10 @@ def run():
             rec['estimateStatus']='ok' if rec.get('estimate') else es
             rec['institutionStatus']='ok' if rec.get('institutions') else ins
     print('Candidates', {m:len(v) for m,v in lists.items()},'KR flow date',ds,flush=True)
-    with ThreadPoolExecutor(3) as pool:
-        tasks=[pool.submit(fn) for fn in [collect_flows,estimates,overseas]]
-        for task in tasks:task.result()
+    with ThreadPoolExecutor(2) as pool:
+        task=pool.submit(overseas)
+        out['annualAudit']=enrich(out['markets']['kr'],session,today,kis,timer,estimates,collect_flows)
+        task.result()
     for m,rows in out['markets'].items():
         if set(rows)!=set(lists[m]) or any(x.get('flowStatus') in (None,'pending') or not x.get('estimateStatus') for x in rows.values()):
             raise RuntimeError('unaccounted candidates')
@@ -300,6 +306,8 @@ def run():
         raise RuntimeError('no KR forecasts; preserving previous file')
     OUT.parent.mkdir(exist_ok=True,parents=True)
     OUT.write_text(json.dumps(out,ensure_ascii=True,allow_nan=False,separators=(',',':'))+'\n',encoding='utf-8')
+    if out['annualAudit']['calls'] and all(x.get('kisFY') in ('auth_error','error','api_error','schema','symbol_mismatch') for x in out['markets']['kr'].values()):
+        raise RuntimeError('KIS annual validation failed')
     if kis.state not in ('authenticated','unused'):
         raise RuntimeError('KIS unavailable; check supplemental flow source')
     if any(not x['estimates'].get('ok') for x in out['stats'].values()):
