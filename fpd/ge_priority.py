@@ -128,7 +128,9 @@ def naver_flow(c):
     return {v['bizdate'].replace('-',''):[number(v.get(k)) for k in ('foreignerPureBuyQuant','organPureBuyQuant')] for v in r.json()}
 
 def annual_kr(session,c,asof):
-    rows=fetch_annual(session,c,asof)
+    # Provider explicitly flags consensus. Keep a still-estimated year on its
+    # final calendar day, never include past year ends or realized results.
+    rows=fetch_annual(session,c,asof-timedelta(days=1))
     if not rows:return None
     r=min(rows,key=lambda x:x['periodEnd'])
     return dict(source='NAVER',period=r['periodEnd'],eps=r['eps']['avg'],sales=r['revenue']['avg'],
@@ -142,10 +144,11 @@ def us_data(c,asof,need_est=True,need_inst=True):
     if need_est:
         try:
             data=ticker.earnings_estimate
-            sales=ticker.revenue_estimate
+            try:sales=ticker.revenue_estimate
+            except Exception:sales={}
             for k in ('0y','+1y'):
                 eps=number(data.loc[k,'avg']) if k in data.index else None
-                rev=number(sales.loc[k,'avg']) if k in sales.index else None
+                rev=number(sales.loc[k,'avg']) if hasattr(sales,'loc') and k in sales.index else None
                 count=number(data.loc[k,'numberOfAnalysts']) if k in data.index and 'numberOfAnalysts' in data else None
                 if eps is None and rev is None:continue
                 if count==0 and rev is None:continue
@@ -200,7 +203,7 @@ def run():
         hist.update(load(path))
     dates=sorted((k for k in hist if k<=ds),reverse=True)[:20]
     if not dates or dates[0]!=ds: dates=[ds]
-    out={'schema':1,'orders':False,'asOf':batch,'session':session,'markets':{},'stats':{}}
+    out={'version':2,'schema':1,'orders':False,'asOf':batch,'session':session,'markets':{},'stats':{}}
     kis=Kis()
     # Priority is regular candidates, GC15, then non-overlapping trend qualifiers.
     for m in ('kr','us'):
@@ -217,17 +220,18 @@ def run():
                 nh=flow({k:hist[k][c][:2] for k in dates if k in hist and c in hist[k]},ds,'NH',dates)
                 if nh:rec['flow']=nh
                 rec['flowStatus']='ok' if rec.get('flow') else 'pending'
-    if old.get('asOf')==batch and old.get('session')==session and old.get('markets')==out['markets']:
+    if old.get('version')==2 and old.get('asOf')==batch and old.get('session')==session and old.get('markets')==out['markets']:
         if started-datetime.fromisoformat(old['checked'])<timedelta(hours=6):
             print('Candidate feed already checked this window')
             return
     def collect_flows():
         for c,rec in out['markets']['kr'].items():
-            if rec.get('flow'):continue
+            if rec.get('flow',{}).get('source') in ('NH','KIS'):continue
             if (now()-started).total_seconds()>1000:
-                rec['flowStatus']='deadline'
+                if not rec.get('flow'):rec['flowStatus']='deadline'
                 continue
             for provider,fetch in [('KIS',kis.investor),('NAVER',naver_flow)]:
+                if provider=='NAVER' and rec.get('flow'):break
                 try:
                     v=flow(fetch(c),ds,provider,dates)
                     if v:
@@ -250,6 +254,10 @@ def run():
                 rec['estimateStatus']='ok' if v else 'no_forward_consensus'
             except Exception:rec['estimateStatus']='error'
     def overseas():
+        from fpd.provider_fmp import fetch_annual_estimates
+        # Fixed research panel gets first claim on the provider quota.
+        used=old.get('fmpSupplement',0) if old.get('asOf')==batch else 0
+        out['fmpSupplement']=used
         for c,rec in out['markets']['us'].items():
             if rec.get('estimate') and rec.get('institutions'):continue
             if (now()-started).total_seconds()>1000:
@@ -258,6 +266,18 @@ def run():
                 continue
             time.sleep(.45)
             est,es,inst,ins=us_data(c,today,not rec.get('estimate'),not rec.get('institutions'))
+            if not est and not rec.get('estimate') and os.getenv('FMP_API_KEY') and out['fmpSupplement']<20:
+                out['fmpSupplement']+=1
+                try:
+                    rows=fetch_annual_estimates(c,retries=1)
+                    eligible=[x for x in rows if x.get('periodEnd') and x['periodEnd']>=batch
+                              and (x['eps']['avg'] is not None or x['revenue']['avg'] is not None)]
+                    if eligible:
+                        row=min(eligible,key=lambda x:x['periodEnd'])
+                        est=dict(source='FMP',period=row['periodEnd'],eps=row['eps']['avg'],
+                                 sales=row['revenue']['avg'],observed=now().isoformat())
+                    else:es='no_forward_consensus'
+                except Exception:pass
             if est:rec['estimate']=est
             if inst:rec['institutions']=inst
             rec['estimateStatus']='ok' if rec.get('estimate') else es
@@ -280,6 +300,8 @@ def run():
         raise RuntimeError('no KR forecasts; preserving previous file')
     OUT.parent.mkdir(exist_ok=True,parents=True)
     OUT.write_text(json.dumps(out,ensure_ascii=True,allow_nan=False,separators=(',',':'))+'\n',encoding='utf-8')
+    if kis.state not in ('authenticated','unused'):
+        raise RuntimeError('KIS unavailable; check supplemental flow source')
     if any(not x['estimates'].get('ok') for x in out['stats'].values()):
         raise RuntimeError('missing forecast source')
     if any(not x.get('flow') for x in out['markets']['kr'].values()):

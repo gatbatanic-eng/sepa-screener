@@ -34,3 +34,15 @@ class TestPriority(unittest.TestCase):
     def test_unavailable(self):
         with patch('fpd.ge_priority.fetch_annual',return_value=[]):
             self.assertIsNone(annual_kr(None,'000000',date.today()))
+
+    def test_fiscal_close(self):
+        from fpd.provider_naver import parse_annual
+        class Stub:
+            def get(self,*args,**kwargs):return self
+            def raise_for_status(self):pass
+            def json(self):
+                return {'itemCode':'000001','financePeriodType':'annual','financeInfo':{
+                    'trTitleList':[{'key':'202512','isConsensus':'N'},{'key':'202612','isConsensus':'Y'}],
+                    'rowList':[{'title':'EPS','columns':{'202512':{'value':9},'202612':{'value':0}}}]}}
+        self.assertEqual(annual_kr(Stub(),'000001',date(2026,12,31))['eps'],0)
+        self.assertIsNone(annual_kr(Stub(),'000001',date(2027,1,1)))
