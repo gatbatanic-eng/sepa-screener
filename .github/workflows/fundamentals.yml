@@ -45,6 +45,16 @@ jobs:
           KIS_APP_KEY: ${{ secrets.KIS_APP_KEY }}
           KIS_APP_SECRET: ${{ secrets.KIS_APP_SECRET }}
         run: python -m fpd.ge_priority
+      - name: Collect dated broker research for candidates
+        id: brokers
+        if: github.repository == 'gatbatanic-eng/sepa-screener' && github.ref == 'refs/heads/master' && steps.priority.outcome == 'success'
+        continue-on-error: true
+        timeout-minutes: 16
+        run: |
+          if ! command -v pdftotext >/dev/null; then
+            sudo apt-get update -qq && sudo apt-get install -y poppler-utils
+          fi
+          python -m fpd.broker_reports
       - name: Collect trend fundamentals
         id: collect
         continue-on-error: true
@@ -75,5 +85,5 @@ jobs:
           done
           exit 1
       - name: Report collection failure
-        if: steps.priority.outcome == 'failure' || steps.collect.outcome == 'failure' || steps.sec.outcome == 'failure' || steps.earnings.outcome == 'failure'
+        if: steps.brokers.outcome == 'failure' || steps.priority.outcome == 'failure' || steps.collect.outcome == 'failure' || steps.sec.outcome == 'failure' || steps.earnings.outcome == 'failure'
         run: exit 1
