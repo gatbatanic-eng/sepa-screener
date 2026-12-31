@@ -1,8 +1,9 @@
 """추천 종목의 사후 검증(전향적). 매일 추천을 한 번만 기록하고, 추천 다음 거래일 종가에 진입했다고 보고 5·20·40거래일 뒤 수익률을
-지수와 같은 날 같은 풀에서 무작위로 뽑은 대조군에 견준다. 등급(A 통과 · B 조건부 · C 관찰)별로 따로 집계해 '검증 팀이 실제로 도움이 되는지'도 본다.
+지수와 같은 날 스크리너 전체 종목(한국·미국)에서 무작위로 뽑은 대조군에 견준다. 등급(A 통과 · B 조건부 · C 관찰)별로 따로 집계해 '검증 팀이 실제로 도움이 되는지'도 본다.
 
 기록: research/advisory/picks/날짜.json (한 번 쓰면 수정 금지)
 성과: research/advisory/picks_outcomes.json (끝난 값은 고정), 공개 통계: docs/advisory/data/picks_stats.json
+그림자 시리즈(SH_*, 2026-12-28~)는 같은 날 후보 풀에서 방식별로 고른 비교군이다(추천 아님, recommend.shadow).
 가격은 ledger.prices(Yahoo 수정주가 종가)라 Actions에서만 돈다. 표본이 TRACK_MIN_N 미만이면 '표본 부족'이며 우열 판단에 쓰지 않는다.
 """
 from __future__ import annotations
@@ -19,8 +20,11 @@ from .store import read_json, write_json
 PICKS_DIR = config.ROOT / "research" / "advisory" / "picks"
 OUTCOMES = config.ROOT / "research" / "advisory" / "picks_outcomes.json"
 STATS = config.OUT_DIR / "picks_stats.json"
-GROUPS = ("PICK", "A", "B", "C", "KR", "US", "CONTROL")
-GROUP_LABEL = {"PICK": "추천 전체", "A": "검증 통과(A)", "B": "조건부(B)", "C": "관찰 전용(C)", "KR": "한국 추천", "US": "미국 추천", "CONTROL": "대조군(무작위)"}
+SHADOW_GROUPS = ("SH_POOL", "SH_STRENGTH", "SH_SAFETY")
+GROUPS = ("PICK", "A", "B", "C", "KR", "US", "CONTROL") + SHADOW_GROUPS
+GROUP_LABEL = {"PICK": "추천 전체", "A": "검증 통과(A)", "B": "조건부(B)", "C": "관찰 전용(C)", "KR": "한국 추천", "US": "미국 추천",
+               "CONTROL": "대조군(전체 종목 무작위)", "SH_POOL": "그림자: 후보 풀 무작위", "SH_STRENGTH": "그림자: 강도점수 상위",
+               "SH_SAFETY": "그림자: 안전 렌즈 상위"}
 
 
 def _exchange(market: str, row_market: str | None) -> str:
@@ -29,9 +33,11 @@ def _exchange(market: str, row_market: str | None) -> str:
     return "KOSPI" if str(row_market or "").upper().startswith("KOSPI") else "KOSDAQ"
 
 
-def _control(session: str, root: Path) -> list[dict]:
+def _control(session: str, root: Path, exclude: set[str] | None = None) -> list[dict]:
     pool = []
     for m in ("kr", "us"):
+        if m in (exclude or set()):
+            continue
         for r in read_json(root / "docs" / "data" / f"latest_{m}.json", []) or []:
             if r.get("status") == "OK" and r.get("close"):
                 code = str(r["code"]).zfill(6) if m == "kr" else str(r["code"])
@@ -52,8 +58,16 @@ def record(session: str, rec: dict, root: Path | None = None, picks_dir: Path | 
         m = "us" if str(p["market"]).upper() == "US" else "kr"
         entries.append({"group": "PICK", "grade": p["grade"], "market": m, "code": p["code"], "name": p["name"], "price": p.get("price"),
                         "exchange": _exchange(m, p["market"]), "composite": p.get("composite"), "weight": p.get("weight")})
-    entries += [dict(e, group="CONTROL", grade=None) for e in _control(session, root)]
-    write_json(path, {"schemaVersion": 1, "session": session, "headline": rec.get("headline"), "entries": entries})
+    entries += [dict(e, group="CONTROL", grade=None) for e in _control(session, root, set(rec.get("excludedMarkets") or []))]
+    for s in rec.get("shadow") or []:
+        for p in s["entries"]:
+            m = "us" if str(p["market"]).upper() == "US" else "kr"
+            entries.append({"group": s["group"], "grade": None, "market": m, "code": p["code"], "name": p["name"], "price": p.get("price"),
+                            "exchange": _exchange(m, p["market"])})
+    out = {"schemaVersion": 1, "session": session, "headline": rec.get("headline"), "entries": entries}
+    if rec.get("excludedMarkets"):
+        out["excludedMarkets"] = rec["excludedMarkets"]   # 데이터 이상으로 그날 뺀 시장
+    write_json(path, out)
     return True
 
 
@@ -110,7 +124,7 @@ def summarize(entries: list[dict], outcomes: dict) -> dict:
     seen: set = set()
     by_group: dict[str, list[dict]] = {g: [] for g in GROUPS}
     for e in sorted(entries, key=lambda e: e["session"]):
-        keys = ["CONTROL"] if e["group"] == "CONTROL" else ["PICK", "KR" if e["market"] == "kr" else "US"] + ([e["grade"]] if e.get("grade") in ("A", "B", "C") else [])
+        keys = ["PICK", "KR" if e["market"] == "kr" else "US"] + ([e["grade"]] if e.get("grade") in ("A", "B", "C") else []) if e["group"] == "PICK" else [e["group"]]
         for g in keys:
             ident = (g, e["market"], e["code"])
             if ident in seen:        # (그룹·종목)당 최초 추천 1개만 센다 — 연속 추천은 보유 기간이 겹친다

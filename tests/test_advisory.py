@@ -125,5 +125,31 @@ class MemoTest(unittest.TestCase):
             self.assertEqual(len(json.loads((out / "index.json").read_text())["memos"]), 1)
 
 
+class DataQualityTest(unittest.TestCase):
+    def test_quality_flags_a_market_that_is_mostly_unanalysable(self):
+        q = data.quality({"kr": [row("kr", "KOSPI", "RED", 0.2, ok=False)] * 9 + [row("kr", "KOSPI", "RED", 0.2)], "us": [row("us", "US", "GREEN", 0.6)] * 3})
+        self.assertTrue(q["kr"]["degraded"])
+        self.assertEqual((q["kr"]["ok"], q["kr"]["n"]), (1, 10))
+        self.assertFalse(q["us"]["degraded"])
+
+    def test_degraded_market_is_held_out_of_the_stance_score(self):
+        import json
+        with tempfile.TemporaryDirectory() as t:
+            root = Path(t)
+            (root / "docs" / "data").mkdir(parents=True)
+            kr = [row("kr", "KOSPI", "RED", 0.0, ok=False)] * 9 + [row("kr", "KOSPI", "RED", 0.0)] + [row("kr", "KOSDAQ", "RED", 0.0, ok=False)] * 5
+            us = [row("us", "US", "GREEN", 0.7)] * 4
+            (root / "docs" / "data" / "latest_kr.json").write_text(json.dumps(kr), encoding="utf-8")
+            (root / "docs" / "data" / "latest_us.json").write_text(json.dumps(us), encoding="utf-8")
+            m = memo.build("daily", dt.date(2026, 12, 22), root=root, out_dir=root / "out")
+        names = [p["name"] for p in m["stance"]["parts"]]
+        self.assertTrue(any(n.startswith("US") for n in names))
+        self.assertFalse(any(n.startswith("KOSPI") or n.startswith("KOSDAQ") for n in names))   # KOSPI breadth 0%가 점수에 들어가지 않는다
+        self.assertIn("KOSPI 국면·breadth (데이터 이상)", m["stance"]["held"])
+        self.assertEqual(m["dataQuality"]["degraded"], ["kr"])
+        self.assertIn("데이터 이상: 한국 분석 가능 1/15종목", memo.to_markdown(m))
+        self.assertEqual(m["picks"]["excludedMarkets"], ["kr"])
+
+
 if __name__ == "__main__":
     unittest.main()
