@@ -44,7 +44,11 @@ jobs:
           FMP_API_KEY: ${{ secrets.FMP_API_KEY }}
           KIS_APP_KEY: ${{ secrets.KIS_APP_KEY }}
           KIS_APP_SECRET: ${{ secrets.KIS_APP_SECRET }}
-        run: python -m fpd.ge_priority
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = push ]; then
+            python -m fpd.estimate_layout || echo "Layout check not available"
+          fi
+          python -m fpd.ge_priority
       - name: Collect trend fundamentals
         id: collect
         continue-on-error: true
