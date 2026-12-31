@@ -32,6 +32,17 @@ jobs:
         run: python -m unittest discover -s tests -p test_us_fundamentals.py
       - name: Verify KR DART cache
         run: python -m unittest discover -s tests -p test_kr_fundamentals_cache.py
+      - name: Check candidate coverage rules
+        run: python -m unittest discover -s tests -p test_ge_priority.py
+      - name: Candidate forecasts and investor directions
+        id: priority
+        if: github.repository == 'gatbatanic-eng/sepa-screener' && github.ref == 'refs/heads/master'
+        continue-on-error: true
+        timeout-minutes: 19
+        env:
+          KIS_APP_KEY: ${{ secrets.KIS_APP_KEY }}
+          KIS_APP_SECRET: ${{ secrets.KIS_APP_SECRET }}
+        run: python -m fpd.ge_priority
       - name: Collect trend fundamentals
         id: collect
         continue-on-error: true
@@ -62,5 +73,5 @@ jobs:
           done
           exit 1
       - name: Report collection failure
-        if: steps.collect.outcome == 'failure' || steps.sec.outcome == 'failure' || steps.earnings.outcome == 'failure'
+        if: steps.priority.outcome == 'failure' || steps.collect.outcome == 'failure' || steps.sec.outcome == 'failure' || steps.earnings.outcome == 'failure'
         run: exit 1
