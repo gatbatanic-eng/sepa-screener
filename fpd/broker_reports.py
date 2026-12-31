@@ -6,7 +6,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timezone, timedelta
 from pathlib import Path
 import hashlib, json, re, subprocess, time, unicodedata, threading
-from urllib.parse import urlparse, parse_qs
+from urllib.parse import urlparse
 import requests
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -42,8 +42,6 @@ def listings(s,c,today,debug=False):
         listed=datetime.strptime(day,'%Y%m%d').date()
         if 0<=(today-listed).days<=365:
             result.append(dict(code=c,nid=nid,listed=listed.isoformat(),broker=broker))
-    if debug:
-        print('List check',c,len(raw['items']),len(result),[(x.get('itemCode'),x.get('writeDate'),x.get('brokerName')) for x in raw['items'][:1]],flush=True)
     return result
 
 def attachment(s,r,debug=False):
@@ -51,7 +49,6 @@ def attachment(s,r,debug=False):
     if str(item.get('itemCode'))!=r['code'] or str(item['nid'])!=r['nid'] or item.get('brokerName','').strip()!=r['broker']:
         raise ValueError('wrong company')
     url=str(item.get('attachUrl') or '').replace('http://','https://',1)
-    if debug:print('Attachment',r['nid'],urlparse(url).hostname,urlparse(url).path[:80],flush=True)
     if not LINK.fullmatch(url) or '..' in url:raise ValueError('attachment')
     return url
 
@@ -70,6 +67,32 @@ def tokens(line):
     # Keep horizontal offsets for amount/year alignment. Discard prose.
     pat=r'(?:'+unit+'|'+label+r'|(?<![a-zA-Z])(?:\(?[-+−]?\d[\d,.]*(?:[/]\d+)?(?:\s?\(?[EFAPefap]\)?)?%?\)?|[1-4]Q\d\d[EF]?|[−-]{1,2}|흑전|적전|적지|흑지|N/A|n/a|[EF]))'
     return [(m.start(),m.group().strip()) for m in re.finditer(pat,line)]
+
+def changes(body,page):
+    """Explicit old/new pairs only. Require a second, matching annual estimate before use."""
+    from fpd.broker_op import amount,SCALES
+    out=[]
+    lines=body.splitlines()
+    def add(i,now,old):
+        if now is None or old is None:return
+        units={re.sub(r'\s','',t) for t in re.findall(unit,'\n'.join(lines[max(0,i-9):i+1]))}
+        if len(units)!=1:return
+        scale=SCALES.get(next(iter(units)))
+        if scale:out.append(dict(page=page,op=int(now*scale),prior=int(old*scale)))
+    num=r'(\(?[-−+]?\d[\d,]*(?:\.\d+)?\)?)'
+    for i,line in enumerate(lines):
+        if not re.search(r'영업\s*이익',line):continue
+        context=' '.join(lines[max(0,i-7):i])
+        match=re.search(r'영업\s*이익\s*\(\s*(?:20)?27[FE]\s*\)\s+'+num+r'\s+'+num+r'(?=\s|$)',line)
+        if match and re.search(r'현재\s+직전\s+변동',context):
+            add(i,amount(match[1]),amount(match[2]))
+        # The first two year pairs must be old 26/27 and new 26/27, in that order.
+        if not re.search(r'(?:수정|변경)\s*전\s+(?:수정|변경)\s*후\s+(?:변동|증감)',context):continue
+        if not re.search(r'(?:2026[EF]\s+2027[EF]\s+){2}2026[EF]\s+2027[EF]',context):continue
+        match=re.search(r'영업\s*이익'+(r'\s+'+num)*4+r'(?=\s|$)',line)
+        if match:add(i,amount(match[4]),amount(match[2]))
+    return out[:4]
+
 def evidence(raw,c,listed):
     p=subprocess.run(['pdftotext','-layout','-f','1','-l','3','-enc','UTF-8','-','-'],input=raw,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,timeout=15,check=True)
     pages=unicodedata.normalize('NFKC',p.stdout.decode('utf8','replace')).split('\f')[:3]
@@ -77,8 +100,9 @@ def evidence(raw,c,listed):
     symbol=bool(re.search(r'(?<!\d)'+re.escape(c)+r'(?!\d)',first))
     available=date.fromisoformat(listed)
     matched=[d for d in dates(first[:3000]) if 0<=(available-date.fromisoformat(d)).days<=10]
-    flags=[t for t in ['IFRS','연결','별도','개별'] if t in first]
-    record={'flags':flags,'sha256':hashlib.sha256(raw).hexdigest(),'symbol':symbol,'dates':matched,'tables':[]}
+    flags=[t for t in ('연결','별도','개별') if re.search(r'(?:IFRS[ -]*|K-IFRS[ -]*|재무정보\s*\(?)'+t+r'|'+t+r'\s*(?:기준|매출액|영업이익|재무제표)',first,re.I)]
+    record={'version':2,'flags':flags,'sha256':hashlib.sha256(raw).hexdigest(),'symbol':symbol,'dates':matched,'tables':[]}
+    record['changes']=[m for i,page in enumerate(pages,1) for m in changes(page,i)]
     for page,body in enumerate(pages,1):
         lines=body.splitlines()
         for j,l in enumerate(lines):
@@ -119,10 +143,10 @@ def run():
     if data['orders'] is not False or not 0<=(today-date.fromisoformat(data['asOf'])).days<=1:raise RuntimeError('stale candidate feed')
     kr=data['markets']['kr']
     db=read_db()
-    s=requests.Session()
     months=set()
     BASE.mkdir(parents=True,exist_ok=True)
     stats=Counter()
+    failed=[]
     order=sorted(kr,key=lambda c:(not kr[c].get('under1T'),not kr[c].get('estimate'),'regular' not in kr[c]['groups']))
     queue=defaultdict(list)
     def lookup(item):
@@ -135,19 +159,19 @@ def run():
             return None
     indexer=threading.local()
     with ThreadPoolExecutor(max_workers=2) as pool:
-      for start in range(0,len(order),10):
-       for (i,c),items in zip(enumerate(order[start:start+10],start),pool.map(lookup,enumerate(order[start:start+10],start))):
-        if items is None:
-            stats['listError']+=1
-            if stats['listError']>=12 and not stats['lists']:raise RuntimeError('list source unavailable')
-            continue
-        stats['lists']+=1
-        if items:stats['withPDF']+=1
-        for r in items:
-            key=hashlib.sha256((c+r['nid']).encode()).hexdigest()[:24]
-            if key not in db:queue[c].append((key,r))
-        if i==19 and not queue and not db:raise RuntimeError('no usable links in sample')
-        if (i+1)%100==0:print('Lists',i+1,dict(stats),flush=True)
+        for start in range(0,len(order),10):
+            for (i,c),items in zip(enumerate(order[start:start+10],start),pool.map(lookup,enumerate(order[start:start+10],start))):
+                if items is None:
+                    stats['listError']+=1
+                    if stats['listError']>=12 and not stats['lists']:raise RuntimeError('list source unavailable')
+                    continue
+                stats['lists']+=1
+                if items:stats['withPDF']+=1
+                for r in items:
+                    key=hashlib.sha256((c+r['nid']).encode()).hexdigest()[:24]
+                    if key not in db:queue[c].append((key,r))
+                if i==19 and not queue and not db:raise RuntimeError('no usable links in sample')
+                if (i+1)%100==0:print('Lists',i+1,dict(stats),flush=True)
     work=sorted([(i,c,k,v) for c in order for i,(k,v) in enumerate(queue[c])],key=lambda z:(not kr[z[1]].get('under1T'),z[0],order.index(z[1])))
     print('PDF queue',len(work),dict(stats),flush=True)
     worker=threading.local()
@@ -166,13 +190,14 @@ def run():
             if i<4:print('Parse error',type(e).__name__,str(e)[:90],flush=True)
             return {}
     with ThreadPoolExecutor(max_workers=3) as pool:
-        for offset in range(0,min(780,len(work)),15):
+        for offset in range(0,min(810,len(work)),15):
             if time.monotonic()-started>840:break
             batch=list(enumerate(work[offset:offset+15],offset))
             for (i,(_,c,k,r)),obj in zip(batch,pool.map(parse,batch)):
                 if obj is None:continue
                 if not obj:
                     stats['pdfError']+=1
+                    failed.append([r['code'],r['nid']])
                     continue
                 db[k]=obj
                 months.add(r['listed'][:7])
@@ -180,13 +205,14 @@ def run():
                 if obj['tables']:stats['tables']+=1
                 if obj['symbol']:stats['symbol']+=1
                 if obj['dates']:stats['dated']+=1
-                if stats['tables']<=3 and obj['tables']:print('Cells',c,r['broker'],r['listed'],str(obj['tables'][0])[:1250],flush=True)
             if offset%75==0:print('Reports',offset+len(batch),dict(stats),flush=True)
-            if stats['pdfError']>=15 and not stats['parsed']:raise RuntimeError('invalid PDF responses')
-    if not stats['lists'] or (work and not stats['parsed']):raise RuntimeError('no usable report source')
+            if stats['pdfError']>=15 and not stats['parsed'] and not db:raise RuntimeError('invalid PDF responses')
+    if stats['lists']<len(kr)*.9 or (not db and not stats['parsed']):raise RuntimeError('no usable report source')
     store_db(db,months)
     stats['queued']=len(work)
     stats['unprocessed']=len(work)-stats['parsed']-stats['pdfError']
     print('Report audit',dict(stats),'archives',len(db),flush=True)
-    (BASE/'audit.json').write_text(json.dumps(dict(asOf=today.isoformat(),checked=NOW().isoformat(),stats=stats),separators=(',',':'))+'\n')
+    (BASE/'audit.json').write_text(json.dumps(dict(asOf=today.isoformat(),checked=NOW().isoformat(),stats=stats,failed=failed),separators=(',',':'))+'\n')
+    from fpd.broker_op import publish
+    publish(ROOT,db)
 if __name__=='__main__':run()
