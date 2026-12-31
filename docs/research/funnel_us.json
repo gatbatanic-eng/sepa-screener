@@ -1,8 +1,8 @@
 {
  "schemaVersion": 1,
  "market": "us",
- "recordedAt": "2026-12-25T02:45:22.048956+00:00",
- "session": "2026-12-24",
+ "recordedAt": "2026-12-31T02:59:45.227169+00:00",
+ "session": "2026-12-30",
  "degraded": null,
  "note": "투자 추천이 아닌 검증·분석용 규칙 판정. 결측은 null.",
  "thresholds": {
@@ -16,15 +16,15 @@
   "P1Cutoff": 3.0
  },
  "stats": {
-  "universe": 2542,
-  "excluded": 880,
-  "noScore": 217,
-  "belowS1Floor": 977,
-  "cyclicalInTop": 12,
-  "ranked": 468,
+  "universe": 2537,
+  "excluded": 872,
+  "noScore": 218,
+  "belowS1Floor": 978,
+  "cyclicalInTop": 14,
+  "ranked": 469,
   "gateHits": {
-   "G3": 515,
-   "G2": 423,
+   "G3": 512,
+   "G2": 418,
    "G1": 7
   }
  },
@@ -38,8 +38,8 @@
    "D": false
   },
   "A_share100": 0.0,
-  "B_fringeMinusCore": -0.47455837248911886,
-  "C_lossMinusProfit": -0.4839144571350639,
+  "B_fringeMinusCore": -0.47918110887685494,
+  "C_lossMinusProfit": -0.5236551396238013,
   "D_shareGrowthMedian": 0.008639384350533907,
   "D_dilutionEventShare": null,
   "n": {
@@ -54,52 +54,52 @@
    {
     "symbol": "PLTR",
     "tier": "core",
-    "ret6m": 0.8432657672858346
+    "ret6m": 0.6467130173517093
    },
    {
     "symbol": "ANET",
     "tier": "core",
-    "ret6m": 0.48819786930770226
-   },
-   {
-    "symbol": "META",
-    "tier": "core",
-    "ret6m": 0.3412726997615678
-   },
-   {
-    "symbol": "MSFT",
-    "tier": "core",
-    "ret6m": 0.25589605846341823
-   },
-   {
-    "symbol": "SNOW",
-    "tier": "core",
-    "ret6m": 0.19878697043113247
+    "ret6m": 0.4578410993499826
    },
    {
     "symbol": "CSCO",
     "tier": "core",
-    "ret6m": 0.17998452744897997
+    "ret6m": 0.22840099553662152
    },
    {
-    "symbol": "AMZN",
+    "symbol": "META",
     "tier": "core",
-    "ret6m": 0.17843477836623878
+    "ret6m": 0.21167607405404731
    },
    {
     "symbol": "HPE",
     "tier": "core",
-    "ret6m": 0.17212081043028493
+    "ret6m": 0.20650706199160807
+   },
+   {
+    "symbol": "MSFT",
+    "tier": "core",
+    "ret6m": 0.18808299423154318
+   },
+   {
+    "symbol": "SNOW",
+    "tier": "core",
+    "ret6m": 0.17966566153582653
+   },
+   {
+    "symbol": "AMZN",
+    "tier": "core",
+    "ret6m": 0.12020438615834728
    },
    {
     "symbol": "TEL",
     "tier": "core",
-    "ret6m": 0.12289078628565253
+    "ret6m": 0.10602039434486676
    },
    {
-    "symbol": "AVGO",
+    "symbol": "MOD",
     "tier": "core",
-    "ret6m": 0.09539648905636966
+    "ret6m": 0.09771828352662548
    }
   ],
   "thresholds": {
@@ -117,74 +117,16 @@
  "top": [
   {
    "rank": 1,
-   "symbol": "NMAX",
-   "name": "Newsmax Inc.",
-   "exchange": "NYSE",
-   "marcap": 870980251.5626163,
-   "marcapEstimated": true,
-   "price": 6.739999771118164,
-   "priceDate": "2026-12-21",
-   "high52Ratio": 0.5917471086881402,
-   "ret6m": -0.10013351440837681,
-   "ret36to6m": -0.8335555606418186,
-   "metrics": {
-    "latestPeriod": "2026Q3",
-    "revYoY": [
-     0.5248208324063581,
-     0.16528387839519532,
-     0.14032107002060656
-    ],
-    "opTTM": 6444645.0,
-    "opmTTM": 0.028384567106002047,
-    "opmTTMPrev": -0.5446728588678842,
-    "debtToEquity": 0.7565572549504519
-   },
-   "shareGrowth": 0.005800914565411208,
-   "gates": {
-    "excluded": false,
-    "hits": [],
-    "flags": []
-   },
-   "scores": {
-    "S1": 100.0,
-    "S2": 85.0,
-    "S6": 83.33,
-    "S4": 99.26
-   },
-   "reasons": {
-    "S1": [
-     "매출 YoY 52%",
-     "2분기 연속 가속",
-     "영업 흑자전환"
-    ],
-    "S2": [
-     "영업이익률 +57.3%p",
-     "영업현금/순이익 0.80"
-    ],
-    "S6": [
-     "주식 수 +0.6%"
-    ]
-   },
-   "composite": 91.23,
-   "T1": "OFF",
-   "inflection": true,
-   "meetsS1Floor": true,
-   "cyclical": null,
-   "manual": null,
-   "P1": null
-  },
-  {
-   "rank": 2,
    "symbol": "CRON",
    "name": "Cronos Group Inc.",
    "exchange": "Nasdaq",
-   "marcap": 1073760930.5345986,
+   "marcap": 1059102092.5543692,
    "marcapEstimated": true,
-   "price": 2.930000066757202,
-   "priceDate": "2026-12-21",
-   "high52Ratio": 0.8116343911083208,
-   "ret6m": 0.04270467132428535,
-   "ret36to6m": 0.34449763549220025,
+   "price": 2.890000104904175,
+   "priceDate": "2026-12-28",
+   "high52Ratio": 0.8005540689433902,
+   "ret6m": 0.010489584233828841,
+   "ret36to6m": 0.3119265172088448,
    "metrics": {
     "latestPeriod": "2026Q3",
     "revYoY": [
@@ -207,7 +149,7 @@
     "S1": 100.0,
     "S2": 100.0,
     "S6": 100.0,
-    "S4": 48.08
+    "S4": 52.17
    },
    "reasons": {
     "S1": [
@@ -223,7 +165,65 @@
      "주식 수 -4.3%"
     ]
    },
-   "composite": 90.56,
+   "composite": 91.3,
+   "T1": "OFF",
+   "inflection": true,
+   "meetsS1Floor": true,
+   "cyclical": null,
+   "manual": null,
+   "P1": null
+  },
+  {
+   "rank": 2,
+   "symbol": "NMAX",
+   "name": "Newsmax Inc.",
+   "exchange": "NYSE",
+   "marcap": 806367471.0626163,
+   "marcapEstimated": true,
+   "price": 6.239999771118164,
+   "priceDate": "2026-12-28",
+   "high52Ratio": 0.5478489537339027,
+   "ret6m": -0.30589544716506245,
+   "ret36to6m": -0.8002222273084852,
+   "metrics": {
+    "latestPeriod": "2026Q3",
+    "revYoY": [
+     0.5248208324063581,
+     0.16528387839519532,
+     0.14032107002060656
+    ],
+    "opTTM": 6444645.0,
+    "opmTTM": 0.028384567106002047,
+    "opmTTMPrev": -0.5446728588678842,
+    "debtToEquity": 0.7565572549504519
+   },
+   "shareGrowth": 0.005800914565411208,
+   "gates": {
+    "excluded": false,
+    "hits": [],
+    "flags": []
+   },
+   "scores": {
+    "S1": 100.0,
+    "S2": 85.0,
+    "S6": 83.33,
+    "S4": 98.98
+   },
+   "reasons": {
+    "S1": [
+     "매출 YoY 52%",
+     "2분기 연속 가속",
+     "영업 흑자전환"
+    ],
+    "S2": [
+     "영업이익률 +57.3%p",
+     "영업현금/순이익 0.80"
+    ],
+    "S6": [
+     "주식 수 +0.6%"
+    ]
+   },
+   "composite": 91.18,
    "T1": "OFF",
    "inflection": true,
    "meetsS1Floor": true,
@@ -236,13 +236,13 @@
    "symbol": "AIN",
    "name": "ALBANY INNOVATIVE MATERIALS, INC. /DE/",
    "exchange": "NYSE",
-   "marcap": 1782668013.0004883,
+   "marcap": 1719904039.0014648,
    "marcapEstimated": true,
-   "price": 62.77000045776367,
-   "priceDate": "2026-12-21",
-   "high52Ratio": 0.8308350218706182,
-   "ret6m": -0.1691649781293818,
-   "ret36to6m": -0.19241221563424182,
+   "price": 60.560001373291016,
+   "priceDate": "2026-12-28",
+   "high52Ratio": 0.8015830762868775,
+   "ret6m": -0.16674245819210343,
+   "ret36to6m": -0.17310302407846434,
    "metrics": {
     "latestPeriod": "2026Q3",
     "revYoY": [
@@ -265,7 +265,7 @@
     "S1": 75.0,
     "S2": 100.0,
     "S6": 100.0,
-    "S4": 79.71
+    "S4": 80.38
    },
    "reasons": {
     "S1": [
@@ -281,7 +281,7 @@
      "주식 수 -1.0%"
     ]
    },
-   "composite": 89.49,
+   "composite": 89.61,
    "T1": "OFF",
    "inflection": true,
    "meetsS1Floor": true,
@@ -294,13 +294,13 @@
    "symbol": "TRC",
    "name": "TEJON RANCH CO",
    "exchange": "NYSE",
-   "marcap": 425519136.03235054,
+   "marcap": 421464008.39509964,
    "marcapEstimated": true,
-   "price": 15.739999771118164,
-   "priceDate": "2026-12-21",
-   "high52Ratio": 0.7807539628101073,
-   "ret6m": -0.16542951952615237,
-   "ret36to6m": 0.09651161475462744,
+   "price": 15.59000015258789,
+   "priceDate": "2026-12-28",
+   "high52Ratio": 0.773313505485425,
+   "ret6m": -0.17338283944534383,
+   "ret36to6m": 0.1382016268981976,
    "metrics": {
     "latestPeriod": "2026Q3",
     "revYoY": [
@@ -323,7 +323,7 @@
     "S1": 100.0,
     "S2": 100.0,
     "S6": 83.33,
-    "S4": 62.97
+    "S4": 63.27
    },
    "reasons": {
     "S1": [
@@ -339,7 +339,7 @@
      "주식 수 +0.5%"
     ]
    },
-   "composite": 88.72,
+   "composite": 88.78,
    "T1": "OFF",
    "inflection": true,
    "meetsS1Floor": true,
@@ -352,13 +352,13 @@
    "symbol": "CELH",
    "name": "Celsius Holdings, Inc.",
    "exchange": "Nasdaq",
-   "marcap": 8614126171.04301,
+   "marcap": 8188180254.583717,
    "marcapEstimated": true,
-   "price": 34.380001068115234,
-   "priceDate": "2026-12-21",
-   "high52Ratio": 0.6145870917433351,
-   "ret6m": 0.15175881503363864,
-   "ret36to6m": -0.4524944950322525,
+   "price": 32.68000030517578,
+   "priceDate": "2026-12-28",
+   "high52Ratio": 0.5841973741052697,
+   "ret6m": -0.014475257673253195,
+   "ret36to6m": -0.4210893758014993,
    "metrics": {
     "latestPeriod": "2026Q3",
     "revYoY": [
@@ -381,7 +381,7 @@
     "S1": 60.0,
     "S2": 100.0,
     "S6": 100.0,
-    "S4": 90.59
+    "S4": 90.38
    },
    "reasons": {
     "S1": [
@@ -397,7 +397,7 @@
      "주식 수 -2.8%"
     ]
    },
-   "composite": 87.38,
+   "composite": 87.34,
    "T1": "OFF",
    "inflection": true,
    "meetsS1Floor": true,
@@ -410,13 +410,13 @@
    "symbol": "FIVE",
    "name": "FIVE BELOW, INC",
    "exchange": "Nasdaq",
-   "marcap": 9143353871.78778,
+   "marcap": 8816785919.798553,
    "marcapEstimated": true,
-   "price": 171.35000610351562,
-   "priceDate": "2026-12-21",
-   "high52Ratio": 0.6794211267920077,
-   "ret6m": -0.090354034373062,
-   "ret36to6m": -0.11629765490254806,
+   "price": 165.22999572753906,
+   "priceDate": "2026-12-28",
+   "high52Ratio": 0.6551546301622218,
+   "ret6m": -0.09428272564155837,
+   "ret36to6m": -0.091665026876104,
    "metrics": {
     "latestPeriod": "2026Q4",
     "revYoY": [
@@ -439,7 +439,7 @@
     "S1": 65.0,
     "S2": 100.0,
     "S6": 100.0,
-    "S4": 75.86
+    "S4": 76.58
    },
    "reasons": {
     "S1": [
@@ -455,7 +455,7 @@
      "주식 수 -3.3%"
     ]
    },
-   "composite": 86.07,
+   "composite": 86.2,
    "T1": "OFF",
    "inflection": false,
    "meetsS1Floor": true,
@@ -468,13 +468,13 @@
    "symbol": "CSGP",
    "name": "COSTAR GROUP, INC.",
    "exchange": "Nasdaq",
-   "marcap": 12939168407.088196,
+   "marcap": 12456363306.529175,
    "marcapEstimated": true,
-   "price": 32.15999984741211,
-   "priceDate": "2026-12-21",
-   "high52Ratio": 0.48957221269854545,
-   "ret6m": 0.0631404908235409,
-   "ret36to6m": -0.6538505525658216,
+   "price": 30.959999084472656,
+   "priceDate": "2026-12-28",
+   "high52Ratio": 0.47195121653373573,
+   "ret6m": 0.031999969482421786,
+   "ret36to6m": -0.6311777557085394,
    "metrics": {
     "latestPeriod": "2026Q3",
     "revYoY": [
@@ -497,7 +497,7 @@
     "S1": 45.0,
     "S2": 100.0,
     "S6": 100.0,
-    "S4": 96.48
+    "S4": 96.31
    },
    "reasons": {
     "S1": [
@@ -512,7 +512,7 @@
      "주식 수 -5.1%"
     ]
    },
-   "composite": 84.36,
+   "composite": 84.33,
    "T1": "OFF",
    "inflection": true,
    "meetsS1Floor": true,
@@ -525,13 +525,13 @@
    "symbol": "SBC",
    "name": "SBC Medical Group Holdings Inc",
    "exchange": "Nasdaq",
-   "marcap": 651021141.343401,
+   "marcap": 618110150.9697971,
    "marcapEstimated": true,
-   "price": 6.329999923706055,
-   "priceDate": "2026-12-21",
-   "high52Ratio": 0.861224490590316,
-   "ret6m": 0.9181818227794216,
-   "ret36to6m": -0.6935933322140722,
+   "price": 6.010000228881836,
+   "priceDate": "2026-12-28",
+   "high52Ratio": 0.8176871165799396,
+   "ret6m": 0.8492308396559496,
+   "ret36to6m": -0.6976744186046512,
    "metrics": {
     "latestPeriod": "2026Q3",
     "revYoY": [
@@ -554,7 +554,7 @@
     "S1": 60.0,
     "S2": 100.0,
     "S6": 83.33,
-    "S4": 97.22
+    "S4": 97.67
    },
    "reasons": {
     "S1": [
@@ -570,7 +570,7 @@
      "주식 수 +0.3%"
     ]
    },
-   "composite": 84.04,
+   "composite": 84.12,
    "T1": "NEAR",
    "inflection": false,
    "meetsS1Floor": true,
@@ -580,73 +580,16 @@
   },
   {
    "rank": 9,
-   "symbol": "FRSH",
-   "name": "Freshworks Inc.",
-   "exchange": "Nasdaq",
-   "marcap": 2783838149.1889954,
-   "marcapEstimated": true,
-   "price": 10.449999809265137,
-   "priceDate": "2026-12-21",
-   "high52Ratio": 0.6746287904244941,
-   "ret6m": 0.060913645132862904,
-   "ret36to6m": -0.5806726063241315,
-   "metrics": {
-    "latestPeriod": "2026Q3",
-    "revYoY": [
-     0.1408994133452337,
-     0.1597582544289078,
-     0.1648723971203374
-    ],
-    "opTTM": 65957000.0,
-    "opmTTM": 0.07060431737848676,
-    "opmTTMPrev": -0.062075643935655775,
-    "debtToEquity": 0.6378733181612881
-   },
-   "shareGrowth": -0.06906950982139426,
-   "gates": {
-    "excluded": false,
-    "hits": [],
-    "flags": []
-   },
-   "scores": {
-    "S1": 45.0,
-    "S2": 100.0,
-    "S6": 100.0,
-    "S4": 94.6
-   },
-   "reasons": {
-    "S1": [
-     "매출 YoY 14%",
-     "영업 흑자전환"
-    ],
-    "S2": [
-     "영업이익률 +13.3%p",
-     "영업현금/순이익 1.25"
-    ],
-    "S6": [
-     "주식 수 -6.9%"
-    ]
-   },
-   "composite": 84.02,
-   "T1": "OFF",
-   "inflection": true,
-   "meetsS1Floor": true,
-   "cyclical": null,
-   "manual": null,
-   "P1": null
-  },
-  {
-   "rank": 10,
    "symbol": "MCHP",
    "name": "MICROCHIP TECHNOLOGY INC",
    "exchange": "Nasdaq",
-   "marcap": 36626251757.938705,
+   "marcap": 35864337849.71935,
    "marcapEstimated": true,
-   "price": 67.30000305175781,
-   "priceDate": "2026-12-21",
-   "high52Ratio": 0.684225447661498,
-   "ret6m": -0.2236418401628134,
-   "ret36to6m": 0.03992497889436497,
+   "price": 65.9000015258789,
+   "priceDate": "2026-12-28",
+   "high52Ratio": 0.6699919167947225,
+   "ret6m": -0.2102422748590529,
+   "ret36to6m": 0.07478932832705576,
    "metrics": {
     "latestPeriod": "2026Q3",
     "revYoY": [
@@ -669,7 +612,7 @@
     "S1": 80.0,
     "S2": 100.0,
     "S6": 83.33,
-    "S4": 66.78
+    "S4": 67.2
    },
    "reasons": {
     "S1": [
@@ -685,7 +628,64 @@
      "주식 수 +0.7%"
     ]
    },
-   "composite": 83.96,
+   "composite": 84.04,
+   "T1": "OFF",
+   "inflection": true,
+   "meetsS1Floor": true,
+   "cyclical": null,
+   "manual": null,
+   "P1": null
+  },
+  {
+   "rank": 10,
+   "symbol": "FRSH",
+   "name": "Freshworks Inc.",
+   "exchange": "Nasdaq",
+   "marcap": 2869085041.946411,
+   "marcapEstimated": true,
+   "price": 10.770000457763672,
+   "priceDate": "2026-12-28",
+   "high52Ratio": 0.6952873219433383,
+   "ret6m": 0.04158610240137772,
+   "ret36to6m": -0.5280693644637704,
+   "metrics": {
+    "latestPeriod": "2026Q3",
+    "revYoY": [
+     0.1408994133452337,
+     0.1597582544289078,
+     0.1648723971203374
+    ],
+    "opTTM": 65957000.0,
+    "opmTTM": 0.07060431737848676,
+    "opmTTMPrev": -0.062075643935655775,
+    "debtToEquity": 0.6378733181612881
+   },
+   "shareGrowth": -0.06906950982139426,
+   "gates": {
+    "excluded": false,
+    "hits": [],
+    "flags": []
+   },
+   "scores": {
+    "S1": 45.0,
+    "S2": 100.0,
+    "S6": 100.0,
+    "S4": 94.14
+   },
+   "reasons": {
+    "S1": [
+     "매출 YoY 14%",
+     "영업 흑자전환"
+    ],
+    "S2": [
+     "영업이익률 +13.3%p",
+     "영업현금/순이익 1.25"
+    ],
+    "S6": [
+     "주식 수 -6.9%"
+    ]
+   },
+   "composite": 83.93,
    "T1": "OFF",
    "inflection": true,
    "meetsS1Floor": true,
@@ -695,16 +695,74 @@
   },
   {
    "rank": 11,
+   "symbol": "ANIP",
+   "name": "ANI PHARMACEUTICALS INC",
+   "exchange": "Nasdaq",
+   "marcap": 1883443215.8776855,
+   "marcapEstimated": true,
+   "price": 77.12000274658203,
+   "priceDate": "2026-12-28",
+   "high52Ratio": 0.8964315220371822,
+   "ret6m": -0.10356847796281776,
+   "ret36to6m": 0.5154130365614908,
+   "metrics": {
+    "latestPeriod": "2026Q3",
+    "revYoY": [
+     0.27638457857980003,
+     0.25865894564533454,
+     0.20464483923661492
+    ],
+    "opTTM": 166488000.0,
+    "opmTTM": 0.15987815734104902,
+    "opmTTMPrev": 0.08701141640866873,
+    "debtToEquity": 1.4605697890327147
+   },
+   "shareGrowth": -0.7978740836443645,
+   "gates": {
+    "excluded": false,
+    "hits": [],
+    "flags": []
+   },
+   "scores": {
+    "S1": 80.0,
+    "S2": 100.0,
+    "S6": 100.0,
+    "S4": 40.58
+   },
+   "reasons": {
+    "S1": [
+     "매출 YoY 28%",
+     "2분기 연속 가속",
+     "영업레버리지(TTM 영업이익 131%)"
+    ],
+    "S2": [
+     "영업이익률 +7.3%p",
+     "영업현금/순이익 1.96"
+    ],
+    "S6": [
+     "주식 수 -79.8%"
+    ]
+   },
+   "composite": 83.74,
+   "T1": "NEAR",
+   "inflection": true,
+   "meetsS1Floor": true,
+   "cyclical": null,
+   "manual": null,
+   "P1": null
+  },
+  {
+   "rank": 12,
    "symbol": "BILL",
    "name": "BILL Holdings, Inc.",
    "exchange": "NYSE",
-   "marcap": 5299842443.191727,
+   "marcap": 5301560143.345863,
    "marcapEstimated": true,
-   "price": 61.709999084472656,
-   "priceDate": "2026-12-21",
-   "high52Ratio": 0.9954831007192664,
-   "ret6m": 0.7373310329162619,
-   "ret36to6m": -0.5646525057966195,
+   "price": 61.72999954223633,
+   "priceDate": "2026-12-28",
+   "high52Ratio": 0.9958057407776973,
+   "ret6m": 0.5249505988217222,
+   "ret36to6m": -0.4602666727701823,
    "metrics": {
     "latestPeriod": "2026Q3",
     "revYoY": [
@@ -727,7 +785,7 @@
     "S1": 45.0,
     "S2": 100.0,
     "S6": 100.0,
-    "S4": 94.07
+    "S4": 91.81
    },
    "reasons": {
     "S1": [
@@ -742,7 +800,7 @@
      "주식 수 -14.3%"
     ]
    },
-   "composite": 83.92,
+   "composite": 83.51,
    "T1": "ON",
    "inflection": true,
    "meetsS1Floor": true,
@@ -751,17 +809,17 @@
    "P1": null
   },
   {
-   "rank": 12,
+   "rank": 13,
    "symbol": "WK",
    "name": "WORKIVA INC",
    "exchange": "NYSE",
-   "marcap": 3413883268.7436295,
+   "marcap": 3486202022.9362946,
    "marcapEstimated": true,
-   "price": 61.84000015258789,
-   "priceDate": "2026-12-21",
-   "high52Ratio": 0.6908725134255946,
-   "ret6m": 0.26075435503500777,
-   "ret36to6m": -0.5168915608510536,
+   "price": 63.150001525878906,
+   "priceDate": "2026-12-28",
+   "high52Ratio": 0.7055077647050801,
+   "ret6m": 0.21606010311509372,
+   "ret36to6m": -0.43713419572117174,
    "metrics": {
     "latestPeriod": "2026Q3",
     "revYoY": [
@@ -789,7 +847,7 @@
     "S1": 45.0,
     "S2": 100.0,
     "S6": 100.0,
-    "S4": 92.72
+    "S4": 90.95
    },
    "reasons": {
     "S1": [
@@ -804,7 +862,7 @@
      "주식 수 -5.1%"
     ]
    },
-   "composite": 83.68,
+   "composite": 83.35,
    "T1": "OFF",
    "inflection": true,
    "meetsS1Floor": true,
@@ -813,75 +871,74 @@
    "P1": null
   },
   {
-   "rank": 13,
-   "symbol": "ANIP",
-   "name": "ANI PHARMACEUTICALS INC",
+   "rank": 14,
+   "symbol": "CHRD",
+   "name": "Chord Energy Corp",
    "exchange": "Nasdaq",
-   "marcap": 1919099663.918457,
+   "marcap": 6712250739.839333,
    "marcapEstimated": true,
-   "price": 78.58000183105469,
-   "priceDate": "2026-12-21",
-   "high52Ratio": 0.9134023357671484,
-   "ret6m": -0.07005914992834694,
-   "ret36to6m": 0.5324628388708939,
+   "price": 126.20999908447266,
+   "priceDate": "2026-12-28",
+   "high52Ratio": 0.8057543945443307,
+   "ret6m": 0.13434828995726567,
+   "ret36to6m": -0.20174099827554348,
    "metrics": {
     "latestPeriod": "2026Q3",
     "revYoY": [
-     0.27638457857980003,
-     0.25865894564533454,
-     0.20464483923661492
+     0.30014915237702544,
+     0.8403850714914955,
+     0.370839975737564
     ],
-    "opTTM": 166488000.0,
-    "opmTTM": 0.15987815734104902,
-    "opmTTMPrev": 0.08701141640866873,
-    "debtToEquity": 1.4605697890327147
+    "opTTM": 1532816000.0,
+    "opmTTM": 0.22831302151136637,
+    "opmTTMPrev": 0.07182526138228973,
+    "debtToEquity": 0.6900830460232784
    },
-   "shareGrowth": -0.7978740836443645,
+   "shareGrowth": -0.0647513861704766,
    "gates": {
     "excluded": false,
     "hits": [],
     "flags": []
    },
    "scores": {
-    "S1": 80.0,
+    "S1": 50.0,
     "S2": 100.0,
     "S6": 100.0,
-    "S4": 37.73
+    "S4": 81.61
    },
    "reasons": {
     "S1": [
-     "매출 YoY 28%",
-     "2분기 연속 가속",
-     "영업레버리지(TTM 영업이익 131%)"
+     "매출 YoY 30%",
+     "영업레버리지(TTM 영업이익 313%)"
     ],
     "S2": [
-     "영업이익률 +7.3%p",
-     "영업현금/순이익 1.96"
+     "영업이익률 +15.6%p",
+     "영업현금/순이익 3.12"
     ],
     "S6": [
-     "주식 수 -79.8%"
+     "주식 수 -6.5%"
     ]
    },
-   "composite": 83.22,
-   "T1": "ON",
-   "inflection": true,
+   "composite": 83.02,
+   "T1": "OFF",
+   "inflection": false,
    "meetsS1Floor": true,
-   "cyclical": null,
+   "cyclical": "광업·석유가스",
    "manual": null,
    "P1": null
   },
   {
-   "rank": 14,
+   "rank": 15,
    "symbol": "UDR",
    "name": "UDR, Inc.",
    "exchange": "NYSE",
-   "marcap": 12542504223.358154,
+   "marcap": 12202291870.559692,
    "marcapEstimated": true,
-   "price": 38.709999084472656,
-   "priceDate": "2026-12-21",
-   "high52Ratio": 0.9646365932250485,
-   "ret6m": -0.008581176787365807,
-   "ret36to6m": 0.16565679549627643,
+   "price": 37.65999984741211,
+   "priceDate": "2026-12-28",
+   "high52Ratio": 0.9384711512850011,
+   "ret6m": -0.06152884871499886,
+   "ret36to6m": 0.21290827668268575,
    "metrics": {
     "latestPeriod": "2026Q3",
     "revYoY": [
@@ -909,7 +966,7 @@
     "S1": 65.0,
     "S2": 100.0,
     "S6": 100.0,
-    "S4": 58.76
+    "S4": 58.48
    },
    "reasons": {
     "S1": [
@@ -924,65 +981,7 @@
      "주식 수 -2.2%"
     ]
    },
-   "composite": 82.96,
-   "T1": "NEAR",
-   "inflection": false,
-   "meetsS1Floor": true,
-   "cyclical": null,
-   "manual": null,
-   "P1": null
-  },
-  {
-   "rank": 15,
-   "symbol": "RPC",
-   "name": "Ridgepost Capital, Inc.",
-   "exchange": "NYSE",
-   "marcap": 1057092933.8150024,
-   "marcapEstimated": true,
-   "price": 9.239999771118164,
-   "priceDate": "2026-12-21",
-   "high52Ratio": 0.8727589640761364,
-   "ret6m": 0.20263986796936373,
-   "ret36to6m": -0.21290458224984898,
-   "metrics": {
-    "latestPeriod": "2026Q3",
-    "revYoY": [
-     0.17112038878425895,
-     0.11292363556338025,
-     0.10872360234678657
-    ],
-    "opTTM": 88708000.0,
-    "opmTTM": 0.27218891336765816,
-    "opmTTMPrev": 0.20747459460894616,
-    "debtToEquity": 1.216640131398002
-   },
-   "shareGrowth": -0.028845011120354536,
-   "gates": {
-    "excluded": false,
-    "hits": [],
-    "flags": []
-   },
-   "scores": {
-    "S1": 50.0,
-    "S2": 100.0,
-    "S6": 100.0,
-    "S4": 80.93
-   },
-   "reasons": {
-    "S1": [
-     "매출 YoY 17%",
-     "1분기 가속",
-     "영업레버리지(TTM 영업이익 42%)"
-    ],
-    "S2": [
-     "영업이익률 +6.5%p",
-     "영업현금/순이익 2.79"
-    ],
-    "S6": [
-     "주식 수 -2.9%"
-    ]
-   },
-   "composite": 82.9,
+   "composite": 82.91,
    "T1": "NEAR",
    "inflection": false,
    "meetsS1Floor": true,
@@ -992,72 +991,15 @@
   },
   {
    "rank": 16,
-   "symbol": "CHRD",
-   "name": "Chord Energy Corp",
-   "exchange": "Nasdaq",
-   "marcap": 6723419161.678665,
-   "marcapEstimated": true,
-   "price": 126.41999816894531,
-   "priceDate": "2026-12-21",
-   "high52Ratio": 0.8070950782175069,
-   "ret6m": 0.10436771215150764,
-   "ret36to6m": -0.1955540121634879,
-   "metrics": {
-    "latestPeriod": "2026Q3",
-    "revYoY": [
-     0.30014915237702544,
-     0.8403850714914955,
-     0.370839975737564
-    ],
-    "opTTM": 1532816000.0,
-    "opmTTM": 0.22831302151136637,
-    "opmTTMPrev": 0.07182526138228973,
-    "debtToEquity": 0.6900830460232784
-   },
-   "shareGrowth": -0.0647513861704766,
-   "gates": {
-    "excluded": false,
-    "hits": [],
-    "flags": []
-   },
-   "scores": {
-    "S1": 50.0,
-    "S2": 100.0,
-    "S6": 100.0,
-    "S4": 80.03
-   },
-   "reasons": {
-    "S1": [
-     "매출 YoY 30%",
-     "영업레버리지(TTM 영업이익 313%)"
-    ],
-    "S2": [
-     "영업이익률 +15.6%p",
-     "영업현금/순이익 3.12"
-    ],
-    "S6": [
-     "주식 수 -6.5%"
-    ]
-   },
-   "composite": 82.73,
-   "T1": "OFF",
-   "inflection": false,
-   "meetsS1Floor": true,
-   "cyclical": "광업·석유가스",
-   "manual": null,
-   "P1": null
-  },
-  {
-   "rank": 17,
    "symbol": "JAN",
    "name": "Janus Living, Inc.",
    "exchange": "NYSE",
-   "marcap": 8284170145.519257,
+   "marcap": 8137287350.7118225,
    "marcapEstimated": true,
-   "price": 36.65999984741211,
-   "priceDate": "2026-12-21",
-   "high52Ratio": 1.0,
-   "ret6m": 0.3097174319303453,
+   "price": 36.0099983215332,
+   "priceDate": "2026-12-28",
+   "high52Ratio": 0.9822694618498534,
+   "ret6m": 0.24805961723177572,
    "ret36to6m": null,
    "metrics": {
     "latestPeriod": "2026Q3",
@@ -1102,130 +1044,17 @@
    "P1": null
   },
   {
-   "rank": 18,
-   "symbol": "DOC",
-   "name": "HEALTHPEAK PROPERTIES, INC.",
-   "exchange": "NYSE",
-   "marcap": 14473523196.65596,
-   "marcapEstimated": true,
-   "price": 20.989999771118164,
-   "priceDate": "2026-12-21",
-   "high52Ratio": 0.9609702924370429,
-   "ret6m": 0.0037792204807061136,
-   "ret36to6m": 0.2799771916574425,
-   "metrics": {
-    "latestPeriod": "2026Q3",
-    "revYoY": [
-     0.7832218958114556,
-     0.4541399348359141,
-     0.34525640078696274
-    ],
-    "opTTM": null,
-    "opmTTM": null,
-    "opmTTMPrev": null,
-    "debtToEquity": 1.0768902034289751
-   },
-   "shareGrowth": -0.007779081051726533,
-   "gates": {
-    "excluded": false,
-    "hits": [],
-    "flags": []
-   },
-   "scores": {
-    "S1": 65.0,
-    "S2": 100.0,
-    "S6": 100.0,
-    "S4": 52.0
-   },
-   "reasons": {
-    "S1": [
-     "매출 YoY 78%",
-     "2분기 연속 가속"
-    ],
-    "S2": [
-     "영업현금/순이익 3.36"
-    ],
-    "S6": [
-     "주식 수 -0.8%"
-    ]
-   },
-   "composite": 81.73,
-   "T1": "ON",
-   "inflection": true,
-   "meetsS1Floor": true,
-   "cyclical": null,
-   "manual": null,
-   "P1": null
-  },
-  {
-   "rank": 19,
-   "symbol": "MDB",
-   "name": "MongoDB, Inc.",
-   "exchange": "Nasdaq",
-   "marcap": 22712379833.60962,
-   "marcapEstimated": true,
-   "price": 282.1099853515625,
-   "priceDate": "2026-12-21",
-   "high52Ratio": 0.6128429465397753,
-   "ret6m": -0.10158919595548077,
-   "ret36to6m": -0.23196770190062888,
-   "metrics": {
-    "latestPeriod": "2026Q4",
-    "revYoY": [
-     0.24413624506413245,
-     0.30498882316935005,
-     0.25245622151711977
-    ],
-    "opTTM": 38048000.0,
-    "opmTTM": 0.012958408644206741,
-    "opmTTMPrev": -0.06725322738585737,
-    "debtToEquity": 0.2853005877182423
-   },
-   "shareGrowth": -0.010846380518126142,
-   "gates": {
-    "excluded": false,
-    "hits": [],
-    "flags": []
-   },
-   "scores": {
-    "S1": 45.0,
-    "S2": 100.0,
-    "S6": 100.0,
-    "S4": 81.55
-   },
-   "reasons": {
-    "S1": [
-     "매출 YoY 24%",
-     "영업 흑자전환"
-    ],
-    "S2": [
-     "영업이익률 +8.0%p",
-     "영업현금/순이익 5.72"
-    ],
-    "S6": [
-     "주식 수 -1.1%"
-    ]
-   },
-   "composite": 81.65,
-   "T1": "OFF",
-   "inflection": true,
-   "meetsS1Floor": true,
-   "cyclical": null,
-   "manual": null,
-   "P1": null
-  },
-  {
-   "rank": 20,
+   "rank": 17,
    "symbol": "CNR",
    "name": "Core Natural Resources, Inc.",
    "exchange": "NYSE",
-   "marcap": 3938561058.6514664,
+   "marcap": 3801237352.4124146,
    "marcapEstimated": true,
-   "price": 80.87999725341797,
-   "priceDate": "2026-12-21",
-   "high52Ratio": 0.7166163194683856,
-   "ret6m": -0.008730585296777615,
-   "ret36to6m": -0.17663502027679667,
+   "price": 78.05999755859375,
+   "priceDate": "2026-12-28",
+   "high52Ratio": 0.6916304407488916,
+   "ret6m": -0.013990919427919857,
+   "ret36to6m": -0.2314537784653634,
    "metrics": {
     "latestPeriod": "2026Q3",
     "revYoY": [
@@ -1248,7 +1077,7 @@
     "S1": 60.0,
     "S2": 85.0,
     "S6": 100.0,
-    "S4": 78.85
+    "S4": 83.13
    },
    "reasons": {
     "S1": [
@@ -1264,7 +1093,7 @@
      "주식 수 -5.0%"
     ]
    },
-   "composite": 81.15,
+   "composite": 81.93,
    "T1": "OFF",
    "inflection": true,
    "meetsS1Floor": true,
@@ -1273,17 +1102,131 @@
    "P1": null
   },
   {
-   "rank": 21,
+   "rank": 18,
+   "symbol": "RPC",
+   "name": "Ridgepost Capital, Inc.",
+   "exchange": "NYSE",
+   "marcap": 1019339622.543335,
+   "marcapEstimated": true,
+   "price": 8.90999984741211,
+   "priceDate": "2026-12-28",
+   "high52Ratio": 0.841589083316924,
+   "ret6m": 0.14783977441294116,
+   "ret36to6m": -0.06905485920146048,
+   "metrics": {
+    "latestPeriod": "2026Q3",
+    "revYoY": [
+     0.17112038878425895,
+     0.11292363556338025,
+     0.10872360234678657
+    ],
+    "opTTM": 88708000.0,
+    "opmTTM": 0.27218891336765816,
+    "opmTTMPrev": 0.20747459460894616,
+    "debtToEquity": 1.216640131398002
+   },
+   "shareGrowth": -0.028845011120354536,
+   "gates": {
+    "excluded": false,
+    "hits": [],
+    "flags": []
+   },
+   "scores": {
+    "S1": 50.0,
+    "S2": 100.0,
+    "S6": 100.0,
+    "S4": 75.51
+   },
+   "reasons": {
+    "S1": [
+     "매출 YoY 17%",
+     "1분기 가속",
+     "영업레버리지(TTM 영업이익 42%)"
+    ],
+    "S2": [
+     "영업이익률 +6.5%p",
+     "영업현금/순이익 2.79"
+    ],
+    "S6": [
+     "주식 수 -2.9%"
+    ]
+   },
+   "composite": 81.91,
+   "T1": "NEAR",
+   "inflection": false,
+   "meetsS1Floor": true,
+   "cyclical": null,
+   "manual": null,
+   "P1": null
+  },
+  {
+   "rank": 19,
+   "symbol": "DOC",
+   "name": "HEALTHPEAK PROPERTIES, INC.",
+   "exchange": "NYSE",
+   "marcap": 14170123577.519867,
+   "marcapEstimated": true,
+   "price": 20.549999237060547,
+   "priceDate": "2026-12-28",
+   "high52Ratio": 0.940826059635878,
+   "ret6m": -0.032526560554652306,
+   "ret36to6m": 0.31143202150229676,
+   "metrics": {
+    "latestPeriod": "2026Q3",
+    "revYoY": [
+     0.7832218958114556,
+     0.4541399348359141,
+     0.34525640078696274
+    ],
+    "opTTM": null,
+    "opmTTM": null,
+    "opmTTMPrev": null,
+    "debtToEquity": 1.0768902034289751
+   },
+   "shareGrowth": -0.007779081051726533,
+   "gates": {
+    "excluded": false,
+    "hits": [],
+    "flags": []
+   },
+   "scores": {
+    "S1": 65.0,
+    "S2": 100.0,
+    "S6": 100.0,
+    "S4": 52.25
+   },
+   "reasons": {
+    "S1": [
+     "매출 YoY 78%",
+     "2분기 연속 가속"
+    ],
+    "S2": [
+     "영업현금/순이익 3.36"
+    ],
+    "S6": [
+     "주식 수 -0.8%"
+    ]
+   },
+   "composite": 81.77,
+   "T1": "ON",
+   "inflection": true,
+   "meetsS1Floor": true,
+   "cyclical": null,
+   "manual": null,
+   "P1": null
+  },
+  {
+   "rank": 20,
    "symbol": "PANL",
    "name": "Pangaea Logistics Solutions Ltd.",
    "exchange": "Nasdaq",
-   "marcap": 614143988.8528786,
+   "marcap": 649499823.2352524,
    "marcapEstimated": true,
-   "price": 9.380000114440918,
-   "priceDate": "2026-12-21",
+   "price": 9.920000076293945,
+   "priceDate": "2026-12-28",
    "high52Ratio": 1.0,
-   "ret6m": 0.4088598528192222,
-   "ret36to6m": -0.07027611804292211,
+   "ret6m": 0.5396325869952163,
+   "ret36to6m": -0.09033145979972435,
    "metrics": {
     "latestPeriod": "2026Q3",
     "revYoY": [
@@ -1306,7 +1249,7 @@
     "S1": 65.0,
     "S2": 100.0,
     "S6": 83.33,
-    "S4": 73.45
+    "S4": 76.45
    },
    "reasons": {
     "S1": [
@@ -1322,7 +1265,7 @@
      "주식 수 +0.8%"
     ]
    },
-   "composite": 81.08,
+   "composite": 81.63,
    "T1": "NEAR",
    "inflection": false,
    "meetsS1Floor": true,
@@ -1331,17 +1274,17 @@
    "P1": null
   },
   {
-   "rank": 22,
+   "rank": 21,
    "symbol": "RDN",
    "name": "RADIAN GROUP INC",
    "exchange": "NYSE",
-   "marcap": 4726232165.569771,
+   "marcap": 4625082298.833893,
    "marcapEstimated": true,
-   "price": 37.380001068115234,
-   "priceDate": "2026-12-21",
-   "high52Ratio": 0.9625350761550513,
-   "ret6m": 0.010790214784112573,
-   "ret36to6m": 0.41670213534731637,
+   "price": 36.58000183105469,
+   "priceDate": "2026-12-28",
+   "high52Ratio": 0.9419350947595215,
+   "ret6m": -0.022314037621611438,
+   "ret36to6m": 0.4184199478307171,
    "metrics": {
     "latestPeriod": "2026Q3",
     "revYoY": [
@@ -1364,7 +1307,7 @@
     "S1": 65.0,
     "S2": 100.0,
     "S6": 100.0,
-    "S4": 44.23
+    "S4": 45.74
    },
    "reasons": {
     "S1": [
@@ -1378,7 +1321,7 @@
      "주식 수 -6.7%"
     ]
    },
-   "composite": 80.31,
+   "composite": 80.59,
    "T1": "ON",
    "inflection": true,
    "meetsS1Floor": true,
@@ -1387,56 +1330,55 @@
    "P1": null
   },
   {
-   "rank": 23,
-   "symbol": "ADI",
-   "name": "ANALOG DEVICES INC",
+   "rank": 22,
+   "symbol": "MDB",
+   "name": "MongoDB, Inc.",
    "exchange": "Nasdaq",
-   "marcap": 173435292254.38763,
+   "marcap": 22974839809.869873,
    "marcapEstimated": true,
-   "price": 359.32000732421875,
-   "priceDate": "2026-12-21",
-   "high52Ratio": 0.8321843106705099,
-   "ret6m": -0.06554295612665417,
-   "ret36to6m": 1.0261566300689324,
+   "price": 285.3699951171875,
+   "priceDate": "2026-12-28",
+   "high52Ratio": 0.6199248440061991,
+   "ret6m": -0.1958690509728166,
+   "ret36to6m": -0.028763812212376116,
    "metrics": {
     "latestPeriod": "2026Q4",
     "revYoY": [
-     0.42173395875384445,
-     0.3963239858517096,
-     0.37248926921579284
+     0.24413624506413245,
+     0.30498882316935005,
+     0.25245622151711977
     ],
-    "opTTM": 5858189000.0,
-    "opmTTM": 0.3859391831384408,
-    "opmTTMPrev": 0.26611379050277834,
-    "debtToEquity": null
+    "opTTM": 38048000.0,
+    "opmTTM": 0.012958408644206741,
+    "opmTTMPrev": -0.06725322738585737,
+    "debtToEquity": 0.2853005877182423
    },
-   "shareGrowth": -0.01425023101563061,
+   "shareGrowth": -0.010846380518126142,
    "gates": {
     "excluded": false,
     "hits": [],
     "flags": []
    },
    "scores": {
-    "S1": 80.0,
+    "S1": 45.0,
     "S2": 100.0,
     "S6": 100.0,
-    "S4": 21.28
+    "S4": 73.46
    },
    "reasons": {
     "S1": [
-     "매출 YoY 42%",
-     "2분기 연속 가속",
-     "영업레버리지(TTM 영업이익 100%)"
+     "매출 YoY 24%",
+     "영업 흑자전환"
     ],
     "S2": [
-     "영업이익률 +12.0%p",
-     "영업현금/순이익 1.24"
+     "영업이익률 +8.0%p",
+     "영업현금/순이익 5.72"
     ],
     "S6": [
-     "주식 수 -1.4%"
+     "주식 수 -1.1%"
     ]
    },
-   "composite": 80.23,
+   "composite": 80.17,
    "T1": "OFF",
    "inflection": true,
    "meetsS1Floor": true,
@@ -1445,17 +1387,17 @@
    "P1": null
   },
   {
-   "rank": 24,
+   "rank": 23,
    "symbol": "GNK",
    "name": "GENCO SHIPPING & TRADING LTD",
    "exchange": "NYSE",
-   "marcap": 1077024969.6452713,
+   "marcap": 1111458427.5,
    "marcapEstimated": true,
-   "price": 24.709999084472656,
-   "priceDate": "2026-12-21",
-   "high52Ratio": 0.9207473834351758,
-   "ret6m": 0.12645273046506245,
-   "ret36to6m": 0.6825781293604383,
+   "price": 25.5,
+   "priceDate": "2026-12-28",
+   "high52Ratio": 0.9501845061722736,
+   "ret6m": 0.11834016457722529,
+   "ret36to6m": 0.7168857732342531,
    "metrics": {
     "latestPeriod": "2026Q3",
     "revYoY": [
@@ -1478,7 +1420,7 @@
     "S1": 90.0,
     "S2": 100.0,
     "S6": 83.33,
-    "S4": 30.4
+    "S4": 30.88
    },
    "reasons": {
     "S1": [
@@ -1494,7 +1436,7 @@
      "주식 수 +0.8%"
     ]
    },
-   "composite": 80.07,
+   "composite": 80.16,
    "T1": "ON",
    "inflection": true,
    "meetsS1Floor": true,
@@ -1503,17 +1445,75 @@
    "P1": null
   },
   {
+   "rank": 24,
+   "symbol": "ADI",
+   "name": "ANALOG DEVICES INC",
+   "exchange": "Nasdaq",
+   "marcap": 171137747814.8708,
+   "marcapEstimated": true,
+   "price": 354.55999755859375,
+   "priceDate": "2026-12-28",
+   "high52Ratio": 0.8211601389994421,
+   "ret6m": -0.054085214562966444,
+   "ret36to6m": 1.1022537929065575,
+   "metrics": {
+    "latestPeriod": "2026Q4",
+    "revYoY": [
+     0.42173395875384445,
+     0.3963239858517096,
+     0.37248926921579284
+    ],
+    "opTTM": 5858189000.0,
+    "opmTTM": 0.3859391831384408,
+    "opmTTMPrev": 0.26611379050277834,
+    "debtToEquity": null
+   },
+   "shareGrowth": -0.01425023101563061,
+   "gates": {
+    "excluded": false,
+    "hits": [],
+    "flags": []
+   },
+   "scores": {
+    "S1": 80.0,
+    "S2": 100.0,
+    "S6": 100.0,
+    "S4": 20.76
+   },
+   "reasons": {
+    "S1": [
+     "매출 YoY 42%",
+     "2분기 연속 가속",
+     "영업레버리지(TTM 영업이익 100%)"
+    ],
+    "S2": [
+     "영업이익률 +12.0%p",
+     "영업현금/순이익 1.24"
+    ],
+    "S6": [
+     "주식 수 -1.4%"
+    ]
+   },
+   "composite": 80.14,
+   "T1": "OFF",
+   "inflection": true,
+   "meetsS1Floor": true,
+   "cyclical": null,
+   "manual": null,
+   "P1": null
+  },
+  {
    "rank": 25,
    "symbol": "KEYS",
    "name": "Keysight Technologies, Inc.",
    "exchange": "NYSE",
-   "marcap": 52407973760.13794,
+   "marcap": 51045090480.13794,
    "marcapEstimated": true,
-   "price": 307.6300048828125,
-   "priceDate": "2026-12-21",
-   "high52Ratio": 0.7997867958797463,
-   "ret6m": -0.06398709470263841,
-   "ret36to6m": 1.0658747327146183,
+   "price": 299.6300048828125,
+   "priceDate": "2026-12-28",
+   "high52Ratio": 0.7789881277866411,
+   "ret6m": -0.04533862592522153,
+   "ret36to6m": 1.1070083996065248,
    "metrics": {
     "latestPeriod": "2026Q4",
     "revYoY": [
@@ -1536,7 +1536,7 @@
     "S1": 80.0,
     "S2": 100.0,
     "S6": 100.0,
-    "S4": 20.17
+    "S4": 20.56
    },
    "reasons": {
     "S1": [
@@ -1552,7 +1552,7 @@
      "주식 수 -0.8%"
     ]
    },
-   "composite": 80.03,
+   "composite": 80.1,
    "T1": "OFF",
    "inflection": true,
    "meetsS1Floor": true,
@@ -1562,73 +1562,16 @@
   },
   {
    "rank": 26,
-   "symbol": "IOT",
-   "name": "Samsara Inc.",
-   "exchange": "NYSE",
-   "marcap": 25698203982.43773,
-   "marcapEstimated": true,
-   "price": 43.13999938964844,
-   "priceDate": "2026-12-21",
-   "high52Ratio": 0.9603740237788467,
-   "ret6m": 0.3853564622736969,
-   "ret36to6m": -0.0671060996641627,
-   "metrics": {
-    "latestPeriod": "2026Q4",
-    "revYoY": [
-     0.30095318228258905,
-     0.29875600286093795,
-     0.3051645751790757
-    ],
-    "opTTM": 66272000.0,
-    "opmTTM": 0.033593867618709194,
-    "opmTTMPrev": -0.052614411536278737,
-    "debtToEquity": 0.721077142907545
-   },
-   "shareGrowth": 0.017168409230217785,
-   "gates": {
-    "excluded": false,
-    "hits": [],
-    "flags": []
-   },
-   "scores": {
-    "S1": 60.0,
-    "S2": 100.0,
-    "S6": 83.33,
-    "S4": 73.16
-   },
-   "reasons": {
-    "S1": [
-     "매출 YoY 30%",
-     "영업 흑자전환"
-    ],
-    "S2": [
-     "영업이익률 +8.6%p",
-     "영업현금/순이익 2.11"
-    ],
-    "S6": [
-     "주식 수 +1.7%"
-    ]
-   },
-   "composite": 79.67,
-   "T1": "ON",
-   "inflection": true,
-   "meetsS1Floor": true,
-   "cyclical": null,
-   "manual": null,
-   "P1": null
-  },
-  {
-   "rank": 27,
    "symbol": "REPX",
    "name": "Riley Exploration Permian, Inc.",
    "exchange": "NYSE",
-   "marcap": 758473195.9855957,
+   "marcap": 772957200.0288086,
    "marcapEstimated": true,
-   "price": 37.18000030517578,
-   "priceDate": "2026-12-21",
-   "high52Ratio": 0.6917747942511479,
-   "ret6m": 0.12449678076988091,
-   "ret36to6m": 0.41741414921087094,
+   "price": 37.88999938964844,
+   "priceDate": "2026-12-28",
+   "high52Ratio": 0.7049851080367344,
+   "ret6m": 0.18932786683062974,
+   "ret36to6m": 0.4129434476299254,
    "metrics": {
     "latestPeriod": "2026Q3",
     "revYoY": [
@@ -1651,7 +1594,7 @@
     "S1": 60.0,
     "S2": 100.0,
     "S6": 100.0,
-    "S4": 44.19
+    "S4": 46.11
    },
    "reasons": {
     "S1": [
@@ -1666,7 +1609,7 @@
      "주식 수 -4.1%"
     ]
    },
-   "composite": 78.94,
+   "composite": 79.29,
    "T1": "OFF",
    "inflection": false,
    "meetsS1Floor": true,
@@ -1675,245 +1618,17 @@
    "P1": null
   },
   {
-   "rank": 28,
-   "symbol": "FLYW",
-   "name": "Flywire Corp",
-   "exchange": "Nasdaq",
-   "marcap": 2882003370.659931,
-   "marcapEstimated": true,
-   "price": 22.219999313354492,
-   "priceDate": "2026-12-21",
-   "high52Ratio": 0.9166666469951665,
-   "ret6m": 0.266818594843069,
-   "ret36to6m": -0.24233256135833547,
-   "metrics": {
-    "latestPeriod": "2026Q3",
-    "revYoY": [
-     0.25063706042830436,
-     0.2718381087413091,
-     0.4095854689326499
-    ],
-    "opTTM": 59805000.0,
-    "opmTTM": 0.07830954563310201,
-    "opmTTMPrev": 0.011122907701305763,
-    "debtToEquity": 0.5068352910386872
-   },
-   "shareGrowth": 0.015880190056342336,
-   "gates": {
-    "excluded": false,
-    "hits": [],
-    "flags": []
-   },
-   "scores": {
-    "S1": 50.0,
-    "S2": 100.0,
-    "S6": 83.33,
-    "S4": 82.08
-   },
-   "reasons": {
-    "S1": [
-     "매출 YoY 25%",
-     "영업레버리지(TTM 영업이익 822%)"
-    ],
-    "S2": [
-     "영업이익률 +6.7%p",
-     "영업현금/순이익 1.71"
-    ],
-    "S6": [
-     "주식 수 +1.6%"
-    ]
-   },
-   "composite": 78.56,
-   "T1": "NEAR",
-   "inflection": false,
-   "meetsS1Floor": true,
-   "cyclical": null,
-   "manual": null,
-   "P1": null
-  },
-  {
-   "rank": 29,
-   "symbol": "PARR",
-   "name": "PAR PACIFIC HOLDINGS, INC.",
-   "exchange": "NYSE",
-   "marcap": 3238977917.442276,
-   "marcapEstimated": true,
-   "price": 64.68000030517578,
-   "priceDate": "2026-12-21",
-   "high52Ratio": 0.7518307709280245,
-   "ret6m": 0.18396483691314125,
-   "ret36to6m": 0.5020622126062899,
-   "metrics": {
-    "latestPeriod": "2026Q3",
-    "revYoY": [
-     0.5164093642321466,
-     0.5679779322058605,
-     0.04510737887355898
-    ],
-    "opTTM": 1271273000.0,
-    "opmTTM": 0.1316250054098581,
-    "opmTTMPrev": 0.05245328103430006,
-    "debtToEquity": 1.2084863975940014
-   },
-   "shareGrowth": -0.004256841521461441,
-   "gates": {
-    "excluded": false,
-    "hits": [],
-    "flags": []
-   },
-   "scores": {
-    "S1": 60.0,
-    "S2": 100.0,
-    "S6": 100.0,
-    "S4": 39.24
-   },
-   "reasons": {
-    "S1": [
-     "매출 YoY 52%",
-     "영업레버리지(TTM 영업이익 224%)"
-    ],
-    "S2": [
-     "영업이익률 +7.9%p",
-     "영업현금/순이익 1.24"
-    ],
-    "S6": [
-     "주식 수 -0.4%"
-    ]
-   },
-   "composite": 78.04,
-   "T1": "OFF",
-   "inflection": false,
-   "meetsS1Floor": true,
-   "cyclical": "광업·석유가스",
-   "manual": null,
-   "P1": null
-  },
-  {
-   "rank": 30,
-   "symbol": "LEGH",
-   "name": "Legacy Housing Corp",
-   "exchange": "Nasdaq",
-   "marcap": 640952892.245018,
-   "marcapEstimated": true,
-   "price": 26.950000762939453,
-   "priceDate": "2026-12-21",
-   "high52Ratio": 0.8965402941365145,
-   "ret6m": 0.03494622947073278,
-   "ret36to6m": 0.03251394228780358,
-   "metrics": {
-    "latestPeriod": "2026Q3",
-    "revYoY": [
-     0.9166985097439817,
-     0.40047411884231643,
-     -0.11280362289007817
-    ],
-    "opTTM": 72570000.0,
-    "opmTTM": 0.4653295202431486,
-    "opmTTMPrev": 0.41841973844377167,
-    "debtToEquity": 0.09158389065840195
-   },
-   "shareGrowth": -0.003590011314805297,
-   "gates": {
-    "excluded": false,
-    "hits": [],
-    "flags": []
-   },
-   "scores": {
-    "S1": 70.0,
-    "S2": 70.0,
-    "S6": 100.0,
-    "S4": 67.43
-   },
-   "reasons": {
-    "S1": [
-     "매출 YoY 92%",
-     "역성장 회복(가속 아님)",
-     "영업레버리지(TTM 영업이익 35%)"
-    ],
-    "S2": [
-     "영업이익률 +4.7%p",
-     "영업현금/순이익 0.87"
-    ],
-    "S6": [
-     "주식 수 -0.4%"
-    ]
-   },
-   "composite": 77.71,
-   "T1": "NEAR",
-   "inflection": false,
-   "meetsS1Floor": true,
-   "cyclical": "목재",
-   "manual": null,
-   "P1": null
-  },
-  {
-   "rank": 31,
-   "symbol": "NUE",
-   "name": "NUCOR CORP",
-   "exchange": "NYSE",
-   "marcap": 62030608446.24048,
-   "marcapEstimated": true,
-   "price": 275.760009765625,
-   "priceDate": "2026-12-21",
-   "high52Ratio": 1.0,
-   "ret6m": 0.15561812452856927,
-   "ret36to6m": 0.4256713509376153,
-   "metrics": {
-    "latestPeriod": "2026Q3",
-    "revYoY": [
-     0.3201502171106678,
-     0.2295411542100283,
-     0.2127713920817369
-    ],
-    "opTTM": null,
-    "opmTTM": null,
-    "opmTTMPrev": null,
-    "debtToEquity": 0.5924619152380557
-   },
-   "shareGrowth": -0.017104364838561814,
-   "gates": {
-    "excluded": false,
-    "hits": [],
-    "flags": []
-   },
-   "scores": {
-    "S1": 55.0,
-    "S2": 100.0,
-    "S6": 100.0,
-    "S4": 43.82
-   },
-   "reasons": {
-    "S1": [
-     "매출 YoY 32%",
-     "2분기 연속 가속"
-    ],
-    "S2": [
-     "영업현금/순이익 1.48"
-    ],
-    "S6": [
-     "주식 수 -1.7%"
-    ]
-   },
-   "composite": 77.51,
-   "T1": "ON",
-   "inflection": true,
-   "meetsS1Floor": true,
-   "cyclical": "1차 금속",
-   "manual": null,
-   "P1": null
-  },
-  {
-   "rank": 32,
+   "rank": 27,
    "symbol": "CMC",
    "name": "COMMERCIAL METALS Co",
    "exchange": "NYSE",
-   "marcap": 6587675958.512947,
+   "marcap": 6453502794.802589,
    "marcapEstimated": true,
-   "price": 59.900001525878906,
-   "priceDate": "2026-12-21",
-   "high52Ratio": 0.7287625907935026,
-   "ret6m": -0.12884026386402958,
-   "ret36to6m": 0.42855440002339606,
+   "price": 58.68000030517578,
+   "priceDate": "2026-12-28",
+   "high52Ratio": 0.713919665455901,
+   "ret6m": -0.04331088625752111,
+   "ret36to6m": 0.3224436090565681,
    "metrics": {
     "latestPeriod": "2026Q3",
     "revYoY": [
@@ -1936,7 +1651,7 @@
     "S1": 55.0,
     "S2": 100.0,
     "S6": 100.0,
-    "S4": 43.66
+    "S4": 51.47
    },
    "reasons": {
     "S1": [
@@ -1950,7 +1665,7 @@
      "주식 수 -0.9%"
     ]
    },
-   "composite": 77.48,
+   "composite": 78.9,
    "T1": "OFF",
    "inflection": true,
    "meetsS1Floor": true,
@@ -1959,17 +1674,130 @@
    "P1": null
   },
   {
-   "rank": 33,
+   "rank": 28,
+   "symbol": "NUE",
+   "name": "NUCOR CORP",
+   "exchange": "NYSE",
+   "marcap": 62568221459.5997,
+   "marcapEstimated": true,
+   "price": 278.1499938964844,
+   "priceDate": "2026-12-28",
+   "high52Ratio": 1.0,
+   "ret6m": 0.2630165862732732,
+   "ret36to6m": 0.34251406438362286,
+   "metrics": {
+    "latestPeriod": "2026Q3",
+    "revYoY": [
+     0.3201502171106678,
+     0.2295411542100283,
+     0.2127713920817369
+    ],
+    "opTTM": null,
+    "opmTTM": null,
+    "opmTTMPrev": null,
+    "debtToEquity": 0.5924619152380557
+   },
+   "shareGrowth": -0.017104364838561814,
+   "gates": {
+    "excluded": false,
+    "hits": [],
+    "flags": []
+   },
+   "scores": {
+    "S1": 55.0,
+    "S2": 100.0,
+    "S6": 100.0,
+    "S4": 50.12
+   },
+   "reasons": {
+    "S1": [
+     "매출 YoY 32%",
+     "2분기 연속 가속"
+    ],
+    "S2": [
+     "영업현금/순이익 1.48"
+    ],
+    "S6": [
+     "주식 수 -1.7%"
+    ]
+   },
+   "composite": 78.66,
+   "T1": "ON",
+   "inflection": true,
+   "meetsS1Floor": true,
+   "cyclical": "1차 금속",
+   "manual": null,
+   "P1": null
+  },
+  {
+   "rank": 29,
+   "symbol": "FLYW",
+   "name": "Flywire Corp",
+   "exchange": "Nasdaq",
+   "marcap": 2840498409.922184,
+   "marcapEstimated": true,
+   "price": 21.899999618530273,
+   "priceDate": "2026-12-28",
+   "high52Ratio": 0.9034653393282623,
+   "ret6m": 0.16799997965494784,
+   "ret36to6m": -0.1418764451875587,
+   "metrics": {
+    "latestPeriod": "2026Q3",
+    "revYoY": [
+     0.25063706042830436,
+     0.2718381087413091,
+     0.4095854689326499
+    ],
+    "opTTM": 59805000.0,
+    "opmTTM": 0.07830954563310201,
+    "opmTTMPrev": 0.011122907701305763,
+    "debtToEquity": 0.5068352910386872
+   },
+   "shareGrowth": 0.015880190056342336,
+   "gates": {
+    "excluded": false,
+    "hits": [],
+    "flags": []
+   },
+   "scores": {
+    "S1": 50.0,
+    "S2": 100.0,
+    "S6": 83.33,
+    "S4": 78.91
+   },
+   "reasons": {
+    "S1": [
+     "매출 YoY 25%",
+     "영업레버리지(TTM 영업이익 822%)"
+    ],
+    "S2": [
+     "영업이익률 +6.7%p",
+     "영업현금/순이익 1.71"
+    ],
+    "S6": [
+     "주식 수 +1.6%"
+    ]
+   },
+   "composite": 77.98,
+   "T1": "NEAR",
+   "inflection": false,
+   "meetsS1Floor": true,
+   "cyclical": null,
+   "manual": null,
+   "P1": null
+  },
+  {
+   "rank": 30,
    "symbol": "DIOD",
    "name": "DIODES INC /DEL/",
    "exchange": "Nasdaq",
-   "marcap": 3677046337.540123,
+   "marcap": 3665164161.1337433,
    "marcapEstimated": true,
-   "price": 80.45999908447266,
-   "priceDate": "2026-12-21",
-   "high52Ratio": 0.6735308864984815,
-   "ret6m": -0.22738621513310264,
-   "ret36to6m": 0.293343315093344,
+   "price": 80.19999694824219,
+   "priceDate": "2026-12-28",
+   "high52Ratio": 0.6713544078594132,
+   "ret6m": -0.16675327845982146,
+   "ret36to6m": 0.3086335282986732,
    "metrics": {
     "latestPeriod": "2026Q3",
     "revYoY": [
@@ -1992,7 +1820,7 @@
     "S1": 65.0,
     "S2": 85.0,
     "S6": 100.0,
-    "S4": 51.15
+    "S4": 52.46
    },
    "reasons": {
     "S1": [
@@ -2008,7 +1836,7 @@
      "주식 수 -1.5%"
     ]
    },
-   "composite": 77.48,
+   "composite": 77.72,
    "T1": "OFF",
    "inflection": false,
    "meetsS1Floor": true,
@@ -2017,17 +1845,132 @@
    "P1": null
   },
   {
-   "rank": 34,
+   "rank": 31,
+   "symbol": "LEGH",
+   "name": "Legacy Housing Corp",
+   "exchange": "Nasdaq",
+   "marcap": 640952892.245018,
+   "marcapEstimated": true,
+   "price": 26.950000762939453,
+   "priceDate": "2026-12-28",
+   "high52Ratio": 0.8965402941365145,
+   "ret6m": 0.021607339662867764,
+   "ret36to6m": 0.09324492657497951,
+   "metrics": {
+    "latestPeriod": "2026Q3",
+    "revYoY": [
+     0.9166985097439817,
+     0.40047411884231643,
+     -0.11280362289007817
+    ],
+    "opTTM": 72570000.0,
+    "opmTTM": 0.4653295202431486,
+    "opmTTMPrev": 0.41841973844377167,
+    "debtToEquity": 0.09158389065840195
+   },
+   "shareGrowth": -0.003590011314805297,
+   "gates": {
+    "excluded": false,
+    "hits": [],
+    "flags": []
+   },
+   "scores": {
+    "S1": 70.0,
+    "S2": 70.0,
+    "S6": 100.0,
+    "S4": 66.01
+   },
+   "reasons": {
+    "S1": [
+     "매출 YoY 92%",
+     "역성장 회복(가속 아님)",
+     "영업레버리지(TTM 영업이익 35%)"
+    ],
+    "S2": [
+     "영업이익률 +4.7%p",
+     "영업현금/순이익 0.87"
+    ],
+    "S6": [
+     "주식 수 -0.4%"
+    ]
+   },
+   "composite": 77.46,
+   "T1": "NEAR",
+   "inflection": false,
+   "meetsS1Floor": true,
+   "cyclical": "목재",
+   "manual": null,
+   "P1": null
+  },
+  {
+   "rank": 32,
+   "symbol": "IOT",
+   "name": "Samsara Inc.",
+   "exchange": "NYSE",
+   "marcap": 26538131293.67216,
+   "marcapEstimated": true,
+   "price": 44.54999923706055,
+   "priceDate": "2026-12-28",
+   "high52Ratio": 0.991763157903676,
+   "ret6m": 0.23991090616948973,
+   "ret36to6m": 0.17803279689100915,
+   "metrics": {
+    "latestPeriod": "2026Q4",
+    "revYoY": [
+     0.30095318228258905,
+     0.29875600286093795,
+     0.3051645751790757
+    ],
+    "opTTM": 66272000.0,
+    "opmTTM": 0.033593867618709194,
+    "opmTTMPrev": -0.052614411536278737,
+    "debtToEquity": 0.721077142907545
+   },
+   "shareGrowth": 0.017168409230217785,
+   "gates": {
+    "excluded": false,
+    "hits": [],
+    "flags": []
+   },
+   "scores": {
+    "S1": 60.0,
+    "S2": 100.0,
+    "S6": 83.33,
+    "S4": 60.97
+   },
+   "reasons": {
+    "S1": [
+     "매출 YoY 30%",
+     "영업 흑자전환"
+    ],
+    "S2": [
+     "영업이익률 +8.6%p",
+     "영업현금/순이익 2.11"
+    ],
+    "S6": [
+     "주식 수 +1.7%"
+    ]
+   },
+   "composite": 77.45,
+   "T1": "ON",
+   "inflection": true,
+   "meetsS1Floor": true,
+   "cyclical": null,
+   "manual": null,
+   "P1": null
+  },
+  {
+   "rank": 33,
    "symbol": "TALO",
    "name": "TALOS ENERGY INC.",
    "exchange": "NYSE",
-   "marcap": 2277978565.8332806,
+   "marcap": 2317768547.166561,
    "marcapEstimated": true,
-   "price": 13.739999771118164,
-   "priceDate": "2026-12-21",
-   "high52Ratio": 0.747145199953203,
-   "ret6m": 0.031531537981727364,
-   "ret36to6m": -0.0639493940046254,
+   "price": 13.979999542236328,
+   "priceDate": "2026-12-28",
+   "high52Ratio": 0.7601957589028275,
+   "ret6m": 0.028697526509900095,
+   "ret36to6m": -0.008752726858146764,
    "metrics": {
     "latestPeriod": "2026Q3",
     "revYoY": [
@@ -2050,7 +1993,7 @@
     "S1": 60.0,
     "S2": 75.0,
     "S6": 100.0,
-    "S4": 73.04
+    "S4": 72.15
    },
    "reasons": {
     "S1": [
@@ -2065,7 +2008,7 @@
      "주식 수 -2.5%"
     ]
    },
-   "composite": 77.37,
+   "composite": 77.21,
    "T1": "OFF",
    "inflection": true,
    "meetsS1Floor": true,
@@ -2074,55 +2017,112 @@
    "P1": null
   },
   {
-   "rank": 35,
-   "symbol": "LFST",
-   "name": "LifeStance Health Group, Inc.",
-   "exchange": "Nasdaq",
-   "marcap": 5645832396.431252,
+   "rank": 34,
+   "symbol": "PARR",
+   "name": "PAR PACIFIC HOLDINGS, INC.",
+   "exchange": "NYSE",
+   "marcap": 3289555756.038208,
    "marcapEstimated": true,
-   "price": 14.850000381469727,
-   "priceDate": "2026-12-21",
-   "high52Ratio": 0.980198069662417,
-   "ret6m": 0.4445526038138996,
-   "ret36to6m": 0.3128990846918829,
+   "price": 65.69000244140625,
+   "priceDate": "2026-12-28",
+   "high52Ratio": 0.7635708865918821,
+   "ret6m": 0.1230979749756127,
+   "ret36to6m": 0.6846198047824348,
    "metrics": {
     "latestPeriod": "2026Q3",
     "revYoY": [
-     0.2530311234741307,
-     0.2607591417591679,
-     0.2117488061987567
+     0.5164093642321466,
+     0.5679779322058605,
+     0.04510737887355898
     ],
-    "opTTM": 104098000.0,
-    "opmTTM": 0.06207805048515436,
-    "opmTTMPrev": 0.005208508522415671,
-    "debtToEquity": 0.4649532193640943
+    "opTTM": 1271273000.0,
+    "opmTTM": 0.1316250054098581,
+    "opmTTMPrev": 0.05245328103430006,
+    "debtToEquity": 1.2084863975940014
    },
-   "shareGrowth": -0.02264665973338975,
+   "shareGrowth": -0.004256841521461441,
    "gates": {
     "excluded": false,
     "hits": [],
     "flags": []
    },
    "scores": {
-    "S1": 50.0,
+    "S1": 60.0,
     "S2": 100.0,
     "S6": 100.0,
-    "S4": 49.8
+    "S4": 32.31
    },
    "reasons": {
     "S1": [
-     "매출 YoY 25%",
-     "영업레버리지(TTM 영업이익 1361%)"
+     "매출 YoY 52%",
+     "영업레버리지(TTM 영업이익 224%)"
     ],
     "S2": [
-     "영업이익률 +5.7%p",
-     "영업현금/순이익 3.17"
+     "영업이익률 +7.9%p",
+     "영업현금/순이익 1.24"
     ],
     "S6": [
-     "주식 수 -2.3%"
+     "주식 수 -0.4%"
     ]
    },
-   "composite": 77.24,
+   "composite": 76.78,
+   "T1": "OFF",
+   "inflection": false,
+   "meetsS1Floor": true,
+   "cyclical": "광업·석유가스",
+   "manual": null,
+   "P1": null
+  },
+  {
+   "rank": 35,
+   "symbol": "FLOC",
+   "name": "Flowco Holdings Inc.",
+   "exchange": "NYSE",
+   "marcap": 2053996343.9333153,
+   "marcapEstimated": true,
+   "price": 22.469999313354492,
+   "priceDate": "2026-12-28",
+   "high52Ratio": 0.8347302600826756,
+   "ret6m": 0.0991554116937643,
+   "ret36to6m": -0.29405392417450993,
+   "metrics": {
+    "latestPeriod": "2026Q3",
+    "revYoY": [
+     0.6701107538406574,
+     0.1325635762970443,
+     -0.07781892398005341
+    ],
+    "opTTM": 167418000.0,
+    "opmTTM": 0.42563934376215573,
+    "opmTTMPrev": 0.40223669341490975,
+    "debtToEquity": 1.2498433486381408
+   },
+   "shareGrowth": 0.008259321552223753,
+   "gates": {
+    "excluded": false,
+    "hits": [],
+    "flags": []
+   },
+   "scores": {
+    "S1": 55.0,
+    "S2": 85.0,
+    "S6": 83.33,
+    "S4": 85.63
+   },
+   "reasons": {
+    "S1": [
+     "매출 YoY 67%",
+     "역성장 회복(가속 아님)"
+    ],
+    "S2": [
+     "영업이익률 +2.3%p",
+     "영업현금/순이익 6.35"
+    ],
+    "S6": [
+     "주식 수 +0.8%"
+    ]
+   },
+   "composite": 76.48,
    "T1": "NEAR",
    "inflection": false,
    "meetsS1Floor": true,
@@ -2132,131 +2132,73 @@
   },
   {
    "rank": 36,
-   "symbol": "VCEL",
-   "name": "Vericel Corp",
-   "exchange": "Nasdaq",
-   "marcap": 3224571096.2212753,
+   "symbol": "HCC",
+   "name": "WARRIOR MET COAL, INC.",
+   "exchange": "NYSE",
+   "marcap": 4538339216.5108185,
    "marcapEstimated": true,
-   "price": 63.189998626708984,
-   "priceDate": "2026-12-21",
-   "high52Ratio": 1.0,
-   "ret6m": 0.36686132927554493,
-   "ret36to6m": 0.2982307989289281,
+   "price": 85.94999694824219,
+   "priceDate": "2026-12-28",
+   "high52Ratio": 0.8231042093934507,
+   "ret6m": 0.0912592709406026,
+   "ret36to6m": 0.26843507547901346,
    "metrics": {
     "latestPeriod": "2026Q3",
     "revYoY": [
-     0.2646993466957024,
-     0.22481024667931693,
-     0.30090497737556565
+     0.5457851601849117,
+     0.7131112552642989,
+     0.528917160927243
     ],
-    "opTTM": 26971000.0,
-    "opmTTM": 0.08319991609366661,
-    "opmTTMPrev": 0.027474035335907573,
-    "debtToEquity": 0.3460377122747103
+    "opTTM": 259330000.0,
+    "opmTTM": 0.1394101905500179,
+    "opmTTMPrev": 0.005601870014384726,
+    "debtToEquity": 0.26639756784839247
    },
-   "shareGrowth": 0.009011424164649284,
+   "shareGrowth": 0.004411837773507843,
    "gates": {
     "excluded": false,
     "hits": [],
     "flags": []
    },
    "scores": {
-    "S1": 65.0,
+    "S1": 60.0,
     "S2": 100.0,
     "S6": 83.33,
-    "S4": 50.78
+    "S4": 55.36
    },
    "reasons": {
     "S1": [
-     "매출 YoY 26%",
-     "1분기 가속",
-     "영업레버리지(TTM 영업이익 279%)"
+     "매출 YoY 55%",
+     "영업레버리지(TTM 영업이익 3684%)"
     ],
     "S2": [
-     "영업이익률 +5.6%p",
-     "영업현금/순이익 1.96"
+     "영업이익률 +13.4%p",
+     "영업현금/순이익 1.56"
     ],
     "S6": [
-     "주식 수 +0.9%"
+     "주식 수 +0.4%"
     ]
    },
-   "composite": 76.96,
-   "T1": "NEAR",
+   "composite": 76.43,
+   "T1": "OFF",
    "inflection": false,
    "meetsS1Floor": true,
-   "cyclical": null,
+   "cyclical": "광업·석유가스",
    "manual": null,
    "P1": null
   },
   {
    "rank": 37,
-   "symbol": "DINO",
-   "name": "HF Sinclair Corp",
-   "exchange": "NYSE",
-   "marcap": 15125219300.728302,
-   "marcapEstimated": true,
-   "price": 88.26000213623047,
-   "priceDate": "2026-12-21",
-   "high52Ratio": 0.7080999863991898,
-   "ret6m": 0.3071866584962899,
-   "ret36to6m": 0.36677961442292406,
-   "metrics": {
-    "latestPeriod": "2026Q3",
-    "revYoY": [
-     0.49731071576334296,
-     0.5315448113207548,
-     0.11821036106750382
-    ],
-    "opTTM": 4694000000.0,
-    "opmTTM": 0.13475340184876844,
-    "opmTTMPrev": 0.014167602327243034,
-    "debtToEquity": 0.7563645621181263
-   },
-   "shareGrowth": -0.06837287205689002,
-   "gates": {
-    "excluded": false,
-    "hits": [],
-    "flags": []
-   },
-   "scores": {
-    "S1": 50.0,
-    "S2": 100.0,
-    "S6": 100.0,
-    "S4": 47.09
-   },
-   "reasons": {
-    "S1": [
-     "매출 YoY 50%",
-     "영업레버리지(TTM 영업이익 576%)"
-    ],
-    "S2": [
-     "영업이익률 +12.1%p",
-     "영업현금/순이익 1.07"
-    ],
-    "S6": [
-     "주식 수 -6.8%"
-    ]
-   },
-   "composite": 76.74,
-   "T1": "OFF",
-   "inflection": false,
-   "meetsS1Floor": true,
-   "cyclical": null,
-   "manual": null,
-   "P1": null
-  },
-  {
-   "rank": 38,
    "symbol": "TXN",
    "name": "TEXAS INSTRUMENTS INC",
    "exchange": "Nasdaq",
-   "marcap": 268365206336.92456,
+   "marcap": 262325170047.41492,
    "marcapEstimated": true,
-   "price": 293.69000244140625,
-   "priceDate": "2026-12-21",
-   "high52Ratio": 0.9187714611322647,
-   "ret6m": 0.03925496494216918,
-   "ret36to6m": 0.7987900487492561,
+   "price": 287.0799865722656,
+   "priceDate": "2026-12-28",
+   "high52Ratio": 0.898092789508958,
+   "ret6m": -0.010651519222911743,
+   "ret36to6m": 0.9069639784673436,
    "metrics": {
     "latestPeriod": "2026Q3",
     "revYoY": [
@@ -2279,7 +2221,7 @@
     "S1": 80.0,
     "S2": 100.0,
     "S6": 83.33,
-    "S4": 26.31
+    "S4": 24.86
    },
    "reasons": {
     "S1": [
@@ -2295,8 +2237,8 @@
      "주식 수 +0.6%"
     ]
    },
-   "composite": 76.6,
-   "T1": "ON",
+   "composite": 76.34,
+   "T1": "NEAR",
    "inflection": true,
    "meetsS1Floor": true,
    "cyclical": null,
@@ -2304,17 +2246,246 @@
    "P1": null
   },
   {
+   "rank": 38,
+   "symbol": "VCEL",
+   "name": "Vericel Corp",
+   "exchange": "Nasdaq",
+   "marcap": 3189870837.0482254,
+   "marcapEstimated": true,
+   "price": 62.5099983215332,
+   "priceDate": "2026-12-28",
+   "high52Ratio": 0.9892387985448007,
+   "ret6m": 0.33056617561979706,
+   "ret36to6m": 0.4446494120826663,
+   "metrics": {
+    "latestPeriod": "2026Q3",
+    "revYoY": [
+     0.2646993466957024,
+     0.22481024667931693,
+     0.30090497737556565
+    ],
+    "opTTM": 26971000.0,
+    "opmTTM": 0.08319991609366661,
+    "opmTTMPrev": 0.027474035335907573,
+    "debtToEquity": 0.3460377122747103
+   },
+   "shareGrowth": 0.009011424164649284,
+   "gates": {
+    "excluded": false,
+    "hits": [],
+    "flags": []
+   },
+   "scores": {
+    "S1": 65.0,
+    "S2": 100.0,
+    "S6": 83.33,
+    "S4": 44.35
+   },
+   "reasons": {
+    "S1": [
+     "매출 YoY 26%",
+     "1분기 가속",
+     "영업레버리지(TTM 영업이익 279%)"
+    ],
+    "S2": [
+     "영업이익률 +5.6%p",
+     "영업현금/순이익 1.96"
+    ],
+    "S6": [
+     "주식 수 +0.9%"
+    ]
+   },
+   "composite": 75.79,
+   "T1": "NEAR",
+   "inflection": false,
+   "meetsS1Floor": true,
+   "cyclical": null,
+   "manual": null,
+   "P1": null
+  },
+  {
    "rank": 39,
+   "symbol": "LFST",
+   "name": "LifeStance Health Group, Inc.",
+   "exchange": "Nasdaq",
+   "marcap": 5607813179.0,
+   "marcapEstimated": true,
+   "price": 14.75,
+   "priceDate": "2026-12-28",
+   "high52Ratio": 0.9735973842506883,
+   "ret6m": 0.30878433015848095,
+   "ret36to6m": 0.5026667277018229,
+   "metrics": {
+    "latestPeriod": "2026Q3",
+    "revYoY": [
+     0.2530311234741307,
+     0.2607591417591679,
+     0.2117488061987567
+    ],
+    "opTTM": 104098000.0,
+    "opmTTM": 0.06207805048515436,
+    "opmTTMPrev": 0.005208508522415671,
+    "debtToEquity": 0.4649532193640943
+   },
+   "shareGrowth": -0.02264665973338975,
+   "gates": {
+    "excluded": false,
+    "hits": [],
+    "flags": []
+   },
+   "scores": {
+    "S1": 50.0,
+    "S2": 100.0,
+    "S6": 100.0,
+    "S4": 41.56
+   },
+   "reasons": {
+    "S1": [
+     "매출 YoY 25%",
+     "영업레버리지(TTM 영업이익 1361%)"
+    ],
+    "S2": [
+     "영업이익률 +5.7%p",
+     "영업현금/순이익 3.17"
+    ],
+    "S6": [
+     "주식 수 -2.3%"
+    ]
+   },
+   "composite": 75.74,
+   "T1": "NEAR",
+   "inflection": false,
+   "meetsS1Floor": true,
+   "cyclical": null,
+   "manual": null,
+   "P1": null
+  },
+  {
+   "rank": 40,
+   "symbol": "DINO",
+   "name": "HF Sinclair Corp",
+   "exchange": "NYSE",
+   "marcap": 15346288259.183289,
+   "marcapEstimated": true,
+   "price": 89.55000305175781,
+   "priceDate": "2026-12-28",
+   "high52Ratio": 0.7184495174283182,
+   "ret6m": 0.24927603177711743,
+   "ret36to6m": 0.5043711182598083,
+   "metrics": {
+    "latestPeriod": "2026Q3",
+    "revYoY": [
+     0.49731071576334296,
+     0.5315448113207548,
+     0.11821036106750382
+    ],
+    "opTTM": 4694000000.0,
+    "opmTTM": 0.13475340184876844,
+    "opmTTMPrev": 0.014167602327243034,
+    "debtToEquity": 0.7563645621181263
+   },
+   "shareGrowth": -0.06837287205689002,
+   "gates": {
+    "excluded": false,
+    "hits": [],
+    "flags": []
+   },
+   "scores": {
+    "S1": 50.0,
+    "S2": 100.0,
+    "S6": 100.0,
+    "S4": 41.44
+   },
+   "reasons": {
+    "S1": [
+     "매출 YoY 50%",
+     "영업레버리지(TTM 영업이익 576%)"
+    ],
+    "S2": [
+     "영업이익률 +12.1%p",
+     "영업현금/순이익 1.07"
+    ],
+    "S6": [
+     "주식 수 -6.8%"
+    ]
+   },
+   "composite": 75.72,
+   "T1": "OFF",
+   "inflection": false,
+   "meetsS1Floor": true,
+   "cyclical": null,
+   "manual": null,
+   "P1": null
+  },
+  {
+   "rank": 41,
+   "symbol": "LPG",
+   "name": "DORIAN LPG LTD.",
+   "exchange": "NYSE",
+   "marcap": 2165778787.014324,
+   "marcapEstimated": true,
+   "price": 50.40999984741211,
+   "priceDate": "2026-12-28",
+   "high52Ratio": 0.8908169006261014,
+   "ret6m": 0.4709748408770629,
+   "ret36to6m": -0.02877914839874751,
+   "metrics": {
+    "latestPeriod": "2026Q3",
+    "revYoY": [
+     0.7841376600570473,
+     1.2310944266519082,
+     1.019691579089891
+    ],
+    "opTTM": 493359747.0,
+    "opmTTM": 0.7229057433977902,
+    "opmTTMPrev": 0.30976455601997704,
+    "debtToEquity": 0.44100997237252
+   },
+   "shareGrowth": 0.00292176728415261,
+   "gates": {
+    "excluded": false,
+    "hits": [],
+    "flags": []
+   },
+   "scores": {
+    "S1": 60.0,
+    "S2": 85.0,
+    "S6": 83.33,
+    "S4": 73.51
+   },
+   "reasons": {
+    "S1": [
+     "매출 YoY 78%",
+     "영업레버리지(TTM 영업이익 337%)"
+    ],
+    "S2": [
+     "영업이익률 +41.3%p",
+     "영업현금/순이익 0.83"
+    ],
+    "S6": [
+     "주식 수 +0.3%"
+    ]
+   },
+   "composite": 75.64,
+   "T1": "NEAR",
+   "inflection": false,
+   "meetsS1Floor": true,
+   "cyclical": "해운",
+   "manual": null,
+   "P1": null
+  },
+  {
+   "rank": 42,
    "symbol": "FICO",
    "name": "FAIR ISAAC CORP",
    "exchange": "NYSE",
-   "marcap": 13580524307.533264,
+   "marcap": 12929688776.57373,
    "marcapEstimated": true,
-   "price": 635.1699829101562,
-   "priceDate": "2026-12-21",
-   "high52Ratio": 0.3813620719755509,
-   "ret6m": -0.46299008113595286,
-   "ret36to6m": 0.016133907044885598,
+   "price": 604.72998046875,
+   "priceDate": "2026-12-28",
+   "high52Ratio": 0.3630856062823704,
+   "ret6m": -0.5241456360171551,
+   "ret36to6m": 0.13928782794373462,
    "metrics": {
     "latestPeriod": "2026Q3",
     "revYoY": [
@@ -2342,7 +2513,7 @@
     "S1": 50.0,
     "S2": 85.0,
     "S6": 100.0,
-    "S4": 68.17
+    "S4": 63.14
    },
    "reasons": {
     "S1": [
@@ -2357,181 +2528,7 @@
      "주식 수 -9.8%"
     ]
    },
-   "composite": 76.49,
-   "T1": "OFF",
-   "inflection": false,
-   "meetsS1Floor": true,
-   "cyclical": null,
-   "manual": null,
-   "P1": null
-  },
-  {
-   "rank": 40,
-   "symbol": "FLOC",
-   "name": "Flowco Holdings Inc.",
-   "exchange": "NYSE",
-   "marcap": 2103358157.0222282,
-   "marcapEstimated": true,
-   "price": 23.010000228881836,
-   "priceDate": "2026-12-21",
-   "high52Ratio": 0.8547906285458721,
-   "ret6m": 0.07084084390360945,
-   "ret36to6m": -0.25797380241473256,
-   "metrics": {
-    "latestPeriod": "2026Q3",
-    "revYoY": [
-     0.6701107538406574,
-     0.1325635762970443,
-     -0.07781892398005341
-    ],
-    "opTTM": 167418000.0,
-    "opmTTM": 0.42563934376215573,
-    "opmTTMPrev": 0.40223669341490975,
-    "debtToEquity": 1.2498433486381408
-   },
-   "shareGrowth": 0.008259321552223753,
-   "gates": {
-    "excluded": false,
-    "hits": [],
-    "flags": []
-   },
-   "scores": {
-    "S1": 55.0,
-    "S2": 85.0,
-    "S6": 83.33,
-    "S4": 82.69
-   },
-   "reasons": {
-    "S1": [
-     "매출 YoY 67%",
-     "역성장 회복(가속 아님)"
-    ],
-    "S2": [
-     "영업이익률 +2.3%p",
-     "영업현금/순이익 6.35"
-    ],
-    "S6": [
-     "주식 수 +0.8%"
-    ]
-   },
-   "composite": 75.94,
-   "T1": "NEAR",
-   "inflection": false,
-   "meetsS1Floor": true,
-   "cyclical": null,
-   "manual": null,
-   "P1": null
-  },
-  {
-   "rank": 41,
-   "symbol": "SLDE",
-   "name": "Slide Insurance Holdings, Inc.",
-   "exchange": "Nasdaq",
-   "marcap": 3124676531.073189,
-   "marcapEstimated": true,
-   "price": 26.649999618530273,
-   "priceDate": "2026-12-21",
-   "high52Ratio": 0.9929272734883048,
-   "ret6m": 0.48980010287223363,
-   "ret36to6m": -0.18068666783379161,
-   "metrics": {
-    "latestPeriod": "2026Q3",
-    "revYoY": [
-     0.3589029443756515,
-     0.47861869139587254,
-     0.38243138146189715
-    ],
-    "opTTM": null,
-    "opmTTM": null,
-    "opmTTMPrev": null,
-    "debtToEquity": 1.6029541024808411
-   },
-   "shareGrowth": -0.056651045030654545,
-   "gates": {
-    "excluded": false,
-    "hits": [],
-    "flags": []
-   },
-   "scores": {
-    "S1": 25.0,
-    "S2": 100.0,
-    "S6": 100.0,
-    "S4": 79.17
-   },
-   "reasons": {
-    "S1": [
-     "매출 YoY 36%"
-    ],
-    "S2": [
-     "영업현금/순이익 1.66"
-    ],
-    "S6": [
-     "주식 수 -5.7%"
-    ]
-   },
-   "composite": 75.76,
-   "T1": "NEAR",
-   "inflection": false,
-   "meetsS1Floor": true,
-   "cyclical": null,
-   "manual": null,
-   "P1": null
-  },
-  {
-   "rank": 42,
-   "symbol": "GSHD",
-   "name": "Goosehead Insurance, Inc.",
-   "exchange": "Nasdaq",
-   "marcap": 807826455.9341011,
-   "marcapEstimated": true,
-   "price": 38.20000076293945,
-   "priceDate": "2026-12-21",
-   "high52Ratio": 0.5101496015505766,
-   "ret6m": -0.18497969632013966,
-   "ret36to6m": -0.3466721336249091,
-   "metrics": {
-    "latestPeriod": "2026Q3",
-    "revYoY": [
-     0.1695023258777799,
-     0.19847703267010552,
-     0.2209299391982238
-    ],
-    "opTTM": 100800000.0,
-    "opmTTM": 0.232803059697356,
-    "opmTTMPrev": 0.20416354780269252,
-    "debtToEquity": null
-   },
-   "shareGrowth": -0.44369734834534647,
-   "gates": {
-    "excluded": false,
-    "hits": [],
-    "flags": [
-     {
-      "code": "G3?",
-      "reason": "자본 마이너스지만 영업흑자(자사주 매입 등 가능) — 확인 필요"
-     }
-    ]
-   },
-   "scores": {
-    "S1": 35.0,
-    "S2": 85.0,
-    "S6": 100.0,
-    "S4": 85.92
-   },
-   "reasons": {
-    "S1": [
-     "매출 YoY 17%",
-     "영업레버리지(TTM 영업이익 34%)"
-    ],
-    "S2": [
-     "영업이익률 +2.9%p",
-     "영업현금/순이익 2.18"
-    ],
-    "S6": [
-     "주식 수 -44.4%"
-    ]
-   },
-   "composite": 75.62,
+   "composite": 75.57,
    "T1": "OFF",
    "inflection": false,
    "meetsS1Floor": true,
@@ -2541,29 +2538,29 @@
   },
   {
    "rank": 43,
-   "symbol": "ABX",
-   "name": "Abacus Global Management, Inc.",
+   "symbol": "AR",
+   "name": "ANTERO RESOURCES Corp",
    "exchange": "NYSE",
-   "marcap": 590665180.2295218,
+   "marcap": 10172343991.94336,
    "marcapEstimated": true,
-   "price": 6.039999961853027,
-   "priceDate": "2026-12-21",
-   "high52Ratio": 0.5272588910328678,
-   "ret6m": -0.3689918643636171,
-   "ret36to6m": 0.05739700444568152,
+   "price": 33.119998931884766,
+   "priceDate": "2026-12-28",
+   "high52Ratio": 0.7335547688276637,
+   "ret6m": -0.06387795556815856,
+   "ret36to6m": 0.521720476047967,
    "metrics": {
-    "latestPeriod": "2026Q2",
+    "latestPeriod": "2026Q3",
     "revYoY": [
-     0.2987191376304543,
-     0.3455181007892596,
-     1.1648348342914154
+     0.17123448375075356,
+     0.1257765355723206,
+     0.342938769751693
     ],
-    "opTTM": 85018150.0,
-    "opmTTM": 0.3180817640493631,
-    "opmTTMPrev": 0.2079732079622387,
-    "debtToEquity": 0.9847601195650773
+    "opTTM": 1785868000.0,
+    "opmTTM": 0.29869173052803266,
+    "opmTTMPrev": 0.13030621163614206,
+    "debtToEquity": 0.8028903197017797
    },
-   "shareGrowth": 0.010619841813264363,
+   "shareGrowth": -0.004402030509507493,
    "gates": {
     "excluded": false,
     "hits": [],
@@ -2572,273 +2569,43 @@
    "scores": {
     "S1": 50.0,
     "S2": 100.0,
-    "S6": 83.33,
-    "S4": 65.75
+    "S6": 100.0,
+    "S4": 40.05
    },
    "reasons": {
     "S1": [
-     "매출 YoY 30%",
-     "영업레버리지(TTM 영업이익 153%)"
+     "매출 YoY 17%",
+     "1분기 가속",
+     "영업레버리지(TTM 영업이익 174%)"
     ],
     "S2": [
-     "영업이익률 +11.0%p",
-     "영업현금/순이익 3.22"
+     "영업이익률 +16.8%p",
+     "영업현금/순이익 1.60"
     ],
     "S6": [
-     "주식 수 +1.1%"
+     "주식 수 -0.4%"
     ]
    },
-   "composite": 75.59,
+   "composite": 75.46,
    "T1": "OFF",
    "inflection": false,
    "meetsS1Floor": true,
-   "cyclical": null,
+   "cyclical": "광업·석유가스",
    "manual": null,
    "P1": null
   },
   {
    "rank": 44,
-   "symbol": "ALB",
-   "name": "ALBEMARLE CORP",
-   "exchange": "NYSE",
-   "marcap": 9760594502.748756,
-   "marcapEstimated": true,
-   "price": 82.70999908447266,
-   "priceDate": "2026-12-21",
-   "high52Ratio": 0.410857722554589,
-   "ret6m": -0.37617905473990365,
-   "ret36to6m": -0.03591779193503697,
-   "metrics": {
-    "latestPeriod": "2026Q3",
-    "revYoY": [
-     0.18753827908694487,
-     0.3107695384633893,
-     0.32673062297505484
-    ],
-    "opTTM": 617224000.0,
-    "opmTTM": 0.10030988894833429,
-    "opmTTMPrev": -0.029374001170544728,
-    "debtToEquity": null
-   },
-   "shareGrowth": 0.0026534879148705226,
-   "gates": {
-    "excluded": false,
-    "hits": [],
-    "flags": []
-   },
-   "scores": {
-    "S1": 45.0,
-    "S2": 100.0,
-    "S6": 83.33,
-    "S4": 71.69
-   },
-   "reasons": {
-    "S1": [
-     "매출 YoY 19%",
-     "영업 흑자전환"
-    ],
-    "S2": [
-     "영업이익률 +13.0%p",
-     "영업현금/순이익 2.71"
-    ],
-    "S6": [
-     "주식 수 +0.3%"
-    ]
-   },
-   "composite": 75.31,
-   "T1": "OFF",
-   "inflection": true,
-   "meetsS1Floor": true,
-   "cyclical": "기초화학",
-   "manual": null,
-   "P1": null
-  },
-  {
-   "rank": 45,
-   "symbol": "FIX",
-   "name": "COMFORT SYSTEMS USA INC",
-   "exchange": "NYSE",
-   "marcap": 41679755474.853516,
-   "marcapEstimated": true,
-   "price": 1191.3299560546875,
-   "priceDate": "2026-12-21",
-   "high52Ratio": 0.5986600687975627,
-   "ret6m": -0.35662031311391973,
-   "ret36to6m": 8.086610110921294,
-   "metrics": {
-    "latestPeriod": "2026Q3",
-    "revYoY": [
-     0.5366583583880498,
-     0.502612363854547,
-     0.5646556572812766
-    ],
-    "opTTM": 989507000.0,
-    "opmTTM": 0.1876553431991871,
-    "opmTTMPrev": 0.13386391919242405,
-    "debtToEquity": 1.9399006309285411
-   },
-   "shareGrowth": -0.008109730253076486,
-   "gates": {
-    "excluded": false,
-    "hits": [],
-    "flags": []
-   },
-   "scores": {
-    "S1": 75.0,
-    "S2": 100.0,
-    "S6": 100.0,
-    "S4": 1.64
-   },
-   "reasons": {
-    "S1": [
-     "매출 YoY 54%",
-     "1분기 가속",
-     "영업레버리지(TTM 영업이익 -11%)"
-    ],
-    "S2": [
-     "영업이익률 +5.4%p",
-     "영업현금/순이익 1.84"
-    ],
-    "S6": [
-     "주식 수 -0.8%"
-    ]
-   },
-   "composite": 75.3,
-   "T1": "OFF",
-   "inflection": false,
-   "meetsS1Floor": true,
-   "cyclical": null,
-   "manual": null,
-   "P1": null
-  },
-  {
-   "rank": 46,
-   "symbol": "PLTR",
-   "name": "Palantir Technologies Inc.",
-   "exchange": "Nasdaq",
-   "marcap": 535788445585.99854,
-   "marcapEstimated": true,
-   "price": 208.16000366210938,
-   "priceDate": "2026-12-21",
-   "high52Ratio": 0.9957426482819611,
-   "ret6m": 0.8432657672858346,
-   "ret36to6m": 5.577169470202538,
-   "metrics": {
-    "latestPeriod": "2026Q3",
-    "revYoY": [
-     0.9587051643733087,
-     0.928334945705726,
-     0.8471163256416494
-    ],
-    "opTTM": 3326241000.0,
-    "opmTTM": 0.45638341661795817,
-    "opmTTMPrev": 0.21807711843678,
-    "debtToEquity": 0.18227040748869555
-   },
-   "shareGrowth": 0.0011158834673832274,
-   "gates": {
-    "excluded": false,
-    "hits": [],
-    "flags": []
-   },
-   "scores": {
-    "S1": 90.0,
-    "S2": 100.0,
-    "S6": 83.33,
-    "S4": 2.95
-   },
-   "reasons": {
-    "S1": [
-     "매출 YoY 96%",
-     "2분기 연속 가속",
-     "영업레버리지(TTM 영업이익 291%)"
-    ],
-    "S2": [
-     "영업이익률 +23.8%p",
-     "영업현금/순이익 1.12"
-    ],
-    "S6": [
-     "주식 수 +0.1%"
-    ]
-   },
-   "composite": 75.08,
-   "T1": "ON",
-   "inflection": true,
-   "meetsS1Floor": true,
-   "cyclical": null,
-   "manual": null,
-   "P1": null
-  },
-  {
-   "rank": 47,
-   "symbol": "AGX",
-   "name": "ARGAN INC",
-   "exchange": "NYSE",
-   "marcap": 5258163788.660767,
-   "marcapEstimated": true,
-   "price": 380.17999267578125,
-   "priceDate": "2026-12-21",
-   "high52Ratio": 0.4980839875704281,
-   "ret6m": -0.5019160124295718,
-   "ret36to6m": 15.841993270291983,
-   "metrics": {
-    "latestPeriod": "2026Q4",
-    "revYoY": [
-     0.6439381572189065,
-     0.6150885620186504,
-     0.5023959516678715
-    ],
-    "opTTM": 214380000.0,
-    "opmTTM": 0.15881646985613324,
-    "opmTTMPrev": 0.13081210452116324,
-    "debtToEquity": 1.9288088041599731
-   },
-   "shareGrowth": -0.0030769652161941607,
-   "gates": {
-    "excluded": false,
-    "hits": [],
-    "flags": []
-   },
-   "scores": {
-    "S1": 90.0,
-    "S2": 85.0,
-    "S6": 100.0,
-    "S4": 0.41
-   },
-   "reasons": {
-    "S1": [
-     "매출 YoY 64%",
-     "2분기 연속 가속",
-     "영업레버리지(TTM 영업이익 79%)"
-    ],
-    "S2": [
-     "영업이익률 +2.8%p",
-     "영업현금/순이익 2.80"
-    ],
-    "S6": [
-     "주식 수 -0.3%"
-    ]
-   },
-   "composite": 75.07,
-   "T1": "OFF",
-   "inflection": true,
-   "meetsS1Floor": true,
-   "cyclical": null,
-   "manual": null,
-   "P1": null
-  },
-  {
-   "rank": 48,
    "symbol": "ESNT",
    "name": "Essent Group Ltd.",
    "exchange": "NYSE",
-   "marcap": 5756007921.4169235,
+   "marcap": 5638125093.746918,
    "marcapEstimated": true,
-   "price": 65.43000030517578,
-   "priceDate": "2026-12-21",
-   "high52Ratio": 0.950455842028256,
-   "ret6m": 0.03301370007392834,
-   "ret36to6m": 0.2664116950338118,
+   "price": 64.08999633789062,
+   "priceDate": "2026-12-28",
+   "high52Ratio": 0.9309905418126534,
+   "ret6m": -0.0012488544637511145,
+   "ret36to6m": 0.2803603498005267,
    "metrics": {
     "latestPeriod": "2026Q3",
     "revYoY": [
@@ -2861,7 +2628,7 @@
     "S1": 40.0,
     "S2": 100.0,
     "S6": 100.0,
-    "S4": 52.66
+    "S4": 54.42
    },
    "reasons": {
     "S1": [
@@ -2875,7 +2642,7 @@
      "주식 수 -9.0%"
     ]
    },
-   "composite": 75.03,
+   "composite": 75.35,
    "T1": "ON",
    "inflection": true,
    "meetsS1Floor": true,
@@ -2884,16 +2651,301 @@
    "P1": null
   },
   {
+   "rank": 45,
+   "symbol": "FIX",
+   "name": "COMFORT SYSTEMS USA INC",
+   "exchange": "NYSE",
+   "marcap": 41091994850.09766,
+   "marcapEstimated": true,
+   "price": 1174.530029296875,
+   "priceDate": "2026-12-28",
+   "high52Ratio": 0.5902179053774285,
+   "ret6m": -0.3245558885206056,
+   "ret36to6m": 7.959229579333435,
+   "metrics": {
+    "latestPeriod": "2026Q3",
+    "revYoY": [
+     0.5366583583880498,
+     0.502612363854547,
+     0.5646556572812766
+    ],
+    "opTTM": 989507000.0,
+    "opmTTM": 0.1876553431991871,
+    "opmTTMPrev": 0.13386391919242405,
+    "debtToEquity": 1.9399006309285411
+   },
+   "shareGrowth": -0.008109730253076486,
+   "gates": {
+    "excluded": false,
+    "hits": [],
+    "flags": []
+   },
+   "scores": {
+    "S1": 75.0,
+    "S2": 100.0,
+    "S6": 100.0,
+    "S4": 1.76
+   },
+   "reasons": {
+    "S1": [
+     "매출 YoY 54%",
+     "1분기 가속",
+     "영업레버리지(TTM 영업이익 -11%)"
+    ],
+    "S2": [
+     "영업이익률 +5.4%p",
+     "영업현금/순이익 1.84"
+    ],
+    "S6": [
+     "주식 수 -0.8%"
+    ]
+   },
+   "composite": 75.32,
+   "T1": "OFF",
+   "inflection": false,
+   "meetsS1Floor": true,
+   "cyclical": null,
+   "manual": null,
+   "P1": null
+  },
+  {
+   "rank": 46,
+   "symbol": "SLDE",
+   "name": "Slide Insurance Holdings, Inc.",
+   "exchange": "Nasdaq",
+   "marcap": 3091847051.6389847,
+   "marcapEstimated": true,
+   "price": 26.3700008392334,
+   "priceDate": "2026-12-28",
+   "high52Ratio": 0.9824950622880468,
+   "ret6m": 0.3243045843790111,
+   "ret36to6m": -0.08798270139108011,
+   "metrics": {
+    "latestPeriod": "2026Q3",
+    "revYoY": [
+     0.3589029443756515,
+     0.47861869139587254,
+     0.38243138146189715
+    ],
+    "opTTM": null,
+    "opmTTM": null,
+    "opmTTMPrev": null,
+    "debtToEquity": 1.6029541024808411
+   },
+   "shareGrowth": -0.056651045030654545,
+   "gates": {
+    "excluded": false,
+    "hits": [],
+    "flags": []
+   },
+   "scores": {
+    "S1": 25.0,
+    "S2": 100.0,
+    "S6": 100.0,
+    "S4": 76.21
+   },
+   "reasons": {
+    "S1": [
+     "매출 YoY 36%"
+    ],
+    "S2": [
+     "영업현금/순이익 1.66"
+    ],
+    "S6": [
+     "주식 수 -5.7%"
+    ]
+   },
+   "composite": 75.22,
+   "T1": "NEAR",
+   "inflection": false,
+   "meetsS1Floor": true,
+   "cyclical": null,
+   "manual": null,
+   "P1": null
+  },
+  {
+   "rank": 47,
+   "symbol": "EOG",
+   "name": "EOG RESOURCES INC",
+   "exchange": "NYSE",
+   "marcap": 77492655600.07422,
+   "marcapEstimated": true,
+   "price": 149.4600067138672,
+   "priceDate": "2026-12-28",
+   "high52Ratio": 0.9028634334636485,
+   "ret6m": 0.15906316561745637,
+   "ret36to6m": 0.17682233182886087,
+   "metrics": {
+    "latestPeriod": "2026Q3",
+    "revYoY": [
+     0.46211732512399517,
+     0.5735669952537423,
+     0.2208502381372377
+    ],
+    "opTTM": 10655000000.0,
+    "opmTTM": 0.35841630785791173,
+    "opmTTMPrev": 0.3115284113556845,
+    "debtToEquity": null
+   },
+   "shareGrowth": -0.044442133384098415,
+   "gates": {
+    "excluded": false,
+    "hits": [],
+    "flags": []
+   },
+   "scores": {
+    "S1": 50.0,
+    "S2": 85.0,
+    "S6": 100.0,
+    "S4": 61.14
+   },
+   "reasons": {
+    "S1": [
+     "매출 YoY 46%",
+     "영업레버리지(TTM 영업이익 51%)"
+    ],
+    "S2": [
+     "영업이익률 +4.7%p",
+     "영업현금/순이익 1.72"
+    ],
+    "S6": [
+     "주식 수 -4.4%"
+    ]
+   },
+   "composite": 75.21,
+   "T1": "NEAR",
+   "inflection": false,
+   "meetsS1Floor": true,
+   "cyclical": "광업·석유가스",
+   "manual": null,
+   "P1": null
+  },
+  {
+   "rank": 48,
+   "symbol": "AGX",
+   "name": "ARGAN INC",
+   "exchange": "NYSE",
+   "marcap": 4891649655.660767,
+   "marcapEstimated": true,
+   "price": 353.67999267578125,
+   "priceDate": "2026-12-28",
+   "high52Ratio": 0.46336562804362186,
+   "ret6m": -0.4977159818686233,
+   "ret36to6m": 14.790130762799249,
+   "metrics": {
+    "latestPeriod": "2026Q4",
+    "revYoY": [
+     0.6439381572189065,
+     0.6150885620186504,
+     0.5023959516678715
+    ],
+    "opTTM": 214380000.0,
+    "opmTTM": 0.15881646985613324,
+    "opmTTMPrev": 0.13081210452116324,
+    "debtToEquity": 1.9288088041599731
+   },
+   "shareGrowth": -0.0030769652161941607,
+   "gates": {
+    "excluded": false,
+    "hits": [],
+    "flags": []
+   },
+   "scores": {
+    "S1": 90.0,
+    "S2": 85.0,
+    "S6": 100.0,
+    "S4": 0.53
+   },
+   "reasons": {
+    "S1": [
+     "매출 YoY 64%",
+     "2분기 연속 가속",
+     "영업레버리지(TTM 영업이익 79%)"
+    ],
+    "S2": [
+     "영업이익률 +2.8%p",
+     "영업현금/순이익 2.80"
+    ],
+    "S6": [
+     "주식 수 -0.3%"
+    ]
+   },
+   "composite": 75.1,
+   "T1": "OFF",
+   "inflection": true,
+   "meetsS1Floor": true,
+   "cyclical": null,
+   "manual": null,
+   "P1": null
+  },
+  {
    "rank": 49,
+   "symbol": "LSTR",
+   "name": "LANDSTAR SYSTEM INC",
+   "exchange": "Nasdaq",
+   "marcap": 5059712550.04306,
+   "marcapEstimated": true,
+   "price": 150.10000610351562,
+   "priceDate": "2026-12-28",
+   "high52Ratio": 0.6727645486099452,
+   "ret6m": -0.2753426465903891,
+   "ret36to6m": 0.18527287562937977,
+   "metrics": {
+    "latestPeriod": "2026Q3",
+    "revYoY": [
+     0.2541724530987899,
+     0.18233787332330076,
+     0.016302791665437466
+    ],
+    "opTTM": 214556000.0,
+    "opmTTM": 0.04056023929777453,
+    "opmTTMPrev": 0.037625080541018006,
+    "debtToEquity": null
+   },
+   "shareGrowth": -0.01851112290914625,
+   "gates": {
+    "excluded": false,
+    "hits": [],
+    "flags": []
+   },
+   "scores": {
+    "S1": 65.0,
+    "S2": 70.0,
+    "S6": 100.0,
+    "S4": 60.36
+   },
+   "reasons": {
+    "S1": [
+     "매출 YoY 25%",
+     "2분기 연속 가속"
+    ],
+    "S2": [
+     "영업이익률 +0.3%p",
+     "영업현금/순이익 1.07"
+    ],
+    "S6": [
+     "주식 수 -1.9%"
+    ]
+   },
+   "composite": 75.07,
+   "T1": "OFF",
+   "inflection": true,
+   "meetsS1Floor": true,
+   "cyclical": null,
+   "manual": null,
+   "P1": null
+  },
+  {
+   "rank": 50,
    "symbol": "AKTS",
    "name": "Aktis Oncology, Inc.",
    "exchange": "Nasdaq",
-   "marcap": 987220910.9428558,
+   "marcap": 899851319.6857147,
    "marcapEstimated": true,
-   "price": 17.739999771118164,
-   "priceDate": "2026-12-21",
-   "high52Ratio": 0.5585642205060756,
-   "ret6m": -0.39741849696654474,
+   "price": 16.170000076293945,
+   "priceDate": "2026-12-28",
+   "high52Ratio": 0.5091309811008536,
+   "ret6m": -0.49086901889914636,
    "ret36to6m": null,
    "metrics": {
     "latestPeriod": "2026Q3",
@@ -2936,78 +2988,21 @@
    "cyclical": null,
    "manual": null,
    "P1": null
-  },
-  {
-   "rank": 50,
-   "symbol": "HCC",
-   "name": "WARRIOR MET COAL, INC.",
-   "exchange": "NYSE",
-   "marcap": 4641831661.537018,
-   "marcapEstimated": true,
-   "price": 87.91000366210938,
-   "priceDate": "2026-12-21",
-   "high52Ratio": 0.8418743063556997,
-   "ret6m": 0.10996499949812133,
-   "ret36to6m": 0.36210582916288514,
-   "metrics": {
-    "latestPeriod": "2026Q3",
-    "revYoY": [
-     0.5457851601849117,
-     0.7131112552642989,
-     0.528917160927243
-    ],
-    "opTTM": 259330000.0,
-    "opmTTM": 0.1394101905500179,
-    "opmTTMPrev": 0.005601870014384726,
-    "debtToEquity": 0.26639756784839247
-   },
-   "shareGrowth": 0.004411837773507843,
-   "gates": {
-    "excluded": false,
-    "hits": [],
-    "flags": []
-   },
-   "scores": {
-    "S1": 60.0,
-    "S2": 100.0,
-    "S6": 83.33,
-    "S4": 47.38
-   },
-   "reasons": {
-    "S1": [
-     "매출 YoY 55%",
-     "영업레버리지(TTM 영업이익 3684%)"
-    ],
-    "S2": [
-     "영업이익률 +13.4%p",
-     "영업현금/순이익 1.56"
-    ],
-    "S6": [
-     "주식 수 +0.4%"
-    ]
-   },
-   "composite": 74.98,
-   "T1": "NEAR",
-   "inflection": false,
-   "meetsS1Floor": true,
-   "cyclical": "광업·석유가스",
-   "manual": null,
-   "P1": null
   }
  ],
  "manualTracked": [
   {
-   "rank": 124,
+   "rank": 125,
    "symbol": "ALAB",
    "name": "Astera Labs, Inc.",
    "exchange": "Nasdaq",
-   "marcap": 36188629162.14256,
+   "marcap": 34087747873.892975,
    "marcapEstimated": true,
-   "price": 207.0500030517578,
-   "priceDate": "2026-12-21",
-   "high52Ratio": 0.49643944521477623,
-   "ret6m": -0.4714606417182954,
-   "ret36to6m": 4.596285574776786,
+   "price": 195.02999877929688,
+   "priceDate": "2026-12-28",
+   "high52Ratio": 0.4676193333357724,
+   "ret6m": -0.5201269811138983,
+   "ret36to6m": 4.806000191824777,
    "metrics": {
     "latestPeriod": "2026Q3",
     "revYoY": [
@@ -3030,7 +3025,7 @@
     "S1": 90.0,
     "S2": 85.0,
     "S6": 50.0,
-    "S4": 3.97
+    "S4": 3.89
    },
    "reasons": {
     "S1": [
@@ -3046,7 +3041,7 @@
      "주식 수 +3.5%"
     ]
    },
-   "composite": 62.09,
+   "composite": 62.07,
    "T1": "OFF",
    "inflection": true,
    "meetsS1Floor": true,
@@ -3064,22 +3059,22 @@
    },
    "P1": {
     "value5y": 62999999999.99999,
-    "multipleX": 1.74,
+    "multipleX": 1.85,
     "verdict": "제외(3배 미만)"
    }
   },
   {
-   "rank": 190,
+   "rank": 188,
    "symbol": "NVT",
    "name": "nVent Electric plc",
    "exchange": "NYSE",
-   "marcap": 19643859779.073486,
+   "marcap": 19128362806.042328,
    "marcapEstimated": true,
-   "price": 121.55999755859375,
-   "priceDate": "2026-12-21",
-   "high52Ratio": 0.6887443120528846,
-   "ret6m": -0.25164790828770744,
-   "ret36to6m": 1.828252973188961,
+   "price": 118.37000274658203,
+   "priceDate": "2026-12-28",
+   "high52Ratio": 0.670670185478538,
+   "ret6m": -0.21970387660744095,
+   "ret36to6m": 1.769227962346461,
    "metrics": {
     "latestPeriod": "2026Q3",
     "revYoY": [
@@ -3102,7 +3097,7 @@
     "S1": 50.0,
     "S2": 70.0,
     "S6": 83.33,
-    "S4": 11.7
+    "S4": 12.86
    },
    "reasons": {
     "S1": [
@@ -3117,7 +3112,7 @@
      "주식 수 +0.1%"
     ]
    },
-   "composite": 57.58,
+   "composite": 57.79,
    "T1": "OFF",
    "inflection": false,
    "meetsS1Floor": true,
@@ -3135,22 +3130,22 @@
    },
    "P1": {
     "value5y": 30000000000.0,
-    "multipleX": 1.53,
+    "multipleX": 1.57,
     "verdict": "제외(3배 미만)"
    }
   },
   {
-   "rank": 247,
+   "rank": 243,
    "symbol": "CRDO",
    "name": "Credo Technology Group Holding Ltd",
    "exchange": "Nasdaq",
-   "marcap": 17803009075.731445,
+   "marcap": 16683584971.40918,
    "marcapEstimated": true,
-   "price": 94.1500015258789,
-   "priceDate": "2026-12-21",
-   "high52Ratio": 0.3463562012164146,
-   "ret6m": -0.6044117582946265,
-   "ret36to6m": 11.223934688932195,
+   "price": 88.2300033569336,
+   "priceDate": "2026-12-28",
+   "high52Ratio": 0.32457788954596356,
+   "ret6m": -0.6352775742165261,
+   "ret36to6m": 12.799771488109428,
    "metrics": {
     "latestPeriod": "2026Q4",
     "revYoY": [
@@ -3206,22 +3201,22 @@
    },
    "P1": {
     "value5y": 63000000000.0,
-    "multipleX": 3.54,
+    "multipleX": 3.78,
     "verdict": "보류(3~10배)"
    }
   },
   {
-   "rank": 268,
+   "rank": 269,
    "symbol": "MOD",
    "name": "MODEXUS SOLUTIONS, INC.",
    "exchange": "NYSE",
-   "marcap": 13431157629.358246,
+   "marcap": 13487546232.562958,
    "marcapEstimated": true,
-   "price": 252.47999572753906,
-   "priceDate": "2026-12-21",
-   "high52Ratio": 0.8490432789900064,
-   "ret6m": -0.013711510958652418,
-   "ret36to6m": 3.2879397357072975,
+   "price": 253.5399932861328,
+   "priceDate": "2026-12-28",
+   "high52Ratio": 0.8526078536814645,
+   "ret6m": 0.09771828352662548,
+   "ret36to6m": 2.905478586479846,
    "metrics": {
     "latestPeriod": "2026Q3",
     "revYoY": [
@@ -3244,7 +3239,7 @@
     "S1": 50.0,
     "S2": 50.0,
     "S6": 83.33,
-    "S4": 5.93
+    "S4": 7.21
    },
    "reasons": {
     "S1": [
@@ -3259,7 +3254,7 @@
      "주식 수 +1.0%"
     ]
    },
-   "composite": 51.08,
+   "composite": 51.31,
    "T1": "NEAR",
    "inflection": false,
    "meetsS1Floor": true,
@@ -3277,7 +3272,7 @@
    },
    "P1": {
     "value5y": 13500000000.0,
-    "multipleX": 1.01,
+    "multipleX": 1.0,
     "verdict": "제외(3배 미만)"
    }
   },
@@ -3286,13 +3281,13 @@
    "symbol": "AAOI",
    "name": "APPLIED OPTOELECTRONICS, INC.",
    "exchange": "Nasdaq",
-   "marcap": 2921909738.4253693,
+   "marcap": 2732199067.8262863,
    "marcapEstimated": true,
-   "price": 32.189998626708984,
-   "priceDate": "2026-12-21",
-   "high52Ratio": 0.16910064364098626,
-   "ret6m": -0.7627680886761772,
-   "ret36to6m": 6.023292162771476,
+   "price": 30.100000381469727,
+   "priceDate": "2026-12-28",
+   "high52Ratio": 0.15812145558394647,
+   "ret6m": -0.7511368239690792,
+   "ret36to6m": 5.002481351762139,
    "metrics": {
     "latestPeriod": "2026Q3",
     "revYoY": [
@@ -3320,7 +3315,7 @@
     "S1": 65.0,
     "S2": 35.0,
     "S6": 0.0,
-    "S4": 2.62
+    "S4": 3.73
    },
    "reasons": {
     "S1": [
@@ -3335,7 +3330,7 @@
      "주식 수 +32.9%"
     ]
    },
-   "composite": 27.75,
+   "composite": 27.95,
    "T1": "OFF",
    "inflection": true,
    "meetsS1Floor": true,
@@ -3353,7 +3348,7 @@
    },
    "P1": {
     "value5y": 4000000000.0,
-    "multipleX": 1.37,
+    "multipleX": 1.46,
     "verdict": "제외(3배 미만)"
    }
   },
@@ -3362,13 +3357,13 @@
    "symbol": "AXTI",
    "name": "AXT INC",
    "exchange": "Nasdaq",
-   "marcap": 2314083918.5393906,
+   "marcap": 2123489251.0659142,
    "marcapEstimated": true,
-   "price": 35.209999084472656,
-   "priceDate": "2026-12-21",
-   "high52Ratio": 0.25001774214781297,
-   "ret6m": -0.4980755763564253,
-   "ret36to6m": 28.229166140986834,
+   "price": 32.310001373291016,
+   "priceDate": "2026-12-28",
+   "high52Ratio": 0.2294255553021393,
+   "ret6m": -0.4293535502859911,
+   "ret36to6m": 21.647999572753907,
    "metrics": {
     "latestPeriod": "2026Q3",
     "revYoY": [
@@ -3396,7 +3391,7 @@
     "S1": 70.0,
     "S2": 100.0,
     "S6": 0.0,
-    "S4": 0.12
+    "S4": 0.29
    },
    "reasons": {
     "S1": [
@@ -3411,7 +3406,7 @@
      "주식 수 +41.0%"
     ]
    },
-   "composite": 46.39,
+   "composite": 46.42,
    "T1": "OFF",
    "inflection": true,
    "meetsS1Floor": true,
@@ -3429,22 +3424,22 @@
    },
    "P1": {
     "value5y": 2625000000.0,
-    "multipleX": 1.13,
+    "multipleX": 1.24,
     "verdict": "제외(3배 미만)"
    }
   },
   {
-   "rank": 387,
+   "rank": 385,
    "symbol": "NVTS",
    "name": "Navitas Semiconductor Corp",
    "exchange": "Nasdaq",
-   "marcap": 1300715021.7334213,
+   "marcap": 1231001080.0583553,
    "marcapEstimated": true,
-   "price": 7.090000152587891,
-   "priceDate": "2026-12-21",
-   "high52Ratio": 0.24239316760984242,
-   "ret6m": -0.5901733835109373,
-   "ret36to6m": 1.143742241794146,
+   "price": 6.710000038146973,
+   "priceDate": "2026-12-28",
+   "high52Ratio": 0.22940171070587942,
+   "ret6m": -0.5359612710618742,
+   "ret36to6m": 1.0865801437708793,
    "metrics": {
     "latestPeriod": "2026Q3",
     "revYoY": [
@@ -3467,7 +3462,7 @@
     "S1": 35.0,
     "S2": 0.0,
     "S6": 100.0,
-    "S4": 18.7
+    "S4": 21.01
    },
    "reasons": {
     "S1": [
@@ -3482,7 +3477,7 @@
      "주식 수 -13.7%"
     ]
    },
-   "composite": 40.22,
+   "composite": 40.64,
    "T1": "OFF",
    "inflection": false,
    "meetsS1Floor": true,
@@ -3500,7 +3495,7 @@
    },
    "P1": {
     "value5y": 3000000000.0,
-    "multipleX": 2.31,
+    "multipleX": 2.44,
     "verdict": "제외(3배 미만)"
    }
   },
@@ -3509,13 +3504,13 @@
    "symbol": "LEU",
    "name": "CENTRUS ENERGY CORP",
    "exchange": "NYSE",
-   "marcap": 1089402217.072281,
+   "marcap": 1048790619.3704681,
    "marcapEstimated": true,
-   "price": 79.66999816894531,
-   "priceDate": "2026-12-21",
-   "high52Ratio": 0.2406730461370137,
-   "ret6m": -0.5186684623460904,
-   "ret36to6m": 2.0420879385525956,
+   "price": 76.69999694824219,
+   "priceDate": "2026-12-28",
+   "high52Ratio": 0.23170104592055216,
+   "ret6m": -0.5269228727669446,
+   "ret36to6m": 2.2341911316242506,
    "metrics": {
     "latestPeriod": "2026Q3",
     "revYoY": [
@@ -3538,7 +3533,7 @@
     "S1": 0.0,
     "S2": 0.0,
     "S6": 16.67,
-    "S4": 9.94
+    "S4": 9.34
    },
    "reasons": {
     "S1": [
@@ -3552,7 +3547,7 @@
      "주식 수 +8.0%"
     ]
    },
-   "composite": 6.35,
+   "composite": 6.24,
    "T1": "OFF",
    "inflection": false,
    "meetsS1Floor": false,
@@ -3570,7 +3565,7 @@
    },
    "P1": {
     "value5y": 6750000000.0,
-    "multipleX": 6.2,
+    "multipleX": 6.44,
     "verdict": "보류(3~10배)"
    }
   }
@@ -3583,6 +3578,16 @@
     {
      "code": "G3",
      "reason": "부채비율 261%"
+    }
+   ]
+  },
+  {
+   "symbol": "SPCX",
+   "name": "SPACE EXPLORATION TECHNOLOGIES CORP",
+   "hits": [
+    {
+     "code": "G2",
+     "reason": "주식 수 전년 대비 +324.2%"
     }
    ]
   },
@@ -3667,22 +3672,22 @@
    ]
   },
   {
-   "symbol": "RPAY",
-   "name": "Repay Holdings Corp",
-   "hits": [
-    {
-     "code": "G3",
-     "reason": "부채비율 243%"
-    }
-   ]
-  },
-  {
    "symbol": "INTC",
    "name": "INTEL CORP",
    "hits": [
     {
      "code": "G2",
      "reason": "주식 수 전년 대비 +17.1%"
+    }
+   ]
+  },
+  {
+   "symbol": "RPAY",
+   "name": "Repay Holdings Corp",
+   "hits": [
+    {
+     "code": "G3",
+     "reason": "부채비율 243%"
     }
    ]
   },
@@ -3757,16 +3762,6 @@
    ]
   },
   {
-   "symbol": "DE",
-   "name": "DEERE & CO",
-   "hits": [
-    {
-     "code": "G3",
-     "reason": "부채비율 274%"
-    }
-   ]
-  },
-  {
    "symbol": "UNP",
    "name": "UNION PACIFIC CORP",
    "hits": [
@@ -3777,12 +3772,12 @@
    ]
   },
   {
-   "symbol": "TJX",
-   "name": "TJX COMPANIES INC /DE/",
+   "symbol": "DE",
+   "name": "DEERE & CO",
    "hits": [
     {
      "code": "G3",
-     "reason": "부채비율 255%"
+     "reason": "부채비율 274%"
     }
    ]
   },
@@ -3797,12 +3792,12 @@
    ]
   },
   {
-   "symbol": "LMT",
-   "name": "LOCKHEED MARTIN CORP",
+   "symbol": "TJX",
+   "name": "TJX COMPANIES INC /DE/",
    "hits": [
     {
      "code": "G3",
-     "reason": "부채비율 541%"
+     "reason": "부채비율 255%"
     }
    ]
   },
@@ -3817,12 +3812,12 @@
    ]
   },
   {
-   "symbol": "BA",
-   "name": "BOEING CO",
+   "symbol": "LMT",
+   "name": "LOCKHEED MARTIN CORP",
    "hits": [
     {
      "code": "G3",
-     "reason": "부채비율 2508%"
+     "reason": "부채비율 541%"
     }
    ]
   },
@@ -3837,12 +3832,36 @@
    ]
   },
   {
+   "symbol": "BA",
+   "name": "BOEING CO",
+   "hits": [
+    {
+     "code": "G3",
+     "reason": "부채비율 2508%"
+    }
+   ]
+  },
+  {
    "symbol": "BMY",
    "name": "BRISTOL MYERS SQUIBB CO",
    "hits": [
     {
      "code": "G3",
      "reason": "부채비율 279%"
+    }
+   ]
+  },
+  {
+   "symbol": "MRNA",
+   "name": "Moderna, Inc.",
+   "hits": [
+    {
+     "code": "G1",
+     "reason": "영업적자인데 6개월 226% 급등"
+    },
+    {
+     "code": "G2",
+     "reason": "주식 수 전년 대비 +10.3%"
     }
    ]
   },
@@ -3857,36 +3876,12 @@
    ]
   },
   {
-   "symbol": "MRNA",
-   "name": "Moderna, Inc.",
-   "hits": [
-    {
-     "code": "G1",
-     "reason": "영업적자인데 6개월 273% 급등"
-    },
-    {
-     "code": "G2",
-     "reason": "주식 수 전년 대비 +10.3%"
-    }
-   ]
-  },
-  {
    "symbol": "SNOW",
    "name": "Snowflake Inc.",
    "hits": [
     {
      "code": "G3",
      "reason": "부채비율 795%"
-    }
-   ]
-  },
-  {
-   "symbol": "CVS",
-   "name": "CVS HEALTH Corp",
-   "hits": [
-    {
-     "code": "G3",
-     "reason": "부채비율 220%"
     }
    ]
   },
@@ -3901,12 +3896,32 @@
    ]
   },
   {
+   "symbol": "CVS",
+   "name": "CVS HEALTH Corp",
+   "hits": [
+    {
+     "code": "G3",
+     "reason": "부채비율 220%"
+    }
+   ]
+  },
+  {
    "symbol": "PWR",
    "name": "QUANTA SERVICES, INC.",
    "hits": [
     {
      "code": "G3",
      "reason": "부채비율 210%"
+    }
+   ]
+  },
+  {
+   "symbol": "MMM",
+   "name": "3M CO",
+   "hits": [
+    {
+     "code": "G3",
+     "reason": "부채비율 833%"
     }
    ]
   },
@@ -3931,16 +3946,6 @@
     {
      "code": "G3",
      "reason": "부채비율 385%"
-    }
-   ]
-  },
-  {
-   "symbol": "MMM",
-   "name": "3M CO",
-   "hits": [
-    {
-     "code": "G3",
-     "reason": "부채비율 833%"
     }
    ]
   },
@@ -3975,16 +3980,6 @@
    ]
   },
   {
-   "symbol": "SHW",
-   "name": "SHERWIN WILLIAMS CO",
-   "hits": [
-    {
-     "code": "G3",
-     "reason": "부채비율 578%"
-    }
-   ]
-  },
-  {
    "symbol": "MCO",
    "name": "MOODYS CORP /DE/",
    "hits": [
@@ -4005,12 +4000,12 @@
    ]
   },
   {
-   "symbol": "SNPS",
-   "name": "SYNOPSYS INC",
+   "symbol": "SHW",
+   "name": "SHERWIN WILLIAMS CO",
    "hits": [
     {
-     "code": "G2",
-     "reason": "주식 수 전년 대비 +18.9%"
+     "code": "G3",
+     "reason": "부채비율 578%"
     }
    ]
   },
@@ -4025,12 +4020,12 @@
    ]
   },
   {
-   "symbol": "MELI",
-   "name": "MERCADOLIBRE INC",
+   "symbol": "SNPS",
+   "name": "SYNOPSYS INC",
    "hits": [
     {
-     "code": "G3",
-     "reason": "부채비율 598%"
+     "code": "G2",
+     "reason": "주식 수 전년 대비 +18.9%"
     }
    ]
   },
@@ -4045,22 +4040,12 @@
    ]
   },
   {
-   "symbol": "HPE",
-   "name": "Hewlett Packard Enterprise Co",
+   "symbol": "MELI",
+   "name": "MERCADOLIBRE INC",
    "hits": [
     {
      "code": "G3",
-     "reason": "부채비율 221%"
-    }
-   ]
-  },
-  {
-   "symbol": "VRT",
-   "name": "Vertiv Holdings Co",
-   "hits": [
-    {
-     "code": "G3",
-     "reason": "부채비율 230%"
+     "reason": "부채비율 598%"
     }
    ]
   },
@@ -4075,12 +4060,12 @@
    ]
   },
   {
-   "symbol": "URI",
-   "name": "UNITED RENTALS, INC.",
+   "symbol": "HPE",
+   "name": "Hewlett Packard Enterprise Co",
    "hits": [
     {
      "code": "G3",
-     "reason": "부채비율 238%"
+     "reason": "부채비율 221%"
     }
    ]
   },
@@ -4095,13 +4080,19 @@
    ]
   },
   {
-   "symbol": "BE",
-   "name": "Bloom Energy Corp",
+   "symbol": "VRT",
+   "name": "Vertiv Holdings Co",
    "hits": [
     {
-     "code": "G2",
-     "reason": "주식 수 전년 대비 +38.0%"
-    },
+     "code": "G3",
+     "reason": "부채비율 230%"
+    }
+   ]
+  },
+  {
+   "symbol": "URI",
+   "name": "UNITED RENTALS, INC.",
+   "hits": [
     {
      "code": "G3",
      "reason": "부채비율 238%"
@@ -4115,6 +4106,20 @@
     {
      "code": "G3",
      "reason": "부채비율 676%"
+    }
+   ]
+  },
+  {
+   "symbol": "BE",
+   "name": "Bloom Energy Corp",
+   "hits": [
+    {
+     "code": "G2",
+     "reason": "주식 수 전년 대비 +38.0%"
+    },
+    {
+     "code": "G3",
+     "reason": "부채비율 238%"
     }
    ]
   },
@@ -4189,32 +4194,22 @@
    ]
   },
   {
-   "symbol": "LYV",
-   "name": "Live Nation Entertainment, Inc.",
-   "hits": [
-    {
-     "code": "G3",
-     "reason": "부채비율 6007%"
-    }
-   ]
-  },
-  {
-   "symbol": "VST",
-   "name": "Vistra Corp.",
-   "hits": [
-    {
-     "code": "G3",
-     "reason": "부채비율 612%"
-    }
-   ]
-  },
-  {
    "symbol": "DVN",
    "name": "DEVON ENERGY CORP/DE",
    "hits": [
     {
      "code": "G2",
      "reason": "주식 수 전년 대비 +82.2%"
+    }
+   ]
+  },
+  {
+   "symbol": "LYV",
+   "name": "Live Nation Entertainment, Inc.",
+   "hits": [
+    {
+     "code": "G3",
+     "reason": "부채비율 6007%"
     }
    ]
   },
@@ -4229,32 +4224,22 @@
    ]
   },
   {
+   "symbol": "VST",
+   "name": "Vistra Corp.",
+   "hits": [
+    {
+     "code": "G3",
+     "reason": "부채비율 612%"
+    }
+   ]
+  },
+  {
    "symbol": "PYPL",
    "name": "PayPal Holdings, Inc.",
    "hits": [
     {
      "code": "G3",
      "reason": "부채비율 319%"
-    }
-   ]
-  },
-  {
-   "symbol": "VTR",
-   "name": "Ventas, Inc.",
-   "hits": [
-    {
-     "code": "G2",
-     "reason": "주식 수 전년 대비 +12.0%"
-    }
-   ]
-  },
-  {
-   "symbol": "TEVA",
-   "name": "TEVA PHARMACEUTICAL INDUSTRIES LTD",
-   "hits": [
-    {
-     "code": "G3",
-     "reason": "부채비율 402%"
     }
    ]
   },
@@ -4269,12 +4254,32 @@
    ]
   },
   {
+   "symbol": "VTR",
+   "name": "Ventas, Inc.",
+   "hits": [
+    {
+     "code": "G2",
+     "reason": "주식 수 전년 대비 +12.0%"
+    }
+   ]
+  },
+  {
    "symbol": "CMG",
    "name": "CHIPOTLE MEXICAN GRILL INC",
    "hits": [
     {
      "code": "G3",
      "reason": "부채비율 284%"
+    }
+   ]
+  },
+  {
+   "symbol": "TEVA",
+   "name": "TEVA PHARMACEUTICAL INDUSTRIES LTD",
+   "hits": [
+    {
+     "code": "G3",
+     "reason": "부채비율 402%"
     }
    ]
   },
@@ -4339,22 +4344,22 @@
    ]
   },
   {
-   "symbol": "RKT",
-   "name": "Rocket Companies, Inc.",
-   "hits": [
-    {
-     "code": "G2",
-     "reason": "주식 수 전년 대비 +35.1%"
-    }
-   ]
-  },
-  {
    "symbol": "FITB",
    "name": "FIFTH THIRD BANCORP",
    "hits": [
     {
      "code": "G2",
      "reason": "주식 수 전년 대비 +36.7%"
+    }
+   ]
+  },
+  {
+   "symbol": "RKT",
+   "name": "Rocket Companies, Inc.",
+   "hits": [
+    {
+     "code": "G2",
+     "reason": "주식 수 전년 대비 +35.1%"
     }
    ]
   },
@@ -4379,6 +4384,16 @@
    ]
   },
   {
+   "symbol": "PAYX",
+   "name": "PAYCHEX INC",
+   "hits": [
+    {
+     "code": "G3",
+     "reason": "부채비율 323%"
+    }
+   ]
+  },
+  {
    "symbol": "KR",
    "name": "KROGER CO",
    "hits": [
@@ -4389,12 +4404,12 @@
    ]
   },
   {
-   "symbol": "PAYX",
-   "name": "PAYCHEX INC",
+   "symbol": "INSM",
+   "name": "INSMED Inc",
    "hits": [
     {
      "code": "G3",
-     "reason": "부채비율 323%"
+     "reason": "부채비율 207%"
     }
    ]
   },
@@ -4419,52 +4434,12 @@
    ]
   },
   {
-   "symbol": "INSM",
-   "name": "INSMED Inc",
-   "hits": [
-    {
-     "code": "G3",
-     "reason": "부채비율 207%"
-    }
-   ]
-  },
-  {
-   "symbol": "RKLB",
-   "name": "Rocket Lab Corp",
-   "hits": [
-    {
-     "code": "G2",
-     "reason": "주식 수 전년 대비 +23.4%"
-    }
-   ]
-  },
-  {
    "symbol": "QSR",
    "name": "Restaurant Brands International Inc.",
    "hits": [
     {
      "code": "G3",
      "reason": "부채비율 501%"
-    }
-   ]
-  },
-  {
-   "symbol": "ECHO",
-   "name": "EchoStar CORP",
-   "hits": [
-    {
-     "code": "G2",
-     "reason": "주식 수 전년 대비 +21.9%"
-    }
-   ]
-  },
-  {
-   "symbol": "GEHC",
-   "name": "GE HealthCare Technologies Inc.",
-   "hits": [
-    {
-     "code": "G3",
-     "reason": "부채비율 228%"
     }
    ]
   },
@@ -4479,12 +4454,52 @@
    ]
   },
   {
+   "symbol": "GEHC",
+   "name": "GE HealthCare Technologies Inc.",
+   "hits": [
+    {
+     "code": "G3",
+     "reason": "부채비율 228%"
+    }
+   ]
+  },
+  {
    "symbol": "PCG-PE",
    "name": "PACIFIC GAS & ELECTRIC Co",
    "hits": [
     {
      "code": "G3",
      "reason": "부채비율 326%"
+    }
+   ]
+  },
+  {
+   "symbol": "ECHO",
+   "name": "EchoStar CORP",
+   "hits": [
+    {
+     "code": "G2",
+     "reason": "주식 수 전년 대비 +21.9%"
+    }
+   ]
+  },
+  {
+   "symbol": "RKLB",
+   "name": "Rocket Lab Corp",
+   "hits": [
+    {
+     "code": "G2",
+     "reason": "주식 수 전년 대비 +23.4%"
+    }
+   ]
+  },
+  {
+   "symbol": "RBRK",
+   "name": "Rubrik, Inc.",
+   "hits": [
+    {
+     "code": "G3",
+     "reason": "자본잠식"
     }
    ]
   },
@@ -4499,12 +4514,12 @@
    ]
   },
   {
-   "symbol": "KMB",
-   "name": "KIMBERLY CLARK CORP",
+   "symbol": "MTD",
+   "name": "METTLER TOLEDO INTERNATIONAL INC/",
    "hits": [
     {
      "code": "G3",
-     "reason": "부채비율 504%"
+     "reason": "부채비율 4658%"
     }
    ]
   },
@@ -4519,22 +4534,22 @@
    ]
   },
   {
+   "symbol": "KMB",
+   "name": "KIMBERLY CLARK CORP",
+   "hits": [
+    {
+     "code": "G3",
+     "reason": "부채비율 504%"
+    }
+   ]
+  },
+  {
    "symbol": "SUNB",
    "name": "Sunbelt Rentals Holdings, Inc.",
    "hits": [
     {
      "code": "G3",
      "reason": "부채비율 216%"
-    }
-   ]
-  },
-  {
-   "symbol": "MTD",
-   "name": "METTLER TOLEDO INTERNATIONAL INC/",
-   "hits": [
-    {
-     "code": "G3",
-     "reason": "부채비율 4658%"
     }
    ]
   },
@@ -4549,16 +4564,6 @@
    ]
   },
   {
-   "symbol": "JBL",
-   "name": "JABIL INC",
-   "hits": [
-    {
-     "code": "G3",
-     "reason": "부채비율 1601%"
-    }
-   ]
-  },
-  {
    "symbol": "FLEX",
    "name": "FLEX LTD.",
    "hits": [
@@ -4569,26 +4574,12 @@
    ]
   },
   {
-   "symbol": "CRWV",
-   "name": "CoreWeave, Inc.",
+   "symbol": "JBL",
+   "name": "JABIL INC",
    "hits": [
-    {
-     "code": "G2",
-     "reason": "주식 수 전년 대비 +12.2%"
-    },
     {
      "code": "G3",
-     "reason": "부채비율 2173%"
-    }
-   ]
-  },
-  {
-   "symbol": "CBRS",
-   "name": "Cerebras Systems Inc.",
-   "hits": [
-    {
-     "code": "G2",
-     "reason": "주식 수 전년 대비 +342.5%"
+     "reason": "부채비율 1601%"
     }
    ]
   }
@@ -4614,25 +4605,42 @@
       "benchmarkReturnPct": -1.18,
       "ageDays": 30,
       "measuredAt": "2026-10-30"
+     },
+     "3m": {
+      "top": {
+       "avgReturnPct": -2.08,
+       "n": 49
+      },
+      "passed": {
+       "avgReturnPct": -1.82,
+       "n": 1555
+      },
+      "excluded": {
+       "avgReturnPct": -3.72,
+       "n": 883
+      },
+      "benchmarkReturnPct": -4.42,
+      "ageDays": 91,
+      "measuredAt": "2026-12-30"
      }
     },
-    "ageDays": 85,
+    "ageDays": 91,
     "current": {
      "top": {
-      "avgReturnPct": -3.88,
+      "avgReturnPct": -4.7,
       "n": 49
      },
      "passed": {
-      "avgReturnPct": -0.39,
-      "n": 1582
+      "avgReturnPct": -1.87,
+      "n": 1578
      },
      "excluded": {
-      "avgReturnPct": -2.2,
-      "n": 868
+      "avgReturnPct": -3.68,
+      "n": 860
      },
-     "benchmarkReturnPct": -3.13
+     "benchmarkReturnPct": -4.42
     },
-    "measuredAt": "2026-12-24"
+    "measuredAt": "2026-12-30"
    },
    "2026-10-01": {
     "frozen": {
@@ -4654,23 +4662,23 @@
       "measuredAt": "2026-11-02"
      }
     },
-    "ageDays": 84,
+    "ageDays": 90,
     "current": {
      "top": {
-      "avgReturnPct": -5.3,
+      "avgReturnPct": -6.15,
       "n": 49
      },
      "passed": {
-      "avgReturnPct": -0.35,
-      "n": 1580
+      "avgReturnPct": -1.84,
+      "n": 1577
      },
      "excluded": {
-      "avgReturnPct": -1.69,
-      "n": 865
+      "avgReturnPct": -3.21,
+      "n": 857
      },
-     "benchmarkReturnPct": -3.07
+     "benchmarkReturnPct": -4.37
     },
-    "measuredAt": "2026-12-24"
+    "measuredAt": "2026-12-30"
    },
    "2026-10-03": {
     "frozen": {
@@ -4692,23 +4700,23 @@
       "measuredAt": "2026-11-02"
      }
     },
-    "ageDays": 82,
+    "ageDays": 88,
     "current": {
      "top": {
-      "avgReturnPct": -5.92,
+      "avgReturnPct": -6.76,
       "n": 49
      },
      "passed": {
-      "avgReturnPct": -0.75,
-      "n": 1578
+      "avgReturnPct": -2.23,
+      "n": 1575
      },
      "excluded": {
-      "avgReturnPct": -2.3,
-      "n": 866
+      "avgReturnPct": -3.84,
+      "n": 858
      },
-     "benchmarkReturnPct": -3.78
+     "benchmarkReturnPct": -5.07
     },
-    "measuredAt": "2026-12-24"
+    "measuredAt": "2026-12-30"
    },
    "2026-10-10": {
     "frozen": {
@@ -4730,23 +4738,23 @@
       "measuredAt": "2026-11-09"
      }
     },
-    "ageDays": 75,
+    "ageDays": 81,
     "current": {
      "top": {
-      "avgReturnPct": -7.32,
+      "avgReturnPct": -7.96,
       "n": 49
      },
      "passed": {
-      "avgReturnPct": -1.01,
-      "n": 1583
+      "avgReturnPct": -2.53,
+      "n": 1580
      },
      "excluded": {
-      "avgReturnPct": -1.99,
-      "n": 868
+      "avgReturnPct": -3.6,
+      "n": 860
      },
-     "benchmarkReturnPct": -4.87
+     "benchmarkReturnPct": -6.15
     },
-    "measuredAt": "2026-12-24"
+    "measuredAt": "2026-12-30"
    },
    "2026-10-12": {
     "frozen": {
@@ -4768,23 +4776,23 @@
       "measuredAt": "2026-11-11"
      }
     },
-    "ageDays": 73,
+    "ageDays": 79,
     "current": {
      "top": {
-      "avgReturnPct": -6.37,
+      "avgReturnPct": -7.3,
       "n": 49
      },
      "passed": {
-      "avgReturnPct": -0.94,
-      "n": 1587
+      "avgReturnPct": -2.45,
+      "n": 1584
      },
      "excluded": {
-      "avgReturnPct": -1.31,
-      "n": 864
+      "avgReturnPct": -2.96,
+      "n": 856
      },
-     "benchmarkReturnPct": -4.82
+     "benchmarkReturnPct": -6.09
     },
-    "measuredAt": "2026-12-24"
+    "measuredAt": "2026-12-30"
    },
    "2026-10-13": {
     "frozen": {
@@ -4806,23 +4814,23 @@
       "measuredAt": "2026-11-12"
      }
     },
-    "ageDays": 72,
+    "ageDays": 78,
     "current": {
      "top": {
-      "avgReturnPct": -6.66,
+      "avgReturnPct": -7.6,
       "n": 49
      },
      "passed": {
-      "avgReturnPct": -0.8,
-      "n": 1588
+      "avgReturnPct": -1.98,
+      "n": 1586
      },
      "excluded": {
-      "avgReturnPct": -0.85,
-      "n": 860
+      "avgReturnPct": -2.52,
+      "n": 851
      },
-     "benchmarkReturnPct": -4.8
+     "benchmarkReturnPct": -6.07
     },
-    "measuredAt": "2026-12-24"
+    "measuredAt": "2026-12-30"
    },
    "2026-10-14": {
     "frozen": {
@@ -4844,23 +4852,23 @@
       "measuredAt": "2026-11-13"
      }
     },
-    "ageDays": 71,
+    "ageDays": 77,
     "current": {
      "top": {
-      "avgReturnPct": -5.17,
+      "avgReturnPct": -6.14,
       "n": 49
      },
      "passed": {
-      "avgReturnPct": 0.44,
-      "n": 1588
+      "avgReturnPct": -0.74,
+      "n": 1587
      },
      "excluded": {
-      "avgReturnPct": 1.21,
-      "n": 859
+      "avgReturnPct": -0.54,
+      "n": 850
      },
-     "benchmarkReturnPct": -3.73
+     "benchmarkReturnPct": -5.02
     },
-    "measuredAt": "2026-12-24"
+    "measuredAt": "2026-12-30"
    },
    "2026-10-15": {
     "frozen": {
@@ -4882,23 +4890,23 @@
       "measuredAt": "2026-11-19"
      }
     },
-    "ageDays": 70,
+    "ageDays": 76,
     "current": {
      "top": {
-      "avgReturnPct": -6.4,
+      "avgReturnPct": -7.32,
       "n": 49
      },
      "passed": {
-      "avgReturnPct": -1.15,
-      "n": 1589
+      "avgReturnPct": -2.68,
+      "n": 1586
      },
      "excluded": {
-      "avgReturnPct": -0.97,
-      "n": 862
+      "avgReturnPct": -2.68,
+      "n": 853
      },
-     "benchmarkReturnPct": -4.04
+     "benchmarkReturnPct": -5.33
     },
-    "measuredAt": "2026-12-24"
+    "measuredAt": "2026-12-30"
    },
    "2026-10-16": {
     "frozen": {
@@ -4920,23 +4928,23 @@
       "measuredAt": "2026-11-19"
      }
     },
-    "ageDays": 69,
+    "ageDays": 75,
     "current": {
      "top": {
-      "avgReturnPct": -5.33,
+      "avgReturnPct": -6.34,
       "n": 49
      },
      "passed": {
-      "avgReturnPct": -0.07,
-      "n": 1589
+      "avgReturnPct": -1.64,
+      "n": 1586
      },
      "excluded": {
-      "avgReturnPct": 1.23,
-      "n": 855
+      "avgReturnPct": -0.53,
+      "n": 848
      },
-     "benchmarkReturnPct": -2.98
+     "benchmarkReturnPct": -4.28
     },
-    "measuredAt": "2026-12-24"
+    "measuredAt": "2026-12-30"
    },
    "2026-10-19": {
     "frozen": {
@@ -4958,23 +4966,23 @@
       "measuredAt": "2026-11-19"
      }
     },
-    "ageDays": 66,
+    "ageDays": 72,
     "current": {
      "top": {
-      "avgReturnPct": -5.39,
+      "avgReturnPct": -6.2,
       "n": 49
      },
      "passed": {
-      "avgReturnPct": -0.07,
-      "n": 1590
+      "avgReturnPct": -1.63,
+      "n": 1587
      },
      "excluded": {
-      "avgReturnPct": 0.88,
-      "n": 857
+      "avgReturnPct": -0.82,
+      "n": 850
      },
-     "benchmarkReturnPct": -3.38
+     "benchmarkReturnPct": -4.67
     },
-    "measuredAt": "2026-12-24"
+    "measuredAt": "2026-12-30"
    },
    "2026-10-20": {
     "frozen": {
@@ -4996,23 +5004,23 @@
       "measuredAt": "2026-11-19"
      }
     },
-    "ageDays": 65,
+    "ageDays": 71,
     "current": {
      "top": {
-      "avgReturnPct": -6.81,
+      "avgReturnPct": -7.6,
       "n": 49
      },
      "passed": {
-      "avgReturnPct": -1.55,
-      "n": 1590
+      "avgReturnPct": -3.08,
+      "n": 1587
      },
      "excluded": {
-      "avgReturnPct": -0.82,
-      "n": 860
+      "avgReturnPct": -2.52,
+      "n": 853
      },
-     "benchmarkReturnPct": -3.65
+     "benchmarkReturnPct": -4.94
     },
-    "measuredAt": "2026-12-24"
+    "measuredAt": "2026-12-30"
    },
    "2026-10-21": {
     "frozen": {
@@ -5034,23 +5042,23 @@
       "measuredAt": "2026-11-20"
      }
     },
-    "ageDays": 64,
+    "ageDays": 70,
     "current": {
      "top": {
-      "avgReturnPct": -7.26,
+      "avgReturnPct": -8.06,
       "n": 49
      },
      "passed": {
-      "avgReturnPct": -1.65,
-      "n": 1591
+      "avgReturnPct": -3.19,
+      "n": 1588
      },
      "excluded": {
-      "avgReturnPct": -1.08,
-      "n": 861
+      "avgReturnPct": -2.86,
+      "n": 855
      },
-     "benchmarkReturnPct": -4.21
+     "benchmarkReturnPct": -5.49
     },
-    "measuredAt": "2026-12-24"
+    "measuredAt": "2026-12-30"
    },
    "2026-10-22": {
     "frozen": {
@@ -5072,23 +5080,23 @@
       "measuredAt": "2026-11-25"
      }
     },
-    "ageDays": 63,
+    "ageDays": 69,
     "current": {
      "top": {
-      "avgReturnPct": -7.46,
+      "avgReturnPct": -8.32,
       "n": 49
      },
      "passed": {
-      "avgReturnPct": -2.19,
-      "n": 1591
+      "avgReturnPct": -3.73,
+      "n": 1588
      },
      "excluded": {
-      "avgReturnPct": -1.27,
-      "n": 860
+      "avgReturnPct": -3.03,
+      "n": 853
      },
-     "benchmarkReturnPct": -3.03
+     "benchmarkReturnPct": -4.33
     },
-    "measuredAt": "2026-12-24"
+    "measuredAt": "2026-12-30"
    },
    "2026-10-23": {
     "frozen": {
@@ -5110,23 +5118,23 @@
       "measuredAt": "2026-11-25"
      }
     },
-    "ageDays": 62,
+    "ageDays": 68,
     "current": {
      "top": {
-      "avgReturnPct": -7.67,
+      "avgReturnPct": -8.55,
       "n": 49
      },
      "passed": {
-      "avgReturnPct": -1.74,
-      "n": 1591
+      "avgReturnPct": -3.31,
+      "n": 1588
      },
      "excluded": {
-      "avgReturnPct": -0.41,
-      "n": 860
+      "avgReturnPct": -2.19,
+      "n": 853
      },
-     "benchmarkReturnPct": -2.53
+     "benchmarkReturnPct": -3.83
     },
-    "measuredAt": "2026-12-24"
+    "measuredAt": "2026-12-30"
    },
    "2026-10-26": {
     "frozen": {
@@ -5148,23 +5156,23 @@
       "measuredAt": "2026-11-25"
      }
     },
-    "ageDays": 59,
+    "ageDays": 65,
     "current": {
      "top": {
-      "avgReturnPct": -8.07,
+      "avgReturnPct": -9.09,
       "n": 49
      },
      "passed": {
-      "avgReturnPct": -2.06,
-      "n": 1590
+      "avgReturnPct": -3.65,
+      "n": 1588
      },
      "excluded": {
-      "avgReturnPct": -0.48,
-      "n": 858
+      "avgReturnPct": -2.31,
+      "n": 851
      },
-     "benchmarkReturnPct": -3.2
+     "benchmarkReturnPct": -4.5
     },
-    "measuredAt": "2026-12-24"
+    "measuredAt": "2026-12-30"
    },
    "2026-10-27": {
     "frozen": {
@@ -5186,23 +5194,23 @@
       "measuredAt": "2026-11-27"
      }
     },
-    "ageDays": 58,
+    "ageDays": 64,
     "current": {
      "top": {
-      "avgReturnPct": -7.4,
+      "avgReturnPct": -8.41,
       "n": 49
      },
      "passed": {
-      "avgReturnPct": -2.58,
-      "n": 1590
+      "avgReturnPct": -4.13,
+      "n": 1588
      },
      "excluded": {
-      "avgReturnPct": -2.13,
-      "n": 863
+      "avgReturnPct": -3.94,
+      "n": 856
      },
-     "benchmarkReturnPct": -3.78
+     "benchmarkReturnPct": -5.07
     },
-    "measuredAt": "2026-12-24"
+    "measuredAt": "2026-12-30"
    },
    "2026-10-28": {
     "frozen": {
@@ -5224,23 +5232,23 @@
       "measuredAt": "2026-11-27"
      }
     },
-    "ageDays": 57,
+    "ageDays": 63,
     "current": {
      "top": {
-      "avgReturnPct": -7.39,
+      "avgReturnPct": -8.47,
       "n": 49
      },
      "passed": {
-      "avgReturnPct": -2.79,
-      "n": 1589
+      "avgReturnPct": -4.34,
+      "n": 1588
      },
      "excluded": {
-      "avgReturnPct": -2.85,
-      "n": 865
+      "avgReturnPct": -4.64,
+      "n": 859
      },
-     "benchmarkReturnPct": -4.04
+     "benchmarkReturnPct": -5.33
     },
-    "measuredAt": "2026-12-24"
+    "measuredAt": "2026-12-30"
    },
    "2026-10-29": {
     "frozen": {
@@ -5262,23 +5270,23 @@
       "measuredAt": "2026-11-30"
      }
     },
-    "ageDays": 56,
+    "ageDays": 62,
     "current": {
      "top": {
-      "avgReturnPct": -7.52,
+      "avgReturnPct": -8.42,
       "n": 49
      },
      "passed": {
-      "avgReturnPct": -3.94,
+      "avgReturnPct": -5.09,
       "n": 1590
      },
      "excluded": {
-      "avgReturnPct": -3.81,
-      "n": 865
+      "avgReturnPct": -5.57,
+      "n": 858
      },
-     "benchmarkReturnPct": -3.75
+     "benchmarkReturnPct": -5.04
     },
-    "measuredAt": "2026-12-24"
+    "measuredAt": "2026-12-30"
    },
    "2026-10-30": {
     "frozen": {
@@ -5300,23 +5308,23 @@
       "measuredAt": "2026-11-30"
      }
     },
-    "ageDays": 55,
+    "ageDays": 61,
     "current": {
      "top": {
-      "avgReturnPct": -5.74,
+      "avgReturnPct": -6.68,
       "n": 49
      },
      "passed": {
-      "avgReturnPct": -2.57,
-      "n": 1589
+      "avgReturnPct": -4.15,
+      "n": 1588
      },
      "excluded": {
-      "avgReturnPct": -1.94,
-      "n": 863
+      "avgReturnPct": -3.75,
+      "n": 856
      },
-     "benchmarkReturnPct": -1.97
+     "benchmarkReturnPct": -3.28
     },
-    "measuredAt": "2026-12-24"
+    "measuredAt": "2026-12-30"
    },
    "2026-11-02": {
     "frozen": {
@@ -5338,23 +5346,23 @@
       "measuredAt": "2026-12-02"
      }
     },
-    "ageDays": 52,
+    "ageDays": 58,
     "current": {
      "top": {
-      "avgReturnPct": -5.81,
+      "avgReturnPct": -6.59,
       "n": 49
      },
      "passed": {
-      "avgReturnPct": -2.98,
-      "n": 1594
+      "avgReturnPct": -4.54,
+      "n": 1592
      },
      "excluded": {
-      "avgReturnPct": -1.25,
-      "n": 863
+      "avgReturnPct": -3.02,
+      "n": 856
      },
-     "benchmarkReturnPct": -1.46
+     "benchmarkReturnPct": -2.78
     },
-    "measuredAt": "2026-12-24"
+    "measuredAt": "2026-12-30"
    },
    "2026-11-03": {
     "frozen": {
@@ -5376,23 +5384,23 @@
       "measuredAt": "2026-12-03"
      }
     },
-    "ageDays": 51,
+    "ageDays": 57,
     "current": {
      "top": {
-      "avgReturnPct": -5.22,
+      "avgReturnPct": -5.88,
       "n": 49
      },
      "passed": {
-      "avgReturnPct": -2.92,
-      "n": 1592
+      "avgReturnPct": -4.46,
+      "n": 1590
      },
      "excluded": {
-      "avgReturnPct": -1.68,
-      "n": 864
+      "avgReturnPct": -3.46,
+      "n": 857
      },
-     "benchmarkReturnPct": -1.82
+     "benchmarkReturnPct": -3.14
     },
-    "measuredAt": "2026-12-24"
+    "measuredAt": "2026-12-30"
    },
    "2026-11-04": {
     "frozen": {
@@ -5414,23 +5422,23 @@
       "measuredAt": "2026-12-04"
      }
     },
-    "ageDays": 50,
+    "ageDays": 56,
     "current": {
      "top": {
-      "avgReturnPct": -5.6,
+      "avgReturnPct": -6.42,
       "n": 49
      },
      "passed": {
-      "avgReturnPct": -4.51,
-      "n": 1593
+      "avgReturnPct": -6.02,
+      "n": 1591
      },
      "excluded": {
-      "avgReturnPct": -3.44,
-      "n": 871
+      "avgReturnPct": -5.24,
+      "n": 864
      },
-     "benchmarkReturnPct": -3.35
+     "benchmarkReturnPct": -4.65
     },
-    "measuredAt": "2026-12-24"
+    "measuredAt": "2026-12-30"
    },
    "2026-11-05": {
     "frozen": {
@@ -5452,23 +5460,23 @@
       "measuredAt": "2026-12-07"
      }
     },
-    "ageDays": 49,
+    "ageDays": 55,
     "current": {
      "top": {
-      "avgReturnPct": -0.14,
+      "avgReturnPct": -0.98,
       "n": 49
      },
      "passed": {
-      "avgReturnPct": -0.76,
-      "n": 1590
+      "avgReturnPct": -2.34,
+      "n": 1589
      },
      "excluded": {
-      "avgReturnPct": 1.83,
-      "n": 865
+      "avgReturnPct": -0.15,
+      "n": 858
      },
-     "benchmarkReturnPct": 1.05
+     "benchmarkReturnPct": -0.3
     },
-    "measuredAt": "2026-12-24"
+    "measuredAt": "2026-12-30"
    },
    "2026-11-06": {
     "frozen": {
@@ -5490,23 +5498,23 @@
       "measuredAt": "2026-12-07"
      }
     },
-    "ageDays": 48,
+    "ageDays": 54,
     "current": {
      "top": {
-      "avgReturnPct": -0.88,
+      "avgReturnPct": -1.67,
       "n": 49
      },
      "passed": {
-      "avgReturnPct": -1.12,
-      "n": 1594
+      "avgReturnPct": -2.68,
+      "n": 1593
      },
      "excluded": {
-      "avgReturnPct": -0.05,
-      "n": 867
+      "avgReturnPct": -1.98,
+      "n": 860
      },
-     "benchmarkReturnPct": 0.73
+     "benchmarkReturnPct": -0.62
     },
-    "measuredAt": "2026-12-24"
+    "measuredAt": "2026-12-30"
    },
    "2026-11-09": {
     "frozen": {
@@ -5528,23 +5536,23 @@
       "measuredAt": "2026-12-09"
      }
     },
-    "ageDays": 45,
+    "ageDays": 51,
     "current": {
      "top": {
-      "avgReturnPct": -2.17,
+      "avgReturnPct": -2.93,
       "n": 49
      },
      "passed": {
-      "avgReturnPct": -3.72,
-      "n": 1590
+      "avgReturnPct": -4.87,
+      "n": 1589
      },
      "excluded": {
-      "avgReturnPct": -3.38,
-      "n": 875
+      "avgReturnPct": -5.17,
+      "n": 868
      },
-     "benchmarkReturnPct": -1.58
+     "benchmarkReturnPct": -2.89
     },
-    "measuredAt": "2026-12-24"
+    "measuredAt": "2026-12-30"
    },
    "2026-11-10": {
     "frozen": {
@@ -5566,23 +5574,23 @@
       "measuredAt": "2026-12-10"
      }
     },
-    "ageDays": 44,
+    "ageDays": 50,
     "current": {
      "top": {
-      "avgReturnPct": -2.31,
+      "avgReturnPct": -2.77,
       "n": 49
      },
      "passed": {
-      "avgReturnPct": -3.33,
-      "n": 1596
+      "avgReturnPct": -4.87,
+      "n": 1594
      },
      "excluded": {
-      "avgReturnPct": -2.58,
-      "n": 879
+      "avgReturnPct": -4.41,
+      "n": 872
      },
-     "benchmarkReturnPct": -1.2
+     "benchmarkReturnPct": -2.52
     },
-    "measuredAt": "2026-12-24"
+    "measuredAt": "2026-12-30"
    },
    "2026-11-11": {
     "frozen": {
@@ -5604,23 +5612,23 @@
       "measuredAt": "2026-12-11"
      }
     },
-    "ageDays": 43,
+    "ageDays": 49,
     "current": {
      "top": {
-      "avgReturnPct": -4.52,
+      "avgReturnPct": -5.64,
       "n": 49
      },
      "passed": {
-      "avgReturnPct": -4.32,
-      "n": 1634
+      "avgReturnPct": -5.46,
+      "n": 1633
      },
      "excluded": {
-      "avgReturnPct": -3.42,
-      "n": 856
+      "avgReturnPct": -5.28,
+      "n": 846
      },
-     "benchmarkReturnPct": -2.47
+     "benchmarkReturnPct": -3.78
     },
-    "measuredAt": "2026-12-24"
+    "measuredAt": "2026-12-30"
    },
    "2026-11-12": {
     "frozen": {
@@ -5642,23 +5650,23 @@
       "measuredAt": "2026-12-15"
      }
     },
-    "ageDays": 42,
+    "ageDays": 48,
     "current": {
      "top": {
-      "avgReturnPct": -4.15,
+      "avgReturnPct": -5.38,
       "n": 49
      },
      "passed": {
-      "avgReturnPct": -3.23,
-      "n": 1635
+      "avgReturnPct": -4.8,
+      "n": 1634
      },
      "excluded": {
-      "avgReturnPct": -0.95,
-      "n": 855
+      "avgReturnPct": -2.86,
+      "n": 845
      },
-     "benchmarkReturnPct": -2.13
+     "benchmarkReturnPct": -3.44
     },
-    "measuredAt": "2026-12-24"
+    "measuredAt": "2026-12-30"
    },
    "2026-11-13": {
     "frozen": {
@@ -5680,23 +5688,23 @@
       "measuredAt": "2026-12-15"
      }
     },
-    "ageDays": 41,
+    "ageDays": 47,
     "current": {
      "top": {
-      "avgReturnPct": -4.69,
+      "avgReturnPct": -5.92,
       "n": 49
      },
      "passed": {
-      "avgReturnPct": -3.17,
-      "n": 1638
+      "avgReturnPct": -4.76,
+      "n": 1637
      },
      "excluded": {
-      "avgReturnPct": -0.19,
-      "n": 854
+      "avgReturnPct": -2.13,
+      "n": 846
      },
-     "benchmarkReturnPct": -1.73
+     "benchmarkReturnPct": -3.04
     },
-    "measuredAt": "2026-12-24"
+    "measuredAt": "2026-12-30"
    },
    "2026-11-19": {
     "frozen": {
@@ -5718,23 +5726,23 @@
       "measuredAt": "2026-12-21"
      }
     },
-    "ageDays": 35,
+    "ageDays": 41,
     "current": {
      "top": {
-      "avgReturnPct": 0.45,
+      "avgReturnPct": -0.74,
       "n": 49
      },
      "passed": {
-      "avgReturnPct": 1.7,
-      "n": 1644
+      "avgReturnPct": -0.01,
+      "n": 1642
      },
      "excluded": {
-      "avgReturnPct": 5.13,
-      "n": 840
+      "avgReturnPct": 3.17,
+      "n": 834
      },
-     "benchmarkReturnPct": 4.11
+     "benchmarkReturnPct": 2.72
     },
-    "measuredAt": "2026-12-24"
+    "measuredAt": "2026-12-30"
    },
    "2026-11-20": {
     "frozen": {
@@ -5756,423 +5764,537 @@
       "measuredAt": "2026-12-21"
      }
     },
-    "ageDays": 34,
+    "ageDays": 40,
     "current": {
      "top": {
-      "avgReturnPct": 3.56,
+      "avgReturnPct": 2.27,
       "n": 49
      },
      "passed": {
-      "avgReturnPct": 4.43,
-      "n": 1645
+      "avgReturnPct": 2.67,
+      "n": 1643
      },
      "excluded": {
-      "avgReturnPct": 9.27,
-      "n": 833
+      "avgReturnPct": 7.27,
+      "n": 829
      },
-     "benchmarkReturnPct": 7.53
+     "benchmarkReturnPct": 6.09
     },
-    "measuredAt": "2026-12-24"
+    "measuredAt": "2026-12-30"
    },
    "2026-11-25": {
+    "frozen": {
+     "1m": {
+      "top": {
+       "avgReturnPct": -0.61,
+       "n": 49
+      },
+      "passed": {
+       "avgReturnPct": 0.04,
+       "n": 1644
+      },
+      "excluded": {
+       "avgReturnPct": 3.06,
+       "n": 848
+      },
+      "benchmarkReturnPct": 3.29,
+      "ageDays": 33,
+      "measuredAt": "2026-12-28"
+     }
+    },
+    "ageDays": 35,
+    "current": {
+     "top": {
+      "avgReturnPct": -1.52,
+      "n": 49
+     },
+     "passed": {
+      "avgReturnPct": -1.37,
+      "n": 1643
+     },
+     "excluded": {
+      "avgReturnPct": 1.51,
+      "n": 842
+     },
+     "benchmarkReturnPct": 2.07
+    },
+    "measuredAt": "2026-12-30"
+   },
+   "2026-11-27": {
+    "frozen": {
+     "1m": {
+      "top": {
+       "avgReturnPct": -2.36,
+       "n": 49
+      },
+      "passed": {
+       "avgReturnPct": -1.49,
+       "n": 1647
+      },
+      "excluded": {
+       "avgReturnPct": 0.97,
+       "n": 851
+      },
+      "benchmarkReturnPct": 1.66,
+      "ageDays": 31,
+      "measuredAt": "2026-12-28"
+     }
+    },
+    "ageDays": 33,
+    "current": {
+     "top": {
+      "avgReturnPct": -3.25,
+      "n": 49
+     },
+     "passed": {
+      "avgReturnPct": -2.89,
+      "n": 1646
+     },
+     "excluded": {
+      "avgReturnPct": -0.48,
+      "n": 844
+     },
+     "benchmarkReturnPct": 0.47
+    },
+    "measuredAt": "2026-12-30"
+   },
+   "2026-11-30": {
+    "frozen": {
+     "1m": {
+      "top": {
+       "avgReturnPct": -2.9,
+       "n": 49
+      },
+      "passed": {
+       "avgReturnPct": -2.79,
+       "n": 1648
+      },
+      "excluded": {
+       "avgReturnPct": -1.21,
+       "n": 849
+      },
+      "benchmarkReturnPct": -0.18,
+      "ageDays": 30,
+      "measuredAt": "2026-12-30"
+     }
+    },
+    "ageDays": 30,
+    "current": {
+     "top": {
+      "avgReturnPct": -2.9,
+      "n": 49
+     },
+     "passed": {
+      "avgReturnPct": -2.79,
+      "n": 1648
+     },
+     "excluded": {
+      "avgReturnPct": -1.21,
+      "n": 849
+     },
+     "benchmarkReturnPct": -0.18
+    },
+    "measuredAt": "2026-12-30"
+   },
+   "2026-12-01": {
     "frozen": {},
     "ageDays": 29,
     "current": {
      "top": {
-      "avgReturnPct": -0.27,
+      "avgReturnPct": -3.8,
       "n": 49
      },
      "passed": {
-      "avgReturnPct": 0.3,
-      "n": 1645
+      "avgReturnPct": -3.36,
+      "n": 1646
      },
      "excluded": {
-      "avgReturnPct": 3.5,
-      "n": 848
+      "avgReturnPct": -2.68,
+      "n": 851
      },
-     "benchmarkReturnPct": 3.45
+     "benchmarkReturnPct": -0.98
     },
-    "measuredAt": "2026-12-24"
+    "measuredAt": "2026-12-30"
    },
-   "2026-11-27": {
+   "2026-12-02": {
+    "frozen": {},
+    "ageDays": 28,
+    "current": {
+     "top": {
+      "avgReturnPct": -3.22,
+      "n": 49
+     },
+     "passed": {
+      "avgReturnPct": -3.69,
+      "n": 1648
+     },
+     "excluded": {
+      "avgReturnPct": -3.38,
+      "n": 853
+     },
+     "benchmarkReturnPct": -0.94
+    },
+    "measuredAt": "2026-12-30"
+   },
+   "2026-12-03": {
     "frozen": {},
     "ageDays": 27,
     "current": {
      "top": {
-      "avgReturnPct": -2.03,
-      "n": 49
+      "avgReturnPct": -3.58,
+      "n": 50
      },
      "passed": {
-      "avgReturnPct": -1.25,
+      "avgReturnPct": -3.8,
       "n": 1646
      },
      "excluded": {
-      "avgReturnPct": 1.46,
-      "n": 851
+      "avgReturnPct": -3.93,
+      "n": 853
      },
-     "benchmarkReturnPct": 1.83
+     "benchmarkReturnPct": -1.01
     },
-    "measuredAt": "2026-12-24"
+    "measuredAt": "2026-12-30"
    },
-   "2026-11-30": {
+   "2026-12-04": {
     "frozen": {},
-    "ageDays": 24,
+    "ageDays": 26,
     "current": {
      "top": {
-      "avgReturnPct": -1.64,
+      "avgReturnPct": -3.46,
       "n": 49
      },
      "passed": {
-      "avgReturnPct": -1.14,
-      "n": 1649
+      "avgReturnPct": -3.55,
+      "n": 1646
      },
      "excluded": {
-      "avgReturnPct": 0.75,
-      "n": 858
+      "avgReturnPct": -3.23,
+      "n": 852
      },
-     "benchmarkReturnPct": 1.17
+     "benchmarkReturnPct": 0.47
     },
-    "measuredAt": "2026-12-24"
+    "measuredAt": "2026-12-30"
    },
-   "2026-12-01": {
+   "2026-12-07": {
     "frozen": {},
     "ageDays": 23,
     "current": {
      "top": {
-      "avgReturnPct": -2.52,
-      "n": 49
+      "avgReturnPct": -2.37,
+      "n": 50
      },
      "passed": {
-      "avgReturnPct": -1.72,
-      "n": 1647
+      "avgReturnPct": -2.06,
+      "n": 1649
      },
      "excluded": {
-      "avgReturnPct": -0.81,
-      "n": 862
+      "avgReturnPct": -0.64,
+      "n": 849
      },
-     "benchmarkReturnPct": 0.36
+     "benchmarkReturnPct": 1.51
     },
-    "measuredAt": "2026-12-24"
+    "measuredAt": "2026-12-30"
    },
-   "2026-12-02": {
+   "2026-12-08": {
     "frozen": {},
     "ageDays": 22,
     "current": {
      "top": {
-      "avgReturnPct": -1.95,
-      "n": 49
+      "avgReturnPct": -2.2,
+      "n": 50
      },
      "passed": {
-      "avgReturnPct": -2.05,
+      "avgReturnPct": -2.06,
       "n": 1649
      },
      "excluded": {
-      "avgReturnPct": -1.59,
-      "n": 864
+      "avgReturnPct": 0.01,
+      "n": 850
      },
-     "benchmarkReturnPct": 0.4
+     "benchmarkReturnPct": 1.02
     },
-    "measuredAt": "2026-12-24"
+    "measuredAt": "2026-12-30"
    },
-   "2026-12-03": {
+   "2026-12-09": {
     "frozen": {},
     "ageDays": 21,
     "current": {
      "top": {
-      "avgReturnPct": -2.21,
+      "avgReturnPct": -2.5,
       "n": 50
      },
      "passed": {
-      "avgReturnPct": -2.16,
-      "n": 1647
+      "avgReturnPct": -2.56,
+      "n": 1648
      },
      "excluded": {
-      "avgReturnPct": -2.07,
-      "n": 863
+      "avgReturnPct": -1.08,
+      "n": 849
      },
-     "benchmarkReturnPct": 0.34
+     "benchmarkReturnPct": 1.01
     },
-    "measuredAt": "2026-12-24"
+    "measuredAt": "2026-12-30"
    },
-   "2026-12-04": {
+   "2026-12-10": {
     "frozen": {},
     "ageDays": 20,
     "current": {
      "top": {
-      "avgReturnPct": -2.01,
-      "n": 49
-     },
-     "passed": {
-      "avgReturnPct": -1.88,
-      "n": 1647
-     },
-     "excluded": {
-      "avgReturnPct": -1.31,
-      "n": 861
-     },
-     "benchmarkReturnPct": 1.83
-    },
-    "measuredAt": "2026-12-24"
-   },
-   "2026-12-07": {
-    "frozen": {},
-    "ageDays": 17,
-    "current": {
-     "top": {
-      "avgReturnPct": -0.88,
+      "avgReturnPct": 1.08,
       "n": 50
      },
      "passed": {
-      "avgReturnPct": -0.37,
-      "n": 1651
+      "avgReturnPct": 0.4,
+      "n": 1649
      },
      "excluded": {
-      "avgReturnPct": 1.23,
-      "n": 856
+      "avgReturnPct": 0.58,
+      "n": 847
      },
-     "benchmarkReturnPct": 2.89
+     "benchmarkReturnPct": 4.04
     },
-    "measuredAt": "2026-12-24"
+    "measuredAt": "2026-12-30"
    },
-   "2026-12-08": {
+   "2026-12-11": {
+    "frozen": {},
+    "ageDays": 19,
+    "current": {
+     "top": {
+      "avgReturnPct": 1.89,
+      "n": 50
+     },
+     "passed": {
+      "avgReturnPct": 0.43,
+      "n": 1652
+     },
+     "excluded": {
+      "avgReturnPct": 0.94,
+      "n": 850
+     },
+     "benchmarkReturnPct": 3.75
+    },
+    "measuredAt": "2026-12-30"
+   },
+   "2026-12-14": {
     "frozen": {},
     "ageDays": 16,
     "current": {
      "top": {
-      "avgReturnPct": -0.78,
+      "avgReturnPct": 4.54,
       "n": 50
      },
      "passed": {
-      "avgReturnPct": -0.35,
-      "n": 1651
+      "avgReturnPct": 2.74,
+      "n": 1653
      },
      "excluded": {
-      "avgReturnPct": 1.92,
-      "n": 858
+      "avgReturnPct": 3.32,
+      "n": 849
      },
-     "benchmarkReturnPct": 2.4
+     "benchmarkReturnPct": 6.35
     },
-    "measuredAt": "2026-12-24"
+    "measuredAt": "2026-12-30"
    },
-   "2026-12-09": {
+   "2026-12-15": {
     "frozen": {},
     "ageDays": 15,
     "current": {
      "top": {
-      "avgReturnPct": -1.1,
+      "avgReturnPct": 4.54,
       "n": 50
      },
      "passed": {
-      "avgReturnPct": -0.88,
-      "n": 1651
+      "avgReturnPct": 2.74,
+      "n": 1653
      },
      "excluded": {
-      "avgReturnPct": 0.75,
-      "n": 857
+      "avgReturnPct": 3.32,
+      "n": 849
      },
-     "benchmarkReturnPct": 2.38
+     "benchmarkReturnPct": 6.35
     },
-    "measuredAt": "2026-12-24"
+    "measuredAt": "2026-12-30"
    },
-   "2026-12-10": {
+   "2026-12-16": {
     "frozen": {},
     "ageDays": 14,
     "current": {
      "top": {
-      "avgReturnPct": 2.54,
+      "avgReturnPct": 3.35,
       "n": 50
      },
      "passed": {
-      "avgReturnPct": 2.15,
-      "n": 1652
+      "avgReturnPct": 2.06,
+      "n": 1655
      },
      "excluded": {
-      "avgReturnPct": 3.08,
-      "n": 853
+      "avgReturnPct": 2.68,
+      "n": 851
      },
-     "benchmarkReturnPct": 5.45
+     "benchmarkReturnPct": 5.12
     },
-    "measuredAt": "2026-12-24"
+    "measuredAt": "2026-12-30"
    },
-   "2026-12-11": {
+   "2026-12-17": {
     "frozen": {},
     "ageDays": 13,
     "current": {
      "top": {
-      "avgReturnPct": 3.32,
+      "avgReturnPct": 0.8,
       "n": 50
      },
      "passed": {
-      "avgReturnPct": 2.18,
-      "n": 1653
+      "avgReturnPct": 0.08,
+      "n": 1656
      },
      "excluded": {
-      "avgReturnPct": 3.33,
-      "n": 857
+      "avgReturnPct": -0.71,
+      "n": 853
      },
-     "benchmarkReturnPct": 5.16
+     "benchmarkReturnPct": 1.87
     },
-    "measuredAt": "2026-12-24"
+    "measuredAt": "2026-12-30"
    },
-   "2026-12-14": {
+   "2026-12-18": {
     "frozen": {},
-    "ageDays": 10,
+    "ageDays": 12,
     "current": {
      "top": {
-      "avgReturnPct": 5.94,
+      "avgReturnPct": -0.53,
       "n": 50
      },
      "passed": {
-      "avgReturnPct": 4.54,
-      "n": 1653
+      "avgReturnPct": -0.71,
+      "n": 1656
      },
      "excluded": {
-      "avgReturnPct": 5.73,
-      "n": 857
+      "avgReturnPct": -1.86,
+      "n": 859
      },
-     "benchmarkReturnPct": 7.8
+     "benchmarkReturnPct": 0.41
     },
-    "measuredAt": "2026-12-24"
+    "measuredAt": "2026-12-30"
    },
-   "2026-12-15": {
+   "2026-12-21": {
     "frozen": {},
     "ageDays": 9,
     "current": {
      "top": {
-      "avgReturnPct": 5.94,
+      "avgReturnPct": -1.13,
       "n": 50
      },
      "passed": {
-      "avgReturnPct": 4.54,
-      "n": 1653
+      "avgReturnPct": -1.06,
+      "n": 1655
      },
      "excluded": {
-      "avgReturnPct": 5.73,
-      "n": 857
+      "avgReturnPct": -2.31,
+      "n": 864
      },
-     "benchmarkReturnPct": 7.8
+     "benchmarkReturnPct": -0.24
     },
-    "measuredAt": "2026-12-24"
+    "measuredAt": "2026-12-30"
    },
-   "2026-12-16": {
+   "2026-12-22": {
     "frozen": {},
     "ageDays": 8,
     "current": {
      "top": {
-      "avgReturnPct": 4.72,
+      "avgReturnPct": -0.82,
       "n": 50
      },
      "passed": {
-      "avgReturnPct": 3.85,
+      "avgReturnPct": -0.7,
       "n": 1655
      },
      "excluded": {
-      "avgReturnPct": 5.05,
-      "n": 860
+      "avgReturnPct": -1.29,
+      "n": 863
      },
-     "benchmarkReturnPct": 6.55
+     "benchmarkReturnPct": 0.18
     },
-    "measuredAt": "2026-12-24"
+    "measuredAt": "2026-12-30"
    },
-   "2026-12-17": {
+   "2026-12-23": {
     "frozen": {},
     "ageDays": 7,
     "current": {
      "top": {
-      "avgReturnPct": 2.15,
+      "avgReturnPct": -1.18,
       "n": 50
      },
      "passed": {
-      "avgReturnPct": 1.82,
-      "n": 1657
+      "avgReturnPct": -1.07,
+      "n": 1654
      },
      "excluded": {
-      "avgReturnPct": 1.57,
-      "n": 862
+      "avgReturnPct": -1.7,
+      "n": 865
      },
-     "benchmarkReturnPct": 3.26
+     "benchmarkReturnPct": -0.64
     },
-    "measuredAt": "2026-12-24"
+    "measuredAt": "2026-12-30"
    },
-   "2026-12-18": {
+   "2026-12-24": {
     "frozen": {},
     "ageDays": 6,
     "current": {
      "top": {
-      "avgReturnPct": 0.82,
+      "avgReturnPct": -1.38,
       "n": 50
      },
      "passed": {
-      "avgReturnPct": 1.02,
-      "n": 1658
+      "avgReturnPct": -1.72,
+      "n": 1655
      },
      "excluded": {
-      "avgReturnPct": 0.41,
-      "n": 869
+      "avgReturnPct": -2.29,
+      "n": 867
      },
-     "benchmarkReturnPct": 1.78
+     "benchmarkReturnPct": -1.34
     },
-    "measuredAt": "2026-12-24"
+    "measuredAt": "2026-12-30"
    },
-   "2026-12-21": {
-    "frozen": {},
-    "ageDays": 3,
-    "current": {
-     "top": {
-      "avgReturnPct": 0.2,
-      "n": 50
-     },
-     "passed": {
-      "avgReturnPct": 0.66,
-      "n": 1657
-     },
-     "excluded": {
-      "avgReturnPct": -0.01,
-      "n": 873
-     },
-     "benchmarkReturnPct": 1.11
-    },
-    "measuredAt": "2026-12-24"
-   },
-   "2026-12-22": {
+   "2026-12-28": {
     "frozen": {},
     "ageDays": 2,
     "current": {
      "top": {
-      "avgReturnPct": 0.53,
+      "avgReturnPct": -1.02,
       "n": 50
      },
      "passed": {
-      "avgReturnPct": 1.04,
-      "n": 1660
+      "avgReturnPct": -1.48,
+      "n": 1662
      },
      "excluded": {
-      "avgReturnPct": 1.1,
-      "n": 871
+      "avgReturnPct": -1.9,
+      "n": 870
      },
-     "benchmarkReturnPct": 1.54
+     "benchmarkReturnPct": -1.18
     },
-    "measuredAt": "2026-12-24"
+    "measuredAt": "2026-12-30"
    },
-   "2026-12-23": {
+   "2026-12-29": {
     "frozen": {},
     "ageDays": 1,
     "current": {
      "top": {
-      "avgReturnPct": 0.14,
+      "avgReturnPct": -1.28,
       "n": 50
      },
      "passed": {
-      "avgReturnPct": 0.67,
-      "n": 1659
+      "avgReturnPct": -1.32,
+      "n": 1662
      },
      "excluded": {
-      "avgReturnPct": 0.63,
-      "n": 874
+      "avgReturnPct": -1.49,
+      "n": 872
      },
-     "benchmarkReturnPct": 0.71
+     "benchmarkReturnPct": -0.84
     },
-    "measuredAt": "2026-12-24"
+    "measuredAt": "2026-12-30"
    }
   }
  }

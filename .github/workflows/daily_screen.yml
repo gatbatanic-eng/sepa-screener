@@ -3,7 +3,7 @@ name: SEPA Trend Template Daily Screening
 on:
   push:
     branches: [master]
-    paths: ["screening.py", "collection_health.py", "tests/test_collection_health.py", "ai_tracker.py", "tests/test_ai_tracker.py", "range_screen.py", "tests/test_range_screen.py", "aggressive_screen.py", "tests/test_aggressive_screen.py", "rebound_screen.py", "tests/test_rebound_screen.py", "research_tracker.py", "tests/test_research_tracker.py", ".gitignore", "personas/**", "tests/test_personas.py", "tests/test_personas_data.py", ".github/workflows/daily_screen.yml"]
+    paths: ["screening.py", "collection_health.py", "tests/test_collection_health.py", "ai_tracker.py", "tests/test_ai_tracker.py", "range_screen.py", "tests/test_range_screen.py", "aggressive_screen.py", "tests/test_aggressive_screen.py", "rebound_screen.py", "tests/test_rebound_screen.py", "risk_screen.py", "tests/test_risk_screen.py", "research_tracker.py", "tests/test_research_tracker.py", ".gitignore", "personas/**", "tests/test_personas.py", "tests/test_personas_data.py", ".github/workflows/daily_screen.yml"]
   schedule:
     # KRX 마감 15:40 검증 시각 이후 15:41 및 16:41 KST 보완
     - cron: "41 6,7 * * 1-5"

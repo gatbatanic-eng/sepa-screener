@@ -15,6 +15,7 @@ concurrency:
 jobs:
   fundamentals:
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    environment: kis-market-data
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -32,6 +33,28 @@ jobs:
         run: python -m unittest discover -s tests -p test_us_fundamentals.py
       - name: Verify KR DART cache
         run: python -m unittest discover -s tests -p test_kr_fundamentals_cache.py
+      - name: Check candidate coverage rules
+        run: python -m unittest discover -s tests -p test_ge_priority.py
+      - name: Candidate forecasts and investor directions
+        id: priority
+        if: github.repository == 'gatbatanic-eng/sepa-screener' && github.ref == 'refs/heads/master'
+        continue-on-error: true
+        timeout-minutes: 19
+        env:
+          FMP_API_KEY: ${{ secrets.FMP_API_KEY }}
+          KIS_APP_KEY: ${{ secrets.KIS_APP_KEY }}
+          KIS_APP_SECRET: ${{ secrets.KIS_APP_SECRET }}
+        run: python -m fpd.ge_priority
+      - name: Collect and verify published broker estimates
+        id: brokers
+        if: github.repository == 'gatbatanic-eng/sepa-screener' && github.ref == 'refs/heads/master' && steps.priority.outcome == 'success'
+        continue-on-error: true
+        timeout-minutes: 16
+        run: |
+          if ! command -v pdftotext >/dev/null; then
+            sudo apt-get update -qq && sudo apt-get install -y poppler-utils
+          fi
+          python -m fpd.broker_reports
       - name: Collect trend fundamentals
         id: collect
         continue-on-error: true
@@ -62,5 +85,5 @@ jobs:
           done
           exit 1
       - name: Report collection failure
-        if: steps.collect.outcome == 'failure' || steps.sec.outcome == 'failure' || steps.earnings.outcome == 'failure'
+        if: steps.brokers.outcome == 'failure' || steps.priority.outcome == 'failure' || steps.collect.outcome == 'failure' || steps.sec.outcome == 'failure' || steps.earnings.outcome == 'failure'
         run: exit 1

@@ -115,6 +115,8 @@ def export_inputs(frame, ohlcv, benchmarks, cfg, market):
     except Exception as exc:
         import logging
         logging.getLogger(__name__).exception("소형 고변동 반등 관찰 지표 내보내기 실패: %s", exc)
+    from risk_screen import export_risk
+    export_risk(payload, ohlcv)  # 중소형 위험 신호 개수(표시 전용). 실패는 안에서 처리하며 그날은 화면에서 열이 사라진다
 
 def outcome(signal, prices, benchmark, horizon):
     dates = sorted(d for d in benchmark if d > signal['date'])
