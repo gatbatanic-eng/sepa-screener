@@ -76,3 +76,21 @@ class TestPriority(unittest.TestCase):
         self.assertFalse(parse_yahoo(obj,'ABC',d)[0])
         v['numberOfAnalysts']=0
         self.assertFalse(parse_yahoo(obj,'LEN',d)[0])
+
+    def test_kr_sales_units(self):
+        from fpd.annual_candidates import merge
+        current=dict(period='2026-12-31',source='NAVER',sales=933200000000)
+        other=dict(period='2027-12-31',source='Yahoo',sales=1103750000,eps=2544)
+        record={'estimate':current}
+        merge(record,[],[other],date(2026,12,31))
+        value=record['annual']['2027']
+        self.assertIsNone(value['sales'])
+        self.assertEqual(value['eps'],2544)
+        self.assertEqual(value['salesStatus'],'scale_review')
+        self.assertEqual(record['estimate'],current)
+        item={}
+        merge(item,[],[other],date(2027,1,1),279000000000)
+        self.assertIsNone(item['estimate']['sales'])
+        good={}
+        merge(good,[],[dict(other,sales=1103750000000)],date(2027,1,1),279000000000)
+        self.assertEqual(good['estimate']['sales'],1103750000000)

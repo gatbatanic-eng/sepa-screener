@@ -120,17 +120,37 @@ def check_us(c,today):
         if rows:return min(rows,key=lambda r:r['period']),status
     return None,status
 
-def merge(rec,kr_rows,y_rows,today):
+def check_sales(dated,cap=None):
+    # Flag extreme scale changes; never guess a missing currency multiplier.
+    for year,r in list(dated.items()):
+        sales=r.get('sales')
+        if r.get('source')!='Yahoo' or not sales:continue
+        base=dated.get(str(int(year)-1),{}).get('sales')
+        suspect=(base and base>0 and (sales*100<base or sales>base*100))
+        if not base and cap and sales<cap/200:suspect=True
+        if suspect:
+            if r.get('eps') is None:
+                del dated[year]
+            else:
+                dated[year]=dict(r,sales=None,salesStatus='scale_review')
+
+def merge(rec,kr_rows,y_rows,today,cap=None):
     rows=[rec.get('estimate')]+kr_rows+y_rows+list(rec.get('annual',{}).values())
     dated={}
     for row in rows:
         if row and row['period']>=today.isoformat():dated.setdefault(row['period'][:4],row)
+    check_sales(dated,cap)
     if dated:
         rec['estimate']=dated[min(dated)]
         rec['estimateStatus']='ok'
         rec['annual']={y:r for y,r in dated.items() if y!=min(dated)}
-    elif any(rec.get(x) in ('error','deadline','api_error','auth_error','schema','symbol_mismatch') for x in ['kisFY','yahooFY']):
-        rec['estimateStatus']='error'
+    else:
+        rec.pop('estimate',None)
+        rec.pop('annual',None)
+        if any(rec.get(x) in ('error','deadline','api_error','auth_error','schema','symbol_mismatch','no_listing','currency_mismatch') for x in ['kisFY','yahooFY']):
+            rec['estimateStatus']='error'
+        elif any(rows):
+            rec['estimateStatus']='scale_review'
 
 def enrich(kr,session,today,kis,started,naver,flows):
     from concurrent.futures import ThreadPoolExecutor
@@ -163,7 +183,7 @@ def enrich(kr,session,today,kis,started,naver,flows):
         tasks=[pool.submit(fn) for fn in (kis_worker,naver,yahoo_worker)]
         for task in tasks:task.result()
     for c,r in kr.items():
-        merge(r,krows.get(c,[]),yrows.get(c,[]),today)
+        merge(r,krows.get(c,[]),yrows.get(c,[]),today,info.get(c,(None,None))[1])
     fy=str(today.year+1)
     def fyrow(r):return r['estimate'] if r.get('estimate',{}).get('period','').startswith(fy) else r.get('annual',{}).get(fy)
     info={p:dict(Counter(r[p] for r in kr.values())) for p in ('kisFY','yahooFY')}
