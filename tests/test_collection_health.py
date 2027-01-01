@@ -2,7 +2,7 @@ import unittest
 import subprocess
 from unittest.mock import patch
 from datetime import datetime, timezone
-from collection_health import route, latest_closed_session, caught_up, apply_floor, weekday_floor
+from collection_health import route, latest_closed_session, caught_up, apply_floor, session_floor, is_session, kr_bars_closed
 
 class CollectionHealthTests(unittest.TestCase):
     def test_source_provenance_uses_checkout_not_delayed_event(self):
@@ -36,17 +36,75 @@ class CollectionHealthTests(unittest.TestCase):
         self.assertEqual(latest_closed_session(payload,'KR',datetime(2026,10,6,5,tzinfo=timezone.utc)),'2026-10-02')
         self.assertEqual(latest_closed_session(payload,'KR',datetime(2026,10,6,11,tzinfo=timezone.utc)),'2026-10-06')
         self.assertEqual(latest_closed_session(payload,'US',datetime(2026,10,6,11,tzinfo=timezone.utc)),'2026-10-05')
-    def test_lagging_index_is_raised_to_last_closed_weekday(self):
+    def test_lagging_index_is_raised_to_last_closed_session(self):
         late = datetime(2026,11,2,20,43,tzinfo=timezone.utc)  # 11/3 05:43 KST
-        self.assertEqual(weekday_floor('KR', late), '2026-11-02')
+        self.assertEqual(session_floor('KR', late), '2026-11-02')
         self.assertEqual(apply_floor('2026-10-30', 'KR', late), '2026-11-02')
         self.assertEqual(apply_floor('2026-11-02', 'KR', late), '2026-11-02')
         self.assertIsNone(apply_floor(None, 'KR', late))
         sat = datetime(2026,10,31,11,tzinfo=timezone.utc)
         self.assertEqual(apply_floor('2026-10-30', 'KR', sat), '2026-10-30')
-        self.assertEqual(weekday_floor('US', datetime(2026,11,2,20,53,tzinfo=timezone.utc)), '2026-10-30')
+        self.assertEqual(session_floor('US', datetime(2026,11,2,20,53,tzinfo=timezone.utc)), '2026-10-30')
 
 if __name__ == '__main__':unittest.main()
+
+def utc(*a):
+    return datetime(*a, tzinfo=timezone.utc)
+
+class ExchangeHolidays(unittest.TestCase):
+    """2026-12-25(한국·미국)·12-31(한국) 휴장일 자료를 기다리다 실행이 계속 실패했다."""
+    def setUp(self):
+        import tempfile
+        from pathlib import Path
+        import collection_health as h
+        tmp = tempfile.TemporaryDirectory(); self.addCleanup(tmp.cleanup)
+        p = patch.object(h, 'ROOT', Path(tmp.name)); p.start(); self.addCleanup(p.stop)   # 실제 NHPLUG 파일에 기대지 않는다
+
+    def test_holiday_expects_previous_session(self):
+        self.assertEqual(apply_floor('2026-12-24', 'KR', utc(2026, 12, 25, 14, 17)), '2026-12-24')
+        self.assertEqual(apply_floor('2026-12-24', 'US', utc(2026, 12, 28, 1, 34)), '2026-12-24')
+        self.assertEqual(apply_floor('2026-12-30', 'KR', utc(2026, 12, 31, 11, 29)), '2026-12-30')
+        self.assertEqual(apply_floor('2026-12-30', 'KR', utc(2027, 1, 1, 15, 48)), '2026-12-30')
+        self.assertEqual(session_floor('KR', utc(2027, 2, 9, 11)), '2027-02-05')        # 설 연휴
+
+    def test_one_market_holiday_does_not_affect_the_other(self):
+        now = utc(2026, 12, 31, 22)
+        self.assertEqual(session_floor('KR', now), '2026-12-30')
+        self.assertEqual(session_floor('US', now), '2026-12-31')
+
+    def test_next_session_is_required_again(self):
+        self.assertEqual(apply_floor('2026-12-30', 'KR', utc(2027, 1, 4, 11)), '2027-01-04')
+        self.assertEqual(apply_floor('2026-12-24', 'US', utc(2026, 12, 29, 5)), '2026-12-28')
+
+    def test_holiday_schedule_skips_and_forced_run_passes_verify(self):
+        import collection_health as h
+        now = utc(2026, 12, 31, 11, 29)
+        expected = {'KR': apply_floor('2026-12-30', 'KR', now), 'US': apply_floor('2026-12-30', 'US', now)}
+        saved = {'KR': '2026-12-30', 'US': '2026-12-30'}
+        self.assertFalse(route('schedule', '7 11 * * 1-5', '', '', expected, saved)['needed'])
+        plan = {**route('workflow_dispatch', '', 'KR', '', expected, saved), 'startedAt': 't', 'expected': expected}
+        state = dict(priceAsOf='2026-12-30', status='current', collectionStartedAt='t')
+        with patch.object(h, 'read', return_value=[dict(code='A', close=5, status='OK')]):
+            h.verify(plan, {'markets': {'KR': state}})
+            state['priceAsOf'] = '2026-12-29'
+            with self.assertRaises(SystemExit): h.verify(plan, {'markets': {'KR': state}})
+
+    def test_unlisted_korean_holiday_uses_recorded_open_days(self):
+        from datetime import date
+        flow = {'krBars': ['20270716', '20270715'], 'generatedAt': '2027-07-19T08:00:00+00:00'}
+        self.assertTrue(kr_bars_closed(date(2027, 7, 19), flow))
+        self.assertFalse(kr_bars_closed(date(2027, 7, 16), flow))
+        self.assertFalse(kr_bars_closed(date(2027, 7, 19), {**flow, 'generatedAt': '2027-07-19T05:00:00+00:00'}))   # 장 마감 전 확인은 근거가 아니다
+        self.assertFalse(kr_bars_closed(date(2027, 7, 1), flow))                                                    # 목록이 덮지 않는 날
+        for bad in ({}, {'krBars': ['x'], 'generatedAt': 'y'}, {'krBars': ['20270716'], 'generatedAt': None}):
+            self.assertFalse(kr_bars_closed(date(2027, 7, 19), bad))
+
+    def test_falls_back_to_weekdays_without_calendar(self):
+        import collection_health as h
+        from datetime import date
+        with patch.object(h, 'exchange_sessions', return_value=None):
+            self.assertTrue(is_session('KR', date(2026, 12, 31)))
+            self.assertFalse(is_session('KR', date(2027, 1, 2)))
 
 class VerifySessions(unittest.TestCase):
     def test_added_schedules(self):
