@@ -1,0 +1,18 @@
+name: Wait test (one-off)
+# 한 번만 돌리고 브랜치째 지운다. 아무것도 커밋하지 않는다.
+on:
+  push:
+    branches: [claude/wait-test-once]
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -q "pandas>=2" numpy yfinance
+      - run: python -W ignore -m theme_lab.wait_test
