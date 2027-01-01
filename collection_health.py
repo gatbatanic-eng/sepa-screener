@@ -3,7 +3,8 @@ import argparse
 import json
 import math
 import os
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
+from functools import lru_cache
 from pathlib import Path
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
@@ -35,24 +36,55 @@ def latest_closed_session(payload, market, now):
         raise ValueError('완결 지수 일봉 없음')
     return max(days)
 
-def weekday_floor(market, now):
-    """공휴일을 모르는 대신 '평일 마감 후면 그 평일 자료가 있어야 한다'는 하한. 기준지수가 이보다 뒤처지면 지수 소스 지연으로 본다."""
+@lru_cache(maxsize=None)
+def exchange_sessions(market):
+    """거래소 달력의 거래일과 마지막 날짜. 라이브러리가 없거나 고장 나면 None(평일 기준으로 되돌아감)."""
+    try:
+        import exchange_calendars
+        days = exchange_calendars.get_calendar('XKRX' if market == 'KR' else 'XNYS', start='2026-01-01').sessions
+        return frozenset(d.date() for d in days), days[0].date(), days[-1].date()
+    except Exception as exc:
+        print('::warning::거래소 달력을 쓸 수 없어 평일 기준으로 판단:', market, type(exc).__name__)
+        return None
+
+def kr_bars_closed(day, flow):
+    """달력에 없는 한국 휴장(임시공휴일 등). NHPLUG 개장일 목록을 그날 장 마감(07:00 UTC) 뒤에 확인했는데 그날이 없으면 휴장이다(agents/freshness.py와 같은 기준)."""
+    try:
+        bars = {datetime.strptime(str(b), '%Y%m%d').date() for b in flow.get('krBars') or []}
+        checked = datetime.fromisoformat(str(flow.get('generatedAt')))
+    except (AttributeError, TypeError, ValueError):
+        return False
+    if not bars or checked.tzinfo is None or day < min(bars):
+        return False
+    return day not in bars and checked >= datetime(day.year, day.month, day.day, 7, tzinfo=timezone.utc)
+
+def is_session(market, day):
+    """거래소가 열린 날인가. 달력 범위 밖이거나 달력을 못 쓰면 평일을 거래일로 본다."""
+    if day.weekday() >= 5:
+        return False
+    known = exchange_sessions(market)
+    if known and known[1] <= day <= known[2] and day not in known[0]:
+        return False
+    return not (market == 'KR' and kr_bars_closed(day, read(ROOT / 'research' / 'nhplug' / 'kr_flow.json')))
+
+def session_floor(market, now):
+    """마감 시각이 지난 마지막 거래일. 이날 자료는 있어야 하며, 기준지수가 이보다 뒤처지면 지수 소스 지연으로 본다."""
     zone = ZoneInfo('Asia/Seoul' if market == 'KR' else 'America/New_York')
     local = now.astimezone(zone)
     cutoff = (15, 40) if market == 'KR' else (16, 10)
     day = local.date()
     if (local.hour, local.minute) < cutoff:
-        day = day.fromordinal(day.toordinal() - 1)
-    while day.weekday() >= 5:
-        day = day.fromordinal(day.toordinal() - 1)
+        day -= timedelta(days=1)
+    while not is_session(market, day):
+        day -= timedelta(days=1)
     return day.isoformat()
 
 def apply_floor(expected, market, now):
-    """지수 소스가 마감된 직전 평일보다 뒤처지면 그 평일을 기준일로 쓴다(Yahoo 지연 시 수집 누락 방지).
-    공휴일이면 불필요한 재수집이 생길 뿐 자료는 같다."""
+    """지수 소스가 마감된 마지막 거래일보다 뒤처지면 그 거래일을 기준일로 쓴다(Yahoo 지연 시 수집 누락 방지).
+    휴장일에는 직전 거래일이 기준이라 자료가 이미 있으면 다시 수집하지 않는다(2026-12-25·12-31에는 휴장일 자료를 기다리다 실패했다)."""
     if not expected:
         return expected
-    return max(expected, weekday_floor(market, now))
+    return max(expected, session_floor(market, now))
 
 def probe(market, now):
     symbol = '%5EKS11' if market == 'KR' else '%5EGSPC'
