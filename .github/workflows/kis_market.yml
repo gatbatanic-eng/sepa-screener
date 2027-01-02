@@ -24,8 +24,19 @@ jobs:
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
+      - name: Unit tests
+        run: python3 -m unittest tests.test_kis_market
       - name: Fetch market overview (query-only)
         env:
           KIS_APP_KEY: ${{ secrets.KIS_APP_KEY }}
           KIS_APP_SECRET: ${{ secrets.KIS_APP_SECRET }}
         run: python3 -m scripts.kis_market
+      - name: Save
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -f docs/leaders/market_kr.json
+          git diff --cached --quiet && exit 0
+          git commit -m "주도주 지도 시장 전체 자료 갱신"
+          for i in 1 2 3; do git pull --rebase origin master && git push origin HEAD:master && exit 0; sleep 5; done
+          exit 1
