@@ -122,12 +122,12 @@ def build(got, old, now):
     hist = {k: v for k, v in old.get("sectorHistory", {}).items() if k < day}
     sec = [x for x in got.get("KOSPI.sector", {}).get("output2") or []
            if "0005" <= x["bstp_cls_code"] <= "0030" and x["bstp_cls_code"] not in DROP]
-    total = out["markets"]["KOSPI"]["turnover"]
+    total = int(got["KOSPI.index"]["output1"]["acml_tr_pbmn"])
     if sec and total:
-        share = {x["hts_kor_isnm"]: round(int(x["acml_tr_pbmn"]) / total, 2) for x in sec}
+        share = {x["hts_kor_isnm"]: round(int(x["acml_tr_pbmn"]) / total, 4) for x in sec}
         past = list(hist.values())[-20:]
         out["sectors"] = sorted(([x["hts_kor_isnm"], share[x["hts_kor_isnm"]], float(x["bstp_nmix_prdy_ctrt"]),
-                                  round(share[x["hts_kor_isnm"]] - sum(p.get(x["hts_kor_isnm"], 0) for p in past) / len(past), 2)
+                                  round(share[x["hts_kor_isnm"]] - sum(p.get(x["hts_kor_isnm"], 0) for p in past) / len(past), 4)
                                   if len(past) >= 5 else None] for x in sec), key=lambda r: -r[1])
         hist[day] = share
     out["sectorHistory"] = {k: hist[k] for k in sorted(hist)[-20:]}
