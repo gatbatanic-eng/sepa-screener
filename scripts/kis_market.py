@@ -133,7 +133,8 @@ def build(got, old, now):
     out["sectorHistory"] = {k: hist[k] for k in sorted(hist)[-20:]}
     top = [x for x in got.get("rank", {}).get("output") or [] if int(x["acml_tr_pbmn"]) > 0]
     if top:
-        out["top"] = [[x["mksc_shrn_iscd"], x["hts_kor_isnm"], round(int(x["acml_tr_pbmn"]) / 1e8), float(x["prdy_ctrt"])]
+        # 등락률(prdy_ctrt)은 시간외 거래가 섞여 거래소 종가와 달라서 저장하지 않는다
+        out["top"] = [[x["mksc_shrn_iscd"], x["hts_kor_isnm"], round(int(x["acml_tr_pbmn"]) / 1e8)]
                       for x in sorted(top, key=lambda x: -int(x["acml_tr_pbmn"]))[:15]]
     f = [x for x in got.get("funds", {}).get("output") or [] if int(x["crdt_loan_rmnd"]) > 0 and int(x["cust_dpmn_amt"]) > 0]
     if len(f) >= 21:
