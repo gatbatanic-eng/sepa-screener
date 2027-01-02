@@ -5,7 +5,7 @@ name: KIS market overview
 on:
   workflow_dispatch:
   workflow_run:
-    workflows: ["Leaders Map (KR+US)"]
+    workflows: ["Leaders Map *"]  # 이름의 +는 특수 기호라 그대로 쓰면 연결되지 않는다
     types: [completed]
     branches: [master]
 
