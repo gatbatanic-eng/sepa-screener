@@ -1,0 +1,31 @@
+name: KIS market overview
+
+# 주도주 지도에 붙일 국내 시장 전체 숫자(상승·하락 종목 수, 투자자별 매매, 업종·종목 거래대금, 신용잔고). 시세 조회 전용.
+# 주도주 지도가 끝나면 이어서 돈다.
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["Leaders Map (KR+US)"]
+    types: [completed]
+    branches: [master]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kis-quote-check
+  cancel-in-progress: false
+
+jobs:
+  market:
+    if: github.repository == 'gatbatanic-eng/sepa-screener' && github.ref == 'refs/heads/master'
+    environment: kis-market-data
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch market overview (query-only)
+        env:
+          KIS_APP_KEY: ${{ secrets.KIS_APP_KEY }}
+          KIS_APP_SECRET: ${{ secrets.KIS_APP_SECRET }}
+        run: python3 -m scripts.kis_market
