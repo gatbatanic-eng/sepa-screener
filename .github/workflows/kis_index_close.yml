@@ -1,0 +1,38 @@
+name: KIS index close
+
+# 코스피 마감 지수와 상승·보합·하락 종목 수만 받는다(시세 조회 전용, 계좌·주문 없음).
+# GitHub 예약은 늦어서 쓰지 않는다. 클로드 예약이 평일 15:41 KST에 실행한다.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kis-quote-check
+  cancel-in-progress: false
+
+jobs:
+  close:
+    if: github.repository == 'gatbatanic-eng/sepa-screener' && github.ref == 'refs/heads/master'
+    environment: kis-market-data
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unit tests
+        run: python3 -m unittest tests.test_kis_index_close
+      - name: Fetch index close (query-only)
+        env:
+          KIS_APP_KEY: ${{ secrets.KIS_APP_KEY }}
+          KIS_APP_SECRET: ${{ secrets.KIS_APP_SECRET }}
+        run: python3 -m scripts.kis_index_close
+      - name: Save
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add docs/kis/index_close.json
+          git diff --cached --quiet && exit 0
+          git commit -m "코스피 마감 지수 기록"
+          for i in 1 2 3; do git pull --rebase origin master && git push origin HEAD:master && exit 0; sleep 5; done
+          exit 1
